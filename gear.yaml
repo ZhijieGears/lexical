@@ -9,10 +9,19 @@ operations:
   encodeText: {call: request}
   mapPrivateUse: {call: request}
   sortTexts: {call: request}
+  convertChinese: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data: []
+data:
+  - name: opencc
+    format: 1
+    version: "2026.12.04"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/opencc/2026.12.04/opencc.gpk
+    size: 2629688
+    sha256: f240487401351e4999d3ea31f07aa016bd1bdfb55ad0fdca963e2c4f242e4c9c
+    license: Apache-2.0
+    attribution: Open Chinese Convert (OpenCC) dictionaries and configurations ver.1.4.2, Copyright BYVoid and the OpenCC contributors, licensed under the Apache License 2.0 (https://github.com/BYVoid/OpenCC)
 provided: []
 services: []
 needs: []

@@ -1,0 +1,54 @@
+package data
+
+import (
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+)
+
+func TestZZVerify(t *testing.T) {
+	dir := os.Getenv("OCCHECK")
+	if dir == "" {
+		t.Skip()
+	}
+	p, err := datapack.Open(os.Getenv("OCPACK"), "opencc.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cs, err := OpenCCConverters(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(dir + "/corpus.txt")
+	lines := strings.Split(strings.TrimSuffix(string(b), "\n"), "\n")
+	for _, c := range OpenCCConversions {
+		w, err := os.ReadFile(dir + "/py-" + c + ".txt")
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := strings.Split(strings.TrimSuffix(string(w), "\n"), "\n")
+		bad := 0
+		for i, l := range lines {
+			if got := cs[c].Full.Convert(l); got != want[i] {
+				if bad < 5 {
+					t.Errorf("%s %q: got %q want %q", c, l, got, want[i])
+				}
+				bad++
+			}
+		}
+		t.Logf("%s: %d of %d differ", c, bad, len(lines))
+	}
+	for _, c := range []string{"t2s", "tw2s", "tw2sp", "hk2s", "hk2sp", "s2t"} {
+		w, _ := os.ReadFile(dir + "/pysafe-" + c + ".txt")
+		want := strings.Split(strings.TrimSuffix(string(w), "\n"), "\n")
+		bad := 0
+		for i, l := range lines {
+			if cs[c].FontSafe.Convert(l) != want[i] {
+				bad++
+			}
+		}
+		t.Logf("safe %s: %d of %d differ", c, bad, len(lines))
+	}
+}

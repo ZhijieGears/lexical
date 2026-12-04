@@ -85,11 +85,16 @@ var run = map[string]func(c map[string]any) marshaler{
 	},
 }
 
+var withData = map[string]bool{"convert-chinese.json": true}
+
 func TestCases(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join("..", "tests", "cases", "*.json"))
 	for _, path := range files {
 		name := filepath.Base(path)
 		check, ok := run[name]
+		if withData[name] {
+			continue
+		}
 		if !ok {
 			t.Errorf("%s: no check runs these cases", name)
 			continue

@@ -5,7 +5,7 @@
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：`tests/cases/`。
 - Go：`github.com/ZhijieGears/lexical`；`lexical.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
-- 单独运行：`gear-lexical serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
+- 单独运行：`gear-lexical serve --data DIR --socket PATH` 或 `--port N`；`DIR` 里放数据包 `<名字>.gpk`，缺的包只影响用它的操作（返回 `gear.data_missing`）；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 功能目录分给这个 Gear 的功能：
 
@@ -23,9 +23,16 @@
 - `normalizeText`：自由文本的规范化，依次做全角与半角、数字、空白，最后是 Unicode 规范形式（默认 NFC）。全角与半角默认只换字母、数字与半角的片假名、谚文、符号，全角标点不动；`width: all` 照 UAX #11 全部折叠。数字把各文字的十进制数字（Nd）换成 ASCII，①、²、汉字数字不动。空白把各种换行统一成 LF、别的空白合成一个空格、去掉行首行尾与多余的空行，并去掉软连字符与零宽空格这几个不可见字符；零宽连接符 U+200D 与零宽不连接符 U+200C 要用来组成表情与波斯文这类文字，不去掉。各步都能关掉。
 - `decodeText`、`encodeText`：在 UTF-8 与旧的字符编码之间转换，照 WHATWG Encoding Standard 的解码器与编码器（与浏览器相同）：GB 18030 与 GBK、Big5（含 HKSCS）、EUC-KR、Shift_JIS、EUC-JP、ISO-2022-JP、UTF-16 与 27 种单字节编码。GB 18030 按 2022 版解码。解不了的字节序列成为 U+FFFD，编不了的字写成 `?`，结果里给出个数。
 - `mapPrivateUse`：把旧的转换程序放进私用区、现在已有标准码位的字换成标准码位；现在有 `gb18030` 一张表（GBK 与 GB 18030-2000、-2005 的 106 个字）。
+- `convertChinese`：繁简转换，照 OpenCC 1.4.2 的 16 种转换（`s2t`、`t2s`、`s2twp` 等），读数据包 `opencc`；`fontSafe` 在转成简体时不写出常用字体里没有的字。
 - `sortTexts`：按一种语言的规则排序（Unicode 排序算法与 CLDR 的规则），给出排好的下标；中文默认按拼音，`zh-u-co-stroke` 与繁体按笔画。现在的规则是 CLDR 23，与现行的 CLDR 48 有出入（见 `candidates.yaml`）。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
+
+## 数据包
+
+| 包 | 内容 | 许可与署名 | 怎样更新 |
+| --- | --- | --- | --- |
+| `opencc` | OpenCC 的码表与转换配置，加上它的构建生成的五张表 | Apache-2.0；署名写在 `gear.yaml` 的 `data:`、包的元数据与 Release 说明里 | 改 `data/opencc.go` 的 `openccTag`，`go run ./data/build fetch opencc data/opencc/sources`，再 `build`，把印出的版本、大小与 sha256 写进 `gear.yaml`，跑测试 |
 
 ## 性能目标
 
@@ -34,7 +41,8 @@
 - 规范化：100 个字以内的值每个 5 µs 以内，每个值分配的内存不超过输入长度的 4 倍；
 - 字符集转换：每 KiB 输入 20 µs 以内；
 - 排序：1000 个短文本一次 2 ms 以内；
-- 整个包的常驻内存 2 MiB 以内：各编码的码表在第一次用到时才建，全部编码都用过时约 1.2 MiB（随语言与功能增多再定）。
+- 整个包的常驻内存（不含数据包）2 MiB 以内：各编码的码表在第一次用到时才建，全部编码都用过时约 1.2 MiB（随语言与功能增多再定）。
+- 数据包读入后的常驻内存另算，目标再定：opencc 现在约 4.4 MiB（包文件 2.6 MB）。
 
 ## 候选与选择
 

@@ -4,10 +4,13 @@ import (
 	"context"
 	_ "embed"
 	"errors"
+	"fmt"
 	"net/http"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 
+	"github.com/ZhijieGears/lexical/data"
 	"github.com/ZhijieGears/lexical/gen"
 	"github.com/ZhijieGears/lexical/ops"
 )
@@ -15,11 +18,40 @@ import (
 //go:embed gear.yaml
 var Manifest []byte
 
-type Gear struct{}
+type Gear struct {
+	chinese        map[string]data.OpenCCConversion
+	chineseMissing error
+}
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New() *Gear { return &Gear{} }
+func New(dataDir string) (*Gear, error) {
+	s, err := datapack.Load(dataDir, Manifest)
+	if err != nil {
+		return nil, err
+	}
+	g := &Gear{}
+	p, err := s.Get("opencc")
+	switch {
+	case errors.Is(err, datapack.ErrMissing):
+		g.chineseMissing = err
+	case err != nil:
+		return nil, err
+	default:
+		if g.chinese, err = data.OpenCCConverters(p); err != nil {
+			return nil, err
+		}
+	}
+	return g, nil
+}
+
+func Open(dataDir string) (http.Handler, error) {
+	g, err := New(dataDir)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
+}
 
 func each[V, R any](values []V, f func(V) R) []R {
 	out := make([]R, len(values))
@@ -60,6 +92,21 @@ func (g *Gear) SortTexts(_ context.Context, req *gen.SortRequest) (*gen.SortResu
 		Strength: req.Strength.Or(gen.SortRequestStrengthTertiary),
 	}, req.Values)
 	return &r, nil
+}
+
+func (g *Gear) ConvertChinese(_ context.Context, req *gen.ConvertChineseRequest) (*gen.ConvertChineseOK, error) {
+	if g.chineseMissing != nil {
+		return nil, g.chineseMissing
+	}
+	conv, ok := g.chinese[string(req.Conversion)]
+	if !ok {
+		return nil, fmt.Errorf("the opencc data package has no conversion %s", req.Conversion)
+	}
+	c := conv.Full
+	if req.FontSafe.Or(false) {
+		c = conv.FontSafe
+	}
+	return &gen.ConvertChineseOK{Results: each(req.Values, func(v string) gen.TextResult { return gen.TextResult{Text: c.Convert(v)} })}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

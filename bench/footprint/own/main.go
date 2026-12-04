@@ -4,6 +4,7 @@ import (
 	"github.com/ZhijieGears/lexical/gen"
 	"github.com/ZhijieGears/lexical/ops"
 
+	"github.com/ZhijieGears/lexical/bench/compare"
 	"github.com/ZhijieGears/lexical/bench/footprint/measure"
 )
 
@@ -12,9 +13,14 @@ var languages = []string{"cs", "de", "en", "es", "fi", "fr", "ja", "sv", "tr", "
 func main() {
 	o := ops.NormalizeOptions{Width: gen.NormalizeRequestWidthAll, Digits: true, Whitespace: true, Form: gen.NormalizeRequestFormNFKC}
 	encodings := gen.Encoding("").AllValues()
+	chinese := compare.OpenCC()
 	measure.Run(func(v string) {
 		ops.Normalize(o, v)
 		ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v)
+		for _, c := range chinese {
+			c.Full.Convert(v)
+			c.FontSafe.Convert(v)
+		}
 		for _, e := range encodings {
 			ops.Decode(e, []byte(v))
 			ops.Encode(e, v)

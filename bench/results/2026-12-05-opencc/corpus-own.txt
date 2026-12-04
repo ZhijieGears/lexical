@@ -1,0 +1,22 @@
+s2t: 0 of 140796 differ
+t2s: 0 of 140796 differ
+s2tw: 0 of 140796 differ
+tw2s: 0 of 140796 differ
+s2twp: 0 of 140796 differ
+tw2sp: 0 of 140796 differ
+s2hk: 0 of 140796 differ
+hk2s: 0 of 140796 differ
+s2hkp: 0 of 140796 differ
+hk2sp: 0 of 140796 differ
+t2tw: 0 of 140796 differ
+tw2t: 0 of 140796 differ
+t2hk: 0 of 140796 differ
+hk2t: 0 of 140796 differ
+t2jp: 0 of 140796 differ
+jp2t: 0 of 140796 differ
+safe t2s: 0 of 140796 differ
+safe tw2s: 0 of 140796 differ
+safe tw2sp: 0 of 140796 differ
+safe hk2s: 0 of 140796 differ
+safe hk2sp: 0 of 140796 differ
+safe s2t: 0 of 140796 differ

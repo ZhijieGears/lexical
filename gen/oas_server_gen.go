@@ -8,6 +8,15 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// ConvertChinese implements convertChinese operation.
+	//
+	// Runs an OpenCC conversion with the dictionaries of the opencc data package: the longest dictionary
+	// phrase at each position wins, so a simplified character with several traditional forms takes the one
+	// its phrase needs. Text that no dictionary covers stays as it is. Without the opencc data package the
+	// operation answers gear.data_missing.
+	//
+	// POST /text/convert-chinese
+	ConvertChinese(ctx context.Context, req *ConvertChineseRequest) (*ConvertChineseOK, error)
 	// DecodeText implements decodeText operation.
 	//
 	// Follows the decoders of the WHATWG Encoding Standard. gb18030 and gbk decode as GB 18030-2022: the

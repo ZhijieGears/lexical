@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
@@ -12,12 +11,7 @@ import (
 var version = "dev"
 
 func main() {
-	h, err := lexical.Handler(lexical.New())
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
 	os.Exit(gearkit.Main(gearkit.Gear{
-		Name: "lexical", Version: version, Manifest: lexical.Manifest, Handler: h,
+		Name: "lexical", Version: version, Manifest: lexical.Manifest, Open: lexical.Open,
 	}, os.Args[1:], os.Stdout, os.Stderr))
 }

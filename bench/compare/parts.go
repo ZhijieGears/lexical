@@ -158,6 +158,11 @@ var Parts = []Part{
 			return string(b)
 		}, "own"},
 	}},
+	{"繁简转换", "convert-chinese.json", all, "text", []Candidate{
+		{Own, ownChinese, "own"},
+		{"longbridgeapp/opencc", longbridgeChinese, "longbridge-opencc"},
+		{"liuzl/gocc", liuzlChinese, "liuzl-gocc"},
+	}},
 	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
 		{Own, func(c map[string]any, v string) string {
 			return ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v).Text

@@ -98,6 +98,9 @@ func BenchmarkText(b *testing.B) {
 func benchPart(b *testing.B, p Part, cases []map[string]any) {
 	for ci, c := range p.Candidates {
 		b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
+			for _, k := range cases {
+				safe(c.Run, k, str(k["value"]))
+			}
 			var m0, m1 runtime.MemStats
 			runtime.GC()
 			runtime.ReadMemStats(&m0)

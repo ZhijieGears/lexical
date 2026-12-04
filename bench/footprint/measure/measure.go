@@ -71,4 +71,6 @@ func Run(each func(string), list func([]string)) {
 	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
 	runtime.KeepAlive(vs)
 	runtime.KeepAlive(ls)
+	runtime.KeepAlive(each)
+	runtime.KeepAlive(list)
 }

@@ -6,9 +6,10 @@ package gen
 type OperationName = string
 
 const (
-	DecodeTextOperation    OperationName = "DecodeText"
-	EncodeTextOperation    OperationName = "EncodeText"
-	MapPrivateUseOperation OperationName = "MapPrivateUse"
-	NormalizeTextOperation OperationName = "NormalizeText"
-	SortTextsOperation     OperationName = "SortTexts"
+	ConvertChineseOperation OperationName = "ConvertChinese"
+	DecodeTextOperation     OperationName = "DecodeText"
+	EncodeTextOperation     OperationName = "EncodeText"
+	MapPrivateUseOperation  OperationName = "MapPrivateUse"
+	NormalizeTextOperation  OperationName = "NormalizeText"
+	SortTextsOperation      OperationName = "SortTexts"
 )

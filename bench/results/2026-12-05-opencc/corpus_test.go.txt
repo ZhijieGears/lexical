@@ -1,0 +1,27 @@
+package compare
+
+import (
+	"os"
+	"strings"
+	"testing"
+)
+
+func TestZZCorpus(t *testing.T) {
+	dir := "/tmp/claude-1000/s/650667376903/scratchpad/lex/occheck"
+	b, _ := os.ReadFile(dir + "/corpus.txt")
+	lines := strings.Split(strings.TrimSuffix(string(b), "\n"), "\n")
+	for _, conv := range []string{"s2t", "t2s", "s2tw", "s2twp", "tw2sp", "s2hk", "t2jp"} {
+		w, _ := os.ReadFile(dir + "/py-" + conv + ".txt")
+		want := strings.Split(strings.TrimSuffix(string(w), "\n"), "\n")
+		c := map[string]any{"params": map[string]any{"conversion": conv}}
+		for name, f := range map[string]func(map[string]any, string) string{"longbridge": longbridgeChinese, "liuzl": liuzlChinese, "own": ownChinese} {
+			bad := 0
+			for i, l := range lines {
+				if f(c, l) != want[i] {
+					bad++
+				}
+			}
+			t.Logf("%s %s: %d of %d differ", conv, name, bad, len(lines))
+		}
+	}
+}

@@ -12,6 +12,321 @@ import (
 )
 
 // Encode implements json.Marshaler.
+func (s *ConvertChineseOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ConvertChineseOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("results")
+		e.ArrStart()
+		for _, elem := range s.Results {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfConvertChineseOK = [1]string{
+	0: "results",
+}
+
+// Decode decodes ConvertChineseOK from json.
+func (s *ConvertChineseOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConvertChineseOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "results":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Results = make([]TextResult, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem TextResult
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Results = append(s.Results, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"results\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ConvertChineseOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfConvertChineseOK) {
+					name = jsonFieldsNameOfConvertChineseOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConvertChineseOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConvertChineseOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ConvertChineseRequest) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ConvertChineseRequest) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("conversion")
+		s.Conversion.Encode(e)
+	}
+	{
+		if s.FontSafe.Set {
+			e.FieldStart("fontSafe")
+			s.FontSafe.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("values")
+		e.ArrStart()
+		for _, elem := range s.Values {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfConvertChineseRequest = [3]string{
+	0: "conversion",
+	1: "fontSafe",
+	2: "values",
+}
+
+// Decode decodes ConvertChineseRequest from json.
+func (s *ConvertChineseRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConvertChineseRequest to nil")
+	}
+	var requiredBitSet [1]uint8
+	s.setDefaults()
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "conversion":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Conversion.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"conversion\"")
+			}
+		case "fontSafe":
+			if err := func() error {
+				s.FontSafe.Reset()
+				if err := s.FontSafe.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"fontSafe\"")
+			}
+		case "values":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				s.Values = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Values = append(s.Values, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"values\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ConvertChineseRequest")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000101,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfConvertChineseRequest) {
+					name = jsonFieldsNameOfConvertChineseRequest[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConvertChineseRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConvertChineseRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConvertChineseRequestConversion as json.
+func (s ConvertChineseRequestConversion) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes ConvertChineseRequestConversion from json.
+func (s *ConvertChineseRequestConversion) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConvertChineseRequestConversion to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch ConvertChineseRequestConversion(v) {
+	case ConvertChineseRequestConversionS2t:
+		*s = ConvertChineseRequestConversionS2t
+	case ConvertChineseRequestConversionT2s:
+		*s = ConvertChineseRequestConversionT2s
+	case ConvertChineseRequestConversionS2tw:
+		*s = ConvertChineseRequestConversionS2tw
+	case ConvertChineseRequestConversionTw2s:
+		*s = ConvertChineseRequestConversionTw2s
+	case ConvertChineseRequestConversionS2twp:
+		*s = ConvertChineseRequestConversionS2twp
+	case ConvertChineseRequestConversionTw2sp:
+		*s = ConvertChineseRequestConversionTw2sp
+	case ConvertChineseRequestConversionS2hk:
+		*s = ConvertChineseRequestConversionS2hk
+	case ConvertChineseRequestConversionHk2s:
+		*s = ConvertChineseRequestConversionHk2s
+	case ConvertChineseRequestConversionS2hkp:
+		*s = ConvertChineseRequestConversionS2hkp
+	case ConvertChineseRequestConversionHk2sp:
+		*s = ConvertChineseRequestConversionHk2sp
+	case ConvertChineseRequestConversionT2tw:
+		*s = ConvertChineseRequestConversionT2tw
+	case ConvertChineseRequestConversionTw2t:
+		*s = ConvertChineseRequestConversionTw2t
+	case ConvertChineseRequestConversionT2hk:
+		*s = ConvertChineseRequestConversionT2hk
+	case ConvertChineseRequestConversionHk2t:
+		*s = ConvertChineseRequestConversionHk2t
+	case ConvertChineseRequestConversionT2jp:
+		*s = ConvertChineseRequestConversionT2jp
+	case ConvertChineseRequestConversionJp2t:
+		*s = ConvertChineseRequestConversionJp2t
+	default:
+		*s = ConvertChineseRequestConversion(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s ConvertChineseRequestConversion) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConvertChineseRequestConversion) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *DecodeRequest) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)

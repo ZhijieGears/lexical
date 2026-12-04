@@ -3,6 +3,14 @@
 package gen
 
 // setDefaults set default value of fields.
+func (s *ConvertChineseRequest) setDefaults() {
+	{
+		val := bool(false)
+		s.FontSafe.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *NormalizeRequest) setDefaults() {
 	{
 		val := NormalizeRequestWidth("standard")

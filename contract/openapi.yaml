@@ -133,6 +133,33 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/SortResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /text/convert-chinese:
+    post:
+      operationId: convertChinese
+      summary: Converts Chinese text between Simplified and Traditional characters and regional standards
+      description: |
+        Runs an OpenCC conversion with the dictionaries of the opencc data package: the longest dictionary phrase
+        at each position wins, so a simplified character with several traditional forms takes the one its phrase
+        needs. Text that no dictionary covers stays as it is. Without the opencc data package the operation answers
+        gear.data_missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConvertChineseRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -190,6 +217,29 @@ components:
           enum: [NFC, NFKC, none]
           default: NFC
           description: Unicode normalisation form (UAX #15) applied last.
+    ConvertChineseRequest:
+      type: object
+      required: [conversion, values]
+      properties:
+        conversion:
+          type: string
+          enum: [s2t, t2s, s2tw, tw2s, s2twp, tw2sp, s2hk, hk2s, s2hkp, hk2sp, t2tw, tw2t, t2hk, hk2t, t2jp, jp2t]
+          description: |
+            The OpenCC conversion. s is Simplified Chinese, t Traditional Chinese in the OpenCC standard (the forms of
+            the Kangxi dictionary), tw Taiwan, hk Hong Kong, jp the Japanese shinjitai. s2twp and s2hkp also
+            change the vocabulary to the regional words (鼠标 becomes 滑鼠 in Taiwan); tw2sp and hk2sp change them
+            back.
+        fontSafe:
+          type: boolean
+          default: false
+          description: |
+            When converting to Simplified Chinese, keep the characters whose simplified form is missing from common
+            fonts (OpenCC marks them as a tofu risk: not in PingFang or Source Han), instead of writing the rare form.
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 65536}
     TextResult:
       type: object
       required: [text]

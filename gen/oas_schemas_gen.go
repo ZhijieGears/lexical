@@ -12,6 +12,207 @@ func (s *ProblemStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
 }
 
+type ConvertChineseOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ConvertChineseOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ConvertChineseOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ConvertChineseRequest
+type ConvertChineseRequest struct {
+	// The OpenCC conversion. s is Simplified Chinese, t Traditional Chinese in the OpenCC standard (the
+	// forms of the Kangxi dictionary), tw Taiwan, hk Hong Kong, jp the Japanese shinjitai. s2twp and s2hkp
+	// also change the vocabulary to the regional words (鼠标 becomes 滑鼠 in Taiwan); tw2sp and hk2sp
+	// change them back.
+	Conversion ConvertChineseRequestConversion `json:"conversion"`
+	// When converting to Simplified Chinese, keep the characters whose simplified form is missing from
+	// common fonts (OpenCC marks them as a tofu risk: not in PingFang or Source Han), instead of writing
+	// the rare form.
+	FontSafe OptBool  `json:"fontSafe"`
+	Values   []string `json:"values"`
+}
+
+// GetConversion returns the value of Conversion.
+func (s *ConvertChineseRequest) GetConversion() ConvertChineseRequestConversion {
+	return s.Conversion
+}
+
+// GetFontSafe returns the value of FontSafe.
+func (s *ConvertChineseRequest) GetFontSafe() OptBool {
+	return s.FontSafe
+}
+
+// GetValues returns the value of Values.
+func (s *ConvertChineseRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetConversion sets the value of Conversion.
+func (s *ConvertChineseRequest) SetConversion(val ConvertChineseRequestConversion) {
+	s.Conversion = val
+}
+
+// SetFontSafe sets the value of FontSafe.
+func (s *ConvertChineseRequest) SetFontSafe(val OptBool) {
+	s.FontSafe = val
+}
+
+// SetValues sets the value of Values.
+func (s *ConvertChineseRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// The OpenCC conversion. s is Simplified Chinese, t Traditional Chinese in the OpenCC standard (the
+// forms of the Kangxi dictionary), tw Taiwan, hk Hong Kong, jp the Japanese shinjitai. s2twp and s2hkp
+// also change the vocabulary to the regional words (鼠标 becomes 滑鼠 in Taiwan); tw2sp and hk2sp
+// change them back.
+type ConvertChineseRequestConversion string
+
+const (
+	ConvertChineseRequestConversionS2t   ConvertChineseRequestConversion = "s2t"
+	ConvertChineseRequestConversionT2s   ConvertChineseRequestConversion = "t2s"
+	ConvertChineseRequestConversionS2tw  ConvertChineseRequestConversion = "s2tw"
+	ConvertChineseRequestConversionTw2s  ConvertChineseRequestConversion = "tw2s"
+	ConvertChineseRequestConversionS2twp ConvertChineseRequestConversion = "s2twp"
+	ConvertChineseRequestConversionTw2sp ConvertChineseRequestConversion = "tw2sp"
+	ConvertChineseRequestConversionS2hk  ConvertChineseRequestConversion = "s2hk"
+	ConvertChineseRequestConversionHk2s  ConvertChineseRequestConversion = "hk2s"
+	ConvertChineseRequestConversionS2hkp ConvertChineseRequestConversion = "s2hkp"
+	ConvertChineseRequestConversionHk2sp ConvertChineseRequestConversion = "hk2sp"
+	ConvertChineseRequestConversionT2tw  ConvertChineseRequestConversion = "t2tw"
+	ConvertChineseRequestConversionTw2t  ConvertChineseRequestConversion = "tw2t"
+	ConvertChineseRequestConversionT2hk  ConvertChineseRequestConversion = "t2hk"
+	ConvertChineseRequestConversionHk2t  ConvertChineseRequestConversion = "hk2t"
+	ConvertChineseRequestConversionT2jp  ConvertChineseRequestConversion = "t2jp"
+	ConvertChineseRequestConversionJp2t  ConvertChineseRequestConversion = "jp2t"
+)
+
+// AllValues returns all ConvertChineseRequestConversion values.
+func (ConvertChineseRequestConversion) AllValues() []ConvertChineseRequestConversion {
+	return []ConvertChineseRequestConversion{
+		ConvertChineseRequestConversionS2t,
+		ConvertChineseRequestConversionT2s,
+		ConvertChineseRequestConversionS2tw,
+		ConvertChineseRequestConversionTw2s,
+		ConvertChineseRequestConversionS2twp,
+		ConvertChineseRequestConversionTw2sp,
+		ConvertChineseRequestConversionS2hk,
+		ConvertChineseRequestConversionHk2s,
+		ConvertChineseRequestConversionS2hkp,
+		ConvertChineseRequestConversionHk2sp,
+		ConvertChineseRequestConversionT2tw,
+		ConvertChineseRequestConversionTw2t,
+		ConvertChineseRequestConversionT2hk,
+		ConvertChineseRequestConversionHk2t,
+		ConvertChineseRequestConversionT2jp,
+		ConvertChineseRequestConversionJp2t,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ConvertChineseRequestConversion) MarshalText() ([]byte, error) {
+	switch s {
+	case ConvertChineseRequestConversionS2t:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionT2s:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionS2tw:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionTw2s:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionS2twp:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionTw2sp:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionS2hk:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionHk2s:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionS2hkp:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionHk2sp:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionT2tw:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionTw2t:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionT2hk:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionHk2t:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionT2jp:
+		return []byte(s), nil
+	case ConvertChineseRequestConversionJp2t:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ConvertChineseRequestConversion) UnmarshalText(data []byte) error {
+	switch ConvertChineseRequestConversion(data) {
+	case ConvertChineseRequestConversionS2t:
+		*s = ConvertChineseRequestConversionS2t
+		return nil
+	case ConvertChineseRequestConversionT2s:
+		*s = ConvertChineseRequestConversionT2s
+		return nil
+	case ConvertChineseRequestConversionS2tw:
+		*s = ConvertChineseRequestConversionS2tw
+		return nil
+	case ConvertChineseRequestConversionTw2s:
+		*s = ConvertChineseRequestConversionTw2s
+		return nil
+	case ConvertChineseRequestConversionS2twp:
+		*s = ConvertChineseRequestConversionS2twp
+		return nil
+	case ConvertChineseRequestConversionTw2sp:
+		*s = ConvertChineseRequestConversionTw2sp
+		return nil
+	case ConvertChineseRequestConversionS2hk:
+		*s = ConvertChineseRequestConversionS2hk
+		return nil
+	case ConvertChineseRequestConversionHk2s:
+		*s = ConvertChineseRequestConversionHk2s
+		return nil
+	case ConvertChineseRequestConversionS2hkp:
+		*s = ConvertChineseRequestConversionS2hkp
+		return nil
+	case ConvertChineseRequestConversionHk2sp:
+		*s = ConvertChineseRequestConversionHk2sp
+		return nil
+	case ConvertChineseRequestConversionT2tw:
+		*s = ConvertChineseRequestConversionT2tw
+		return nil
+	case ConvertChineseRequestConversionTw2t:
+		*s = ConvertChineseRequestConversionTw2t
+		return nil
+	case ConvertChineseRequestConversionT2hk:
+		*s = ConvertChineseRequestConversionT2hk
+		return nil
+	case ConvertChineseRequestConversionHk2t:
+		*s = ConvertChineseRequestConversionHk2t
+		return nil
+	case ConvertChineseRequestConversionT2jp:
+		*s = ConvertChineseRequestConversionT2jp
+		return nil
+	case ConvertChineseRequestConversionJp2t:
+		*s = ConvertChineseRequestConversionJp2t
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/DecodeRequest
 type DecodeRequest struct {
 	Encoding Encoding `json:"encoding"`

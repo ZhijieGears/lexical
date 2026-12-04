@@ -14,11 +14,43 @@ import (
 	"testing"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
+
+	"github.com/ZhijieGears/lexical/data"
 )
+
+var dataDir string
+
+func TestMain(m *testing.M) {
+	os.Exit(func() int {
+		cache, err := os.MkdirTemp("", "lexical-cache")
+		if err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(cache) }()
+		if err := os.Setenv("XDG_CACHE_HOME", cache); err != nil {
+			panic(err)
+		}
+		if dataDir, err = os.MkdirTemp("", "lexical-data"); err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(dataDir) }()
+		args := []string{"build", "opencc", filepath.Join("data", "opencc", "sources"), dataDir}
+		if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+			panic(err)
+		}
+		return m.Run()
+	}())
+}
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	h, err := Handler(New())
+	return serverWith(t, dataDir)
+}
+
+func serverWith(t *testing.T, dir string) *httptest.Server {
+	t.Helper()
+	h, err := Open(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -171,6 +203,8 @@ func TestRejectedRequests(t *testing.T) {
 		{"unknown strength", "/text/sort", map[string]any{"language": "en", "values": []string{"a"}, "strength": "quaternary"}},
 		{"no language", "/text/sort", map[string]any{"values": []string{"a"}}},
 		{"unknown mapping", "/charset/map-private-use", map[string]any{"mapping": "big5", "values": []string{"a"}}},
+		{"unknown conversion", "/text/convert-chinese", map[string]any{"conversion": "s2x", "values": []string{"a"}}},
+		{"no conversion", "/text/convert-chinese", map[string]any{"values": []string{"a"}}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
@@ -183,5 +217,25 @@ func TestRejectedRequests(t *testing.T) {
 	code, _, body := post(t, s.URL+"/nope", map[string]any{"values": []string{"x"}})
 	if code != 404 || !strings.Contains(string(body), gearkit.CodeNotFound) {
 		t.Errorf("unknown path: %d %s", code, body)
+	}
+}
+
+func TestOperationsWithoutTheirDataPackage(t *testing.T) {
+	s := serverWith(t, t.TempDir())
+	code, _, body := post(t, s.URL+"/text/convert-chinese", map[string]any{"conversion": "s2t", "values": []string{"汉"}})
+	var p map[string]any
+	_ = json.Unmarshal(body, &p)
+	if code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
+		t.Errorf("convert-chinese without opencc: %d %s", code, body)
+	}
+	code, _, body = post(t, s.URL+"/text/normalize", map[string]any{"values": []string{"Ａ"}})
+	if code != http.StatusOK {
+		t.Errorf("normalize without data packages: %d %s", code, body)
+	}
+}
+
+func TestManifestListsTheBuiltPackages(t *testing.T) {
+	if err := build.Run(Manifest, data.Recipes, []string{"release", "opencc", filepath.Join(dataDir, "opencc.gpk")}, io.Discard); err != nil {
+		t.Error(err)
 	}
 }

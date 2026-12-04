@@ -5,9 +5,12 @@ go 1.27.4
 replace github.com/ZhijieGears/lexical => ../
 
 require (
+	github.com/ZhijieGears/gearkit/go v0.2.0
 	github.com/ZhijieGears/lexical v0.0.0
 	github.com/axgle/mahonia v0.0.0-20180208002826-3358181d7394
 	github.com/ktnyt/go-moji v1.0.0
+	github.com/liuzl/gocc v0.0.0-20231231122217-0372e1059ca5
+	github.com/longbridgeapp/opencc v0.3.13
 	github.com/rusq/gomojimoji v0.0.1
 	golang.org/x/text v0.44.0
 )
@@ -22,6 +25,8 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/google/uuid v1.6.0 // indirect
+	github.com/liuzl/cedar-go v0.0.0-20170805034717-80a9c64b256d // indirect
+	github.com/liuzl/da v0.0.0-20180704015230-14771aad5b1d // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
