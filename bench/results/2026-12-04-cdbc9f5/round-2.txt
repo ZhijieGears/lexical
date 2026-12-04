@@ -1,0 +1,123 @@
+# power profile: performance (was balanced)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit cdbc9f5; 2026-12-04T23:24:43Z
+# parts: 全角与半角, 数字与空白, GB 18030 与 GBK 的解码, GB 18030 与 GBK 的编码, Big5、EUC-KR 与日文编码的解码, Big5、EUC-KR 与日文编码的编码, 单字节编码、UTF-8 与 UTF-16, 私用区码位映射, Unicode 排序与各语言的规则; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/全角与半角/c0-12                	  103344	       386.3 B/value	         4.214 allocs/value	       923.1 cpu-ns/value	       801.1 ns/value
+BenchmarkText/全角与半角/c0-12                	  100720	       386.3 B/value	         4.214 allocs/value	       966.9 cpu-ns/value	       842.7 ns/value
+BenchmarkText/全角与半角/c0-12                	  107895	       386.3 B/value	         4.214 allocs/value	       939.7 cpu-ns/value	       818.3 ns/value
+BenchmarkText/全角与半角/c0-12                	  100676	       386.3 B/value	         4.214 allocs/value	      1048 cpu-ns/value	       919.2 ns/value
+BenchmarkText/全角与半角/c0-12                	   83260	       386.3 B/value	         4.214 allocs/value	      1073 cpu-ns/value	       974.4 ns/value
+BenchmarkText/全角与半角/c1-12                	  116242	       411.4 B/value	         6.786 allocs/value	       782.0 cpu-ns/value	       688.0 ns/value
+BenchmarkText/全角与半角/c1-12                	  130077	       411.4 B/value	         6.786 allocs/value	       771.1 cpu-ns/value	       679.4 ns/value
+BenchmarkText/全角与半角/c1-12                	  128901	       411.4 B/value	         6.786 allocs/value	       772.1 cpu-ns/value	       681.2 ns/value
+BenchmarkText/全角与半角/c1-12                	  126589	       411.4 B/value	         6.786 allocs/value	       767.8 cpu-ns/value	       677.6 ns/value
+BenchmarkText/全角与半角/c1-12                	  121716	       411.4 B/value	         6.786 allocs/value	       779.2 cpu-ns/value	       687.8 ns/value
+BenchmarkText/全角与半角/c2-12                	   21009	      1440 B/value	        36.79 allocs/value	      4389 cpu-ns/value	      4047 ns/value
+BenchmarkText/全角与半角/c2-12                	   21486	      1440 B/value	        36.79 allocs/value	      4350 cpu-ns/value	      4004 ns/value
+BenchmarkText/全角与半角/c2-12                	   20310	      1440 B/value	        36.79 allocs/value	      4543 cpu-ns/value	      4195 ns/value
+BenchmarkText/全角与半角/c2-12                	   20107	      1440 B/value	        36.79 allocs/value	      4525 cpu-ns/value	      4164 ns/value
+BenchmarkText/全角与半角/c2-12                	   20806	      1440 B/value	        36.79 allocs/value	      4489 cpu-ns/value	      4144 ns/value
+BenchmarkText/全角与半角/c3-12                	  101475	       156.0 B/value	         6.786 allocs/value	       870.2 cpu-ns/value	       831.8 ns/value
+BenchmarkText/全角与半角/c3-12                	  100887	       156.0 B/value	         6.786 allocs/value	       892.5 cpu-ns/value	       852.6 ns/value
+BenchmarkText/全角与半角/c3-12                	   99408	       156.0 B/value	         6.786 allocs/value	       889.7 cpu-ns/value	       848.7 ns/value
+BenchmarkText/全角与半角/c3-12                	  104264	       156.0 B/value	         6.786 allocs/value	       872.7 cpu-ns/value	       830.8 ns/value
+BenchmarkText/全角与半角/c3-12                	  102122	       156.0 B/value	         6.786 allocs/value	       870.4 cpu-ns/value	       829.3 ns/value
+BenchmarkText/数字与空白/c0-12                	  198890	       123.8 B/value	         2.316 allocs/value	       339.9 cpu-ns/value	       312.7 ns/value
+BenchmarkText/数字与空白/c0-12                	  183594	       123.8 B/value	         2.316 allocs/value	       349.2 cpu-ns/value	       321.2 ns/value
+BenchmarkText/数字与空白/c0-12                	  204578	       123.8 B/value	         2.316 allocs/value	       352.1 cpu-ns/value	       324.7 ns/value
+BenchmarkText/数字与空白/c0-12                	  191002	       123.8 B/value	         2.316 allocs/value	       358.7 cpu-ns/value	       330.8 ns/value
+BenchmarkText/数字与空白/c0-12                	  193977	       123.8 B/value	         2.316 allocs/value	       350.7 cpu-ns/value	       323.2 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c0-12              	  516505	        22.62 B/value	         2.414 allocs/value	       127.6 cpu-ns/value	       121.6 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c0-12              	  508448	        22.59 B/value	         2.412 allocs/value	       127.9 cpu-ns/value	       121.9 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c0-12              	  528528	        22.59 B/value	         2.412 allocs/value	       126.6 cpu-ns/value	       120.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c0-12              	  559982	        22.59 B/value	         2.412 allocs/value	       126.2 cpu-ns/value	       120.4 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c0-12              	  600850	        22.59 B/value	         2.412 allocs/value	       126.6 cpu-ns/value	       120.4 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c1-12              	  381044	       105.9 B/value	         4.882 allocs/value	       211.8 cpu-ns/value	       187.7 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c1-12              	  388123	       105.9 B/value	         4.882 allocs/value	       207.5 cpu-ns/value	       183.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c1-12              	  357192	       105.9 B/value	         4.882 allocs/value	       205.4 cpu-ns/value	       181.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c1-12              	  381261	       105.9 B/value	         4.882 allocs/value	       207.0 cpu-ns/value	       182.9 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c1-12              	  341046	       105.9 B/value	         4.882 allocs/value	       206.5 cpu-ns/value	       182.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c2-12              	  314535	       122.4 B/value	         5.294 allocs/value	       268.3 cpu-ns/value	       237.4 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c2-12              	  297326	       122.4 B/value	         5.294 allocs/value	       270.4 cpu-ns/value	       239.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c2-12              	  318196	       122.4 B/value	         5.294 allocs/value	       264.7 cpu-ns/value	       234.7 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c2-12              	  305361	       122.4 B/value	         5.294 allocs/value	       263.1 cpu-ns/value	       232.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的解码/c2-12              	  300652	       122.4 B/value	         5.294 allocs/value	       264.1 cpu-ns/value	       234.6 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c0-12              	 1248992	        32.00 B/value	         2.286 allocs/value	       145.9 cpu-ns/value	       137.5 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c0-12              	 1273430	        32.00 B/value	         2.286 allocs/value	       143.2 cpu-ns/value	       134.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c0-12              	 1251337	        32.00 B/value	         2.286 allocs/value	       145.3 cpu-ns/value	       136.6 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c0-12              	 1255101	        32.00 B/value	         2.286 allocs/value	       144.3 cpu-ns/value	       135.9 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c0-12              	 1251812	        32.00 B/value	         2.286 allocs/value	       145.7 cpu-ns/value	       137.4 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c1-12              	  631614	       155.4 B/value	         6.714 allocs/value	       302.5 cpu-ns/value	       263.5 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c1-12              	  567236	       155.4 B/value	         6.714 allocs/value	       306.8 cpu-ns/value	       268.0 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c1-12              	  645144	       155.4 B/value	         6.714 allocs/value	       305.5 cpu-ns/value	       266.5 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c1-12              	  590538	       155.4 B/value	         6.714 allocs/value	       300.8 cpu-ns/value	       262.0 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c1-12              	  602640	       155.4 B/value	         6.714 allocs/value	       300.4 cpu-ns/value	       261.0 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c2-12              	  860052	       118.9 B/value	         5.000 allocs/value	       224.7 cpu-ns/value	       196.9 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c2-12              	  758133	       118.9 B/value	         5.000 allocs/value	       227.5 cpu-ns/value	       198.8 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c2-12              	  802294	       118.9 B/value	         5.000 allocs/value	       227.4 cpu-ns/value	       198.3 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c2-12              	  860607	       118.9 B/value	         5.000 allocs/value	       226.2 cpu-ns/value	       197.6 ns/value
+BenchmarkText/GB_18030_与_GBK_的编码/c2-12              	  913942	       118.9 B/value	         5.000 allocs/value	       227.1 cpu-ns/value	       196.5 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c0-12                        	  264298	        45.12 B/value	         3.741 allocs/value	       161.4 cpu-ns/value	       148.0 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c0-12                        	  273253	        45.07 B/value	         3.733 allocs/value	       160.5 cpu-ns/value	       146.5 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c0-12                        	  284287	        45.07 B/value	         3.733 allocs/value	       156.3 cpu-ns/value	       143.4 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c0-12                        	  260680	        45.07 B/value	         3.733 allocs/value	       160.2 cpu-ns/value	       147.1 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c0-12                        	  281703	        45.07 B/value	         3.733 allocs/value	       159.4 cpu-ns/value	       145.9 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c1-12                        	  212079	        99.20 B/value	         5.067 allocs/value	       226.3 cpu-ns/value	       196.2 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c1-12                        	  200108	        99.20 B/value	         5.067 allocs/value	       219.8 cpu-ns/value	       191.4 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c1-12                        	  206894	        99.20 B/value	         5.067 allocs/value	       220.6 cpu-ns/value	       191.7 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c1-12                        	  207627	        99.20 B/value	         5.067 allocs/value	       225.6 cpu-ns/value	       196.6 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c1-12                        	  192098	        99.20 B/value	         5.067 allocs/value	       220.5 cpu-ns/value	       191.9 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c2-12                        	  140222	       100.3 B/value	         3.972 allocs/value	       316.4 cpu-ns/value	       280.6 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c2-12                        	  139305	        99.47 B/value	         3.967 allocs/value	       314.7 cpu-ns/value	       280.0 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c2-12                        	  142401	        99.47 B/value	         3.967 allocs/value	       312.1 cpu-ns/value	       278.2 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c2-12                        	  147970	        99.47 B/value	         3.967 allocs/value	       309.3 cpu-ns/value	       275.6 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的解码/c2-12                        	  143701	        99.47 B/value	         3.967 allocs/value	       310.8 cpu-ns/value	       276.5 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c0-12                        	  879771	        30.72 B/value	         2.000 allocs/value	       116.2 cpu-ns/value	       106.9 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c0-12                        	  955828	        30.67 B/value	         2.000 allocs/value	       114.5 cpu-ns/value	       105.2 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c0-12                        	  906996	        30.67 B/value	         2.000 allocs/value	       116.2 cpu-ns/value	       106.7 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c0-12                        	  923656	        30.67 B/value	         2.000 allocs/value	       117.3 cpu-ns/value	       107.6 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c0-12                        	  871458	        30.67 B/value	         2.000 allocs/value	       115.2 cpu-ns/value	       105.5 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c1-12                        	  252400	       182.7 B/value	         9.417 allocs/value	       454.2 cpu-ns/value	       396.4 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c1-12                        	  240759	       182.7 B/value	         9.417 allocs/value	       447.9 cpu-ns/value	       393.5 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c1-12                        	  261991	       182.7 B/value	         9.417 allocs/value	       445.7 cpu-ns/value	       390.7 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c1-12                        	  255860	       182.7 B/value	         9.417 allocs/value	       436.0 cpu-ns/value	       380.6 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c1-12                        	  257319	       182.7 B/value	         9.417 allocs/value	       443.3 cpu-ns/value	       391.2 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c2-12                        	  366520	       104.7 B/value	         3.833 allocs/value	       304.5 cpu-ns/value	       274.5 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c2-12                        	  355591	       104.7 B/value	         3.833 allocs/value	       308.6 cpu-ns/value	       277.6 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c2-12                        	  341851	       104.7 B/value	         3.833 allocs/value	       309.9 cpu-ns/value	       278.7 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c2-12                        	  357278	       104.7 B/value	         3.833 allocs/value	       311.0 cpu-ns/value	       278.8 ns/value
+BenchmarkText/Big5、EUC-KR_与日文编码的编码/c2-12                        	  362466	       104.7 B/value	         3.833 allocs/value	       309.7 cpu-ns/value	       278.8 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c0-12                        	  695444	        29.54 B/value	         2.692 allocs/value	       137.8 cpu-ns/value	       128.7 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c0-12                        	  601862	        29.54 B/value	         2.692 allocs/value	       137.6 cpu-ns/value	       128.5 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c0-12                        	  707517	        29.54 B/value	         2.692 allocs/value	       138.6 cpu-ns/value	       129.3 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c0-12                        	  636337	        29.54 B/value	         2.692 allocs/value	       140.2 cpu-ns/value	       130.4 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c0-12                        	  706424	        29.54 B/value	         2.692 allocs/value	       142.1 cpu-ns/value	       132.1 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c1-12                        	  556436	       107.1 B/value	         5.154 allocs/value	       203.2 cpu-ns/value	       171.9 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c1-12                        	  540600	       107.1 B/value	         5.154 allocs/value	       202.8 cpu-ns/value	       170.0 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c1-12                        	  490546	       107.1 B/value	         5.154 allocs/value	       200.1 cpu-ns/value	       169.1 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c1-12                        	  525295	       107.1 B/value	         5.154 allocs/value	       200.4 cpu-ns/value	       169.7 ns/value
+BenchmarkText/单字节编码、UTF-8_与_UTF-16/c1-12                        	  530992	       107.1 B/value	         5.154 allocs/value	       200.1 cpu-ns/value	       169.6 ns/value
+BenchmarkText/私用区码位映射/c0-12                                     	 2475253	        13.33 B/value	         1.000 allocs/value	        84.25 cpu-ns/value	        80.06 ns/value
+BenchmarkText/私用区码位映射/c0-12                                     	 2507581	        13.33 B/value	         1.000 allocs/value	        82.86 cpu-ns/value	        78.81 ns/value
+BenchmarkText/私用区码位映射/c0-12                                     	 2560285	        13.33 B/value	         1.000 allocs/value	        82.63 cpu-ns/value	        78.26 ns/value
+BenchmarkText/私用区码位映射/c0-12                                     	 2495430	        13.33 B/value	         1.000 allocs/value	        84.61 cpu-ns/value	        80.47 ns/value
+BenchmarkText/私用区码位映射/c0-12                                     	 2459348	        13.33 B/value	         1.000 allocs/value	        84.21 cpu-ns/value	        79.93 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                           	   15717	     11009 B/value	        18.36 allocs/value	      7264 cpu-ns/value	      3826 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                           	   16012	     11009 B/value	        18.36 allocs/value	      7252 cpu-ns/value	      3798 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                           	   16047	     11009 B/value	        18.36 allocs/value	      7046 cpu-ns/value	      3723 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                           	   15655	     11009 B/value	        18.36 allocs/value	      7176 cpu-ns/value	      3790 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                           	   15985	     11009 B/value	        18.36 allocs/value	      7120 cpu-ns/value	      3729 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	123.914s
+footprint baseline heap_bytes 518792
+footprint own heap_bytes 1752944
+footprint xtext-width heap_bytes 518952
+footprint go-moji heap_bytes 536240
+footprint gomojimoji heap_bytes 530800
+footprint xtext-encoding heap_bytes 566136
+footprint mahonia heap_bytes 3664464
+# other programs used 0.79 cores during the round (limit 12.00)
