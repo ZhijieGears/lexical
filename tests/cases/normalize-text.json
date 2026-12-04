@@ -1,0 +1,176 @@
+{
+ "operation": "normalizeText",
+ "note": "Width: the <wide> and <narrow> decompositions of UnicodeData.txt (UAX #11, UAX #44); standard keeps full-width punctuation. Digits: general category Nd. NFC and NFKC: UAX #15, expected values checked with the String.prototype.normalize of Node.js 24 (ICU 78.3).",
+ "cases": [
+  {
+   "value": "ＡＢＣ　１２３，ａｂｃ！",
+   "text": "ABC 123，abc！"
+  },
+  {
+   "value": "ｶﾞｷﾞｸﾞ ﾊﾟﾋﾟﾌﾟ ｱｲｳ｡｢ﾃｽﾄ｣､･",
+   "text": "ガギグ パピプ アイウ。「テスト」、・"
+  },
+  {
+   "params": {
+    "form": "none"
+   },
+   "value": "ﾍﾞﾙﾘﾝ",
+   "text": "ベルリン"
+  },
+  {
+   "params": {
+    "form": "none"
+   },
+   "value": "ﾞｱ",
+   "text": "゙ア"
+  },
+  {
+   "value": "ﾡﾢﾣ",
+   "text": "ㄱㄲㄳ"
+  },
+  {
+   "value": "￨￩￪￫￬￭￮",
+   "text": "│←↑→↓■○"
+  },
+  {
+   "value": "￥１００，￠",
+   "text": "￥100，￠"
+  },
+  {
+   "params": {
+    "width": "all"
+   },
+   "value": "ＡＢＣ　１２３，ａｂｃ！（）～￥｟｠",
+   "text": "ABC 123,abc!()~¥⦅⦆"
+  },
+  {
+   "params": {
+    "width": "none"
+   },
+   "value": "ＡＢＣ　１２３",
+   "text": "ＡＢＣ 123"
+  },
+  {
+   "params": {
+    "width": "none",
+    "whitespace": false
+   },
+   "value": "ＡＢＣ　１２３",
+   "text": "ＡＢＣ　123"
+  },
+  {
+   "params": {
+    "whitespace": false
+   },
+   "value": "ＡＢＣ　１２３",
+   "text": "ABC　123"
+  },
+  {
+   "params": {
+    "width": "all",
+    "whitespace": false
+   },
+   "value": "ＡＢＣ　１２３",
+   "text": "ABC 123"
+  },
+  {
+   "value": "٢٠٢٦/١٢/٠٤",
+   "text": "2026/12/04"
+  },
+  {
+   "value": "۱۴۰۵",
+   "text": "1405"
+  },
+  {
+   "value": "२०२६ ৫ ๓ ໔ ᠕",
+   "text": "2026 5 3 4 5"
+  },
+  {
+   "value": "𝟏𝟐𝟑 𝟘",
+   "text": "123 0"
+  },
+  {
+   "value": "①²½ 一二三",
+   "text": "①²½ 一二三"
+  },
+  {
+   "params": {
+    "digits": false
+   },
+   "value": "٢٠٢٦",
+   "text": "٢٠٢٦"
+  },
+  {
+   "params": {
+    "form": "NFKC"
+   },
+   "value": "①²ﬁ㈱",
+   "text": "12fi(株)"
+  },
+  {
+   "value": "  a\t\tb   c  ",
+   "text": "a b c"
+  },
+  {
+   "value": "a\r\nb\rc d ef",
+   "text": "a\nb\nc\nd\ne\nf"
+  },
+  {
+   "value": "\n\n  first  \n \n\n\n  second \n\n",
+   "text": "first\n\nsecond"
+  },
+  {
+   "value": "a​b⁠c﻿d­e",
+   "text": "abcde"
+  },
+  {
+   "value": "a‍b‌c",
+   "text": "a‍b‌c"
+  },
+  {
+   "value": "a　  b",
+   "text": "a b"
+  },
+  {
+   "params": {
+    "whitespace": false
+   },
+   "value": "  a\r\n\r\n b  ",
+   "text": "  a\r\n\r\n b  "
+  },
+  {
+   "params": {
+    "whitespace": false
+   },
+   "value": "a​b",
+   "text": "a​b"
+  },
+  {
+   "value": "",
+   "text": ""
+  },
+  {
+   "value": " \n\t ",
+   "text": ""
+  },
+  {
+   "value": "Café José ñ",
+   "text": "Café José ñ"
+  },
+  {
+   "params": {
+    "form": "none"
+   },
+   "value": "Café",
+   "text": "Café"
+  },
+  {
+   "value": "각",
+   "text": "각"
+  },
+  {
+   "value": "Ａ̊",
+   "text": "Å"
+  }
+ ]
+}

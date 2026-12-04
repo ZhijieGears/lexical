@@ -4,7 +4,27 @@ functions:
   "文字转写：繁简转换、拼音（多音字）、日文假名与罗马字、各文字的拉丁转写": []
   "错别字纠正": []
   "语种识别": []
-  "自由文本的规范化：全半角、数字与日期的写法、空白（单个值的规范化在 D1，整列在 C7）": []
+  "自由文本的规范化：全半角、数字与日期的写法、空白（单个值的规范化在 D1，整列在 C7）":
+    - part: 全角与半角
+      status: 进行中
+      note: 默认的 standard 只把全角的字母与数字、半角的片假名、谚文与符号换成通常的写法，全角标点不动（它是中日韩文本里通常的标点）；all 照 UAX #11 全部折叠
+      refs: [{title: UAX #11 East Asian Width, url: https://www.unicode.org/reports/tr11/}, {title: UnicodeData.txt 的 <wide> 与 <narrow> 分解（UAX #44）, url: https://www.unicode.org/reports/tr44/}]
+      candidates:
+        - {own: true, lang: go, uses: [golang.org/x/text unicode/norm v0.44.0]}
+        - {name: golang.org/x/text width, project: https://pkg.go.dev/golang.org/x/text/width, version: v0.44.0, lang: go, license: BSD-3-Clause, note: standard 用 runes.If 只折叠那几段}
+        - {name: ktnyt/go-moji, project: https://github.com/ktnyt/go-moji, version: v1.0.0, lang: go, license: MIT}
+        - {name: rusq/gomojimoji, project: https://github.com/rusq/gomojimoji, version: v0.0.1, lang: go, license: Apache-2.0}
+    - part: 数字与空白
+      status: 进行中
+      note: 数字是 Unicode 一般类别 Nd 的十进制数字，按 Unicode 保证的连续十个一组换成 ASCII；①、²、汉字数字不在内（①² 由 NFKC 处理）。没有做这两步的 Go 库
+      refs: [{title: The Unicode Standard 第 4.6 节（Numeric Value）, url: https://www.unicode.org/versions/latest/}, {title: UAX #44 White_Space, url: https://www.unicode.org/reports/tr44/}]
+      candidates:
+        - {own: true, lang: go}
+    - part: Unicode 规范形式
+      status: 进行中
+      note: 用 golang.org/x/text unicode/norm（BSD-3-Clause），Go 里没有别的实现，不比；它的 Unicode 版本是 15.0
+      refs: [{title: UAX #15 Unicode Normalization Forms, url: https://www.unicode.org/reports/tr15/}]
+    - {part: 日期的写法, status: 未开始, note: 自由文本里的日期要按语言识别（“2026年12月4日”“4 de diciembre de 2026”“12/4/2026” 的日月顺序随地区），要先定输出的写法与按语言的规则}
   "词法查询改写：同义词、转写、纠错": []
   "按语言排序：Unicode 排序算法与各语言的规则（例如中文的拼音与笔画）": []
   "字符集转换与私用区码位映射（GB 18030、Big5、Shift_JIS……）": []

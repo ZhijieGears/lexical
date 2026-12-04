@@ -1,0 +1,87 @@
+package ops
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"testing"
+
+	"github.com/ZhijieGears/lexical/gen"
+)
+
+type caseFile struct {
+	Operation string           `json:"operation"`
+	Cases     []map[string]any `json:"cases"`
+}
+
+func loadCases(t testing.TB, name string) caseFile {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("..", "tests", "cases", name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f caseFile
+	if err := json.Unmarshal(b, &f); err != nil {
+		t.Fatal(err)
+	}
+	return f
+}
+
+func param[T any](c map[string]any, k string, def T) T {
+	p, _ := c["params"].(map[string]any)
+	if v, ok := p[k].(T); ok {
+		return v
+	}
+	return def
+}
+
+func str(v any) string {
+	s, _ := v.(string)
+	return s
+}
+
+type marshaler interface{ MarshalJSON() ([]byte, error) }
+
+var run = map[string]func(c map[string]any) marshaler{
+	"normalize-text.json": func(c map[string]any) marshaler {
+		r := Normalize(NormalizeOptions{
+			Width:      gen.NormalizeRequestWidth(param(c, "width", "standard")),
+			Digits:     param(c, "digits", true),
+			Whitespace: param(c, "whitespace", true),
+			Form:       gen.NormalizeRequestForm(param(c, "form", "NFC")),
+		}, str(c["value"]))
+		return &r
+	},
+}
+
+func TestCases(t *testing.T) {
+	files, _ := filepath.Glob(filepath.Join("..", "tests", "cases", "*.json"))
+	for _, path := range files {
+		name := filepath.Base(path)
+		check, ok := run[name]
+		if !ok {
+			t.Errorf("%s: no check runs these cases", name)
+			continue
+		}
+		for _, c := range loadCases(t, name).Cases {
+			want := map[string]any{}
+			for k, v := range c {
+				if k != "params" && k != "value" {
+					want[k] = v
+				}
+			}
+			b, err := check(c).MarshalJSON()
+			if err != nil {
+				t.Fatal(err)
+			}
+			var got map[string]any
+			if err := json.Unmarshal(b, &got); err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, want) {
+				t.Errorf("%s %q %v:\n got  %q\n want %q", name, c["value"], c["params"], got, want)
+			}
+		}
+	}
+}

@@ -4,7 +4,12 @@ go 1.27.4
 
 replace github.com/ZhijieGears/lexical => ../
 
-require github.com/ZhijieGears/lexical v0.0.0
+require (
+	github.com/ZhijieGears/lexical v0.0.0
+	github.com/ktnyt/go-moji v1.0.0
+	github.com/rusq/gomojimoji v0.0.1
+	golang.org/x/text v0.44.0
+)
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -32,5 +37,4 @@ require (
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
 )

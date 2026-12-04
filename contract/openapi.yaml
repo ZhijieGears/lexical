@@ -2,6 +2,96 @@ openapi: 3.0.3
 info:
   title: lexical
   version: 0.1.0
+  description: |
+    Text processing that needs only dictionaries and rules, per language and script. Every operation takes a batch
+    of values and returns one result per value, in the same order; errors are only for requests that cannot be
+    processed at all.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /text/normalize:
+    post:
+      operationId: normalizeText
+      summary: Normalises the width, digits, spacing and Unicode form of free text
+      description: |
+        The steps run in this order: width, digits, whitespace, then the Unicode normalisation form.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/NormalizeRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: The request could not be processed (RFC 9457)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    NormalizeRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 65536}
+        width:
+          type: string
+          enum: [none, standard, all]
+          default: standard
+          description: |
+            standard: full-width ASCII letters and digits become ASCII; half-width katakana, Hangul and symbols
+            (U+FF61 to U+FFEE) become their normal forms. Full-width punctuation and symbols stay, since they are the
+            normal punctuation of Chinese, Japanese and Korean text.
+            all: width folding of UAX #11: every full-width and half-width form becomes its normal form, including
+            full-width punctuation and the ideographic space U+3000.
+        digits:
+          type: boolean
+          default: true
+          description: Every decimal digit (Unicode general category Nd, any script) becomes the ASCII digit of the same value.
+        whitespace:
+          type: boolean
+          default: true
+          description: |
+            Line breaks (CR LF, CR, U+0085, U+2028, U+2029) become LF; every other White_Space character and tab
+            becomes a space; runs of spaces become one; spaces at the start and end of each line are removed; runs of
+            blank lines become one blank line and blank lines at the start and end are removed. The invisible
+            characters U+00AD, U+200B, U+2060 and U+FEFF are removed.
+        form:
+          type: string
+          enum: [NFC, NFKC, none]
+          default: NFC
+          description: Unicode normalisation form (UAX #15) applied last.
+    TextResult:
+      type: object
+      required: [text]
+      properties:
+        text: {type: string}

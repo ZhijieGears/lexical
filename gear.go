@@ -1,6 +1,7 @@
 package lexical
 
 import (
+	"context"
 	_ "embed"
 	"errors"
 	"net/http"
@@ -8,6 +9,7 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
 	"github.com/ZhijieGears/lexical/gen"
+	"github.com/ZhijieGears/lexical/ops"
 )
 
 //go:embed gear.yaml
@@ -18,6 +20,32 @@ type Gear struct{}
 var _ gen.Handler = (*Gear)(nil)
 
 func New() *Gear { return &Gear{} }
+
+func each[R any](values []string, f func(string) R) []R {
+	out := make([]R, len(values))
+	for i, v := range values {
+		out[i] = f(v)
+	}
+	return out
+}
+
+func (g *Gear) NormalizeText(_ context.Context, req *gen.NormalizeRequest) (*gen.NormalizeTextOK, error) {
+	o := ops.NormalizeOptions{
+		Width:      req.Width.Or(gen.NormalizeRequestWidthStandard),
+		Digits:     req.Digits.Or(true),
+		Whitespace: req.Whitespace.Or(true),
+		Form:       req.Form.Or(gen.NormalizeRequestFormNFC),
+	}
+	return &gen.NormalizeTextOK{Results: each(req.Values, func(v string) gen.TextResult { return ops.Normalize(o, v) })}, nil
+}
+
+func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
+	p := gearkit.ProblemFor(ctx, err)
+	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{
+		Type: "about:blank", Status: p.Status, Code: p.Code, Retryable: p.Retryable,
+		Detail: gen.NewOptString(p.Detail),
+	}}
+}
 
 var ErrNoOperations = errors.New("contract/openapi.yaml has no operations yet")
 

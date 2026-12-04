@@ -2,5 +2,30 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// NormalizeText implements normalizeText operation.
+//
+// The steps run in this order: width, digits, whitespace, then the Unicode normalisation form.
+//
+// POST /text/normalize
+func (UnimplementedHandler) NormalizeText(ctx context.Context, req *NormalizeRequest) (r *NormalizeTextOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

@@ -2,8 +2,22 @@
 
 package gen
 
+import (
+	"context"
+)
+
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// NormalizeText implements normalizeText operation.
+	//
+	// The steps run in this order: width, digits, whitespace, then the Unicode normalisation form.
+	//
+	// POST /text/normalize
+	NormalizeText(ctx context.Context, req *NormalizeRequest) (*NormalizeTextOK, error)
+	// NewError creates *ProblemStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *ProblemStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and
