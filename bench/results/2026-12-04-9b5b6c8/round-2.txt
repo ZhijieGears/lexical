@@ -1,0 +1,30 @@
+# power profile: performance (was balanced)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 9b5b6c8; 2026-12-04T23:47:58Z
+# parts: 繁简转换; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/繁简转换/c0-12              	   24086	       120.0 B/value	         6.317 allocs/value	      1447 cpu-ns/value	      1346 ns/value
+BenchmarkText/繁简转换/c0-12              	   21895	       120.0 B/value	         6.317 allocs/value	      1296 cpu-ns/value	      1207 ns/value
+BenchmarkText/繁简转换/c0-12              	   23324	       120.0 B/value	         6.317 allocs/value	      1281 cpu-ns/value	      1195 ns/value
+BenchmarkText/繁简转换/c0-12              	   25370	       120.0 B/value	         6.317 allocs/value	      1252 cpu-ns/value	      1166 ns/value
+BenchmarkText/繁简转换/c0-12              	   25284	       120.0 B/value	         6.317 allocs/value	      1323 cpu-ns/value	      1243 ns/value
+BenchmarkText/繁简转换/c1-12              	   12915	      1640 B/value	        28.00 allocs/value	      2896 cpu-ns/value	      2256 ns/value
+BenchmarkText/繁简转换/c1-12              	   12907	      1640 B/value	        28.00 allocs/value	      2872 cpu-ns/value	      2238 ns/value
+BenchmarkText/繁简转换/c1-12              	   13652	      1640 B/value	        28.00 allocs/value	      2971 cpu-ns/value	      2266 ns/value
+BenchmarkText/繁简转换/c1-12              	   12874	      1640 B/value	        28.00 allocs/value	      2872 cpu-ns/value	      2222 ns/value
+BenchmarkText/繁简转换/c1-12              	   12904	      1640 B/value	        28.00 allocs/value	      3062 cpu-ns/value	      2366 ns/value
+BenchmarkText/繁简转换/c2-12              	   16867	      1722 B/value	        29.37 allocs/value	      2485 cpu-ns/value	      1777 ns/value
+BenchmarkText/繁简转换/c2-12              	   15325	      1722 B/value	        29.37 allocs/value	      2509 cpu-ns/value	      1859 ns/value
+BenchmarkText/繁简转换/c2-12              	   14270	      1722 B/value	        29.37 allocs/value	      2637 cpu-ns/value	      1964 ns/value
+BenchmarkText/繁简转换/c2-12              	   16645	      1722 B/value	        29.37 allocs/value	      2459 cpu-ns/value	      1789 ns/value
+BenchmarkText/繁简转换/c2-12              	   16785	      1722 B/value	        29.37 allocs/value	      2397 cpu-ns/value	      1750 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	18.645s
+footprint baseline heap_bytes 522520
+footprint own heap_bytes 6151568
+footprint longbridge-opencc heap_bytes 36790552
+footprint liuzl-gocc heap_bytes 36732664
+# other programs used 4.68 cores during the round (limit 12.00)
