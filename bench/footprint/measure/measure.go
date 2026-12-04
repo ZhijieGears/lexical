@@ -10,9 +10,11 @@ import (
 	_ "github.com/ZhijieGears/lexical/gen"
 )
 
-func values() []string {
-	files, _ := filepath.Glob(filepath.Join("..", "tests", "cases", "*.json"))
-	var out []string
+func cases(dir string) (values []string, lists [][]string) {
+	files, err := filepath.Glob(filepath.Join(dir, "*.json"))
+	if err != nil {
+		panic(err)
+	}
 	for _, p := range files {
 		b, err := os.ReadFile(p)
 		if err != nil {
@@ -20,27 +22,46 @@ func values() []string {
 		}
 		var f struct {
 			Cases []struct {
-				Value string `json:"value"`
+				Value json.RawMessage `json:"value"`
 			} `json:"cases"`
 		}
 		if err := json.Unmarshal(b, &f); err != nil {
-			panic(err)
+			panic(fmt.Errorf("%s: %w", p, err))
 		}
 		for _, c := range f.Cases {
-			out = append(out, c.Value)
+			var v string
+			if json.Unmarshal(c.Value, &v) == nil {
+				values = append(values, v)
+				continue
+			}
+			var l []string
+			if err := json.Unmarshal(c.Value, &l); err != nil {
+				panic(fmt.Errorf("%s: value %s is neither a text nor a list of texts", p, c.Value))
+			}
+			lists = append(lists, l)
 		}
 	}
-	return out
+	return values, lists
 }
 
-func Run(f func(string)) {
-	vs := values()
+func Run(each func(string), list func([]string)) {
+	vs, ls := cases(filepath.Join("..", "tests", "cases"))
 	for range 100 {
 		for _, v := range vs {
-			func() {
-				defer func() { _ = recover() }()
-				f(v)
-			}()
+			if each != nil {
+				func() {
+					defer func() { _ = recover() }()
+					each(v)
+				}()
+			}
+		}
+		for _, l := range ls {
+			if list != nil {
+				func() {
+					defer func() { _ = recover() }()
+					list(l)
+				}()
+			}
 		}
 	}
 	runtime.GC()
@@ -49,4 +70,5 @@ func Run(f func(string)) {
 	runtime.ReadMemStats(&m)
 	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
 	runtime.KeepAlive(vs)
+	runtime.KeepAlive(ls)
 }

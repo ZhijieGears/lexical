@@ -7,5 +7,5 @@ import (
 )
 
 func main() {
-	measure.Run(func(v string) { _ = gomojimoji.HanToZen(gomojimoji.ZenToHan(v)) })
+	measure.Run(func(v string) { _ = gomojimoji.HanToZen(gomojimoji.ZenToHan(v)) }, nil)
 }

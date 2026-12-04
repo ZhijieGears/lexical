@@ -17,5 +17,5 @@ func main() {
 				e.ConvertString(v)
 			}
 		}
-	})
+	}, nil)
 }

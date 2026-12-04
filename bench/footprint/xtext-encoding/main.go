@@ -16,5 +16,5 @@ func main() {
 			_, _ = e.NewDecoder().String(v)
 			_, _ = e.NewEncoder().String(v)
 		}
-	})
+	}, nil)
 }

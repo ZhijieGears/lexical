@@ -7,5 +7,5 @@ import (
 )
 
 func main() {
-	measure.Run(func(v string) { _ = moji.Convert(moji.Convert(v, moji.ZE, moji.HE), moji.HK, moji.ZK) })
+	measure.Run(func(v string) { _ = moji.Convert(moji.Convert(v, moji.ZE, moji.HE), moji.HK, moji.ZK) }, nil)
 }
