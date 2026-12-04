@@ -1,14 +1,26 @@
 lang: go
 functions:
-  "分词与词性（按语言；中文、日文、泰文这类不以空格分词的语言要专门分词）": []
-  "文字转写：繁简转换、拼音（多音字）、日文假名与罗马字、各文字的拉丁转写": []
-  "错别字纠正": []
-  "语种识别": []
+  "分词与词性（按语言；中文、日文、泰文这类不以空格分词的语言要专门分词）":
+    - {part: 以空格分词的语言, status: 未开始, note: "英语、西班牙语等按 UAX #29 的词边界切分，不要词典；词性要词典或模型"}
+    - {part: 中文分词与词性, status: 未开始, note: "词典是数据包：词、词频与词性。来源候选：jieba 的词典（MIT）、go-ego/gse 带的词典（Apache-2.0，模块 56 MB）、HanLP 的词典（Apache-2.0）；比较对象是 gse 与 gojieba（MIT，要 cgo）。先要维护者定来源"}
+    - {part: 日文分词与词性, status: 未开始, note: "词典是数据包：形态素、读音与词性。来源候选：IPAdic（kagome-dict/ipa 打包，MIT，模块 23 MB）、UniDic（kagome-dict/uni，模块 87 MB；UniDic 本身是 BSD-3-Clause 等三选一）、Sudachi 词典（Apache-2.0）；比较对象是 ikawaha/kagome（Apache-2.0）"}
+    - {part: 泰文等东南亚文字的分词, status: 未开始, note: 来源候选是 ICU 的泰、老、高棉、缅甸文词典（Unicode License v3，可再分发）；先定要支持哪几种语言}
+  "文字转写：繁简转换、拼音（多音字）、日文假名与罗马字、各文字的拉丁转写":
+    - {part: 繁简转换, status: 未开始, note: "码表来自 OpenCC（Apache-2.0，约 1 MB，按词的最长匹配）。Go 的现成实现 longbridgeapp/opencc 与 liuzl/gocc 都是 Apache-2.0、把码表编进模块；码表做成数据包还是随依赖编进程序，要维护者定"}
+    - {part: 汉字转拼音, status: 未开始, note: "单字读音来自 pinyin-data（MIT，mozillazg/go-pinyin 带的约 0.9 MB）；多音字按词定读音要 phrase-pinyin-data（MIT）这类词表，是数据包"}
+    - {part: 平假名与片假名、假名转罗马字, status: 未开始, note: 只要规则：平片假名按 Unicode 一一对应；罗马字有修正黑本式、训令式（ISO 3602）与护照的黑本式，长音的写法各不同，要先定支持哪几种。汉字转假名要日文分词的读音词典}
+    - {part: 各文字的拉丁转写, status: 未开始, note: "西里尔、希腊等字母文字有一一对应的标准（ISO 9、ISO 843），表小，可以写在代码里；CLDR 的转写规则（Unicode License v3）覆盖更多文字，规则多，做成数据包"}
+  "错别字纠正":
+    - {part: 拼写纠错（以空格分词的语言）, status: 未开始, note: "按编辑距离与词频（SymSpell 一类）；词频表是数据包，来源候选：SymSpell 带的英文词频（MIT）、Hunspell 词典（各语言许可不同，西班牙语可选 MPL-1.1）；先定要支持哪几种语言"}
+    - {part: 中文错别字, status: 未开始, note: "要形近、音近的混淆集与语言模型；公开的混淆集多是研究用途（SIGHAN），许可不清楚；可能要模型，先问维护者这一部分是否归本 Gear"}
+  "语种识别":
+    - {part: 按文字判断, status: 未开始, note: 只靠 Unicode 文字（汉字、假名、谚文、西里尔……）就能定一部分语言，不要模型}
+    - {part: 按 n 元组的统计模型, status: 未开始, note: "候选：abadojack/whatlanggo（MIT，模型在代码里，模块 0.4 MB，84 种语言）、pemistahl/lingua-go（Apache-2.0，模型在模块里，124 MB；有低精度模式）、CLD3（Apache-2.0，C++，要 cgo）、fastText lid.176（CC BY-SA 3.0，相同方式共享）。要按语言与文本长度量准确率：测试语料的来源（例如 Tatoeba，CC BY 2.0 FR）要维护者定"}
   "自由文本的规范化：全半角、数字与日期的写法、空白（单个值的规范化在 D1，整列在 C7）":
     - part: 全角与半角
       status: 进行中
-      note: 默认的 standard 只把全角的字母与数字、半角的片假名、谚文与符号换成通常的写法，全角标点不动（它是中日韩文本里通常的标点）；all 照 UAX #11 全部折叠
-      refs: [{title: UAX #11 East Asian Width, url: https://www.unicode.org/reports/tr11/}, {title: UnicodeData.txt 的 <wide> 与 <narrow> 分解（UAX #44）, url: https://www.unicode.org/reports/tr44/}]
+      note: "默认的 standard 只把全角的字母与数字、半角的片假名、谚文与符号换成通常的写法，全角标点不动（它是中日韩文本里通常的标点）；all 照 UAX #11 全部折叠"
+      refs: [{title: "UAX #11 East Asian Width", url: https://www.unicode.org/reports/tr11/}, {title: "UnicodeData.txt 的 <wide> 与 <narrow> 分解（UAX #44）", url: https://www.unicode.org/reports/tr44/}]
       candidates:
         - {own: true, lang: go, uses: [golang.org/x/text unicode/norm v0.44.0]}
         - {name: golang.org/x/text width, project: https://pkg.go.dev/golang.org/x/text/width, version: v0.44.0, lang: go, license: BSD-3-Clause, note: standard 用 runes.If 只折叠那几段}
@@ -17,20 +29,22 @@ functions:
     - part: 数字与空白
       status: 进行中
       note: 数字是 Unicode 一般类别 Nd 的十进制数字，按 Unicode 保证的连续十个一组换成 ASCII；①、²、汉字数字不在内（①² 由 NFKC 处理）。没有做这两步的 Go 库
-      refs: [{title: The Unicode Standard 第 4.6 节（Numeric Value）, url: https://www.unicode.org/versions/latest/}, {title: UAX #44 White_Space, url: https://www.unicode.org/reports/tr44/}]
+      refs: [{title: The Unicode Standard 第 4.6 节（Numeric Value）, url: https://www.unicode.org/versions/latest/}, {title: "UAX #44 White_Space", url: https://www.unicode.org/reports/tr44/}]
       candidates:
         - {own: true, lang: go}
     - part: Unicode 规范形式
       status: 进行中
       note: 用 golang.org/x/text unicode/norm（BSD-3-Clause），Go 里没有别的实现，不比；它的 Unicode 版本是 15.0
-      refs: [{title: UAX #15 Unicode Normalization Forms, url: https://www.unicode.org/reports/tr15/}]
+      refs: [{title: "UAX #15 Unicode Normalization Forms", url: https://www.unicode.org/reports/tr15/}]
     - {part: 日期的写法, status: 未开始, note: 自由文本里的日期要按语言识别（“2026年12月4日”“4 de diciembre de 2026”“12/4/2026” 的日月顺序随地区），要先定输出的写法与按语言的规则}
-  "词法查询改写：同义词、转写、纠错": []
+  "词法查询改写：同义词、转写、纠错":
+    - {part: 转写与规范化的改写, status: 未开始, note: 用本 Gear 已有的规范化、繁简与拼音，把一个查询扩成几种写法；等繁简与拼音做好}
+    - {part: 同义词, status: 未开始, note: "同义词表是数据包，多由项目提供（行业用语）；通用的来源候选：Open English WordNet（CC BY 4.0）、Open Multilingual Wordnet 的各语言词网（许可各不相同）；中文的《同义词词林》扩展版许可不清楚，不用"}
   "按语言排序：Unicode 排序算法与各语言的规则（例如中文的拼音与笔画）":
     - part: Unicode 排序与各语言的规则
       status: 进行中
       note: "golang.org/x/text collate 的数据是 CLDR 23（Unicode 6.2，2013 年）。与 ICU 78.3（CLDR 48）比（bench/results/2026-12-05-cldr/）：GB 2312 一级字 3755 个按拼音排，相邻的 3754 对里有 95 对次序相反（同音字的先后），按笔画 2 对；中文里汉字排在拉丁字母之后（CLDR 48 的 zh 把汉字排在前面）；没有注音（zhuyin）、西班牙语传统排序（ch、ll 单列）与丹麦语大写在前；根排序的汉字 53 对相反。多音字按一个读音排（重庆的“重”按 zhòng），按词定读音要拼音词典。Go 里没有别的 UCA 实现；ICU 要 cgo，不比"
-      refs: [{title: UTS #10 Unicode Collation Algorithm, url: https://www.unicode.org/reports/tr10/}, {title: CLDR 排序规则（UTS #35 第 5 部分）, url: https://www.unicode.org/reports/tr35/tr35-collation.html}, {title: ICU 78.3（Node.js 24 的 Intl.Collator，参照实现）}]
+      refs: [{title: "UTS #10 Unicode Collation Algorithm", url: https://www.unicode.org/reports/tr10/}, {title: "CLDR 排序规则（UTS #35 第 5 部分）", url: https://www.unicode.org/reports/tr35/tr35-collation.html}, {title: ICU 78.3（Node.js 24 的 Intl.Collator，参照实现）}]
       candidates:
         - {name: golang.org/x/text collate, project: https://pkg.go.dev/golang.org/x/text/collate, version: v0.44.0, lang: go, license: BSD-3-Clause}
   "字符集转换与私用区码位映射（GB 18030、Big5、Shift_JIS……）":
