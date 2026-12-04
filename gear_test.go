@@ -152,6 +152,10 @@ func TestRejectedRequests(t *testing.T) {
 		{"unknown width", "/text/normalize", map[string]any{"values": []string{"a"}, "width": "half"}},
 		{"unknown form", "/text/normalize", map[string]any{"values": []string{"a"}, "form": "NFD"}},
 		{"not json", "/text/normalize", "{"},
+		{"unknown encoding", "/charset/decode", map[string]any{"encoding": "utf-7", "values": []string{"QQ=="}}},
+		{"not base64", "/charset/decode", map[string]any{"encoding": "gb18030", "values": []string{"%%%"}}},
+		{"no encoding", "/charset/encode", map[string]any{"values": []string{"a"}}},
+		{"unknown mapping", "/charset/map-private-use", map[string]any{"mapping": "big5", "values": []string{"a"}}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)

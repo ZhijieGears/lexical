@@ -1,0 +1,54 @@
+{
+ "operation": "mapPrivateUse",
+ "note": "GB 18030-2022 and https://en.wikipedia.org/wiki/GB_18030 (PUA table): Private Use code points of GBK and GB 18030-2000/2005 for characters now mapped to standard code points. User-defined code points (U+E000, U+E766 is A2AB, still user-defined) stay.",
+ "cases": [
+  {
+   "params": {
+    "mapping": "gb18030"
+   },
+   "value": "100",
+   "text": "€100",
+   "mapped": 1
+  },
+  {
+   "params": {
+    "mapping": "gb18030"
+   },
+   "value": "",
+   "text": "︐︒︙",
+   "mapped": 3
+  },
+  {
+   "params": {
+    "mapping": "gb18030"
+   },
+   "value": "",
+   "text": "龴龻ḿǹ",
+   "mapped": 4
+  },
+  {
+   "params": {
+    "mapping": "gb18030"
+   },
+   "value": "",
+   "text": "〾⿰⺁",
+   "mapped": 3
+  },
+  {
+   "params": {
+    "mapping": "gb18030"
+   },
+   "value": "",
+   "text": "𠂇𤇾",
+   "mapped": 2
+  },
+  {
+   "params": {
+    "mapping": "gb18030"
+   },
+   "value": "abc",
+   "text": "abc",
+   "mapped": 0
+  }
+ ]
+}

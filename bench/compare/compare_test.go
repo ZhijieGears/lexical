@@ -53,7 +53,7 @@ func TestCorrectness(t *testing.T) {
 		for _, c := range p.Candidates {
 			var wrong []string
 			for _, k := range cases {
-				if safe(c.Run, k, str(k["value"])) != str(k["text"]) {
+				if safe(c.Run, k, str(k["value"])) != str(k[p.Want]) {
 					wrong = append(wrong, str(k["value"]))
 				}
 			}

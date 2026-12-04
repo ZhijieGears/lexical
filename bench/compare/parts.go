@@ -27,6 +27,7 @@ type Part struct {
 	Name       string
 	File       string
 	Cases      func(c map[string]any) bool
+	Want       string
 	Candidates []Candidate
 }
 
@@ -87,6 +88,14 @@ func hasWidthForm(c map[string]any) bool {
 	return strings.ContainsFunc(str(c["value"]), func(r rune) bool { return r == 0x3000 || r >= 0xFF01 && r <= 0xFFEE })
 }
 
+var cjk = []string{"big5", "euc-kr", "shift_jis", "euc-jp", "iso-2022-jp"}
+
+func encodings(names ...string) func(map[string]any) bool {
+	return func(c map[string]any) bool { return slices.Contains(names, param(c, "encoding", "")) }
+}
+
+func all(map[string]any) bool { return true }
+
 func not(f func(map[string]any) bool) func(map[string]any) bool {
 	return func(c map[string]any) bool { return !f(c) }
 }
@@ -97,14 +106,43 @@ func str(v any) string {
 }
 
 var Parts = []Part{
-	{"全角与半角", "normalize-text.json", hasWidthForm, []Candidate{
+	{"全角与半角", "normalize-text.json", hasWidthForm, "text", []Candidate{
 		{Own, normalize, "own"},
 		{"golang.org/x/text width", widthThen(xtextWidth), "xtext-width"},
 		{"ktnyt/go-moji", widthThen(mojiWidth), "go-moji"},
 		{"rusq/gomojimoji", widthThen(mojimojiWidth), "gomojimoji"},
 	}},
-	{"数字与空白", "normalize-text.json", not(hasWidthForm), []Candidate{
+	{"数字与空白", "normalize-text.json", not(hasWidthForm), "text", []Candidate{
 		{Own, normalize, "own"},
+	}},
+	{"GB 18030 与 GBK 的解码", "decode-text.json", encodings("gb18030", "gbk"), "text", []Candidate{
+		{Own, ownDecode, "own"},
+		{"golang.org/x/text encoding", xtextDecode, "xtext-encoding"},
+		{"axgle/mahonia", mahoniaDecode, "mahonia"},
+	}},
+	{"GB 18030 与 GBK 的编码", "encode-text.json", encodings("gb18030", "gbk"), "data", []Candidate{
+		{Own, ownEncode, "own"},
+		{"golang.org/x/text encoding", xtextEncode, "xtext-encoding"},
+		{"axgle/mahonia", mahoniaEncode, "mahonia"},
+	}},
+	{"Big5、EUC-KR 与日文编码的解码", "decode-text.json", encodings(cjk...), "text", []Candidate{
+		{Own, ownDecode, "own"},
+		{"golang.org/x/text encoding", xtextDecode, "xtext-encoding"},
+		{"axgle/mahonia", mahoniaDecode, "mahonia"},
+	}},
+	{"Big5、EUC-KR 与日文编码的编码", "encode-text.json", encodings(cjk...), "data", []Candidate{
+		{Own, ownEncode, "own"},
+		{"golang.org/x/text encoding", xtextEncode, "xtext-encoding"},
+		{"axgle/mahonia", mahoniaEncode, "mahonia"},
+	}},
+	{"单字节编码、UTF-8 与 UTF-16", "decode-text.json", not(encodings(append(cjk, "gb18030", "gbk")...)), "text", []Candidate{
+		{Own, ownDecode, "own"},
+		{"golang.org/x/text encoding", xtextDecode, "xtext-encoding"},
+	}},
+	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
+		{Own, func(c map[string]any, v string) string {
+			return ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v).Text
+		}, "own"},
 	}},
 }
 

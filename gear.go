@@ -21,7 +21,7 @@ var _ gen.Handler = (*Gear)(nil)
 
 func New() *Gear { return &Gear{} }
 
-func each[R any](values []string, f func(string) R) []R {
+func each[V, R any](values []V, f func(V) R) []R {
 	out := make([]R, len(values))
 	for i, v := range values {
 		out[i] = f(v)
@@ -37,6 +37,20 @@ func (g *Gear) NormalizeText(_ context.Context, req *gen.NormalizeRequest) (*gen
 		Form:       req.Form.Or(gen.NormalizeRequestFormNFC),
 	}
 	return &gen.NormalizeTextOK{Results: each(req.Values, func(v string) gen.TextResult { return ops.Normalize(o, v) })}, nil
+}
+
+func (g *Gear) DecodeText(_ context.Context, req *gen.DecodeRequest) (*gen.DecodeTextOK, error) {
+	return &gen.DecodeTextOK{Results: each(req.Values, func(v []byte) gen.DecodeResult { return ops.Decode(req.Encoding, v) })}, nil
+}
+
+func (g *Gear) EncodeText(_ context.Context, req *gen.EncodeRequest) (*gen.EncodeTextOK, error) {
+	return &gen.EncodeTextOK{Results: each(req.Values, func(v string) gen.EncodeResult { return ops.Encode(req.Encoding, v) })}, nil
+}
+
+func (g *Gear) MapPrivateUse(_ context.Context, req *gen.PrivateUseRequest) (*gen.MapPrivateUseOK, error) {
+	return &gen.MapPrivateUseOK{Results: each(req.Values, func(v string) gen.PrivateUseResult {
+		return ops.MapPrivateUse(req.Mapping, v)
+	})}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

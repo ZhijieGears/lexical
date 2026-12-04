@@ -1,0 +1,486 @@
+{
+ "operation": "decodeText",
+ "note": "Expected values follow the decoders of the WHATWG Encoding Standard (2024-09-18 indexes); gb18030, utf-8, utf-16 and the single-byte encodings were also checked with the TextDecoder of Node.js 24 (ICU 78.3). Its other multi-byte decoders are not WHATWG's (for example Big5 without HKSCS), so those cases follow the standard's steps.",
+ "cases": [
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "xOO6w6OsQQ==",
+   "text": "你好，A",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gKLj",
+   "text": "€€",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "ptmm2v5Z/qCovKi/",
+   "text": "︐︒龴龻ḿǹ",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "/lGqofihoUCiqw==",
+   "text": "",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "o6A=",
+   "text": "　",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gTCBMIQxgjaCNZA3gTX0Nw==",
+   "text": "︐龴",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "lTKQMZAwgTDjMpo1",
+   "text": "𠂇𐀀􏿿",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "hDGkOYQxpTDjMpo2",
+   "text": "￿��",
+   "replacements": 2
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gQ==",
+   "text": "�",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gTA=",
+   "text": "�",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gTCB",
+   "text": "�",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gTBB",
+   "text": "�0A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gTCBQQ==",
+   "text": "�0丄",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gX9B",
+   "text": "�A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "gf9B",
+   "text": "�A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "/0E=",
+   "text": "�A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "gbk"
+   },
+   "value": "xOOAouM=",
+   "text": "你€€",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "pKSk5UE=",
+   "text": "中文A",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "iGKIZIijiKU=",
+   "text": "Ê̄Ê̌ê̄ê̌",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "h0D+/g==",
+   "text": "䏰秔",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "pEGk",
+   "text": "乙�",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "pDCkgA==",
+   "text": "�0�",
+   "replacements": 2
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "gP8=",
+   "text": "��",
+   "replacements": 2
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "yH4=",
+   "text": "䒑",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "x9Gx20E=",
+   "text": "한글A",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "gUGgUg==",
+   "text": "갂쟓",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "sCCw",
+   "text": "� �",
+   "replacements": 2
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "gP+w/w==",
+   "text": "���",
+   "replacements": 3
+  },
+  {
+   "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "k/qWe4zqsYBcfg==",
+   "text": "日本語ｱ\\~",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "8ED5/A==",
+   "text": "",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "+kDtQIdA",
+   "text": "ⅰ纊①",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "gSCB/4I=",
+   "text": "� ��",
+   "replacements": 3
+  },
+  {
+   "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "oP0=",
+   "text": "��",
+   "replacements": 2
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "xvzL3LjsjrFB",
+   "text": "日本語ｱA",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "j7Chj6Kv",
+   "text": "丂˘",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "juCPoUGP",
+   "text": "��A�",
+   "replacements": 3
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "xiCAoQ==",
+   "text": "� ��",
+   "replacements": 3
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyRCRnxLXBsoQkE=",
+   "text": "日本A",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyhKXH5BGyhCXH4=",
+   "text": "¥‾A\\~",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyhJMV8bKEI=",
+   "text": "ｱﾟ",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "Dg9BgA==",
+   "text": "��A�",
+   "replacements": 3
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyhCGyhCQQ==",
+   "text": "�A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyRCRhsoQkE=",
+   "text": "�A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyRCRg==",
+   "text": "�",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "G0E=",
+   "text": "�A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyhB",
+   "text": "�(A",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyRCRnwKGyhC",
+   "text": "日�",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "utf-8"
+   },
+   "value": "77u/5Lit",
+   "text": "中",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "utf-8"
+   },
+   "value": "4oJBwK/toIDwn5g=",
+   "text": "�A������",
+   "replacements": 7
+  },
+  {
+   "params": {
+    "encoding": "utf-16le"
+   },
+   "value": "//4tTj3YAN4=",
+   "text": "中😀",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "utf-16le"
+   },
+   "value": "ANhBAADcQQ==",
+   "text": "�A��",
+   "replacements": 3
+  },
+  {
+   "params": {
+    "encoding": "utf-16be"
+   },
+   "value": "/v9OLdg9",
+   "text": "中�",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "windows-1252"
+   },
+   "value": "gIGNn+n/",
+   "text": "€Ÿéÿ",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-8859-2"
+   },
+   "value": "gJ+hsQ==",
+   "text": "Ąą",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-8859-3"
+   },
+   "value": "paE=",
+   "text": "�Ħ",
+   "replacements": 1
+  },
+  {
+   "params": {
+    "encoding": "windows-1251"
+   },
+   "value": "wOCY",
+   "text": "Аа",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "koi8-r"
+   },
+   "value": "weE=",
+   "text": "аА",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "windows-874"
+   },
+   "value": "oYE=",
+   "text": "ก",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "macintosh"
+   },
+   "value": "gNs=",
+   "text": "Ä€",
+   "replacements": 0
+  },
+  {
+   "params": {
+    "encoding": "ibm866"
+   },
+   "value": "gPA=",
+   "text": "АЁ",
+   "replacements": 0
+  }
+ ]
+}

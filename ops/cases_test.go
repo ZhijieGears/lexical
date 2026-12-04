@@ -1,6 +1,7 @@
 package ops
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -44,6 +45,22 @@ func str(v any) string {
 type marshaler interface{ MarshalJSON() ([]byte, error) }
 
 var run = map[string]func(c map[string]any) marshaler{
+	"decode-text.json": func(c map[string]any) marshaler {
+		b, err := base64.StdEncoding.DecodeString(str(c["value"]))
+		if err != nil {
+			panic(err)
+		}
+		r := Decode(gen.Encoding(param(c, "encoding", "")), b)
+		return &r
+	},
+	"encode-text.json": func(c map[string]any) marshaler {
+		r := Encode(gen.Encoding(param(c, "encoding", "")), str(c["value"]))
+		return &r
+	},
+	"map-private-use.json": func(c map[string]any) marshaler {
+		r := MapPrivateUse(gen.PrivateUseRequestMapping(param(c, "mapping", "")), str(c["value"]))
+		return &r
+	},
 	"normalize-text.json": func(c map[string]any) marshaler {
 		r := Normalize(NormalizeOptions{
 			Width:      gen.NormalizeRequestWidth(param(c, "width", "standard")),

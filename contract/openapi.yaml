@@ -33,6 +33,86 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/TextResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /charset/decode:
+    post:
+      operationId: decodeText
+      summary: Decodes bytes in a legacy character encoding into text
+      description: |
+        Follows the decoders of the WHATWG Encoding Standard. gb18030 and gbk decode as GB 18030-2022: the two-byte
+        codes that GB 18030-2005 mapped to the Private Use Area decode to their standard characters, and the
+        user-defined areas decode to the Private Use Area. Malformed byte sequences decode to U+FFFD.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DecodeRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DecodeResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /charset/encode:
+    post:
+      operationId: encodeText
+      summary: Encodes text into a legacy character encoding
+      description: |
+        Follows the encoders of the WHATWG Encoding Standard. A character the encoding cannot represent becomes "?"
+        and is counted. gb18030 represents every character except U+E5E5 (0xA3 0xA0 decodes to U+3000); the Private
+        Use code points that GB 18030-2005 used for the 18 characters GB 18030-2022 maps to standard code points
+        still encode to their two-byte codes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EncodeRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/EncodeResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /charset/map-private-use:
+    post:
+      operationId: mapPrivateUse
+      summary: Replaces Private Use code points that a legacy mapping used for characters Unicode now encodes
+      description: |
+        gb18030: the code points U+E000 to U+F8FF that GBK (code page 936), GB 18030-2000 and GB 18030-2005 used for
+        characters that GB 18030-2005 and GB 18030-2022 map to standard code points (106 characters: the euro sign,
+        vertical forms, ideographic description characters, CJK radicals and ideographs). Other Private Use code
+        points are user-defined characters and stay.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PrivateUseRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PrivateUseResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -95,3 +175,64 @@ components:
       required: [text]
       properties:
         text: {type: string}
+    Encoding:
+      type: string
+      description: Name of the encoding in the WHATWG Encoding Standard
+      enum: [gb18030, gbk, big5, shift_jis, euc-jp, iso-2022-jp, euc-kr, utf-8, utf-16le, utf-16be, ibm866, iso-8859-2,
+        iso-8859-3, iso-8859-4, iso-8859-5, iso-8859-6, iso-8859-7, iso-8859-8, iso-8859-10, iso-8859-13, iso-8859-14,
+        iso-8859-15, iso-8859-16, koi8-r, koi8-u, macintosh, windows-874, windows-1250, windows-1251, windows-1252,
+        windows-1253, windows-1254, windows-1255, windows-1256, windows-1257, windows-1258, x-mac-cyrillic]
+    DecodeRequest:
+      type: object
+      required: [encoding, values]
+      properties:
+        encoding: {$ref: '#/components/schemas/Encoding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, format: byte, maxLength: 349528, description: The bytes in base64, at most 256 KiB}
+    DecodeResult:
+      type: object
+      required: [text, replacements]
+      properties:
+        text: {type: string}
+        replacements:
+          type: integer
+          description: Number of U+FFFD in the text; every malformed byte sequence decodes to one (an encoded U+FFFD counts too)
+    EncodeRequest:
+      type: object
+      required: [encoding, values]
+      properties:
+        encoding: {$ref: '#/components/schemas/Encoding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 65536}
+    EncodeResult:
+      type: object
+      required: [data, unmappable]
+      properties:
+        data: {type: string, format: byte, description: The encoded bytes in base64}
+        unmappable:
+          type: integer
+          description: Number of characters the encoding cannot represent, each written as "?"
+    PrivateUseRequest:
+      type: object
+      required: [mapping, values]
+      properties:
+        mapping:
+          type: string
+          enum: [gb18030]
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 65536}
+    PrivateUseResult:
+      type: object
+      required: [text, mapped]
+      properties:
+        text: {type: string}
+        mapped: {type: integer, description: Number of code points replaced}

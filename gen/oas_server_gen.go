@@ -8,6 +8,33 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// DecodeText implements decodeText operation.
+	//
+	// Follows the decoders of the WHATWG Encoding Standard. gb18030 and gbk decode as GB 18030-2022: the
+	// two-byte codes that GB 18030-2005 mapped to the Private Use Area decode to their standard
+	// characters, and the user-defined areas decode to the Private Use Area. Malformed byte sequences
+	// decode to U+FFFD.
+	//
+	// POST /charset/decode
+	DecodeText(ctx context.Context, req *DecodeRequest) (*DecodeTextOK, error)
+	// EncodeText implements encodeText operation.
+	//
+	// Follows the encoders of the WHATWG Encoding Standard. A character the encoding cannot represent
+	// becomes "?" and is counted. gb18030 represents every character except U+E5E5 (0xA3 0xA0 decodes to
+	// U+3000); the Private Use code points that GB 18030-2005 used for the 18 characters GB 18030-2022
+	// maps to standard code points still encode to their two-byte codes.
+	//
+	// POST /charset/encode
+	EncodeText(ctx context.Context, req *EncodeRequest) (*EncodeTextOK, error)
+	// MapPrivateUse implements mapPrivateUse operation.
+	//
+	// Gb18030: the code points U+E000 to U+F8FF that GBK (code page 936), GB 18030-2000 and GB 18030-2005
+	// used for characters that GB 18030-2005 and GB 18030-2022 map to standard code points (106
+	// characters: the euro sign, vertical forms, ideographic description characters, CJK radicals and
+	// ideographs). Other Private Use code points are user-defined characters and stay.
+	//
+	// POST /charset/map-private-use
+	MapPrivateUse(ctx context.Context, req *PrivateUseRequest) (*MapPrivateUseOK, error)
 	// NormalizeText implements normalizeText operation.
 	//
 	// The steps run in this order: width, digits, whitespace, then the Unicode normalisation form.

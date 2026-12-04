@@ -9,5 +9,13 @@ import (
 
 func main() {
 	o := ops.NormalizeOptions{Width: gen.NormalizeRequestWidthAll, Digits: true, Whitespace: true, Form: gen.NormalizeRequestFormNFKC}
-	measure.Run(func(v string) { ops.Normalize(o, v) })
+	encodings := gen.Encoding("").AllValues()
+	measure.Run(func(v string) {
+		ops.Normalize(o, v)
+		ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v)
+		for _, e := range encodings {
+			ops.Decode(e, []byte(v))
+			ops.Encode(e, v)
+		}
+	})
 }

@@ -6,6 +6,7 @@ replace github.com/ZhijieGears/lexical => ../
 
 require (
 	github.com/ZhijieGears/lexical v0.0.0
+	github.com/axgle/mahonia v0.0.0-20180208002826-3358181d7394
 	github.com/ktnyt/go-moji v1.0.0
 	github.com/rusq/gomojimoji v0.0.1
 	golang.org/x/text v0.44.0

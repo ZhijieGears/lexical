@@ -1,0 +1,206 @@
+{
+ "operation": "encodeText",
+ "note": "Expected values follow the encoders of the WHATWG Encoding Standard (2024-09-18 indexes): gb18030 encodes the 18 Private Use code points of GB 18030-2005 to their two-byte codes and refuses U+E5E5; Big5 uses the last pointer for U+2550, U+255E, U+2561, U+256A, U+5341 and U+5345 and no HKSCS pointers; Shift_JIS leaves out pointers 8272 to 8835; ISO-2022-JP writes half-width katakana as full-width and switches back to ASCII at the end and before an unmappable character.",
+ "cases": [
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "你好，A",
+   "data": "xOO6w6OsQQ==",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "€",
+   "data": "ouOBMIEw",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "︐龴ḿ𠂇􏿿",
+   "data": "ptn+Wai8lTKQMeMymjU=",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "",
+   "data": "ptn+Wf6g/lGqoQ==",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "",
+   "data": "gTX0N4M2xzk=",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "gb18030"
+   },
+   "value": "　",
+   "data": "oaE/",
+   "unmappable": 1
+  },
+  {
+   "params": {
+    "encoding": "gbk"
+   },
+   "value": "€你𠂇",
+   "data": "gMTjPz8=",
+   "unmappable": 2
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "中文A═十",
+   "data": "pKSk5UH5+aRR",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "big5"
+   },
+   "value": "䏰Ê😀",
+   "data": "Pz8/",
+   "unmappable": 3
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "한글A갂",
+   "data": "x9Gx20GBQQ==",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "中€",
+   "data": "8emi5g==",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "日本語ｱ¥‾−",
+   "data": "k/qWe4zqsVx+gXyA",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "ⅰ①€",
+   "data": "+kCHQD8/",
+   "unmappable": 2
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "日本語ｱ¥−A",
+   "data": "xvzL3LjsjrFcod1B",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "丂ⅰ€",
+   "data": "P/zxPw==",
+   "unmappable": 2
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "日本A",
+   "data": "GyRCRnxLXBsoQkE=",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "a¥b‾",
+   "data": "YRsoSlxifhsoQg==",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "ｱﾞ",
+   "data": "GyRCJSIhKxsoQg==",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "日€本\u000e",
+   "data": "GyRCRnwbKEI/GyRCS1wbKEI/",
+   "unmappable": 2
+  },
+  {
+   "params": {
+    "encoding": "utf-8"
+   },
+   "value": "中😀",
+   "data": "5Lit8J+YgA==",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "utf-16le"
+   },
+   "value": "中😀",
+   "data": "LU492ADe",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "utf-16be"
+   },
+   "value": "中",
+   "data": "Ti0=",
+   "unmappable": 0
+  },
+  {
+   "params": {
+    "encoding": "windows-1252"
+   },
+   "value": "€éŸ中",
+   "data": "gIHpnz8=",
+   "unmappable": 1
+  },
+  {
+   "params": {
+    "encoding": "iso-8859-2"
+   },
+   "value": "Ą€",
+   "data": "oYA/",
+   "unmappable": 1
+  },
+  {
+   "params": {
+    "encoding": "koi8-r"
+   },
+   "value": "аА",
+   "data": "weE=",
+   "unmappable": 0
+  }
+ ]
+}

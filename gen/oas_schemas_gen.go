@@ -12,6 +12,444 @@ func (s *ProblemStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
 }
 
+// Ref: #/components/schemas/DecodeRequest
+type DecodeRequest struct {
+	Encoding Encoding `json:"encoding"`
+	Values   [][]byte `json:"values"`
+}
+
+// GetEncoding returns the value of Encoding.
+func (s *DecodeRequest) GetEncoding() Encoding {
+	return s.Encoding
+}
+
+// GetValues returns the value of Values.
+func (s *DecodeRequest) GetValues() [][]byte {
+	return s.Values
+}
+
+// SetEncoding sets the value of Encoding.
+func (s *DecodeRequest) SetEncoding(val Encoding) {
+	s.Encoding = val
+}
+
+// SetValues sets the value of Values.
+func (s *DecodeRequest) SetValues(val [][]byte) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/DecodeResult
+type DecodeResult struct {
+	Text string `json:"text"`
+	// Number of U+FFFD in the text; every malformed byte sequence decodes to one (an encoded U+FFFD counts
+	// too).
+	Replacements int `json:"replacements"`
+}
+
+// GetText returns the value of Text.
+func (s *DecodeResult) GetText() string {
+	return s.Text
+}
+
+// GetReplacements returns the value of Replacements.
+func (s *DecodeResult) GetReplacements() int {
+	return s.Replacements
+}
+
+// SetText sets the value of Text.
+func (s *DecodeResult) SetText(val string) {
+	s.Text = val
+}
+
+// SetReplacements sets the value of Replacements.
+func (s *DecodeResult) SetReplacements(val int) {
+	s.Replacements = val
+}
+
+type DecodeTextOK struct {
+	Results []DecodeResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *DecodeTextOK) GetResults() []DecodeResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *DecodeTextOK) SetResults(val []DecodeResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/EncodeRequest
+type EncodeRequest struct {
+	Encoding Encoding `json:"encoding"`
+	Values   []string `json:"values"`
+}
+
+// GetEncoding returns the value of Encoding.
+func (s *EncodeRequest) GetEncoding() Encoding {
+	return s.Encoding
+}
+
+// GetValues returns the value of Values.
+func (s *EncodeRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetEncoding sets the value of Encoding.
+func (s *EncodeRequest) SetEncoding(val Encoding) {
+	s.Encoding = val
+}
+
+// SetValues sets the value of Values.
+func (s *EncodeRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/EncodeResult
+type EncodeResult struct {
+	// The encoded bytes in base64.
+	Data []byte `json:"data"`
+	// Number of characters the encoding cannot represent, each written as "?".
+	Unmappable int `json:"unmappable"`
+}
+
+// GetData returns the value of Data.
+func (s *EncodeResult) GetData() []byte {
+	return s.Data
+}
+
+// GetUnmappable returns the value of Unmappable.
+func (s *EncodeResult) GetUnmappable() int {
+	return s.Unmappable
+}
+
+// SetData sets the value of Data.
+func (s *EncodeResult) SetData(val []byte) {
+	s.Data = val
+}
+
+// SetUnmappable sets the value of Unmappable.
+func (s *EncodeResult) SetUnmappable(val int) {
+	s.Unmappable = val
+}
+
+type EncodeTextOK struct {
+	Results []EncodeResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *EncodeTextOK) GetResults() []EncodeResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *EncodeTextOK) SetResults(val []EncodeResult) {
+	s.Results = val
+}
+
+// Name of the encoding in the WHATWG Encoding Standard.
+// Ref: #/components/schemas/Encoding
+type Encoding string
+
+const (
+	EncodingGb18030      Encoding = "gb18030"
+	EncodingGbk          Encoding = "gbk"
+	EncodingBig5         Encoding = "big5"
+	EncodingShiftJis     Encoding = "shift_jis"
+	EncodingEucJp        Encoding = "euc-jp"
+	EncodingIso2022Jp    Encoding = "iso-2022-jp"
+	EncodingEucKr        Encoding = "euc-kr"
+	EncodingUtf8         Encoding = "utf-8"
+	EncodingUtf16le      Encoding = "utf-16le"
+	EncodingUtf16be      Encoding = "utf-16be"
+	EncodingIbm866       Encoding = "ibm866"
+	EncodingIso88592     Encoding = "iso-8859-2"
+	EncodingIso88593     Encoding = "iso-8859-3"
+	EncodingIso88594     Encoding = "iso-8859-4"
+	EncodingIso88595     Encoding = "iso-8859-5"
+	EncodingIso88596     Encoding = "iso-8859-6"
+	EncodingIso88597     Encoding = "iso-8859-7"
+	EncodingIso88598     Encoding = "iso-8859-8"
+	EncodingIso885910    Encoding = "iso-8859-10"
+	EncodingIso885913    Encoding = "iso-8859-13"
+	EncodingIso885914    Encoding = "iso-8859-14"
+	EncodingIso885915    Encoding = "iso-8859-15"
+	EncodingIso885916    Encoding = "iso-8859-16"
+	EncodingKoi8R        Encoding = "koi8-r"
+	EncodingKoi8U        Encoding = "koi8-u"
+	EncodingMacintosh    Encoding = "macintosh"
+	EncodingWindows874   Encoding = "windows-874"
+	EncodingWindows1250  Encoding = "windows-1250"
+	EncodingWindows1251  Encoding = "windows-1251"
+	EncodingWindows1252  Encoding = "windows-1252"
+	EncodingWindows1253  Encoding = "windows-1253"
+	EncodingWindows1254  Encoding = "windows-1254"
+	EncodingWindows1255  Encoding = "windows-1255"
+	EncodingWindows1256  Encoding = "windows-1256"
+	EncodingWindows1257  Encoding = "windows-1257"
+	EncodingWindows1258  Encoding = "windows-1258"
+	EncodingXMACCyrillic Encoding = "x-mac-cyrillic"
+)
+
+// AllValues returns all Encoding values.
+func (Encoding) AllValues() []Encoding {
+	return []Encoding{
+		EncodingGb18030,
+		EncodingGbk,
+		EncodingBig5,
+		EncodingShiftJis,
+		EncodingEucJp,
+		EncodingIso2022Jp,
+		EncodingEucKr,
+		EncodingUtf8,
+		EncodingUtf16le,
+		EncodingUtf16be,
+		EncodingIbm866,
+		EncodingIso88592,
+		EncodingIso88593,
+		EncodingIso88594,
+		EncodingIso88595,
+		EncodingIso88596,
+		EncodingIso88597,
+		EncodingIso88598,
+		EncodingIso885910,
+		EncodingIso885913,
+		EncodingIso885914,
+		EncodingIso885915,
+		EncodingIso885916,
+		EncodingKoi8R,
+		EncodingKoi8U,
+		EncodingMacintosh,
+		EncodingWindows874,
+		EncodingWindows1250,
+		EncodingWindows1251,
+		EncodingWindows1252,
+		EncodingWindows1253,
+		EncodingWindows1254,
+		EncodingWindows1255,
+		EncodingWindows1256,
+		EncodingWindows1257,
+		EncodingWindows1258,
+		EncodingXMACCyrillic,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s Encoding) MarshalText() ([]byte, error) {
+	switch s {
+	case EncodingGb18030:
+		return []byte(s), nil
+	case EncodingGbk:
+		return []byte(s), nil
+	case EncodingBig5:
+		return []byte(s), nil
+	case EncodingShiftJis:
+		return []byte(s), nil
+	case EncodingEucJp:
+		return []byte(s), nil
+	case EncodingIso2022Jp:
+		return []byte(s), nil
+	case EncodingEucKr:
+		return []byte(s), nil
+	case EncodingUtf8:
+		return []byte(s), nil
+	case EncodingUtf16le:
+		return []byte(s), nil
+	case EncodingUtf16be:
+		return []byte(s), nil
+	case EncodingIbm866:
+		return []byte(s), nil
+	case EncodingIso88592:
+		return []byte(s), nil
+	case EncodingIso88593:
+		return []byte(s), nil
+	case EncodingIso88594:
+		return []byte(s), nil
+	case EncodingIso88595:
+		return []byte(s), nil
+	case EncodingIso88596:
+		return []byte(s), nil
+	case EncodingIso88597:
+		return []byte(s), nil
+	case EncodingIso88598:
+		return []byte(s), nil
+	case EncodingIso885910:
+		return []byte(s), nil
+	case EncodingIso885913:
+		return []byte(s), nil
+	case EncodingIso885914:
+		return []byte(s), nil
+	case EncodingIso885915:
+		return []byte(s), nil
+	case EncodingIso885916:
+		return []byte(s), nil
+	case EncodingKoi8R:
+		return []byte(s), nil
+	case EncodingKoi8U:
+		return []byte(s), nil
+	case EncodingMacintosh:
+		return []byte(s), nil
+	case EncodingWindows874:
+		return []byte(s), nil
+	case EncodingWindows1250:
+		return []byte(s), nil
+	case EncodingWindows1251:
+		return []byte(s), nil
+	case EncodingWindows1252:
+		return []byte(s), nil
+	case EncodingWindows1253:
+		return []byte(s), nil
+	case EncodingWindows1254:
+		return []byte(s), nil
+	case EncodingWindows1255:
+		return []byte(s), nil
+	case EncodingWindows1256:
+		return []byte(s), nil
+	case EncodingWindows1257:
+		return []byte(s), nil
+	case EncodingWindows1258:
+		return []byte(s), nil
+	case EncodingXMACCyrillic:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *Encoding) UnmarshalText(data []byte) error {
+	switch Encoding(data) {
+	case EncodingGb18030:
+		*s = EncodingGb18030
+		return nil
+	case EncodingGbk:
+		*s = EncodingGbk
+		return nil
+	case EncodingBig5:
+		*s = EncodingBig5
+		return nil
+	case EncodingShiftJis:
+		*s = EncodingShiftJis
+		return nil
+	case EncodingEucJp:
+		*s = EncodingEucJp
+		return nil
+	case EncodingIso2022Jp:
+		*s = EncodingIso2022Jp
+		return nil
+	case EncodingEucKr:
+		*s = EncodingEucKr
+		return nil
+	case EncodingUtf8:
+		*s = EncodingUtf8
+		return nil
+	case EncodingUtf16le:
+		*s = EncodingUtf16le
+		return nil
+	case EncodingUtf16be:
+		*s = EncodingUtf16be
+		return nil
+	case EncodingIbm866:
+		*s = EncodingIbm866
+		return nil
+	case EncodingIso88592:
+		*s = EncodingIso88592
+		return nil
+	case EncodingIso88593:
+		*s = EncodingIso88593
+		return nil
+	case EncodingIso88594:
+		*s = EncodingIso88594
+		return nil
+	case EncodingIso88595:
+		*s = EncodingIso88595
+		return nil
+	case EncodingIso88596:
+		*s = EncodingIso88596
+		return nil
+	case EncodingIso88597:
+		*s = EncodingIso88597
+		return nil
+	case EncodingIso88598:
+		*s = EncodingIso88598
+		return nil
+	case EncodingIso885910:
+		*s = EncodingIso885910
+		return nil
+	case EncodingIso885913:
+		*s = EncodingIso885913
+		return nil
+	case EncodingIso885914:
+		*s = EncodingIso885914
+		return nil
+	case EncodingIso885915:
+		*s = EncodingIso885915
+		return nil
+	case EncodingIso885916:
+		*s = EncodingIso885916
+		return nil
+	case EncodingKoi8R:
+		*s = EncodingKoi8R
+		return nil
+	case EncodingKoi8U:
+		*s = EncodingKoi8U
+		return nil
+	case EncodingMacintosh:
+		*s = EncodingMacintosh
+		return nil
+	case EncodingWindows874:
+		*s = EncodingWindows874
+		return nil
+	case EncodingWindows1250:
+		*s = EncodingWindows1250
+		return nil
+	case EncodingWindows1251:
+		*s = EncodingWindows1251
+		return nil
+	case EncodingWindows1252:
+		*s = EncodingWindows1252
+		return nil
+	case EncodingWindows1253:
+		*s = EncodingWindows1253
+		return nil
+	case EncodingWindows1254:
+		*s = EncodingWindows1254
+		return nil
+	case EncodingWindows1255:
+		*s = EncodingWindows1255
+		return nil
+	case EncodingWindows1256:
+		*s = EncodingWindows1256
+		return nil
+	case EncodingWindows1257:
+		*s = EncodingWindows1257
+		return nil
+	case EncodingWindows1258:
+		*s = EncodingWindows1258
+		return nil
+	case EncodingXMACCyrillic:
+		*s = EncodingXMACCyrillic
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type MapPrivateUseOK struct {
+	Results []PrivateUseResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *MapPrivateUseOK) GetResults() []PrivateUseResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *MapPrivateUseOK) SetResults(val []PrivateUseResult) {
+	s.Results = val
+}
+
 // Ref: #/components/schemas/NormalizeRequest
 type NormalizeRequest struct {
 	Values []string `json:"values"`
@@ -381,6 +819,93 @@ func (o OptString) Or(d string) string {
 		return v
 	}
 	return d
+}
+
+// Ref: #/components/schemas/PrivateUseRequest
+type PrivateUseRequest struct {
+	Mapping PrivateUseRequestMapping `json:"mapping"`
+	Values  []string                 `json:"values"`
+}
+
+// GetMapping returns the value of Mapping.
+func (s *PrivateUseRequest) GetMapping() PrivateUseRequestMapping {
+	return s.Mapping
+}
+
+// GetValues returns the value of Values.
+func (s *PrivateUseRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetMapping sets the value of Mapping.
+func (s *PrivateUseRequest) SetMapping(val PrivateUseRequestMapping) {
+	s.Mapping = val
+}
+
+// SetValues sets the value of Values.
+func (s *PrivateUseRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+type PrivateUseRequestMapping string
+
+const (
+	PrivateUseRequestMappingGb18030 PrivateUseRequestMapping = "gb18030"
+)
+
+// AllValues returns all PrivateUseRequestMapping values.
+func (PrivateUseRequestMapping) AllValues() []PrivateUseRequestMapping {
+	return []PrivateUseRequestMapping{
+		PrivateUseRequestMappingGb18030,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PrivateUseRequestMapping) MarshalText() ([]byte, error) {
+	switch s {
+	case PrivateUseRequestMappingGb18030:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PrivateUseRequestMapping) UnmarshalText(data []byte) error {
+	switch PrivateUseRequestMapping(data) {
+	case PrivateUseRequestMappingGb18030:
+		*s = PrivateUseRequestMappingGb18030
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/PrivateUseResult
+type PrivateUseResult struct {
+	Text string `json:"text"`
+	// Number of code points replaced.
+	Mapped int `json:"mapped"`
+}
+
+// GetText returns the value of Text.
+func (s *PrivateUseResult) GetText() string {
+	return s.Text
+}
+
+// GetMapped returns the value of Mapped.
+func (s *PrivateUseResult) GetMapped() int {
+	return s.Mapped
+}
+
+// SetText sets the value of Text.
+func (s *PrivateUseResult) SetText(val string) {
+	s.Text = val
+}
+
+// SetMapped sets the value of Mapped.
+func (s *PrivateUseResult) SetMapped(val int) {
+	s.Mapped = val
 }
 
 // Ref: #/components/schemas/Problem

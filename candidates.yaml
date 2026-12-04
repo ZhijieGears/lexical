@@ -27,4 +27,50 @@ functions:
     - {part: 日期的写法, status: 未开始, note: 自由文本里的日期要按语言识别（“2026年12月4日”“4 de diciembre de 2026”“12/4/2026” 的日月顺序随地区），要先定输出的写法与按语言的规则}
   "词法查询改写：同义词、转写、纠错": []
   "按语言排序：Unicode 排序算法与各语言的规则（例如中文的拼音与笔画）": []
-  "字符集转换与私用区码位映射（GB 18030、Big5、Shift_JIS……）": []
+  "字符集转换与私用区码位映射（GB 18030、Big5、Shift_JIS……）":
+    - part: GB 18030 与 GBK 的解码
+      status: 进行中
+      note: 照 WHATWG 的解码器，两字节码按 GB 18030-2022：GB 18030-2005 放在私用区的 18 个字解成标准码位，用户自定义区解成私用区，0xA3 0xA0 解成 U+3000。golang.org/x/text 把 2048 个用户自定义码与这 19 个字解成 U+FFFD，内容就丢了，所以自己写；码表在第一次用到时从 x/text 的解码器建，再补上这些码
+      refs: [{title: GB 18030-2022 信息技术 中文编码字符集}, {title: WHATWG Encoding Standard（索引 2024-09-18）, url: https://encoding.spec.whatwg.org/}, {title: GB 18030 的私用区映射表, url: https://en.wikipedia.org/wiki/GB_18030}]
+      candidates:
+        - {own: true, lang: go, uses: [golang.org/x/text encoding v0.44.0]}
+        - {name: golang.org/x/text encoding, project: https://pkg.go.dev/golang.org/x/text/encoding, version: v0.44.0, lang: go, license: BSD-3-Clause}
+        - {name: axgle/mahonia, project: https://github.com/axgle/mahonia, version: v0.0.0-20180208002826-3358181d7394, lang: go, license: BSD-3-Clause}
+    - part: GB 18030 与 GBK 的编码
+      status: 进行中
+      note: 照 WHATWG 的编码器：GB 18030-2005 的 18 个私用区码位仍编成原来的两字节码，U+E5E5 编不了；GBK 只用两字节码与 0x80（€）
+      refs: [{title: GB 18030-2022 信息技术 中文编码字符集}, {title: WHATWG Encoding Standard（索引 2024-09-18）, url: https://encoding.spec.whatwg.org/}]
+      candidates:
+        - {own: true, lang: go, uses: [golang.org/x/text encoding v0.44.0]}
+        - {name: golang.org/x/text encoding, project: https://pkg.go.dev/golang.org/x/text/encoding, version: v0.44.0, lang: go, license: BSD-3-Clause}
+        - {name: axgle/mahonia, project: https://github.com/axgle/mahonia, version: v0.0.0-20180208002826-3358181d7394, lang: go, license: BSD-3-Clause}
+    - part: Big5、EUC-KR 与日文编码的解码
+      status: 进行中
+      note: Big5（含 HKSCS）、EUC-KR、Shift_JIS、EUC-JP、ISO-2022-JP 照 WHATWG 的解码器；码表从 x/text 的解码器建，与 WHATWG 的码表逐个指针核对过一致。x/text 自己的解码器在出错后从哪里接着读、Shift_JIS 的用户自定义区（F040–F9FC 解成私用区）、ISO-2022-JP 的 Roman 字符集（0x5C 是 ¥、0x7E 是 ‾）与 SO、SI 上与标准不同
+      refs: [{title: WHATWG Encoding Standard（索引 2024-09-18）, url: https://encoding.spec.whatwg.org/}]
+      candidates:
+        - {own: true, lang: go, uses: [golang.org/x/text encoding v0.44.0]}
+        - {name: golang.org/x/text encoding, project: https://pkg.go.dev/golang.org/x/text/encoding, version: v0.44.0, lang: go, license: BSD-3-Clause}
+        - {name: axgle/mahonia, project: https://github.com/axgle/mahonia, version: v0.0.0-20180208002826-3358181d7394, lang: go, license: BSD-3-Clause}
+    - part: Big5、EUC-KR 与日文编码的编码
+      status: 进行中
+      note: 照 WHATWG 的编码器：Big5 不编出 HKSCS 的码、有六个字用后一个码；Shift_JIS 不用 NEC 选定的 IBM 扩展那一段；¥、‾ 编成 0x5C、0x7E，U+2212 按 U+FF0D 编；ISO-2022-JP 把半角片假名编成全角、不用 ESC ( I
+      refs: [{title: WHATWG Encoding Standard（索引 2024-09-18）, url: https://encoding.spec.whatwg.org/}]
+      candidates:
+        - {own: true, lang: go, uses: [golang.org/x/text encoding v0.44.0]}
+        - {name: golang.org/x/text encoding, project: https://pkg.go.dev/golang.org/x/text/encoding, version: v0.44.0, lang: go, license: BSD-3-Clause}
+        - {name: axgle/mahonia, project: https://github.com/axgle/mahonia, version: v0.0.0-20180208002826-3358181d7394, lang: go, license: BSD-3-Clause}
+    - part: 单字节编码、UTF-8 与 UTF-16
+      status: 进行中
+      note: 单字节编码的码表从 x/text 建，x/text 解成 U+FFFD 的 0x80–0x9F 照 WHATWG 解成同值的 C1 控制字符（与 WHATWG 的码表逐个核对过）；UTF-8 与 UTF-16 去掉开头的 BOM，UTF-16 末尾不成对的字节与代理只算一个错误。编码 UTF-8 与 UTF-16 不带 BOM。mahonia 的单字节编码不全，不比
+      refs: [{title: WHATWG Encoding Standard（索引 2024-09-18）, url: https://encoding.spec.whatwg.org/}]
+      candidates:
+        - {own: true, lang: go, uses: [golang.org/x/text encoding v0.44.0]}
+        - {name: golang.org/x/text encoding, project: https://pkg.go.dev/golang.org/x/text/encoding, version: v0.44.0, lang: go, license: BSD-3-Clause}
+    - part: 私用区码位映射
+      status: 进行中
+      note: 只有 gb18030 一张表：GBK（代码页 936）、GB 18030-2000 与 -2005 放在私用区、后来有了标准码位的 106 个字；其中 100 个由 GB 18030 的两字节码解成标准码位，6 个（FE51 等）两字节码仍是私用区，标准字在扩展 B 里有自己的四字节码。表小，写在代码里。Big5 的 HKSCS 与各厂商的私用区表大，要时做成数据包
+      refs: [{title: GB 18030-2022 信息技术 中文编码字符集}, {title: GB 18030 的私用区映射表, url: https://en.wikipedia.org/wiki/GB_18030}, {title: WHATWG Encoding Standard（索引 2024-09-18）, url: https://encoding.spec.whatwg.org/}]
+      candidates:
+        - {own: true, lang: go}
+    - {part: 编码的识别, status: 未开始, note: 不知道是什么编码时先猜（按字节分布的统计，例如 chardet 一类）；要先确认需求与候选}

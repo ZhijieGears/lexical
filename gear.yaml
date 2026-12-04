@@ -5,6 +5,9 @@ license: Apache-2.0
 contract: contract/openapi.yaml
 operations:
   normalizeText: {call: request}
+  decodeText: {call: request}
+  encodeText: {call: request}
+  mapPrivateUse: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

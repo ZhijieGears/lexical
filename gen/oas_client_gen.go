@@ -27,6 +27,33 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// DecodeText invokes decodeText operation.
+	//
+	// Follows the decoders of the WHATWG Encoding Standard. gb18030 and gbk decode as GB 18030-2022: the
+	// two-byte codes that GB 18030-2005 mapped to the Private Use Area decode to their standard
+	// characters, and the user-defined areas decode to the Private Use Area. Malformed byte sequences
+	// decode to U+FFFD.
+	//
+	// POST /charset/decode
+	DecodeText(ctx context.Context, request *DecodeRequest) (*DecodeTextOK, error)
+	// EncodeText invokes encodeText operation.
+	//
+	// Follows the encoders of the WHATWG Encoding Standard. A character the encoding cannot represent
+	// becomes "?" and is counted. gb18030 represents every character except U+E5E5 (0xA3 0xA0 decodes to
+	// U+3000); the Private Use code points that GB 18030-2005 used for the 18 characters GB 18030-2022
+	// maps to standard code points still encode to their two-byte codes.
+	//
+	// POST /charset/encode
+	EncodeText(ctx context.Context, request *EncodeRequest) (*EncodeTextOK, error)
+	// MapPrivateUse invokes mapPrivateUse operation.
+	//
+	// Gb18030: the code points U+E000 to U+F8FF that GBK (code page 936), GB 18030-2000 and GB 18030-2005
+	// used for characters that GB 18030-2005 and GB 18030-2022 map to standard code points (106
+	// characters: the euro sign, vertical forms, ideographic description characters, CJK radicals and
+	// ideographs). Other Private Use code points are user-defined characters and stay.
+	//
+	// POST /charset/map-private-use
+	MapPrivateUse(ctx context.Context, request *PrivateUseRequest) (*MapPrivateUseOK, error)
 	// NormalizeText invokes normalizeText operation.
 	//
 	// The steps run in this order: width, digits, whitespace, then the Unicode normalisation form.
@@ -72,6 +99,264 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// DecodeText invokes decodeText operation.
+//
+// Follows the decoders of the WHATWG Encoding Standard. gb18030 and gbk decode as GB 18030-2022: the
+// two-byte codes that GB 18030-2005 mapped to the Private Use Area decode to their standard
+// characters, and the user-defined areas decode to the Private Use Area. Malformed byte sequences
+// decode to U+FFFD.
+//
+// POST /charset/decode
+func (c *Client) DecodeText(ctx context.Context, request *DecodeRequest) (*DecodeTextOK, error) {
+	res, err := c.sendDecodeText(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendDecodeText(ctx context.Context, request *DecodeRequest) (res *DecodeTextOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("decodeText"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/charset/decode"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DecodeTextOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/charset/decode"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDecodeTextRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDecodeTextResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// EncodeText invokes encodeText operation.
+//
+// Follows the encoders of the WHATWG Encoding Standard. A character the encoding cannot represent
+// becomes "?" and is counted. gb18030 represents every character except U+E5E5 (0xA3 0xA0 decodes to
+// U+3000); the Private Use code points that GB 18030-2005 used for the 18 characters GB 18030-2022
+// maps to standard code points still encode to their two-byte codes.
+//
+// POST /charset/encode
+func (c *Client) EncodeText(ctx context.Context, request *EncodeRequest) (*EncodeTextOK, error) {
+	res, err := c.sendEncodeText(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendEncodeText(ctx context.Context, request *EncodeRequest) (res *EncodeTextOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("encodeText"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/charset/encode"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EncodeTextOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/charset/encode"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeEncodeTextRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEncodeTextResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// MapPrivateUse invokes mapPrivateUse operation.
+//
+// Gb18030: the code points U+E000 to U+F8FF that GBK (code page 936), GB 18030-2000 and GB 18030-2005
+// used for characters that GB 18030-2005 and GB 18030-2022 map to standard code points (106
+// characters: the euro sign, vertical forms, ideographic description characters, CJK radicals and
+// ideographs). Other Private Use code points are user-defined characters and stay.
+//
+// POST /charset/map-private-use
+func (c *Client) MapPrivateUse(ctx context.Context, request *PrivateUseRequest) (*MapPrivateUseOK, error) {
+	res, err := c.sendMapPrivateUse(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendMapPrivateUse(ctx context.Context, request *PrivateUseRequest) (res *MapPrivateUseOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("mapPrivateUse"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/charset/map-private-use"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, MapPrivateUseOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/charset/map-private-use"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeMapPrivateUseRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeMapPrivateUseResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }
 
 // NormalizeText invokes normalizeText operation.

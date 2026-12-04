@@ -6,5 +6,8 @@ package gen
 type OperationName = string
 
 const (
+	DecodeTextOperation    OperationName = "DecodeText"
+	EncodeTextOperation    OperationName = "EncodeText"
+	MapPrivateUseOperation OperationName = "MapPrivateUse"
 	NormalizeTextOperation OperationName = "NormalizeText"
 )
