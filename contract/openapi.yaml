@@ -160,6 +160,32 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/TextResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /text/pinyin:
+    post:
+      operationId: toPinyin
+      summary: Writes Chinese characters in Hanyu Pinyin
+      description: |
+        Each character takes the reading its phrase gives (the longest dictionary phrase at each position), otherwise
+        its most common reading, from the pinyin data package. Characters without a reading are copied as they are.
+        Without the pinyin data package the operation answers gear.data_missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PinyinRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PinyinResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -240,6 +266,47 @@ components:
           minItems: 1
           maxItems: 1000
           items: {type: string, maxLength: 65536}
+    PinyinRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 65536}
+        style:
+          type: string
+          enum: [marks, numbers, none, initials]
+          default: marks
+          description: |
+            marks: tone marks as in the Scheme for the Chinese Phonetic Alphabet (zhōng). numbers: the tone as a digit
+            after the syllable, 5 for the neutral tone (zhong1, le5). none: without tones (zhong). initials: the first
+            letter of each syllable (z), for search by initials. ü stays ü in every style.
+        separator:
+          type: string
+          maxLength: 8
+          default: " "
+          description: Written between two syllables, and between a syllable and other text unless a space is already there.
+    PinyinResult:
+      type: object
+      required: [text, syllables]
+      properties:
+        text: {type: string, description: The value with every character that has a reading written in pinyin}
+        syllables:
+          type: array
+          description: One item per character written in pinyin, in order
+          items: {$ref: '#/components/schemas/PinyinSyllable'}
+    PinyinSyllable:
+      type: object
+      required: [char, pinyin, readings]
+      properties:
+        char: {type: string}
+        pinyin: {type: string, description: The reading chosen here}
+        readings:
+          type: array
+          description: Every reading of the character, the most common first; more than one for a polyphonic character
+          items: {type: string}
     TextResult:
       type: object
       required: [text]

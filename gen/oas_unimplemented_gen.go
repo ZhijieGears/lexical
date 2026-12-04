@@ -82,6 +82,17 @@ func (UnimplementedHandler) SortTexts(ctx context.Context, req *SortRequest) (r 
 	return r, ht.ErrNotImplemented
 }
 
+// ToPinyin implements toPinyin operation.
+//
+// Each character takes the reading its phrase gives (the longest dictionary phrase at each position),
+// otherwise its most common reading, from the pinyin data package. Characters without a reading are
+// copied as they are. Without the pinyin data package the operation answers gear.data_missing.
+//
+// POST /text/pinyin
+func (UnimplementedHandler) ToPinyin(ctx context.Context, req *PinyinRequest) (r *ToPinyinOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // NewError creates *ProblemStatusCode from error returned by handler.
 //
 // Used for common default response.

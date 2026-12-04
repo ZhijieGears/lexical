@@ -24,6 +24,7 @@
 - `decodeText`、`encodeText`：在 UTF-8 与旧的字符编码之间转换，照 WHATWG Encoding Standard 的解码器与编码器（与浏览器相同）：GB 18030 与 GBK、Big5（含 HKSCS）、EUC-KR、Shift_JIS、EUC-JP、ISO-2022-JP、UTF-16 与 27 种单字节编码。GB 18030 按 2022 版解码。解不了的字节序列成为 U+FFFD，编不了的字写成 `?`，结果里给出个数。
 - `mapPrivateUse`：把旧的转换程序放进私用区、现在已有标准码位的字换成标准码位；现在有 `gb18030` 一张表（GBK 与 GB 18030-2000、-2005 的 106 个字）。
 - `convertChinese`：繁简转换，照 OpenCC 1.4.2 的 16 种转换（`s2t`、`t2s`、`s2twp` 等），读数据包 `opencc`；`fontSafe` 在转成简体时不写出常用字体里没有的字，默认关，与 OpenCC 的默认一样（结果与 OpenCC 一致；要不要默认打开，待维护者看）。
+- `toPinyin`：汉字转汉语拼音，读数据包 `pinyin`；多音字按所在的词定读音，结果同时给出每个字的全部读音。`style` 是声调符号（默认）、数字（轻声写 5）、不带声调或首字母；ü 在各种写法里都写 ü。
 - `sortTexts`：按一种语言的规则排序（Unicode 排序算法与 CLDR 的规则），给出排好的下标；中文默认按拼音，`zh-u-co-stroke` 与繁体按笔画。现在的规则是 CLDR 23，与现行的 CLDR 48 有出入（见 `candidates.yaml`）。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
@@ -33,6 +34,7 @@
 | 包 | 内容 | 许可与署名 | 怎样更新 |
 | --- | --- | --- | --- |
 | `opencc` | OpenCC 的码表与转换配置，加上它的构建生成的五张表 | Apache-2.0；署名写在 `gear.yaml` 的 `data:`、包的元数据与 Release 说明里 | 改 `data/opencc.go` 的 `openccTag`，`go run ./data/build fetch opencc data/opencc/sources`，再 `build`，把印出的版本、大小与 sha256 写进 `gear.yaml`，跑测试 |
+| `pinyin` | pinyin-data 的单字读音与 phrase-pinyin-data 的词的读音 | MIT 与 Unicode License v3（单字读音出自 Unihan）；署名同上 | 改 `data/pinyin.go` 的两个版本标签，再 `fetch`、`build`，同上 |
 
 ## 性能目标
 
@@ -42,7 +44,7 @@
 - 字符集转换：每 KiB 输入 20 µs 以内；
 - 排序：1000 个短文本一次 2 ms 以内；
 - 整个包的常驻内存（不含数据包）2 MiB 以内：各编码的码表在第一次用到时才建，全部编码都用过时约 1.2 MiB（随语言与功能增多再定）。
-- 数据包读入后的常驻内存按包另算，各包的目标从包的大小定：不超过包文件的 2 倍。读入时每个键与值成为单独的字符串（每个多 16 字节的头），再加按首字的索引，约是文件的 1.7 倍；超过 2 倍说明多留了一份（例如包本身与建好的结构都留着）。opencc：包文件 2.6 MB，读入后约 4.4 MiB。
+- 数据包读入后的常驻内存按包另算，各包的目标从包的大小定：不超过包文件的 2 倍。读入时每个键与值成为单独的字符串（每个多 16 字节的头），再加按首字的索引，约是文件的 1.7 倍；超过 2 倍说明多留了一份（例如包本身与建好的结构都留着）。opencc：包文件 2.6 MB，读入后约 3.5 MiB；pinyin：包文件 3.4 MB，读入后约 3.2 MiB（键与值合进一块内存，读音用编号）。
 
 ## 候选与选择
 

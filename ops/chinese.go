@@ -25,9 +25,13 @@ func NewLexicon(entries map[string]string) *Lexicon {
 		}
 	}
 	slices.Sort(l.keys)
+	l.keys = packStrings(l.keys)
 	l.values = make([]string, len(l.keys))
 	for i, k := range l.keys {
 		l.values[i] = entries[k]
+	}
+	l.values = packStrings(l.values)
+	for i, k := range l.keys {
 		r, _ := utf8.DecodeRuneInString(k)
 		s, ok := l.first[r]
 		if !ok {
@@ -37,6 +41,26 @@ func NewLexicon(entries map[string]string) *Lexicon {
 		l.first[r] = s
 	}
 	return l
+}
+
+func packStrings(ss []string) []string {
+	n := 0
+	for _, s := range ss {
+		n += len(s)
+	}
+	var b strings.Builder
+	b.Grow(n)
+	for _, s := range ss {
+		b.WriteString(s)
+	}
+	blob := b.String()
+	out := make([]string, len(ss))
+	at := 0
+	for i, s := range ss {
+		out[i] = blob[at : at+len(s)]
+		at += len(s)
+	}
+	return out
 }
 
 func (l *Lexicon) Len() int { return len(l.keys) }

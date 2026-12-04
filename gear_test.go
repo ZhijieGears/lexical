@@ -21,6 +21,8 @@ import (
 
 var dataDir string
 
+var packages = []string{"opencc", "pinyin"}
+
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
 		cache, err := os.MkdirTemp("", "lexical-cache")
@@ -35,9 +37,11 @@ func TestMain(m *testing.M) {
 			panic(err)
 		}
 		defer func() { _ = os.RemoveAll(dataDir) }()
-		args := []string{"build", "opencc", filepath.Join("data", "opencc", "sources"), dataDir}
-		if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
-			panic(err)
+		for _, name := range packages {
+			args := []string{"build", name, filepath.Join("data", name, "sources"), dataDir}
+			if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+				panic(err)
+			}
 		}
 		return m.Run()
 	}())
@@ -205,6 +209,8 @@ func TestRejectedRequests(t *testing.T) {
 		{"unknown mapping", "/charset/map-private-use", map[string]any{"mapping": "big5", "values": []string{"a"}}},
 		{"unknown conversion", "/text/convert-chinese", map[string]any{"conversion": "s2x", "values": []string{"a"}}},
 		{"no conversion", "/text/convert-chinese", map[string]any{"values": []string{"a"}}},
+		{"unknown pinyin style", "/text/pinyin", map[string]any{"style": "zhuyin", "values": []string{"a"}}},
+		{"long separator", "/text/pinyin", map[string]any{"separator": "123456789", "values": []string{"a"}}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
@@ -222,20 +228,27 @@ func TestRejectedRequests(t *testing.T) {
 
 func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 	s := serverWith(t, t.TempDir())
-	code, _, body := post(t, s.URL+"/text/convert-chinese", map[string]any{"conversion": "s2t", "values": []string{"汉"}})
-	var p map[string]any
-	_ = json.Unmarshal(body, &p)
-	if code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
-		t.Errorf("convert-chinese without opencc: %d %s", code, body)
+	for path, req := range map[string]any{
+		"/text/convert-chinese": map[string]any{"conversion": "s2t", "values": []string{"汉"}},
+		"/text/pinyin":          map[string]any{"values": []string{"汉"}},
+	} {
+		code, _, body := post(t, s.URL+path, req)
+		var p map[string]any
+		_ = json.Unmarshal(body, &p)
+		if code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
+			t.Errorf("%s without its data package: %d %s", path, code, body)
+		}
 	}
-	code, _, body = post(t, s.URL+"/text/normalize", map[string]any{"values": []string{"Ａ"}})
+	code, _, body := post(t, s.URL+"/text/normalize", map[string]any{"values": []string{"Ａ"}})
 	if code != http.StatusOK {
 		t.Errorf("normalize without data packages: %d %s", code, body)
 	}
 }
 
 func TestManifestListsTheBuiltPackages(t *testing.T) {
-	if err := build.Run(Manifest, data.Recipes, []string{"release", "opencc", filepath.Join(dataDir, "opencc.gpk")}, io.Discard); err != nil {
-		t.Error(err)
+	for _, name := range packages {
+		if err := build.Run(Manifest, data.Recipes, []string{"release", name, filepath.Join(dataDir, name+".gpk")}, io.Discard); err != nil {
+			t.Error(err)
+		}
 	}
 }

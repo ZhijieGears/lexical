@@ -976,6 +976,52 @@ func (o OptNormalizeRequestWidth) Or(d NormalizeRequestWidth) NormalizeRequestWi
 	return d
 }
 
+// NewOptPinyinRequestStyle returns new OptPinyinRequestStyle with value set to v.
+func NewOptPinyinRequestStyle(v PinyinRequestStyle) OptPinyinRequestStyle {
+	return OptPinyinRequestStyle{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptPinyinRequestStyle is optional PinyinRequestStyle.
+type OptPinyinRequestStyle struct {
+	Value PinyinRequestStyle
+	Set   bool
+}
+
+// IsSet returns true if OptPinyinRequestStyle was set.
+func (o OptPinyinRequestStyle) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptPinyinRequestStyle) Reset() {
+	var v PinyinRequestStyle
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptPinyinRequestStyle) SetTo(v PinyinRequestStyle) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptPinyinRequestStyle) Get() (v PinyinRequestStyle, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptPinyinRequestStyle) Or(d PinyinRequestStyle) PinyinRequestStyle {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptSortRequestStrength returns new OptSortRequestStrength with value set to v.
 func NewOptSortRequestStrength(v SortRequestStrength) OptSortRequestStrength {
 	return OptSortRequestStrength{
@@ -1066,6 +1112,173 @@ func (o OptString) Or(d string) string {
 		return v
 	}
 	return d
+}
+
+// Ref: #/components/schemas/PinyinRequest
+type PinyinRequest struct {
+	Values []string `json:"values"`
+	// Marks: tone marks as in the Scheme for the Chinese Phonetic Alphabet (zhōng). numbers: the tone as
+	// a digit after the syllable, 5 for the neutral tone (zhong1, le5). none: without tones (zhong).
+	// initials: the first letter of each syllable (z), for search by initials. ü stays ü in every style.
+	Style OptPinyinRequestStyle `json:"style"`
+	// Written between two syllables, and between a syllable and other text unless a space is already
+	// there.
+	Separator OptString `json:"separator"`
+}
+
+// GetValues returns the value of Values.
+func (s *PinyinRequest) GetValues() []string {
+	return s.Values
+}
+
+// GetStyle returns the value of Style.
+func (s *PinyinRequest) GetStyle() OptPinyinRequestStyle {
+	return s.Style
+}
+
+// GetSeparator returns the value of Separator.
+func (s *PinyinRequest) GetSeparator() OptString {
+	return s.Separator
+}
+
+// SetValues sets the value of Values.
+func (s *PinyinRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// SetStyle sets the value of Style.
+func (s *PinyinRequest) SetStyle(val OptPinyinRequestStyle) {
+	s.Style = val
+}
+
+// SetSeparator sets the value of Separator.
+func (s *PinyinRequest) SetSeparator(val OptString) {
+	s.Separator = val
+}
+
+// Marks: tone marks as in the Scheme for the Chinese Phonetic Alphabet (zhōng). numbers: the tone as
+// a digit after the syllable, 5 for the neutral tone (zhong1, le5). none: without tones (zhong).
+// initials: the first letter of each syllable (z), for search by initials. ü stays ü in every style.
+type PinyinRequestStyle string
+
+const (
+	PinyinRequestStyleMarks    PinyinRequestStyle = "marks"
+	PinyinRequestStyleNumbers  PinyinRequestStyle = "numbers"
+	PinyinRequestStyleNone     PinyinRequestStyle = "none"
+	PinyinRequestStyleInitials PinyinRequestStyle = "initials"
+)
+
+// AllValues returns all PinyinRequestStyle values.
+func (PinyinRequestStyle) AllValues() []PinyinRequestStyle {
+	return []PinyinRequestStyle{
+		PinyinRequestStyleMarks,
+		PinyinRequestStyleNumbers,
+		PinyinRequestStyleNone,
+		PinyinRequestStyleInitials,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PinyinRequestStyle) MarshalText() ([]byte, error) {
+	switch s {
+	case PinyinRequestStyleMarks:
+		return []byte(s), nil
+	case PinyinRequestStyleNumbers:
+		return []byte(s), nil
+	case PinyinRequestStyleNone:
+		return []byte(s), nil
+	case PinyinRequestStyleInitials:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PinyinRequestStyle) UnmarshalText(data []byte) error {
+	switch PinyinRequestStyle(data) {
+	case PinyinRequestStyleMarks:
+		*s = PinyinRequestStyleMarks
+		return nil
+	case PinyinRequestStyleNumbers:
+		*s = PinyinRequestStyleNumbers
+		return nil
+	case PinyinRequestStyleNone:
+		*s = PinyinRequestStyleNone
+		return nil
+	case PinyinRequestStyleInitials:
+		*s = PinyinRequestStyleInitials
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/PinyinResult
+type PinyinResult struct {
+	// The value with every character that has a reading written in pinyin.
+	Text string `json:"text"`
+	// One item per character written in pinyin, in order.
+	Syllables []PinyinSyllable `json:"syllables"`
+}
+
+// GetText returns the value of Text.
+func (s *PinyinResult) GetText() string {
+	return s.Text
+}
+
+// GetSyllables returns the value of Syllables.
+func (s *PinyinResult) GetSyllables() []PinyinSyllable {
+	return s.Syllables
+}
+
+// SetText sets the value of Text.
+func (s *PinyinResult) SetText(val string) {
+	s.Text = val
+}
+
+// SetSyllables sets the value of Syllables.
+func (s *PinyinResult) SetSyllables(val []PinyinSyllable) {
+	s.Syllables = val
+}
+
+// Ref: #/components/schemas/PinyinSyllable
+type PinyinSyllable struct {
+	Char string `json:"char"`
+	// The reading chosen here.
+	Pinyin string `json:"pinyin"`
+	// Every reading of the character, the most common first; more than one for a polyphonic character.
+	Readings []string `json:"readings"`
+}
+
+// GetChar returns the value of Char.
+func (s *PinyinSyllable) GetChar() string {
+	return s.Char
+}
+
+// GetPinyin returns the value of Pinyin.
+func (s *PinyinSyllable) GetPinyin() string {
+	return s.Pinyin
+}
+
+// GetReadings returns the value of Readings.
+func (s *PinyinSyllable) GetReadings() []string {
+	return s.Readings
+}
+
+// SetChar sets the value of Char.
+func (s *PinyinSyllable) SetChar(val string) {
+	s.Char = val
+}
+
+// SetPinyin sets the value of Pinyin.
+func (s *PinyinSyllable) SetPinyin(val string) {
+	s.Pinyin = val
+}
+
+// SetReadings sets the value of Readings.
+func (s *PinyinSyllable) SetReadings(val []string) {
+	s.Readings = val
 }
 
 // Ref: #/components/schemas/PrivateUseRequest
@@ -1373,4 +1586,18 @@ func (s *TextResult) GetText() string {
 // SetText sets the value of Text.
 func (s *TextResult) SetText(val string) {
 	s.Text = val
+}
+
+type ToPinyinOK struct {
+	Results []PinyinResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ToPinyinOK) GetResults() []PinyinResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ToPinyinOK) SetResults(val []PinyinResult) {
+	s.Results = val
 }

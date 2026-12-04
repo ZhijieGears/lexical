@@ -14,7 +14,13 @@ functions:
         - {own: true, chosen: true, lang: go, cases: 41/41, ns: [1240, 1207], cpu: [1331, 1296], alloc: [120, 120], mem: [5628600, 5629048]}
         - {name: longbridgeapp/opencc, project: https://github.com/longbridgeapp/opencc, version: v0.3.13, lang: go, license: Apache-2.0, cases: 26/41, ns: [2318, 2256], cpu: [3004, 2896], alloc: [1640, 1640], mem: [36273240, 36268032], why: "码表旧（同一语料上 s2t 有 4.5% 的行与 OpenCC 1.4.2 不同），没有 s2hkp、hk2sp，t2jp 全错，没有 fontSafe；两轮都慢约 1.9 倍，常驻内存多约 31 MB"}
         - {name: liuzl/gocc, project: https://github.com/liuzl/gocc, version: v0.0.0-20231231122217-0372e1059ca5, lang: go, license: Apache-2.0, cases: 26/41, ns: [1780, 1789], cpu: [2426, 2485], alloc: [1722, 1722], mem: [36210768, 36210144], why: "码表旧（同一语料上 s2t 有 5.7% 的行与 OpenCC 1.4.2 不同），缺的转换与 longbridgeapp/opencc 相同；两轮都慢约 1.45 倍，常驻内存多约 31 MB"}
-    - {part: 汉字转拼音, status: 未开始, note: "单字读音来自 pinyin-data（MIT，mozillazg/go-pinyin 带的约 0.9 MB）；多音字按词定读音要 phrase-pinyin-data（MIT）这类词表，是数据包"}
+    - part: 汉字转拼音
+      status: 进行中
+      note: "数据包 pinyin：单字读音来自 pinyin-data v0.16.1（MIT，由 Unihan 的读音加人工校正合成，第一个读音最常用），词的读音来自 phrase-pinyin-data v0.20.1 的 pinyin.txt（MIT）；不用它的 large_pinyin.txt，那里加进了汉典网的数据（许可不清楚）与 CC-CEDICT（CC BY-SA 4.0）。多音字按最长的词定读音，词典里没有的取最常用的读音。与 pypinyin 0.55.0（同一作者，自带较早的同源数据）在 10 万行语料上 99.45% 的行一致，不同的是它的数据较早或较新（例如 佛罗里达 的 佛：本包 fó，pypinyin fú）与它没有的生僻字（bench/results/2026-12-05-pinyin/）。go-pinyin 只有单字读音，多音字取第一个读音（用例 6/13）"
+      refs: [{title: 汉语拼音方案（1958）与 GB/T 16159-2012 汉语拼音正词法基本规则}, {title: pinyin-data v0.16.1, url: https://github.com/mozillazg/pinyin-data/tree/v0.16.1}, {title: phrase-pinyin-data v0.20.1, url: https://github.com/mozillazg/phrase-pinyin-data/tree/v0.20.1}, {title: "UAX #38 Unicode Han Database", url: https://www.unicode.org/reports/tr38/}]
+      candidates:
+        - {own: true, lang: go, cases: 13/13}
+        - {name: mozillazg/go-pinyin, project: https://github.com/mozillazg/go-pinyin, version: v0.21.0, lang: go, license: MIT, cases: 6/13}
     - {part: 平假名与片假名、假名转罗马字, status: 未开始, note: 只要规则：平片假名按 Unicode 一一对应；罗马字有修正黑本式、训令式（ISO 3602）与护照的黑本式，长音的写法各不同，要先定支持哪几种。汉字转假名要日文分词的读音词典}
     - {part: 各文字的拉丁转写, status: 未开始, note: "西里尔、希腊等字母文字有一一对应的标准（ISO 9、ISO 843），表小，可以写在代码里；CLDR 的转写规则（Unicode License v3）覆盖更多文字，规则多，做成数据包"}
   "错别字纠正":

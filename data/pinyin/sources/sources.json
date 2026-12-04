@@ -1,0 +1,14 @@
+[
+ {
+  "file": "phrase-pinyin-data.txt",
+  "url": "https://raw.githubusercontent.com/mozillazg/phrase-pinyin-data/v0.20.1/pinyin.txt",
+  "retrieved": "2026-12-04",
+  "sha256": "8dc18f4d07772759d8a96ca3a0882d5aa8b5db012fe654c71ed5e48a6a457aa8"
+ },
+ {
+  "file": "pinyin-data.txt",
+  "url": "https://raw.githubusercontent.com/mozillazg/pinyin-data/v0.16.1/pinyin.txt",
+  "retrieved": "2026-12-04",
+  "sha256": "57f110a03bf8f67a445fc3be2f61dad87bef172f2e9a73ebc3519a2e938d6d0f"
+ }
+]

@@ -163,6 +163,10 @@ var Parts = []Part{
 		{"longbridgeapp/opencc", longbridgeChinese, "longbridge-opencc"},
 		{"liuzl/gocc", liuzlChinese, "liuzl-gocc"},
 	}},
+	{"汉字转拼音", "to-pinyin.json", all, "text", []Candidate{
+		{Own, ownPinyin, "own"},
+		{"mozillazg/go-pinyin", goPinyin, "go-pinyin"},
+	}},
 	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
 		{Own, func(c map[string]any, v string) string {
 			return ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v).Text

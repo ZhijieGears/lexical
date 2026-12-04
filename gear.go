@@ -21,9 +21,23 @@ var Manifest []byte
 type Gear struct {
 	chinese        map[string]data.OpenCCConversion
 	chineseMissing error
+	pinyin         *ops.Pinyin
+	pinyinMissing  error
 }
 
 var _ gen.Handler = (*Gear)(nil)
+
+func load(s *datapack.Set, name string, missing *error, read func(*datapack.Pack) error) error {
+	p, err := s.Get(name)
+	switch {
+	case errors.Is(err, datapack.ErrMissing):
+		*missing = err
+		return nil
+	case err != nil:
+		return err
+	}
+	return read(p)
+}
 
 func New(dataDir string) (*Gear, error) {
 	s, err := datapack.Load(dataDir, Manifest)
@@ -31,16 +45,17 @@ func New(dataDir string) (*Gear, error) {
 		return nil, err
 	}
 	g := &Gear{}
-	p, err := s.Get("opencc")
-	switch {
-	case errors.Is(err, datapack.ErrMissing):
-		g.chineseMissing = err
-	case err != nil:
+	if err := load(s, "opencc", &g.chineseMissing, func(p *datapack.Pack) (err error) {
+		g.chinese, err = data.OpenCCConverters(p)
+		return err
+	}); err != nil {
 		return nil, err
-	default:
-		if g.chinese, err = data.OpenCCConverters(p); err != nil {
-			return nil, err
-		}
+	}
+	if err := load(s, "pinyin", &g.pinyinMissing, func(p *datapack.Pack) error {
+		g.pinyin = data.PinyinOf(p)
+		return nil
+	}); err != nil {
+		return nil, err
 	}
 	return g, nil
 }
@@ -107,6 +122,14 @@ func (g *Gear) ConvertChinese(_ context.Context, req *gen.ConvertChineseRequest)
 		c = conv.FontSafe
 	}
 	return &gen.ConvertChineseOK{Results: each(req.Values, func(v string) gen.TextResult { return gen.TextResult{Text: c.Convert(v)} })}, nil
+}
+
+func (g *Gear) ToPinyin(_ context.Context, req *gen.PinyinRequest) (*gen.ToPinyinOK, error) {
+	if g.pinyinMissing != nil {
+		return nil, g.pinyinMissing
+	}
+	o := ops.PinyinOptions{Style: req.Style.Or(gen.PinyinRequestStyleMarks), Separator: req.Separator.Or(" ")}
+	return &gen.ToPinyinOK{Results: each(req.Values, func(v string) gen.PinyinResult { return g.pinyin.Convert(o, v) })}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

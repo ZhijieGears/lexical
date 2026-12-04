@@ -1,0 +1,40 @@
+package data
+
+import (
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
+	"github.com/ZhijieGears/lexical/gen"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+func TestZZPinyin(t *testing.T) {
+	dir := "/tmp/claude-1000/s/650667376903/scratchpad/lex/pycheck"
+	p, err := datapack.Open("/tmp/claude-1000/s/650667376903/scratchpad/lex/pack", "pinyin.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	py := PinyinOf(p)
+	b, _ := os.ReadFile(dir + "/corpus.txt")
+	w, _ := os.ReadFile(dir + "/py-pinyin.txt")
+	lines := strings.Split(strings.TrimSuffix(string(b), "\n"), "\n")
+	want := strings.Split(strings.TrimSuffix(string(w), "\n"), "\n")
+	bad := 0
+	for i, l := range lines {
+		r := py.Convert(ops.PinyinOptions{Style: gen.PinyinRequestStyleMarks, Separator: " "}, l)
+		var got []string
+		for _, s := range r.Syllables {
+			got = append(got, s.Pinyin)
+		}
+		if g := strings.Join(got, " "); g != want[i] {
+			if bad < 2000 && len([]rune(l)) > 1 && !strings.Contains(want[i], "  ") {
+				t.Logf("%q: got %q want %q", l, g, want[i])
+			}
+			bad++
+		}
+	}
+	t.Logf("%d of %d differ", bad, len(lines))
+}

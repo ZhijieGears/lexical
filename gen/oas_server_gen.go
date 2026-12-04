@@ -59,6 +59,14 @@ type Handler interface {
 	//
 	// POST /text/sort
 	SortTexts(ctx context.Context, req *SortRequest) (*SortResult, error)
+	// ToPinyin implements toPinyin operation.
+	//
+	// Each character takes the reading its phrase gives (the longest dictionary phrase at each position),
+	// otherwise its most common reading, from the pinyin data package. Characters without a reading are
+	// copied as they are. Without the pinyin data package the operation answers gear.data_missing.
+	//
+	// POST /text/pinyin
+	ToPinyin(ctx context.Context, req *PinyinRequest) (*ToPinyinOK, error)
 	// NewError creates *ProblemStatusCode from error returned by handler.
 	//
 	// Used for common default response.

@@ -11,6 +11,7 @@ require (
 	github.com/ktnyt/go-moji v1.0.0
 	github.com/liuzl/gocc v0.0.0-20231231122217-0372e1059ca5
 	github.com/longbridgeapp/opencc v0.3.13
+	github.com/mozillazg/go-pinyin v0.21.0
 	github.com/rusq/gomojimoji v0.0.1
 	golang.org/x/text v0.44.0
 )

@@ -12,4 +12,5 @@ const (
 	MapPrivateUseOperation  OperationName = "MapPrivateUse"
 	NormalizeTextOperation  OperationName = "NormalizeText"
 	SortTextsOperation      OperationName = "SortTexts"
+	ToPinyinOperation       OperationName = "ToPinyin"
 )

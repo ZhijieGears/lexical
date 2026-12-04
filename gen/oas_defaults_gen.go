@@ -31,6 +31,18 @@ func (s *NormalizeRequest) setDefaults() {
 }
 
 // setDefaults set default value of fields.
+func (s *PinyinRequest) setDefaults() {
+	{
+		val := PinyinRequestStyle("marks")
+		s.Style.SetTo(val)
+	}
+	{
+		val := string(" ")
+		s.Separator.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *SortRequest) setDefaults() {
 	{
 		val := bool(false)

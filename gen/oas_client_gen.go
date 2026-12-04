@@ -78,6 +78,14 @@ type Invoker interface {
 	//
 	// POST /text/sort
 	SortTexts(ctx context.Context, request *SortRequest) (*SortResult, error)
+	// ToPinyin invokes toPinyin operation.
+	//
+	// Each character takes the reading its phrase gives (the longest dictionary phrase at each position),
+	// otherwise its most common reading, from the pinyin data package. Characters without a reading are
+	// copied as they are. Without the pinyin data package the operation answers gear.data_missing.
+	//
+	// POST /text/pinyin
+	ToPinyin(ctx context.Context, request *PinyinRequest) (*ToPinyinOK, error)
 }
 
 // Client implements OAS client.
@@ -625,6 +633,91 @@ func (c *Client) sendSortTexts(ctx context.Context, request *SortRequest) (res *
 
 	stage = "DecodeResponse"
 	result, err := decodeSortTextsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ToPinyin invokes toPinyin operation.
+//
+// Each character takes the reading its phrase gives (the longest dictionary phrase at each position),
+// otherwise its most common reading, from the pinyin data package. Characters without a reading are
+// copied as they are. Without the pinyin data package the operation answers gear.data_missing.
+//
+// POST /text/pinyin
+func (c *Client) ToPinyin(ctx context.Context, request *PinyinRequest) (*ToPinyinOK, error) {
+	res, err := c.sendToPinyin(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendToPinyin(ctx context.Context, request *PinyinRequest) (res *ToPinyinOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("toPinyin"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/pinyin"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ToPinyinOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/pinyin"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeToPinyinRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeToPinyinResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

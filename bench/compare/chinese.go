@@ -13,7 +13,7 @@ import (
 	"github.com/ZhijieGears/lexical/data"
 )
 
-var OpenCC = sync.OnceValue(func() map[string]data.OpenCCConversion {
+func pack(name string) *datapack.Pack {
 	dir, err := os.Getwd()
 	if err != nil {
 		panic(err)
@@ -28,16 +28,16 @@ var OpenCC = sync.OnceValue(func() map[string]data.OpenCCConversion {
 		}
 		dir = parent
 	}
-	root, err := os.OpenRoot(filepath.Join(dir, "data", "opencc", "sources"))
+	root, err := os.OpenRoot(filepath.Join(dir, "data", name, "sources"))
 	if err != nil {
 		panic(err)
 	}
 	defer func() { _ = root.Close() }()
-	meta, rows, err := data.Recipes["opencc"].Build(root, nil)
+	meta, rows, err := data.Recipes[name].Build(root, nil)
 	if err != nil {
 		panic(err)
 	}
-	meta.Name, meta.Snapshot = "opencc", true
+	meta.Name, meta.Snapshot = name, true
 	b, err := datapack.Build(meta, rows)
 	if err != nil {
 		panic(err)
@@ -46,7 +46,11 @@ var OpenCC = sync.OnceValue(func() map[string]data.OpenCCConversion {
 	if err != nil {
 		panic(err)
 	}
-	cs, err := data.OpenCCConverters(p)
+	return p
+}
+
+var OpenCC = sync.OnceValue(func() map[string]data.OpenCCConversion {
+	cs, err := data.OpenCCConverters(pack("opencc"))
 	if err != nil {
 		panic(err)
 	}

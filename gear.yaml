@@ -10,6 +10,7 @@ operations:
   mapPrivateUse: {call: request}
   sortTexts: {call: request}
   convertChinese: {call: request}
+  toPinyin: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
@@ -22,6 +23,14 @@ data:
     sha256: f240487401351e4999d3ea31f07aa016bd1bdfb55ad0fdca963e2c4f242e4c9c
     license: Apache-2.0
     attribution: Open Chinese Convert (OpenCC) dictionaries and configurations ver.1.4.2, Copyright BYVoid and the OpenCC contributors, licensed under the Apache License 2.0 (https://github.com/BYVoid/OpenCC)
+  - name: pinyin
+    format: 1
+    version: "2026.12.04"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/pinyin/2026.12.04/pinyin.gpk
+    size: 3377450
+    sha256: ab1f6338afdd1744db8522bfe210839a2218351318cc25dbf5f9d7536ce3433f
+    license: MIT AND Unicode-3.0
+    attribution: "pinyin-data v0.16.1 and phrase-pinyin-data v0.20.1, Copyright mozillazg, licensed under the MIT License (https://github.com/mozillazg/pinyin-data, https://github.com/mozillazg/phrase-pinyin-data); character readings from the Unicode Han Database (Unihan), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
 provided: []
 services: []
 needs: []
