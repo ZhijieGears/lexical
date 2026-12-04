@@ -47,13 +47,24 @@ func safe(f func(map[string]any, string) string, c map[string]any, v string) (ou
 	return f(c, v)
 }
 
+func want(v any) string {
+	if s, ok := v.(string); ok {
+		return s
+	}
+	b, err := json.Marshal(v)
+	if err != nil {
+		panic(err)
+	}
+	return string(b)
+}
+
 func TestCorrectness(t *testing.T) {
 	for _, p := range Parts {
 		cases := load(t, p)
 		for _, c := range p.Candidates {
 			var wrong []string
 			for _, k := range cases {
-				if safe(c.Run, k, str(k["value"])) != str(k[p.Want]) {
+				if safe(c.Run, k, str(k["value"])) != want(k[p.Want]) {
 					wrong = append(wrong, str(k["value"]))
 				}
 			}

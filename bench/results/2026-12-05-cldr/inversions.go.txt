@@ -1,0 +1,22 @@
+package main
+import ("encoding/json";"fmt";"os";"slices";"golang.org/x/text/collate";"golang.org/x/text/language")
+func main(){
+	var in struct{ Zh, Words []string }
+	b,_:=os.ReadFile("in.json"); json.Unmarshal(b,&in)
+	var icu map[string]struct{ Zh, Words []string; Resolved string }
+	b,_=os.ReadFile("icu.json"); json.Unmarshal(b,&icu)
+	pos := func(order []string) map[string]int { m:=map[string]int{}; for i,s:=range order {m[s]=i}; return m }
+	for _, t := range []string{"zh","zh-u-co-pinyin","zh-u-co-stroke","zh-Hant","zh-u-co-zhuyin","ja","es","es-u-co-trad","de","de-u-co-phonebk","sv","da","fi","fr","en","tr","cs","und","ko","en-numeric"} {
+		var c *collate.Collator
+		if t=="en-numeric" { c = collate.New(language.English, collate.Numeric) } else { c = collate.New(language.Make(t)) }
+		for _, set := range []string{"zh","words"} {
+			src := in.Zh; ref := icu[t].Zh; if set=="words" { src=in.Words; ref=icu[t].Words }
+			if len(ref)==0 {continue}
+			got := slices.Clone(src); c.SortStrings(got)
+			// count adjacent pairs of ICU order that x/text orders differently
+			p := pos(got); bad:=0; var ex []string
+			for i:=1;i<len(ref);i++ { if p[ref[i-1]] > p[ref[i]] { bad++; if len(ex)<4 {ex=append(ex, ref[i-1]+">"+ref[i])} } }
+			fmt.Printf("%-16s %-5s inversions %4d/%d %v\n", t, set, bad, len(ref)-1, ex)
+		}
+	}
+}

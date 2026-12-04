@@ -23,6 +23,9 @@ var (
 	rn6AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
+	rn8AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 )
 
 func (s *Server) cutPrefix(path string) (string, bool) {
@@ -164,29 +167,68 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 				}
 
-			case 't': // Prefix: "text/normalize"
+			case 't': // Prefix: "text/"
 
-				if l := len("text/normalize"); len(elem) >= l && elem[0:l] == "text/normalize" {
+				if l := len("text/"); len(elem) >= l && elem[0:l] == "text/" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
-					switch r.Method {
-					case "POST":
-						s.handleNormalizeTextRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, notAllowedParams{
-							allowedMethods: "POST",
-							allowedHeaders: rn6AllowedHeaders,
-							acceptPost:     "application/json",
-							acceptPatch:    "",
-						})
+					break
+				}
+				switch elem[0] {
+				case 'n': // Prefix: "normalize"
+
+					if l := len("normalize"); len(elem) >= l && elem[0:l] == "normalize" {
+						elem = elem[l:]
+					} else {
+						break
 					}
 
-					return
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleNormalizeTextRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn6AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 's': // Prefix: "sort"
+
+					if l := len("sort"); len(elem) >= l && elem[0:l] == "sort" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleSortTextsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn8AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
 				}
 
 			}
@@ -378,29 +420,68 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 
 				}
 
-			case 't': // Prefix: "text/normalize"
+			case 't': // Prefix: "text/"
 
-				if l := len("text/normalize"); len(elem) >= l && elem[0:l] == "text/normalize" {
+				if l := len("text/"); len(elem) >= l && elem[0:l] == "text/" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
-					switch method {
-					case "POST":
-						r.name = NormalizeTextOperation
-						r.summary = "Normalises the width, digits, spacing and Unicode form of free text"
-						r.operationID = "normalizeText"
-						r.operationGroup = ""
-						r.pathPattern = "/text/normalize"
-						r.args = args
-						r.count = 0
-						return r, true
-					default:
-						return
+					break
+				}
+				switch elem[0] {
+				case 'n': // Prefix: "normalize"
+
+					if l := len("normalize"); len(elem) >= l && elem[0:l] == "normalize" {
+						elem = elem[l:]
+					} else {
+						break
 					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = NormalizeTextOperation
+							r.summary = "Normalises the width, digits, spacing and Unicode form of free text"
+							r.operationID = "normalizeText"
+							r.operationGroup = ""
+							r.pathPattern = "/text/normalize"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 's': // Prefix: "sort"
+
+					if l := len("sort"); len(elem) >= l && elem[0:l] == "sort" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = SortTextsOperation
+							r.summary = "Sorts texts by the rules of a language"
+							r.operationID = "sortTexts"
+							r.operationGroup = ""
+							r.pathPattern = "/text/sort"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
 				}
 
 			}

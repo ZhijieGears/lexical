@@ -108,6 +108,19 @@ func TestCasesOverHTTP(t *testing.T) {
 		batches := map[string][]map[string]any{}
 		var order []string
 		for _, c := range f.Cases {
+			if list, ok := c["value"].([]any); ok {
+				req := params(c)
+				req["values"] = list
+				code, _, body := post(t, s.URL+paths[f.Operation], req)
+				var got map[string]any
+				if err := json.Unmarshal(body, &got); code != 200 || err != nil {
+					t.Fatalf("%s: status %d %s", f.Operation, code, body)
+				}
+				if want := results(c); !reflect.DeepEqual(got, want) {
+					t.Errorf("%s %v:\n got  %v\n want %v", f.Operation, list, got, want)
+				}
+				continue
+			}
 			key, _ := json.Marshal(params(c))
 			if _, ok := batches[string(key)]; !ok {
 				order = append(order, string(key))
@@ -155,6 +168,8 @@ func TestRejectedRequests(t *testing.T) {
 		{"unknown encoding", "/charset/decode", map[string]any{"encoding": "utf-7", "values": []string{"QQ=="}}},
 		{"not base64", "/charset/decode", map[string]any{"encoding": "gb18030", "values": []string{"%%%"}}},
 		{"no encoding", "/charset/encode", map[string]any{"values": []string{"a"}}},
+		{"unknown strength", "/text/sort", map[string]any{"language": "en", "values": []string{"a"}, "strength": "quaternary"}},
+		{"no language", "/text/sort", map[string]any{"values": []string{"a"}}},
 		{"unknown mapping", "/charset/map-private-use", map[string]any{"mapping": "big5", "values": []string{"a"}}},
 	}
 	for _, c := range cases {

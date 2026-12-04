@@ -21,3 +21,15 @@ func (s *NormalizeRequest) setDefaults() {
 		s.Form.SetTo(val)
 	}
 }
+
+// setDefaults set default value of fields.
+func (s *SortRequest) setDefaults() {
+	{
+		val := bool(false)
+		s.Numeric.SetTo(val)
+	}
+	{
+		val := SortRequestStrength("tertiary")
+		s.Strength.SetTo(val)
+	}
+}

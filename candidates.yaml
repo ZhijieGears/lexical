@@ -26,7 +26,13 @@ functions:
       refs: [{title: UAX #15 Unicode Normalization Forms, url: https://www.unicode.org/reports/tr15/}]
     - {part: 日期的写法, status: 未开始, note: 自由文本里的日期要按语言识别（“2026年12月4日”“4 de diciembre de 2026”“12/4/2026” 的日月顺序随地区），要先定输出的写法与按语言的规则}
   "词法查询改写：同义词、转写、纠错": []
-  "按语言排序：Unicode 排序算法与各语言的规则（例如中文的拼音与笔画）": []
+  "按语言排序：Unicode 排序算法与各语言的规则（例如中文的拼音与笔画）":
+    - part: Unicode 排序与各语言的规则
+      status: 进行中
+      note: "golang.org/x/text collate 的数据是 CLDR 23（Unicode 6.2，2013 年）。与 ICU 78.3（CLDR 48）比（bench/results/2026-12-05-cldr/）：GB 2312 一级字 3755 个按拼音排，相邻的 3754 对里有 95 对次序相反（同音字的先后），按笔画 2 对；中文里汉字排在拉丁字母之后（CLDR 48 的 zh 把汉字排在前面）；没有注音（zhuyin）、西班牙语传统排序（ch、ll 单列）与丹麦语大写在前；根排序的汉字 53 对相反。多音字按一个读音排（重庆的“重”按 zhòng），按词定读音要拼音词典。Go 里没有别的 UCA 实现；ICU 要 cgo，不比"
+      refs: [{title: UTS #10 Unicode Collation Algorithm, url: https://www.unicode.org/reports/tr10/}, {title: CLDR 排序规则（UTS #35 第 5 部分）, url: https://www.unicode.org/reports/tr35/tr35-collation.html}, {title: ICU 78.3（Node.js 24 的 Intl.Collator，参照实现）}]
+      candidates:
+        - {name: golang.org/x/text collate, project: https://pkg.go.dev/golang.org/x/text/collate, version: v0.44.0, lang: go, license: BSD-3-Clause}
   "字符集转换与私用区码位映射（GB 18030、Big5、Shift_JIS……）":
     - part: GB 18030 与 GBK 的解码
       status: 进行中

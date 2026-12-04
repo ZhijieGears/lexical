@@ -775,6 +775,52 @@ func (o OptNormalizeRequestWidth) Or(d NormalizeRequestWidth) NormalizeRequestWi
 	return d
 }
 
+// NewOptSortRequestStrength returns new OptSortRequestStrength with value set to v.
+func NewOptSortRequestStrength(v SortRequestStrength) OptSortRequestStrength {
+	return OptSortRequestStrength{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSortRequestStrength is optional SortRequestStrength.
+type OptSortRequestStrength struct {
+	Value SortRequestStrength
+	Set   bool
+}
+
+// IsSet returns true if OptSortRequestStrength was set.
+func (o OptSortRequestStrength) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSortRequestStrength) Reset() {
+	var v SortRequestStrength
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSortRequestStrength) SetTo(v SortRequestStrength) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSortRequestStrength) Get() (v SortRequestStrength, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSortRequestStrength) Or(d SortRequestStrength) SortRequestStrength {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -993,6 +1039,124 @@ func (s *ProblemStatusCode) SetStatusCode(val int) {
 // SetResponse sets the value of Response.
 func (s *ProblemStatusCode) SetResponse(val Problem) {
 	s.Response = val
+}
+
+// Ref: #/components/schemas/SortRequest
+type SortRequest struct {
+	// BCP 47 language tag; a -u-co- extension chooses a collation type (stroke, pinyin, phonebk, ...).
+	Language string   `json:"language"`
+	Values   []string `json:"values"`
+	// Digits sort by their numeric value ("a9" before "a10").
+	Numeric OptBool `json:"numeric"`
+	// The levels of the Unicode Collation Algorithm that count. primary: only the base letters (a = á =
+	// A). secondary: letters and accents (a = A, a < á). tertiary: letters, accents and case.
+	Strength OptSortRequestStrength `json:"strength"`
+}
+
+// GetLanguage returns the value of Language.
+func (s *SortRequest) GetLanguage() string {
+	return s.Language
+}
+
+// GetValues returns the value of Values.
+func (s *SortRequest) GetValues() []string {
+	return s.Values
+}
+
+// GetNumeric returns the value of Numeric.
+func (s *SortRequest) GetNumeric() OptBool {
+	return s.Numeric
+}
+
+// GetStrength returns the value of Strength.
+func (s *SortRequest) GetStrength() OptSortRequestStrength {
+	return s.Strength
+}
+
+// SetLanguage sets the value of Language.
+func (s *SortRequest) SetLanguage(val string) {
+	s.Language = val
+}
+
+// SetValues sets the value of Values.
+func (s *SortRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// SetNumeric sets the value of Numeric.
+func (s *SortRequest) SetNumeric(val OptBool) {
+	s.Numeric = val
+}
+
+// SetStrength sets the value of Strength.
+func (s *SortRequest) SetStrength(val OptSortRequestStrength) {
+	s.Strength = val
+}
+
+// The levels of the Unicode Collation Algorithm that count. primary: only the base letters (a = á =
+// A). secondary: letters and accents (a = A, a < á). tertiary: letters, accents and case.
+type SortRequestStrength string
+
+const (
+	SortRequestStrengthPrimary   SortRequestStrength = "primary"
+	SortRequestStrengthSecondary SortRequestStrength = "secondary"
+	SortRequestStrengthTertiary  SortRequestStrength = "tertiary"
+)
+
+// AllValues returns all SortRequestStrength values.
+func (SortRequestStrength) AllValues() []SortRequestStrength {
+	return []SortRequestStrength{
+		SortRequestStrengthPrimary,
+		SortRequestStrengthSecondary,
+		SortRequestStrengthTertiary,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SortRequestStrength) MarshalText() ([]byte, error) {
+	switch s {
+	case SortRequestStrengthPrimary:
+		return []byte(s), nil
+	case SortRequestStrengthSecondary:
+		return []byte(s), nil
+	case SortRequestStrengthTertiary:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SortRequestStrength) UnmarshalText(data []byte) error {
+	switch SortRequestStrength(data) {
+	case SortRequestStrengthPrimary:
+		*s = SortRequestStrengthPrimary
+		return nil
+	case SortRequestStrengthSecondary:
+		*s = SortRequestStrengthSecondary
+		return nil
+	case SortRequestStrengthTertiary:
+		*s = SortRequestStrengthTertiary
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SortResult
+type SortResult struct {
+	// The indexes of the values, sorted.
+	Order []int `json:"order"`
+}
+
+// GetOrder returns the value of Order.
+func (s *SortResult) GetOrder() []int {
+	return s.Order
+}
+
+// SetOrder sets the value of Order.
+func (s *SortResult) SetOrder(val []int) {
+	s.Order = val
 }
 
 // Ref: #/components/schemas/TextResult

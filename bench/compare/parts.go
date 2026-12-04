@@ -1,6 +1,7 @@
 package compare
 
 import (
+	"encoding/json"
 	"fmt"
 	"slices"
 	"strings"
@@ -138,6 +139,24 @@ var Parts = []Part{
 	{"单字节编码、UTF-8 与 UTF-16", "decode-text.json", not(encodings(append(cjk, "gb18030", "gbk")...)), "text", []Candidate{
 		{Own, ownDecode, "own"},
 		{"golang.org/x/text encoding", xtextDecode, "xtext-encoding"},
+	}},
+	{"Unicode 排序与各语言的规则", "sort-texts.json", all, "order", []Candidate{
+		{"golang.org/x/text collate", func(c map[string]any, _ string) string {
+			var values []string
+			list, _ := c["value"].([]any)
+			for _, v := range list {
+				values = append(values, str(v))
+			}
+			b, err := json.Marshal(ops.Sort(ops.SortOptions{
+				Language: param(c, "language", ""),
+				Numeric:  param(c, "numeric", false),
+				Strength: gen.SortRequestStrength(param(c, "strength", "tertiary")),
+			}, values).Order)
+			if err != nil {
+				panic(err)
+			}
+			return string(b)
+		}, "own"},
 	}},
 	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
 		{Own, func(c map[string]any, v string) string {

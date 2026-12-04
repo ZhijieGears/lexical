@@ -41,6 +41,15 @@ type Handler interface {
 	//
 	// POST /text/normalize
 	NormalizeText(ctx context.Context, req *NormalizeRequest) (*NormalizeTextOK, error)
+	// SortTexts implements sortTexts operation.
+	//
+	// The Unicode Collation Algorithm with the collation rules of CLDR 23 (Unicode 6.2) for the language:
+	// for example zh sorts by pinyin, zh-u-co-stroke and zh-Hant by stroke count, ja by the Japanese
+	// rules, es puts ñ after n. A language without rules of its own sorts by the CLDR root order. Equal
+	// texts keep their order.
+	//
+	// POST /text/sort
+	SortTexts(ctx context.Context, req *SortRequest) (*SortResult, error)
 	// NewError creates *ProblemStatusCode from error returned by handler.
 	//
 	// Used for common default response.

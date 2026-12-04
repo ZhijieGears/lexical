@@ -53,6 +53,15 @@ func (g *Gear) MapPrivateUse(_ context.Context, req *gen.PrivateUseRequest) (*ge
 	})}, nil
 }
 
+func (g *Gear) SortTexts(_ context.Context, req *gen.SortRequest) (*gen.SortResult, error) {
+	r := ops.Sort(ops.SortOptions{
+		Language: req.Language,
+		Numeric:  req.Numeric.Or(false),
+		Strength: req.Strength.Or(gen.SortRequestStrengthTertiary),
+	}, req.Values)
+	return &r, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

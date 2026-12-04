@@ -8,6 +8,7 @@ operations:
   decodeText: {call: request}
   encodeText: {call: request}
   mapPrivateUse: {call: request}
+  sortTexts: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

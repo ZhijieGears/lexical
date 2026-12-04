@@ -60,6 +60,15 @@ type Invoker interface {
 	//
 	// POST /text/normalize
 	NormalizeText(ctx context.Context, request *NormalizeRequest) (*NormalizeTextOK, error)
+	// SortTexts invokes sortTexts operation.
+	//
+	// The Unicode Collation Algorithm with the collation rules of CLDR 23 (Unicode 6.2) for the language:
+	// for example zh sorts by pinyin, zh-u-co-stroke and zh-Hant by stroke count, ja by the Japanese
+	// rules, es puts ñ after n. A language without rules of its own sorts by the CLDR root order. Equal
+	// texts keep their order.
+	//
+	// POST /text/sort
+	SortTexts(ctx context.Context, request *SortRequest) (*SortResult, error)
 }
 
 // Client implements OAS client.
@@ -435,6 +444,92 @@ func (c *Client) sendNormalizeText(ctx context.Context, request *NormalizeReques
 
 	stage = "DecodeResponse"
 	result, err := decodeNormalizeTextResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// SortTexts invokes sortTexts operation.
+//
+// The Unicode Collation Algorithm with the collation rules of CLDR 23 (Unicode 6.2) for the language:
+// for example zh sorts by pinyin, zh-u-co-stroke and zh-Hant by stroke count, ja by the Japanese
+// rules, es puts ñ after n. A language without rules of its own sorts by the CLDR root order. Equal
+// texts keep their order.
+//
+// POST /text/sort
+func (c *Client) SortTexts(ctx context.Context, request *SortRequest) (*SortResult, error) {
+	res, err := c.sendSortTexts(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendSortTexts(ctx context.Context, request *SortRequest) (res *SortResult, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("sortTexts"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/sort"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, SortTextsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/sort"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeSortTextsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeSortTextsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
