@@ -588,20 +588,21 @@ functions:
         - {name: ktnyt/go-moji, project: 'https://github.com/ktnyt/go-moji', version: v1.0.0, lang: go, license: MIT, roles: [measured], fit: {extras: 平假名与片假名互换, released: '2018-01-15', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 7/14, ns: [7130, 4144], cpu: [7671, 4489], alloc: [1440, 1440], mem: [22624, 17448], why: '用例只过一半（全角空格与标点、半角谚文与符号、单独的浊点没有按 UAX #11 处理），慢约 5 倍'}
         - {name: rusq/gomojimoji, project: 'https://github.com/rusq/gomojimoji', version: v0.0.1, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: '2022-09-25', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 7/14, ns: [1405, 832], cpu: [1445, 873], alloc: [156, 156], mem: [6112, 12008], why: 用例只过一半，原因同 go-moji}
     - part: 数字与空白
-      status: 进行中
+      status: 已发布
       note: 数字是 Unicode 一般类别 Nd 的十进制数字，按 Unicode 保证的连续十个一组换成 ASCII；①、²、汉字数字不在内（①² 由 NFKC 处理）。没有做这两步的 Go 库
       refs: [{title: The Unicode Standard 第 4.6 节（Numeric Value）, url: 'https://www.unicode.org/versions/latest/'}, {title: 'UAX #44 White_Space', url: 'https://www.unicode.org/reports/tr44/'}]
-      strong: 用例全过（19/19），没有硬性缺陷；每个值 0.32–0.52 µs、分配 124 B；换实现对项目没有实际差别
+      strong: 用例全过（16/16），没有硬性缺陷；每个值 0.24–0.27 µs（两轮 269、239 ns）、分配 26 B；换实现对项目没有实际差别
       rewrite: {condition: cheap, why: 照 Unicode 的 Nd 与 White_Space 写的几行规则；没有做这两步的 Go 库}
       candidates:
         - {own: true, lang: go, cases: 16/16, ns: [269, 239], cpu: [279, 249], alloc: [26, 26], mem: [141890120], chosen: true}
     - part: Unicode 规范形式
-      status: 进行中
+      status: 已发布
       note: 用 golang.org/x/text unicode/norm（BSD-3-Clause），Go 里没有别的实现，不比；v0.44.0 的 Unicode 版本是 17.0.0
       refs: [{title: 'UAX #15 Unicode Normalization Forms', url: 'https://www.unicode.org/reports/tr15/'}]
-      strong: golang.org/x/text unicode/norm v0.44.0（Unicode 17.0.0）通过 Unicode 17.0.0 的 NormalizationTest.txt 全部 20034 行（NFC、NFD、NFKC、NFKD 四种，2026-12-05 核对），没有硬性缺陷；规范化算在 normalizeText 里，每个值 0.3–0.9 µs；换实现对项目没有实际差别
+      strong: golang.org/x/text unicode/norm v0.44.0（Unicode 17.0.0）通过 Unicode 17.0.0 的 NormalizationTest.txt 全部 20034 行（NFC、NFD、NFKC、NFKD 四种，2026-12-05 核对），是 Go 的标准实现，用例全过（8/8），没有硬性缺陷；连同 normalizeText 的其余几步每个值 0.71–0.79 µs（两轮 788、705 ns）、分配 703 B，程序多约 48 KB；换实现对项目没有实际差别
+      rewrite: {condition: none, why: 选的是现成的 golang.org/x/text unicode/norm，不重写}
       candidates:
-        - {name: golang.org/x/text unicode/norm, project: 'https://pkg.go.dev/golang.org/x/text/unicode/norm', version: v0.44.0, lang: go, license: BSD-3-Clause, roles: [measured], fit: {extras: NFD、NFKD 与按段的流式规范化, released: '2026-11-09', commits: 42, license_use: project, deploy: Go 库，进程内，纯 Go，Unicode 17.0.0 的表编进程序, vulns: none}, cases: 8/8, ns: [788, 705], cpu: [1039, 934], alloc: [703, 703], mem: [48384], chosen: true, note: 测的是 normalizeText 去掉全角与半角、数字与空白之后的那一步（用例里请求的形式改变了值的 8 个）}
+        - {name: golang.org/x/text unicode/norm, project: 'https://pkg.go.dev/golang.org/x/text/unicode/norm', version: v0.44.0, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: NFD、NFKD 与按段的流式规范化, released: '2026-11-09', commits: 42, license_use: project, deploy: Go 库，进程内，纯 Go，Unicode 17.0.0 的表编进程序, vulns: none}, cases: 8/8, ns: [788, 705], cpu: [1039, 934], alloc: [703, 703], mem: [48384], chosen: true, note: 测的是整个 normalizeText：全角与半角、数字与空白由自己写的做，最后的规范化由它做；用例是请求的形式改变了值的 8 个}
     - part: 日期的写法
       status: 已发布
       note: normalizeDate：一个值是一个写出来的日期，按语言读成 ISO 8601（YYYY-MM-DD，没有日或月时 YYYY-MM、YYYY），读不了的给原因（unrecognized、no-year、invalid-date）。数据包 dates 来自 CLDR 48（cldr-json 48.0.0，Unicode License v3）的 766 个语言区域：公历的月名（缩写与全称）、星期名、纪元（公元）、数字日期的年月日顺序（取 short 格式）、格式里的词与紧跟数字的标记（年 月 日、년 일），写在月名前面的词（希伯来文的 ב），以及数字序数的后缀（RBNF 的 digits-ordinal：4th、1er）。开头是四位年份时各语言都按 ISO 的年月日读；一两位的年份照 ICU 78 在参照日之前 80 年起的一百年里取。月名与星期名去掉重音后在那个语言里仍只对应一个名字时也认（decembre）。只读公历：佛历、日本的年号、伊斯兰历等的年份，时刻，“明天”“下周五”这类相对的说法，都归日历的功能。用例 591 个：手写的 39 个，与 Node.js 24（ICU 78.3、CLDR 48.0）的 Intl.DateTimeFormat 在 45 个语言区域写出的 552 个日期。go-dateparser 是 Python dateparser 的移植，语言多、也读相对日期，用例 557/591；dateparse 只认英文月名
