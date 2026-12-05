@@ -8,11 +8,17 @@ require (
 	github.com/ZhijieGears/gearkit/go v0.2.0
 	github.com/ZhijieGears/lexical v0.0.0
 	github.com/axgle/mahonia v0.0.0-20180208002826-3358181d7394
+	github.com/essentialkaos/translit/v3 v3.0.1
+	github.com/goark/krconv v0.2.3
+	github.com/gojp/kana v0.1.0
 	github.com/ktnyt/go-moji v1.0.0
 	github.com/liuzl/gocc v0.0.0-20231231122217-0372e1059ca5
 	github.com/longbridgeapp/opencc v0.3.13
+	github.com/mehanizm/iuliia-go v1.0.2
+	github.com/mochi-co/kana-tools v1.1.0
 	github.com/mozillazg/go-pinyin v0.21.0
 	github.com/rusq/gomojimoji v0.0.1
+	github.com/yosida95/romaji v0.0.0-20231016095711-a64b218381e0
 	golang.org/x/text v0.44.0
 )
 
@@ -25,12 +31,14 @@ require (
 	github.com/go-faster/yaml v0.4.6 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
+	github.com/goark/kkconv v0.3.3 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/liuzl/cedar-go v0.0.0-20170805034717-80a9c64b256d // indirect
 	github.com/liuzl/da v0.0.0-20180704015230-14771aad5b1d // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
+	github.com/rivo/uniseg v0.4.3 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect

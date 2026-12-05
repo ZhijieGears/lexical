@@ -2,6 +2,7 @@ package ops
 
 import (
 	"strings"
+	"unicode/utf8"
 
 	"github.com/ZhijieGears/lexical/gen"
 )
@@ -38,9 +39,9 @@ const (
 // Kunrei-shiki ones are table 1 of the Cabinet Notice No. 1 of 1954 (ローマ字のつづり方), the Nihon-shiki ones add
 // di, du, dya, kwa, wi, we, wo of its table 2. The notice leaves the spelling of the sounds of loanwords free; those
 // take the BGN/PCGN spellings, with sy-, zy-, ty- where Kunrei-shiki writes the row so.
-var kanaSpellings = func() map[string][3]string {
-	m := map[string][3]string{}
-	same := func(kana, latin string) { m[kana] = [3]string{latin, latin, latin} }
+var kanaSpellings = func() map[[2]rune][3]string {
+	m := map[[2]rune][3]string{}
+	same := func(kana, latin string) { m[kanaKey(kana)] = [3]string{latin, latin, latin} }
 	for _, row := range []struct{ kana, latin string }{
 		{"あいうえお", "a i u e o"},
 		{"かきくけこ", "ka ki ku ke ko"},
@@ -69,16 +70,16 @@ var kanaSpellings = func() map[string][3]string {
 			same(string(r), latin[i])
 		}
 	}
-	m["し"] = [3]string{"shi", "si", "si"}
-	m["じ"] = [3]string{"ji", "zi", "zi"}
-	m["ち"] = [3]string{"chi", "ti", "ti"}
-	m["つ"] = [3]string{"tsu", "tu", "tu"}
-	m["ぢ"] = [3]string{"ji", "zi", "di"}
-	m["づ"] = [3]string{"zu", "zu", "du"}
-	m["ふ"] = [3]string{"fu", "hu", "hu"}
-	m["ゐ"] = [3]string{"i", "i", "wi"}
-	m["ゑ"] = [3]string{"e", "e", "we"}
-	m["を"] = [3]string{"o", "o", "wo"}
+	m[kanaKey("し")] = [3]string{"shi", "si", "si"}
+	m[kanaKey("じ")] = [3]string{"ji", "zi", "zi"}
+	m[kanaKey("ち")] = [3]string{"chi", "ti", "ti"}
+	m[kanaKey("つ")] = [3]string{"tsu", "tu", "tu"}
+	m[kanaKey("ぢ")] = [3]string{"ji", "zi", "di"}
+	m[kanaKey("づ")] = [3]string{"zu", "zu", "du"}
+	m[kanaKey("ふ")] = [3]string{"fu", "hu", "hu"}
+	m[kanaKey("ゐ")] = [3]string{"i", "i", "wi"}
+	m[kanaKey("ゑ")] = [3]string{"e", "e", "we"}
+	m[kanaKey("を")] = [3]string{"o", "o", "wo"}
 	for _, c := range []struct{ kana, h, k, n string }{
 		{"き", "ky", "ky", "ky"},
 		{"ぎ", "gy", "gy", "gy"},
@@ -94,7 +95,7 @@ var kanaSpellings = func() map[string][3]string {
 		{"り", "ry", "ry", "ry"},
 	} {
 		for _, v := range []struct{ small, vowel string }{{"ゃ", "a"}, {"ゅ", "u"}, {"ょ", "o"}, {"ぇ", "e"}} {
-			m[c.kana+v.small] = [3]string{c.h + v.vowel, c.k + v.vowel, c.n + v.vowel}
+			m[kanaKey(c.kana+v.small)] = [3]string{c.h + v.vowel, c.k + v.vowel, c.n + v.vowel}
 		}
 	}
 	for _, c := range []struct{ kana, latin string }{
@@ -104,8 +105,8 @@ var kanaSpellings = func() map[string][3]string {
 			same(c.kana+v.small, c.latin+v.vowel)
 		}
 	}
-	m["くゎ"] = [3]string{"kwa", "kwa", "kwa"}
-	m["ぐゎ"] = [3]string{"gwa", "gwa", "gwa"}
+	m[kanaKey("くゎ")] = [3]string{"kwa", "kwa", "kwa"}
+	m[kanaKey("ぐゎ")] = [3]string{"gwa", "gwa", "gwa"}
 	for kana, latin := range map[string]string{
 		"てぃ": "ti", "でぃ": "di", "てゅ": "tyu", "でゅ": "dyu", "とぅ": "tu", "どぅ": "du", "ふゅ": "fyu",
 		"ゔゅ": "vyu", "いぇ": "ye", "うぃ": "wi", "うぇ": "we", "うぉ": "wo",
@@ -115,18 +116,24 @@ var kanaSpellings = func() map[string][3]string {
 	return m
 }()
 
-// toHiragana: ヷ ヸ ヹ ヺ (U+30F7–U+30FA) are わ ゐ ゑ を with the voiced mark, va vi ve vo in
+func kanaKey(kana string) [2]rune {
+	var k [2]rune
+	copy(k[:], []rune(kana))
+	return k
+}
+
+func isKana(r rune) bool { return r >= 0x3041 && r <= 0x3096 || r >= 0x30a1 && r <= 0x30fa }
+
+// appendHiragana: ヷ ヸ ヹ ヺ (U+30F7–U+30FA) are わ ゐ ゑ を with the voiced mark, va vi ve vo in
 // https://www.unicode.org/charts/PDF/U30A0.pdf.
-func toHiragana(r rune) (string, bool) {
+func appendHiragana(h []rune, r rune) []rune {
 	switch {
-	case r >= 0x3041 && r <= 0x3096:
-		return string(r), true
 	case r >= 0x30a1 && r <= 0x30f6:
-		return string(r - 0x60), true
+		return append(h, r-0x60)
 	case r >= 0x30f7 && r <= 0x30fa:
-		return [...]string{"ゔぁ", "ゔぃ", "ゔぇ", "ゔぉ"}[r-0x30f7], true
+		return append(h, 'ゔ', [...]rune{'ぁ', 'ぃ', 'ぇ', 'ぉ'}[r-0x30f7])
 	}
-	return "", false
+	return append(h, r)
 }
 
 const prolongedSound = 'ー'
@@ -138,108 +145,90 @@ var (
 
 type kanaUnit struct {
 	latin string
-	kana  string
+	kana  [2]rune
 }
 
 // romanizeKana: sokuon, hatsuon and long vowels follow notes 2–5 of
 // https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf and the そえがき of the Cabinet Notice No. 1 of 1954
 // (n' before a vowel or y, doubled consonants, ^ for long vowels).
 func romanizeKana(sys kanaSystem, run []rune) string {
-	var units []kanaUnit
-	for i := 0; i < len(run); {
-		if run[i] == prolongedSound {
-			units = append(units, kanaUnit{kana: "ー"})
-			i++
-			continue
-		}
-		first, _ := toHiragana(run[i])
-		if i+1 < len(run) {
-			if second, ok := toHiragana(run[i+1]); ok {
-				if sp, ok := kanaSpellings[first+second]; ok {
-					units = append(units, kanaUnit{latin: sp[sys], kana: first + second})
-					i += 2
-					continue
-				}
+	hira := make([]rune, 0, len(run)+2)
+	for _, r := range run {
+		hira = appendHiragana(hira, r)
+	}
+	units := make([]kanaUnit, 0, len(hira))
+	for i := 0; i < len(hira); {
+		if i+1 < len(hira) {
+			if sp, ok := kanaSpellings[[2]rune{hira[i], hira[i+1]}]; ok {
+				units = append(units, kanaUnit{latin: sp[sys], kana: [2]rune{hira[i], hira[i+1]}})
+				i += 2
+				continue
 			}
 		}
-		units = append(units, kanaUnit{latin: kanaSpellings[first][sys], kana: first})
+		units = append(units, kanaUnit{latin: kanaSpellings[[2]rune{hira[i]}][sys], kana: [2]rune{hira[i]}})
 		i++
 	}
 	marks := macron
 	if sys != hepburn {
 		marks = circumflex
 	}
-	var b strings.Builder
+	out := make([]byte, 0, len(units)*3)
 	lastVowel := func() byte {
-		s := b.String()
-		if s == "" {
-			return 0
-		}
-		c := s[len(s)-1]
-		if strings.IndexByte("aiueo", c) >= 0 {
-			return c
+		if len(out) > 0 && strings.IndexByte("aiueo", out[len(out)-1]) >= 0 {
+			return out[len(out)-1]
 		}
 		return 0
 	}
 	long := false
 	for i, u := range units {
 		switch u.kana {
-		case "ー":
+		case [2]rune{prolongedSound}:
 			if v := lastVowel(); v != 0 && !long {
-				s := b.String()
-				b.Reset()
-				b.WriteString(s[:len(s)-1] + marks[v])
+				out = append(out[:len(out)-1], marks[v]...)
 				long = true
 			} else {
-				b.WriteRune(prolongedSound)
+				out = utf8.AppendRune(out, prolongedSound)
 			}
 			continue
-		case "っ":
+		case [2]rune{'っ'}:
 			if i+1 < len(units) && units[i+1].latin != "" && strings.IndexByte("aiueo", units[i+1].latin[0]) < 0 {
 				next := units[i+1].latin
 				if strings.HasPrefix(next, "ch") {
-					b.WriteByte('t')
+					out = append(out, 't')
 				} else {
-					b.WriteByte(next[0])
+					out = append(out, next[0])
 				}
 			}
 			long = false
 			continue
-		case "ん":
-			b.WriteString("n")
+		case [2]rune{'ん'}:
+			out = append(out, 'n')
 			if i+1 < len(units) && units[i+1].latin != "" && strings.IndexByte("aiueoy", units[i+1].latin[0]) >= 0 {
-				b.WriteByte('\'')
+				out = append(out, '\'')
 			}
 			long = false
 			continue
 		}
-		if v := lastVowel(); v != 0 && !long && len(u.kana) == len("あ") {
+		if v := lastVowel(); v != 0 && !long && u.kana[1] == 0 {
 			lengthen := false
-			switch u.kana {
-			case "あ":
+			switch u.kana[0] {
+			case 'あ':
 				lengthen = v == 'a'
-			case "う":
+			case 'う':
 				lengthen = v == 'u' || v == 'o'
-			case "え":
+			case 'え':
 				lengthen = v == 'e'
-			case "お":
+			case 'お':
 				lengthen = v == 'o'
 			}
 			if lengthen {
-				s := b.String()
-				b.Reset()
-				b.WriteString(s[:len(s)-1] + marks[v])
+				out = append(out[:len(out)-1], marks[v]...)
 				long = true
 				continue
 			}
 		}
-		b.WriteString(u.latin)
+		out = append(out, u.latin...)
 		long = false
 	}
-	return b.String()
-}
-
-func isKana(r rune) bool {
-	_, ok := toHiragana(r)
-	return ok
+	return string(out)
 }

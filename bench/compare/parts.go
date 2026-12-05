@@ -150,6 +150,21 @@ var Parts = []Part{
 		{Own, ownPinyin, "own"},
 		{"mozillazg/go-pinyin", goPinyin, "go-pinyin"},
 	}},
+	{"平假名与片假名、假名转罗马字", "romanize.json", hasKana, "text", []Candidate{
+		{Own, ownRomanize, "own"},
+		{"goark/krconv", krconvRomanize, "krconv"},
+		{"mochi-co/kana-tools", kanaToolsRomanize, "kana-tools"},
+		{"gojp/kana", gojpRomanize, "gojp-kana"},
+		{"yosida95/romaji", yosidaRomanize, "yosida95-romaji"},
+	}},
+	{"谚文转罗马字", "romanize.json", hasHangul, "text", []Candidate{
+		{Own, ownRomanize, "own"},
+	}},
+	{"西里尔字母的拉丁转写", "romanize.json", hasCyrillic, "text", []Candidate{
+		{Own, ownRomanize, "own"},
+		{"mehanizm/iuliia-go", iuliiaRomanize, "iuliia-go"},
+		{"essentialkaos/translit", translitRomanize, "translit"},
+	}},
 	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
 		{Own, func(c map[string]any, v string) string {
 			return ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v).Text

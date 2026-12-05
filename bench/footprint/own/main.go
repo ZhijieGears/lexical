@@ -17,6 +17,8 @@ func main() {
 	measure.Run(func(v string) {
 		ops.Normalize(o, v)
 		ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v)
+		ops.Romanize(ops.RomanizeOptions{Japanese: gen.RomanizeRequestJapaneseHepburn, Korean: gen.RomanizeRequestKoreanRevised, Cyrillic: gen.RomanizeRequestCyrillicIso9}, v)
+		ops.ConvertKana(gen.ConvertKanaRequestToKatakana, v)
 		py.Convert(ops.PinyinOptions{Style: gen.PinyinRequestStyleMarks, Separator: " "}, v)
 		for _, c := range chinese {
 			c.Full.Convert(v)
