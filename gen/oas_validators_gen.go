@@ -468,6 +468,359 @@ func (s *DecodeTextOK) Validate() error {
 	return nil
 }
 
+func (s *DetectLanguageOK) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Results == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Results {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "results",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *DetectLanguageRequest) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Languages == nil {
+			return nil // optional
+		}
+		if err := (validate.Array{
+			MinLength:    2,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Languages)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		if err := validate.UniqueItems(s.Languages); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Languages {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "languages",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.Values == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    1000,
+			MaxLengthSet: true,
+		}).ValidateLength(len(s.Values)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Values {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     4096,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(elem)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "values",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *DetectLanguageResult) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.Language.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "language",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Reason.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "reason",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s DetectLanguageResultReason) Validate() error {
+	switch s {
+	case "undetermined":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s DetectableLanguage) Validate() error {
+	switch s {
+	case "af":
+		return nil
+	case "ar":
+		return nil
+	case "az":
+		return nil
+	case "be":
+		return nil
+	case "bg":
+		return nil
+	case "bn":
+		return nil
+	case "bs":
+		return nil
+	case "ca":
+		return nil
+	case "cs":
+		return nil
+	case "cy":
+		return nil
+	case "da":
+		return nil
+	case "de":
+		return nil
+	case "el":
+		return nil
+	case "en":
+		return nil
+	case "eo":
+		return nil
+	case "es":
+		return nil
+	case "et":
+		return nil
+	case "eu":
+		return nil
+	case "fa":
+		return nil
+	case "fi":
+		return nil
+	case "fr":
+		return nil
+	case "ga":
+		return nil
+	case "gu":
+		return nil
+	case "he":
+		return nil
+	case "hi":
+		return nil
+	case "hr":
+		return nil
+	case "hu":
+		return nil
+	case "hy":
+		return nil
+	case "id":
+		return nil
+	case "is":
+		return nil
+	case "it":
+		return nil
+	case "ja":
+		return nil
+	case "ka":
+		return nil
+	case "kk":
+		return nil
+	case "ko":
+		return nil
+	case "la":
+		return nil
+	case "lg":
+		return nil
+	case "lt":
+		return nil
+	case "lv":
+		return nil
+	case "mi":
+		return nil
+	case "mk":
+		return nil
+	case "mn":
+		return nil
+	case "mr":
+		return nil
+	case "ms":
+		return nil
+	case "nb":
+		return nil
+	case "nl":
+		return nil
+	case "nn":
+		return nil
+	case "pa":
+		return nil
+	case "pl":
+		return nil
+	case "pt":
+		return nil
+	case "ro":
+		return nil
+	case "ru":
+		return nil
+	case "sk":
+		return nil
+	case "sl":
+		return nil
+	case "sn":
+		return nil
+	case "so":
+		return nil
+	case "sq":
+		return nil
+	case "sr":
+		return nil
+	case "st":
+		return nil
+	case "sv":
+		return nil
+	case "sw":
+		return nil
+	case "ta":
+		return nil
+	case "te":
+		return nil
+	case "th":
+		return nil
+	case "tl":
+		return nil
+	case "tn":
+		return nil
+	case "tr":
+		return nil
+	case "ts":
+		return nil
+	case "uk":
+		return nil
+	case "ur":
+		return nil
+	case "vi":
+		return nil
+	case "xh":
+		return nil
+	case "yo":
+		return nil
+	case "zh":
+		return nil
+	case "zu":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *EncodeRequest) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer

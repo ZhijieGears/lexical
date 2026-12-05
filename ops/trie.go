@@ -18,7 +18,7 @@ func newRuneTrie(keys [][]rune) *runeTrie {
 		queue = queue[1:]
 		lo := s.lo
 		if lo < s.hi && len(keys[lo]) == s.depth {
-			t.value[s.node] = int32(lo) //nolint:gosec // under a million keys
+			t.value[s.node] = int32(lo) //nolint:gosec // a few million keys at most
 			lo++
 		}
 		t.first[s.node] = uint32(len(t.runes)) //nolint:gosec // under a few million nodes

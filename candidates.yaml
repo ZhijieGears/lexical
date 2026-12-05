@@ -81,8 +81,18 @@ functions:
     - {part: 拼写纠错（以空格分词的语言）, status: 未开始, note: "按编辑距离与词频（SymSpell 一类）；词频表是数据包，来源候选：SymSpell 带的英文词频（MIT）、Hunspell 词典（各语言许可不同，西班牙语可选 MPL-1.1）；先定要支持哪几种语言"}
     - {part: 中文错别字, status: 未开始, note: "要形近、音近的混淆集与语言模型；公开的混淆集多是研究用途（SIGHAN），许可不清楚；要模型；这一部分是否归本 Gear、用什么模型，留给维护者定"}
   "语种识别":
-    - {part: 按文字判断, status: 未开始, note: 只靠 Unicode 文字（汉字、假名、谚文、西里尔……）就能定一部分语言，不要模型}
-    - {part: 按 n 元组的统计模型, status: 未开始, note: "候选：abadojack/whatlanggo（MIT，模型在代码里，模块 0.4 MB，84 种语言）、pemistahl/lingua-go（Apache-2.0，模型在模块里，124 MB；有低精度模式）、CLD3（Apache-2.0，C++，要 cgo）、fastText lid.176（CC BY-SA 3.0，相同方式共享）。要按语言与文本长度量准确率：测试语料的来源（例如 Tatoeba，CC BY 2.0 FR）要维护者定"}
+    - part: 语言识别
+      status: 进行中
+      note: "detectLanguage：照 lingua-go 1.4.0 的高精度模式自己写，在它的 75 种语言里判断：先按文字与少数语言才用的字母定（谚文、假名、ß、ő……），再按字母一到四元组在各语言模型下的对数概率之和取最大的；120 个字母以上只用三元组。没有字母的值、两种语言一样可能的值给 undetermined；参数 languages 只在给出的语言里判断。与 lingua-go 有三处不同：不用五元组模型（占全部 n 元组的 72%，Tatoeba 上准确率只差 0.5 个百分点）；单字计数不再把没有单字概率的语言补成南非荷兰语（原来会把西里尔文的句子判成 af）；两种文字的词一样多时保留两种文字的语言，不随机取一种。数据包 lingua 是 lingua-go v1.4.0 的一到四元组模型（Apache-2.0），115.8 MB，载入后堆上 80.8 MB，载入约 0.9 s、载入时进程峰值约 500 MB（bench/results/2026-12-05-lingua/memory.txt）；lingua-go 预载全部模型堆上 1028 MB、峰值 2.1 GB。与改了上面两处的 lingua-go 对照：Tatoeba 的 11.4 万句、2.6 万句与手写的 22 个值逐个一致（verify.txt）。准确率在 Tatoeba 的 88 种语言、每种 300 句上量（accuracy.txt）：两者都支持的 54 种语言里，自己写的 92.2%，lingua-go 高精度 92.7%、低精度 82.3%，whatlanggo 72.2%；20 个字以下的短句各种都差（自己写的 60.9%）。用例 254 个，期望值取自 lingua-go，Tatoeba 的句子只取它判对的"
+      refs: [{title: lingua-go v1.4.0, url: https://github.com/pemistahl/lingua-go/tree/v1.4.0}, {title: Tatoeba（CC BY 2.0 FR）, url: https://tatoeba.org/}]
+      candidates:
+        - {own: true, chosen: true, lang: go}
+        - {name: abadojack/whatlanggo, project: https://github.com/abadojack/whatlanggo, version: v1.0.1, lang: go, license: MIT, note: "84 种语言，三元组表编进程序（来自 UDHR 的文本）"}
+        - {name: pemistahl/lingua-go, project: https://github.com/pemistahl/lingua-go, version: v1.4.0, lang: go, license: Apache-2.0, note: 预载全部模型的高精度模式}
+        - {name: pemistahl/lingua-go（低精度模式）, project: https://github.com/pemistahl/lingua-go, version: v1.4.0, lang: go, license: Apache-2.0, note: 只用三元组模型}
+        - {name: rylans/getlang, project: https://github.com/rylans/getlang, version: v0.0.0-20201227074721-9e7f44ff8aa0, lang: go, license: MIT, why: "没有放进比较：Tatoeba 上准确率 28.8%（54 种共同语言 44.0%），没有发布版本"}
+        - {name: fastText lid.176.ftz, project: https://fasttext.cc/docs/en/language-identification.html, version: lid.176.ftz, lang: data, license: CC-BY-SA-3.0, why: "没有做：模型 0.9 MB、176 种语言，但在 lingua-go 的 70 种（Tatoeba 有的）语言上准确率 78.0%，自己写的 91.2%，而且它的训练数据含 Tatoeba，这个数只会偏高；Go 里要自己写 fastText 的推断。lingua-go 没有的语言（阿姆哈拉、高棉、缅甸、维吾尔、马拉雅拉姆、卡纳达等文字）它多能认出；要不要为这些语言加它由维护者定"}
+        - {name: CLD3, project: https://github.com/google/cld3, version: 3.0.13, lang: c++, license: Apache-2.0, why: "没有比：C++ 的神经网络模型，Go 里只能经 cgo 调用，还要 protobuf 的 C++ 库；Gear 不用 cgo"}
   "自由文本的规范化：全半角、数字与日期的写法、空白（单个值的规范化在 D1，整列在 C7）":
     - part: 全角与半角
       status: 进行中

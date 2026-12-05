@@ -15,6 +15,7 @@ operations:
   convertKana: {call: request}
   normalizeDate: {call: request}
   segmentWords: {call: request}
+  detectLanguage: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
@@ -51,6 +52,14 @@ data:
     sha256: e1f6edfcfe539d4a38759f6347b0f03471575bb0806ab1cd15a9e7cb19120c14
     license: MIT
     attribution: jieba v0.42.1, Copyright Sun Junyi, licensed under the MIT License (https://github.com/fxsjy/jieba)
+  - name: lingua
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/lingua/2026.12.05/lingua.gpk
+    size: 115777234
+    sha256: c743bb0c731eddc71d888e3bb1a657704e64f96c0e2f54bfe45f0443852c3a39
+    license: Apache-2.0
+    attribution: lingua-go v1.4.0 language models, Copyright Peter M. Stahl, licensed under the Apache License 2.0, whose text is included in the package (https://github.com/pemistahl/lingua-go)
   - name: opencc
     format: 1
     version: "2026.12.04"

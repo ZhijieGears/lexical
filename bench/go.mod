@@ -7,6 +7,7 @@ replace github.com/ZhijieGears/lexical => ../
 require (
 	github.com/ZhijieGears/gearkit/go v0.2.0
 	github.com/ZhijieGears/lexical v0.0.0
+	github.com/abadojack/whatlanggo v1.0.1
 	github.com/araddon/dateparse v0.0.0-20210429162001-6b43995a97de
 	github.com/axgle/mahonia v0.0.0-20180208002826-3358181d7394
 	github.com/essentialkaos/translit/v3 v3.0.1
@@ -22,6 +23,7 @@ require (
 	github.com/mehanizm/iuliia-go v1.0.2
 	github.com/mochi-co/kana-tools v1.1.0
 	github.com/mozillazg/go-pinyin v0.21.0
+	github.com/pemistahl/lingua-go v1.4.0
 	github.com/rusq/gomojimoji v0.0.1
 	github.com/wangbin/jiebago v0.3.2
 	github.com/yanyiwu/gojieba v1.4.7
@@ -65,4 +67,5 @@ require (
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
+	google.golang.org/protobuf v1.31.0 // indirect
 )

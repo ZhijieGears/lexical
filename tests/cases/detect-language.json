@@ -1,0 +1,1118 @@
+{
+ "cases": [
+  {
+   "value": "",
+   "reason": "undetermined"
+  },
+  {
+   "value": "12345",
+   "reason": "undetermined"
+  },
+  {
+   "value": "!!! ???",
+   "reason": "undetermined"
+  },
+  {
+   "value": "a",
+   "language": "so"
+  },
+  {
+   "value": "OK",
+   "language": "zu"
+  },
+  {
+   "value": "東京",
+   "language": "zh"
+  },
+  {
+   "value": "東京へ行く",
+   "language": "ja"
+  },
+  {
+   "value": "한국어",
+   "language": "ko"
+  },
+  {
+   "value": "Straße",
+   "language": "de"
+  },
+  {
+   "value": "¿Qué?",
+   "language": "fr"
+  },
+  {
+   "value": "Ελληνικά",
+   "language": "el"
+  },
+  {
+   "value": "ŁÓDŹ",
+   "language": "pl"
+  },
+  {
+   "value": "Привет, мир!",
+   "language": "ru"
+  },
+  {
+   "value": "abc 東京 привет",
+   "language": "ja"
+  },
+  {
+   "value": "mixed 日本 語 text",
+   "language": "zh"
+  },
+  {
+   "value": "ab αβ",
+   "language": "lg"
+  },
+  {
+   "value": "ﾊﾝｶｸｶﾅ",
+   "language": "ja"
+  },
+  {
+   "value": "Tom was goed met mense.",
+   "language": "af"
+  },
+  {
+   "value": "Tom het terug na sy kar gegaan en 'n flitslig gaan haal.",
+   "language": "af"
+  },
+  {
+   "value": "Wat is die ware rede waarom jy dit nie wil doen nie?",
+   "language": "af"
+  },
+  {
+   "value": "بقيت سكورة في الماء.",
+   "language": "ar"
+  },
+  {
+   "value": "لم أكن مريضاً.",
+   "language": "ar"
+  },
+  {
+   "value": "لقد أنقذوه.",
+   "language": "ar"
+  },
+  {
+   "value": "Balina su heyvanıdır.",
+   "language": "az"
+  },
+  {
+   "value": "Deyilənə görə, bir kralın altı oğlu varmış.",
+   "language": "az"
+  },
+  {
+   "value": "Ziri ruha görə polislərə zəng vurdu.",
+   "language": "az"
+  },
+  {
+   "value": "Лейла жыла ў Каіры.",
+   "language": "be"
+  },
+  {
+   "value": "Я табе нешта зрабіла.",
+   "language": "be"
+  },
+  {
+   "value": "Хто гэты чалавек?",
+   "language": "be"
+  },
+  {
+   "value": "Разчитаме на теб.",
+   "language": "bg"
+  },
+  {
+   "value": "Ударението винаги е върху предпоследната сричка.",
+   "language": "bg"
+  },
+  {
+   "value": "Как е Кристиян?",
+   "language": "bg"
+  },
+  {
+   "value": "আমি আয়রন ম্যানের ভক্ত।",
+   "language": "bn"
+  },
+  {
+   "value": "আম পাকে বৈশাখে।",
+   "language": "bn"
+  },
+  {
+   "value": "তুমি কি ফরাসি ভাষা বলতে পারো?",
+   "language": "bn"
+  },
+  {
+   "value": "On je u svom uredu.",
+   "language": "bs"
+  },
+  {
+   "value": "Zapalio je svoju vlastitu kuću.",
+   "language": "bs"
+  },
+  {
+   "value": "Gdje god pođem tebi idem.",
+   "language": "bs"
+  },
+  {
+   "value": "Va marxar ahir.",
+   "language": "ca"
+  },
+  {
+   "value": "No et permetria mai fer això.",
+   "language": "ca"
+  },
+  {
+   "value": "No sé la seva adreça.",
+   "language": "ca"
+  },
+  {
+   "value": "Koupil si nové rukavice.",
+   "language": "cs"
+  },
+  {
+   "value": "Při nehodě utrpěl zranění.",
+   "language": "cs"
+  },
+  {
+   "value": "Tento film není založen na skutečných událostech.",
+   "language": "cs"
+  },
+  {
+   "value": "Mae hi'n rhy hwyr.",
+   "language": "cy"
+  },
+  {
+   "value": "Sut dych chi, Tom?",
+   "language": "cy"
+  },
+  {
+   "value": "Athrawes dych chi?",
+   "language": "cy"
+  },
+  {
+   "value": "Jeg er enig med ham.",
+   "language": "da"
+  },
+  {
+   "value": "Er du sikker på at Tom og Mary er klar?",
+   "language": "da"
+  },
+  {
+   "value": "Er nogen kommet til skade?",
+   "language": "da"
+  },
+  {
+   "value": "Wo ist der Unterschied?",
+   "language": "de"
+  },
+  {
+   "value": "In der lateinischen Sprache stehen Adverbien vor Verben.",
+   "language": "de"
+  },
+  {
+   "value": "Hilft es, wenn ich mit Gehörlosen lauter spreche?",
+   "language": "de"
+  },
+  {
+   "value": "Καλώς ορíσατε.",
+   "language": "el"
+  },
+  {
+   "value": "Δεν μπορείς να πας εκεί.",
+   "language": "el"
+  },
+  {
+   "value": "Πείτε του ότι είμαι απασχολημένος.",
+   "language": "el"
+  },
+  {
+   "value": "I'm doing this for Tom.",
+   "language": "en"
+  },
+  {
+   "value": "I'm happy with everything.",
+   "language": "en"
+  },
+  {
+   "value": "I'd rather not say.",
+   "language": "en"
+  },
+  {
+   "value": "Ni ĉiuj suferis.",
+   "language": "eo"
+  },
+  {
+   "value": "Ŝi aperigis ĝin facila.",
+   "language": "eo"
+  },
+  {
+   "value": "Li atingis la konkludon, ke tiu regiono mortos pro manko de arboj.",
+   "language": "eo"
+  },
+  {
+   "value": "¿Cómo puedo verte?",
+   "language": "es"
+  },
+  {
+   "value": "Levanten las piernas.",
+   "language": "es"
+  },
+  {
+   "value": "Ella planchó su camisa.",
+   "language": "es"
+  },
+  {
+   "value": "Kõik on korras.",
+   "language": "et"
+  },
+  {
+   "value": "Ma arvan, et sa ei saanud küsimusest aru.",
+   "language": "et"
+  },
+  {
+   "value": "Sa räägid liiga palju.",
+   "language": "et"
+  },
+  {
+   "value": "Eman hori .",
+   "language": "eu"
+  },
+  {
+   "value": "Figaro deitzen didate egunero piku asko jaten ditudalako.",
+   "language": "eu"
+  },
+  {
+   "value": "Polizia hemen dago.",
+   "language": "eu"
+  },
+  {
+   "value": "او خودش را لوس کرده بود.",
+   "language": "fa"
+  },
+  {
+   "value": "تام از پنهان کردن حقیقت خودداری کرد.",
+   "language": "fa"
+  },
+  {
+   "value": "خوش آمدید. دلمون براتون تنگ شده بود!",
+   "language": "fa"
+  },
+  {
+   "value": "Hän kiisti huhut.",
+   "language": "fi"
+  },
+  {
+   "value": "Hän veti kaulapannastani.",
+   "language": "fi"
+  },
+  {
+   "value": "Mikä Tomia vaivaa?",
+   "language": "fi"
+  },
+  {
+   "value": "Au revoir, Anna !",
+   "language": "fr"
+  },
+  {
+   "value": "Tu peux t'asseoir entre Meg et moi.",
+   "language": "fr"
+  },
+  {
+   "value": "Mon grand-père aime marcher.",
+   "language": "fr"
+  },
+  {
+   "value": "Tá an bláth dearg.",
+   "language": "ga"
+  },
+  {
+   "value": "Má insím an fhírinne, marófar mé.",
+   "language": "ga"
+  },
+  {
+   "value": "Is amhránaí maith Maja Keuc.",
+   "language": "ga"
+  },
+  {
+   "value": "માલિક ને મસકા મારે છે.",
+   "language": "gu"
+  },
+  {
+   "value": "તે એટલું સરળ ન હતું",
+   "language": "gu"
+  },
+  {
+   "value": "હાઈડ્રોજન અને ઓક્સિજન સંયોજીત કરવાથી પાણી બને છે",
+   "language": "gu"
+  },
+  {
+   "value": "בוא אחריי לחדר.",
+   "language": "he"
+  },
+  {
+   "value": "תום הוא המועמד הכי פחות סביר לבוא למסיבה שלך.",
+   "language": "he"
+  },
+  {
+   "value": "אל תדברו שטויות!",
+   "language": "he"
+  },
+  {
+   "value": "मेरा वहीं मतलब है।",
+   "language": "hi"
+  },
+  {
+   "value": "ज़िरी ने फ़िल्म डाउनलोड कर ली।",
+   "language": "hi"
+  },
+  {
+   "value": "हमने उसे हाल ही में देखा नहीं हैं।",
+   "language": "hi"
+  },
+  {
+   "value": "Kuća je crna.",
+   "language": "hr"
+  },
+  {
+   "value": "Dodaj tjesteninu u kipuću vodu.",
+   "language": "hr"
+  },
+  {
+   "value": "Novo odjelo ti jako lijepo stoji.",
+   "language": "hr"
+  },
+  {
+   "value": "Ők fizetnek.",
+   "language": "hu"
+  },
+  {
+   "value": "Tom titokzatos módon eltűnt.",
+   "language": "hu"
+  },
+  {
+   "value": "Én ezt teljesen máshogy csinálnám.",
+   "language": "hu"
+  },
+  {
+   "value": "Հիշեցրեք ինձ վաղը։",
+   "language": "hy"
+  },
+  {
+   "value": "Թոմը բացեց գրասենյակի դուռը։",
+   "language": "hy"
+  },
+  {
+   "value": "Նա ինձ ստիպեց սպասել կես ժամ։",
+   "language": "hy"
+  },
+  {
+   "value": "Kami tau siapa kamu.",
+   "language": "id"
+  },
+  {
+   "value": "Dia selalu telat ke kelas.",
+   "language": "id"
+  },
+  {
+   "value": "Rambutnya seperti sutra.",
+   "language": "id"
+  },
+  {
+   "value": "Afsakið, ertu með eld?",
+   "language": "is"
+  },
+  {
+   "value": "Ég fer að sofa klukkan ellefu.",
+   "language": "is"
+  },
+  {
+   "value": "Syngjandi söngva klifruðum við upp á topp.",
+   "language": "is"
+  },
+  {
+   "value": "Benvenuto in Cina!",
+   "language": "it"
+  },
+  {
+   "value": "Quante palle da tennis avete?",
+   "language": "it"
+  },
+  {
+   "value": "Il suo obiettivo era chiaro.",
+   "language": "it"
+  },
+  {
+   "value": "男の子達はどの子もその競争に参加したがっていた。",
+   "language": "ja"
+  },
+  {
+   "value": "こちらアヤ、こちらアヤ、応答お願いします。",
+   "language": "ja"
+  },
+  {
+   "value": "君は私に真実を言うべきだったのに。",
+   "language": "ja"
+  },
+  {
+   "value": "ის არ ჭამს საჭმელს.",
+   "language": "ka"
+  },
+  {
+   "value": "ველოსიპედი მყავს, მაგრამ არ მყავს მანქანა.",
+   "language": "ka"
+  },
+  {
+   "value": "გთხოვ მომეცი ნამცხვარი.",
+   "language": "ka"
+  },
+  {
+   "value": "Мен мемлекетпін.",
+   "language": "kk"
+  },
+  {
+   "value": "Ол өзенде батып кетті.",
+   "language": "kk"
+  },
+  {
+   "value": "Маған тілашар қажет.",
+   "language": "kk"
+  },
+  {
+   "value": "선생님도 중국어를 할 줄 아십니까?",
+   "language": "ko"
+  },
+  {
+   "value": "도쿄에는 각양 각색의 사람들이 살고 있다.",
+   "language": "ko"
+  },
+  {
+   "value": "토마스한테 전화해요.",
+   "language": "ko"
+  },
+  {
+   "value": "Ita, sunt.",
+   "language": "la"
+  },
+  {
+   "value": "Tramen ex oculis evanuit.",
+   "language": "la"
+  },
+  {
+   "value": "Foris expectavimus.",
+   "language": "la"
+  },
+  {
+   "value": "Sikikkiriza.",
+   "language": "lg"
+  },
+  {
+   "value": "Sirina baana.",
+   "language": "lg"
+  },
+  {
+   "value": "Ani anaatereeza ensi?",
+   "language": "lg"
+  },
+  {
+   "value": "Jūs viską atsimenate?",
+   "language": "lt"
+  },
+  {
+   "value": "Mes esame pilnamečiai.",
+   "language": "lt"
+  },
+  {
+   "value": "Man tėvas padarė lentyną.",
+   "language": "lt"
+  },
+  {
+   "value": "Marija ir grāmatu tārps.",
+   "language": "lv"
+  },
+  {
+   "value": "Tas ir šaurs.",
+   "language": "lv"
+  },
+  {
+   "value": "Tomam bija grūtības aizmigt.",
+   "language": "lv"
+  },
+  {
+   "value": "Kei runga noa atu rātou.",
+   "language": "mi"
+  },
+  {
+   "value": "He kaitunu tino pai a Tom.",
+   "language": "mi"
+  },
+  {
+   "value": "Ka hangaia tētahi whāriki i te mākete matua ki ngā rau maroke.",
+   "language": "mi"
+  },
+  {
+   "value": "Том тргна за Бостон.",
+   "language": "mk"
+  },
+  {
+   "value": "Сме виделе вонземјани.",
+   "language": "mk"
+  },
+  {
+   "value": "Сигурен сум дека Луци ќе се омажи за поп-пејачот.",
+   "language": "mk"
+  },
+  {
+   "value": "तुझा ईमेल पत्ता काय आहे?",
+   "language": "mr"
+  },
+  {
+   "value": "टॉम इंटरनेटवर मेरी या नावाने ओळखला जातो.",
+   "language": "mr"
+  },
+  {
+   "value": "टॉमने एक टेबल विकत घेतलं.",
+   "language": "mr"
+  },
+  {
+   "value": "Beliau seorang pendosa.",
+   "language": "ms"
+  },
+  {
+   "value": "Saya selalu melancong.",
+   "language": "ms"
+  },
+  {
+   "value": "Saya rasa saya tidak perlu menurunkan berat badan.",
+   "language": "ms"
+  },
+  {
+   "value": "Han spiller sjakk.",
+   "language": "nb"
+  },
+  {
+   "value": "Vi ventet lenge, men han dukket ikke opp.",
+   "language": "nb"
+  },
+  {
+   "value": "Hva er den beste, den mest effektive og den mest lønnsomme metoden å lære seg et språk?",
+   "language": "nb"
+  },
+  {
+   "value": "Hij moet wel boos zijn.",
+   "language": "nl"
+  },
+  {
+   "value": "Kijk naar deze foto van Tom.",
+   "language": "nl"
+  },
+  {
+   "value": "Mijn auto is vies.",
+   "language": "nl"
+  },
+  {
+   "value": "Eg såg ei geit.",
+   "language": "nn"
+  },
+  {
+   "value": "Velkomen til slottet mitt.",
+   "language": "nn"
+  },
+  {
+   "value": "Amerikanarar er høge.",
+   "language": "nn"
+  },
+  {
+   "value": "ਇਹ ਬਕਸਾ ਭਾਰਾ ਹੈ।",
+   "language": "pa"
+  },
+  {
+   "value": "ਕੋੲੀ ਵੀ ਫ਼ੋਨ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ ਹੈ।",
+   "language": "pa"
+  },
+  {
+   "value": "ਮਿਲਦੇ ਰਿਹਣਾ!",
+   "language": "pa"
+  },
+  {
+   "value": "Tom nie może czekać.",
+   "language": "pl"
+  },
+  {
+   "value": "Yanni znajdzie Skurze mieszkanie.",
+   "language": "pl"
+  },
+  {
+   "value": "Raz za razem zamyślam się nad tym.",
+   "language": "pl"
+  },
+  {
+   "value": "Você é muito ingênuo.",
+   "language": "pt"
+  },
+  {
+   "value": "Eu não tenho razão.",
+   "language": "pt"
+  },
+  {
+   "value": "Queres sair?",
+   "language": "pt"
+  },
+  {
+   "value": "Mă refer la ei.",
+   "language": "ro"
+  },
+  {
+   "value": "Produsul acela mai există?",
+   "language": "ro"
+  },
+  {
+   "value": "Tom cântărește 33 de livre.",
+   "language": "ro"
+  },
+  {
+   "value": "Нам давно пора спать.",
+   "language": "ru"
+  },
+  {
+   "value": "Я не здешний.",
+   "language": "ru"
+  },
+  {
+   "value": "Да как-то... руки всё не доходят.",
+   "language": "ru"
+  },
+  {
+   "value": "Akú máš adresu?",
+   "language": "sk"
+  },
+  {
+   "value": "Tu by ste nemali hovoriť.",
+   "language": "sk"
+  },
+  {
+   "value": "Kiežby som vedela plávať.",
+   "language": "sk"
+  },
+  {
+   "value": "Vreme je sončno.",
+   "language": "sl"
+  },
+  {
+   "value": "Ne vem kaj bo iz tebe.",
+   "language": "sl"
+  },
+  {
+   "value": "Vsak evro šteje!",
+   "language": "sl"
+  },
+  {
+   "value": "Tinotema miti ngedemo.",
+   "language": "sn"
+  },
+  {
+   "value": "Tichavasandira.",
+   "language": "sn"
+  },
+  {
+   "value": "Hanzvadzi yangu inoda kutamba.",
+   "language": "sn"
+  },
+  {
+   "value": "Maxaad ka shaqeysaa?",
+   "language": "so"
+  },
+  {
+   "value": "Macalimo ee yihiin",
+   "language": "so"
+  },
+  {
+   "value": "Lacag ma lihi.",
+   "language": "so"
+  },
+  {
+   "value": "Akoma besoj në dashuri.",
+   "language": "sq"
+  },
+  {
+   "value": "Unë të dua.",
+   "language": "sq"
+  },
+  {
+   "value": "Do të doja të isha i zgjuar si ju.",
+   "language": "sq"
+  },
+  {
+   "value": "Ко је причао?",
+   "language": "sr"
+  },
+  {
+   "value": "Токио је веома велики град.",
+   "language": "sr"
+  },
+  {
+   "value": "Она је купила речник матерњег језика. Њен матерњи језик је, необична случајност, есперанто.",
+   "language": "sr"
+  },
+  {
+   "value": "Ke hloka thuso ya hao.",
+   "language": "st"
+  },
+  {
+   "value": "Burj Khalifa e sa le ona feela mohaho o motelele ka ho fetisisa lefatséng.",
+   "language": "st"
+  },
+  {
+   "value": "Ha ke utlwisise.",
+   "language": "st"
+  },
+  {
+   "value": "Försöket misslyckades.",
+   "language": "sv"
+  },
+  {
+   "value": "Tom äter mycket skräpmat.",
+   "language": "sv"
+  },
+  {
+   "value": "Jag är trettio år gammal.",
+   "language": "sv"
+  },
+  {
+   "value": "Tuonane kesho usiku.",
+   "language": "sw"
+  },
+  {
+   "value": "Roosevelt alijitahidi kuboresha uhusiano wa Amerika na Japan.",
+   "language": "sw"
+  },
+  {
+   "value": "Unaamuaje?",
+   "language": "sw"
+  },
+  {
+   "value": "நீ எங்கே இருக்கிறாய்?",
+   "language": "ta"
+  },
+  {
+   "value": "அனைவரும் வெளியே ஓடினர்.",
+   "language": "ta"
+  },
+  {
+   "value": "நீ பாஸ்போர்ட்டைஎங்கே வைத்திருக்கிறாய்?",
+   "language": "ta"
+  },
+  {
+   "value": "అ! ఆశ్సర్యం!",
+   "language": "te"
+  },
+  {
+   "value": "మనం నమ్మదగిన వాళ్ళనే పనిలోకి తీసుకోవాలి",
+   "language": "te"
+  },
+  {
+   "value": "దయచేసి ఇంకొంచం కాఫీ ఇవ్వరా.",
+   "language": "te"
+  },
+  {
+   "value": "ทอมเป็นลูกบุญธรรม",
+   "language": "th"
+  },
+  {
+   "value": "ทอม ชีวิตคุณกำลังตกอยู่ในอันตราย",
+   "language": "th"
+  },
+  {
+   "value": "ผมไม่รู้ว่าเขาอยู่ที่ไหน",
+   "language": "th"
+  },
+  {
+   "value": "Nangyari nga ito.",
+   "language": "tl"
+  },
+  {
+   "value": "Palagi mo bang binabati ang mga tao nang ganito?",
+   "language": "tl"
+  },
+  {
+   "value": "Nagugutom ang mga baka.",
+   "language": "tl"
+  },
+  {
+   "value": "Ke kopa thuso ya gago.",
+   "language": "tn"
+  },
+  {
+   "value": "Bana ga ba lebege ba utlwa seramê jaaka bagolo ba se utlwa.",
+   "language": "tn"
+  },
+  {
+   "value": "O ya tirong leng?",
+   "language": "tn"
+  },
+  {
+   "value": "\"Uyruğu ne?\" \"Fas.\"",
+   "language": "tr"
+  },
+  {
+   "value": "Sami arabayla camiye gitti.",
+   "language": "tr"
+  },
+  {
+   "value": "Ara sıra maç yapmayı severim.",
+   "language": "tr"
+  },
+  {
+   "value": "Hi mina Tom.",
+   "language": "ts"
+  },
+  {
+   "value": "Xitimela xi fike exitichini hi nkarhi.",
+   "language": "ts"
+  },
+  {
+   "value": "Vito ra wena u mani?",
+   "language": "ts"
+  },
+  {
+   "value": "Я боюся впасти.",
+   "language": "uk"
+  },
+  {
+   "value": "Мері - донька тесляра.",
+   "language": "uk"
+  },
+  {
+   "value": "У Тома було достатньо грошей, щоб купити все, що йому потрібно.",
+   "language": "uk"
+  },
+  {
+   "value": "لنکلن الیکشن جیت گیا۔",
+   "language": "ur"
+  },
+  {
+   "value": "مجھے اس سے مدد کی ضرورت ہے۔",
+   "language": "ur"
+  },
+  {
+   "value": "اس بچے کا جسم مظبوط اور تندرست ہے۔",
+   "language": "ur"
+  },
+  {
+   "value": "Tôi nhớ đêm đó.",
+   "language": "vi"
+  },
+  {
+   "value": "Tôi thích bưởi hơn cam.",
+   "language": "vi"
+  },
+  {
+   "value": "Bạn đã ăn gì nữa?",
+   "language": "vi"
+  },
+  {
+   "value": "Ndifuna ukuhamba.",
+   "language": "xh"
+  },
+  {
+   "value": "Sohlelwe yintlungu enzulu.",
+   "language": "xh"
+  },
+  {
+   "value": "Ndiyayaz uzothi hayi.",
+   "language": "xh"
+  },
+  {
+   "value": "N kò fẹ́ ọ̀gẹ̀dẹ̀.",
+   "language": "yo"
+  },
+  {
+   "value": "Ẹ̀gbẹ́ táa máa fi sùn lálẹ́, kò yẹ ká fi gbọgbẹ́ lọ́ọ̀sán.",
+   "language": "yo"
+  },
+  {
+   "value": "Mo ńṣe iṣẹ́ àṣetiléwá mi.",
+   "language": "yo"
+  },
+  {
+   "value": "我還以為事情進展得很順利呢。",
+   "language": "zh"
+  },
+  {
+   "value": "知情者说，“她从来不会评判自己的成就，但是她成功地做好了她第一年决心做的事。”",
+   "language": "zh"
+  },
+  {
+   "value": "其他人不可以被打擾。",
+   "language": "zh"
+  },
+  {
+   "value": "Likuphi ikepisi lami?",
+   "language": "zu"
+  },
+  {
+   "value": "Ushilo uMaria kuthi kungani ebefuna ukuyeka umsebenzi?",
+   "language": "zu"
+  },
+  {
+   "value": "Bengiphethe amakhadi amathathu kuwolethi.",
+   "language": "zu"
+  },
+  {
+   "params": {
+    "languages": [
+     "hr",
+     "sr"
+    ]
+   },
+   "value": "Supruzi i supruge bi trebali pomagati jedno drugome dokle god žive.",
+   "language": "hr"
+  },
+  {
+   "params": {
+    "languages": [
+     "hr",
+     "sr"
+    ]
+   },
+   "value": "Žuri mi se.",
+   "language": "hr"
+  },
+  {
+   "params": {
+    "languages": [
+     "hr",
+     "sr"
+    ]
+   },
+   "value": "Kuća je crna.",
+   "language": "hr"
+  },
+  {
+   "params": {
+    "languages": [
+     "nb",
+     "nn",
+     "da"
+    ]
+   },
+   "value": "I dag er det juni den 18. og det er Muiriels bursdag.",
+   "language": "nb"
+  },
+  {
+   "params": {
+    "languages": [
+     "nb",
+     "nn",
+     "da"
+    ]
+   },
+   "value": "Han spiller sjakk.",
+   "language": "nb"
+  },
+  {
+   "params": {
+    "languages": [
+     "nb",
+     "nn",
+     "da"
+    ]
+   },
+   "value": "Vi ventet lenge, men han dukket ikke opp.",
+   "language": "nb"
+  },
+  {
+   "params": {
+    "languages": [
+     "ms",
+     "id"
+    ]
+   },
+   "value": "Layla sedang nyenyak tidur.",
+   "language": "id"
+  },
+  {
+   "params": {
+    "languages": [
+     "ms",
+     "id"
+    ]
+   },
+   "value": "Saya pernah melawat ke Hokkaido sebelum ini.",
+   "language": "ms"
+  },
+  {
+   "params": {
+    "languages": [
+     "ms",
+     "id"
+    ]
+   },
+   "value": "Beliau seorang pendosa.",
+   "language": "ms"
+  },
+  {
+   "params": {
+    "languages": [
+     "es",
+     "pt",
+     "ca"
+    ]
+   },
+   "value": "Les ha salido extraordinariamente bien.",
+   "language": "es"
+  },
+  {
+   "params": {
+    "languages": [
+     "es",
+     "pt",
+     "ca"
+    ]
+   },
+   "value": "¿Cómo puedo verte?",
+   "language": "es"
+  },
+  {
+   "params": {
+    "languages": [
+     "es",
+     "pt",
+     "ca"
+    ]
+   },
+   "value": "Levanten las piernas.",
+   "language": "es"
+  },
+  {
+   "params": {
+    "languages": [
+     "en",
+     "de"
+    ]
+   },
+   "value": "Привет, мир!",
+   "reason": "undetermined"
+  },
+  {
+   "params": {
+    "languages": [
+     "en",
+     "ru"
+    ]
+   },
+   "value": "Привет, мир!",
+   "language": "ru"
+  },
+  {
+   "params": {
+    "languages": [
+     "zh",
+     "ko"
+    ]
+   },
+   "value": "東京",
+   "language": "zh"
+  }
+ ],
+ "note": "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does. Hand cases, and sentences from Tatoeba (https://tatoeba.org) that it identifies correctly, licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
+ "operation": "detectLanguage"
+}

@@ -1,0 +1,49 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"runtime"
+	"strings"
+	"time"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
+	"github.com/ZhijieGears/lexical/data"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+func heap() uint64 {
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	return m.HeapAlloc
+}
+
+func main() {
+	h0 := heap()
+	t0 := time.Now()
+	p, _ := datapack.Open(os.Args[2], "lingua.gpk")
+	id, err := data.LanguageIDOf(p)
+	if err != nil {
+		panic(err)
+	}
+	p = nil
+	el := time.Since(t0)
+	fmt.Printf("load %v heap %.1f MB\n", el, float64(heap()-h0)/1e6)
+	f, _ := os.Open(os.Args[1])
+	sc := bufio.NewScanner(f)
+	var texts []string
+	for sc.Scan() {
+		_, t, _ := strings.Cut(sc.Text(), "\t")
+		texts = append(texts, t)
+	}
+	all := ops.AllLanguages()
+	t0 = time.Now()
+	for _, t := range texts {
+		id.Detect(t, all)
+	}
+	fmt.Printf("%v per text\n", time.Since(t0)/time.Duration(len(texts)))
+	runtime.KeepAlive(id)
+}

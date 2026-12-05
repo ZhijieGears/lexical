@@ -1,0 +1,650 @@
+package ops
+
+import (
+	"errors"
+	"fmt"
+	"math"
+	"slices"
+	"strconv"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"github.com/ZhijieGears/lexical/gen"
+)
+
+// LanguageID identifies the language of a text as lingua-go 1.4.0 does in its high accuracy mode
+// (https://github.com/pemistahl/lingua-go/blob/v1.4.0/detector.go): rules on scripts and characters first, then
+// the sum of the log probabilities of the text's n-grams under each language model. It differs in four points:
+// the models stop at 4-grams (the 5-gram models hold 72% of all n-grams and add 0.5 points of accuracy on Tatoeba,
+// bench/results/2026-12-05-lingua), the unigram counts are taken over the languages that have unigram
+// probabilities instead of a list padded with Afrikaans, a tie between scripts keeps every language instead of
+// picking one at random, and a word of Han and kana votes for Japanese only when Japanese is among the languages.
+type LanguageID struct {
+	trie    *runeTrie
+	start   []uint32
+	entries []uint32
+	logs    []float64
+}
+
+type Languages [2]uint64
+
+func (s Languages) Has(l int) bool { return s[l/64]&(1<<(l%64)) != 0 }
+func (s *Languages) Add(l int)     { s[l/64] |= 1 << (l % 64) }
+
+type linguaLanguage struct {
+	Code    string
+	scripts []int
+	unique  string
+}
+
+// The scripts lingua-go 1.4.0 tells apart (alphabet.go), in its order.
+const (
+	scriptArabic = iota
+	scriptArmenian
+	scriptBengali
+	scriptCyrillic
+	scriptDevanagari
+	scriptGeorgian
+	scriptGreek
+	scriptGujarati
+	scriptGurmukhi
+	scriptHan
+	scriptHangul
+	scriptHebrew
+	scriptHiragana
+	scriptKatakana
+	scriptLatin
+	scriptTamil
+	scriptTelugu
+	scriptThai
+	scriptCount
+)
+
+var scriptTables = [scriptCount]*unicode.RangeTable{
+	unicode.Arabic, unicode.Armenian, unicode.Bengali, unicode.Cyrillic, unicode.Devanagari, unicode.Georgian,
+	unicode.Greek, unicode.Gujarati, unicode.Gurmukhi, unicode.Han, unicode.Hangul, unicode.Hebrew,
+	unicode.Hiragana, unicode.Katakana, unicode.Latin, unicode.Tamil, unicode.Telugu, unicode.Thai,
+}
+
+var (
+	latin    = []int{scriptLatin}
+	cyrillic = []int{scriptCyrillic}
+)
+
+// LinguaLanguages are the languages of lingua-go 1.4.0 (language.go) in its order, with their ISO 639-1 codes,
+// scripts and the characters only they use.
+var LinguaLanguages = []linguaLanguage{
+	{"af", latin, ""},
+	{"sq", latin, ""},
+	{"ar", []int{scriptArabic}, ""},
+	{"hy", []int{scriptArmenian}, ""},
+	{"az", latin, "Əə"},
+	{"eu", latin, ""},
+	{"be", cyrillic, ""},
+	{"bn", []int{scriptBengali}, ""},
+	{"nb", latin, ""},
+	{"bs", latin, ""},
+	{"bg", cyrillic, ""},
+	{"ca", latin, "Ïï"},
+	{"zh", []int{scriptHan}, ""},
+	{"hr", latin, ""},
+	{"cs", latin, "ĚěŘřŮů"},
+	{"da", latin, ""},
+	{"nl", latin, ""},
+	{"en", latin, ""},
+	{"eo", latin, "ĈĉĜĝĤĥĴĵŜŝŬŭ"},
+	{"et", latin, ""},
+	{"fi", latin, ""},
+	{"fr", latin, ""},
+	{"lg", latin, ""},
+	{"ka", []int{scriptGeorgian}, ""},
+	{"de", latin, "ß"},
+	{"el", []int{scriptGreek}, ""},
+	{"gu", []int{scriptGujarati}, ""},
+	{"he", []int{scriptHebrew}, ""},
+	{"hi", []int{scriptDevanagari}, ""},
+	{"hu", latin, "ŐőŰű"},
+	{"is", latin, ""},
+	{"id", latin, ""},
+	{"ga", latin, ""},
+	{"it", latin, ""},
+	{"ja", []int{scriptHiragana, scriptKatakana, scriptHan}, ""},
+	{"kk", cyrillic, "ӘәҒғҚқҢңҰұ"},
+	{"ko", []int{scriptHangul}, ""},
+	{"la", latin, ""},
+	{"lv", latin, "ĢģĶķĻļŅņ"},
+	{"lt", latin, "ĖėĮįŲų"},
+	{"mk", cyrillic, "ЃѓЅѕЌќЏџ"},
+	{"ms", latin, ""},
+	{"mi", latin, ""},
+	{"mr", []int{scriptDevanagari}, "ळ"},
+	{"mn", cyrillic, "ӨөҮү"},
+	{"nn", latin, ""},
+	{"fa", []int{scriptArabic}, ""},
+	{"pl", latin, "ŁłŃńŚśŹź"},
+	{"pt", latin, ""},
+	{"pa", []int{scriptGurmukhi}, ""},
+	{"ro", latin, "Țţ"},
+	{"ru", cyrillic, ""},
+	{"sr", cyrillic, "ЂђЋћ"},
+	{"sn", latin, ""},
+	{"sk", latin, "ĹĺĽľŔŕ"},
+	{"sl", latin, ""},
+	{"so", latin, ""},
+	{"st", latin, ""},
+	{"es", latin, "¿¡"},
+	{"sw", latin, ""},
+	{"sv", latin, ""},
+	{"tl", latin, ""},
+	{"ta", []int{scriptTamil}, ""},
+	{"te", []int{scriptTelugu}, ""},
+	{"th", []int{scriptThai}, ""},
+	{"ts", latin, ""},
+	{"tn", latin, ""},
+	{"tr", latin, ""},
+	{"uk", cyrillic, "ҐґЄєЇї"},
+	{"ur", []int{scriptArabic}, ""},
+	{"vi", latin, "ẰằẦầẲẳẨẩẴẵẪẫẮắẤấẠạẶặẬậỀềẺẻỂểẼẽỄễẾếỆệỈỉĨĩỊịƠơỒồỜờỎỏỔổỞởỖỗỠỡỐốỚớỘộỢợƯưỪừỦủỬửŨũỮữỨứỤụỰựỲỳỶỷỸỹỴỵ"},
+	{"cy", latin, ""},
+	{"xh", latin, ""},
+	{"yo", latin, "ŌōṢṣ"},
+	{"zu", latin, ""},
+}
+
+// charsToLanguages is charsToLanguagesMapping of lingua-go 1.4.0 (constant.go): characters a few languages share.
+var charsToLanguages = []struct{ chars, codes string }{
+	{"Ãã", "pt vi"},
+	{"ĄąĘę", "lt pl"},
+	{"Żż", "pl ro"},
+	{"Îî", "fr ro"},
+	{"Ññ", "eu es"},
+	{"ŇňŤť", "cs sk"},
+	{"Ăă", "ro vi"},
+	{"İıĞğ", "az tr"},
+	{"ЈјЉљЊњ", "mk sr"},
+	{"ẸẹỌọ", "vi yo"},
+	{"ÐðÞþ", "is tr"},
+	{"Ûû", "fr hu"},
+	{"Ōō", "mi yo"},
+	{"ĀāĒēĪī", "lv mi yo"},
+	{"Şş", "az ro tr"},
+	{"Ďď", "cs ro sk"},
+	{"Ćć", "bs hr pl"},
+	{"Đđ", "bs hr vi"},
+	{"Іі", "be kk uk"},
+	{"Ìì", "it vi yo"},
+	{"Øø", "nb da nn"},
+	{"Ūū", "lv lt mi yo"},
+	{"Ëë", "af sq nl fr"},
+	{"ÈèÙù", "fr it vi yo"},
+	{"Êê", "af fr pt vi"},
+	{"Õõ", "et hu pt vi"},
+	{"Ôô", "fr pt sk vi"},
+	{"ЁёЫыЭэ", "be kk mn ru"},
+	{"ЩщЪъ", "bg kk mn ru"},
+	{"Òò", "ca it vi yo"},
+	{"Ææ", "nb da is nn"},
+	{"Åå", "nb da nn sv"},
+	{"Ýý", "cs is sk tr vi"},
+	{"Ää", "et fi de sk sv"},
+	{"Àà", "ca fr it pt vi"},
+	{"Ââ", "fr pt ro tr vi"},
+	{"Üü", "az ca et de hu es tr"},
+	{"ČčŠšŽž", "bs cs hr lv lt sk sl"},
+	{"Çç", "sq az eu ca fr pt tr"},
+	{"Öö", "az et fi de hu is sv tr"},
+	{"Óó", "ca hu is ga pl pt sk es vi yo"},
+	{"ÁáÍíÚú", "ca cs is ga hu pt sk es vi yo"},
+	{"Éé", "ca cs fr hu is ga it pt sk es vi yo"},
+}
+
+var (
+	linguaIndex      = map[string]int{}
+	languageZh       int
+	languageJa       int
+	scriptLanguage   [scriptCount]int
+	sharedCharacters []struct {
+		chars     string
+		languages []int
+	}
+	errLinguaData = errors.New("lingua data")
+)
+
+func init() {
+	for i, l := range LinguaLanguages {
+		linguaIndex[l.Code] = i
+	}
+	languageZh, languageJa = linguaIndex["zh"], linguaIndex["ja"]
+	for s := range scriptCount {
+		scriptLanguage[s] = unknown
+		for l, lang := range LinguaLanguages {
+			if slices.Contains(lang.scripts, s) {
+				if scriptLanguage[s] == unknown {
+					scriptLanguage[s] = l
+				} else {
+					scriptLanguage[s] = -2
+				}
+			}
+		}
+		if scriptLanguage[s] == -2 {
+			scriptLanguage[s] = unknown
+		}
+	}
+	for _, m := range charsToLanguages {
+		var ls []int
+		for _, c := range strings.Fields(m.codes) {
+			ls = append(ls, linguaIndex[c])
+		}
+		sharedCharacters = append(sharedCharacters, struct {
+			chars     string
+			languages []int
+		}{m.chars, ls})
+	}
+}
+
+// LinguaLanguage gives the index of a language by its ISO 639-1 code.
+func LinguaLanguage(code string) (int, bool) {
+	i, ok := linguaIndex[code]
+	return i, ok
+}
+
+func AllLanguages() Languages {
+	var s Languages
+	for i := range LinguaLanguages {
+		s.Add(i)
+	}
+	return s
+}
+
+const maxOrder = 4
+
+func NewLanguageID(rows func(each func(kind, key, value string) error) error) (*LanguageID, error) {
+	id := &LanguageID{}
+	var keys [][]rune
+	var seen Languages
+	last := ""
+	err := rows(func(kind, key, value string) error {
+		switch kind {
+		case "probabilities":
+			for line := range strings.Lines(value) {
+				p, err := strconv.ParseFloat(strings.TrimSuffix(line, "\n"), 64)
+				if err != nil || p <= 0 || p > 1 {
+					return fmt.Errorf("%w: probability %q", errLinguaData, line)
+				}
+				id.logs = append(id.logs, math.Log(p))
+			}
+		case "ngrams":
+			for line := range strings.Lines(value) {
+				fields := strings.Fields(line)
+				if len(fields) < 2 || utf8.RuneCountInString(fields[0]) > maxOrder || fields[0] <= last {
+					return fmt.Errorf("%w: %s n-grams: line %q", errLinguaData, key, line)
+				}
+				last = fields[0]
+				keys = append(keys, []rune(fields[0]))
+				id.start = append(id.start, uint32(len(id.entries))) //nolint:gosec // a few million n-grams
+				for _, f := range fields[1:] {
+					code, index, _ := strings.Cut(f, ":")
+					l, ok := linguaIndex[code]
+					i, err := strconv.Atoi(index)
+					if !ok || err != nil || i < 0 || i >= len(id.logs) || i >= 1<<24 {
+						return fmt.Errorf("%w: %s n-grams: %q", errLinguaData, key, f)
+					}
+					seen.Add(l)
+					id.entries = append(id.entries, uint32(l)<<24|uint32(i)) //nolint:gosec // checked above
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	if seen != AllLanguages() {
+		return nil, fmt.Errorf("%w: languages missing", errLinguaData)
+	}
+	id.start = append(id.start, uint32(len(id.entries))) //nolint:gosec // a few million n-grams
+	id.entries, id.start = slices.Clip(id.entries), slices.Clip(id.start)
+	id.trie = newRuneTrie(keys)
+	return id, nil
+}
+
+func isScript(s int, word string) bool {
+	for _, r := range word {
+		if !unicode.Is(scriptTables[s], r) {
+			return false
+		}
+	}
+	return true
+}
+
+func isSingle(r rune) bool {
+	return unicode.In(r, unicode.Han, unicode.Hangul, unicode.Hiragana, unicode.Katakana)
+}
+
+// words are the matches of lingua-go 1.4.0's letters pattern in the lowercased text: one Han, Hangul, Hiragana
+// or Katakana character, else a run of letters.
+func words(text string) []string {
+	text = strings.ToLower(text)
+	var out []string
+	for i := 0; i < len(text); {
+		r, n := utf8.DecodeRuneInString(text[i:])
+		switch {
+		case isSingle(r):
+			out = append(out, text[i:i+n])
+			i += n
+		case unicode.IsLetter(r):
+			j := i + n
+			for j < len(text) {
+				r, m := utf8.DecodeRuneInString(text[j:])
+				if !unicode.IsLetter(r) {
+					break
+				}
+				j += m
+			}
+			out = append(out, text[i:j])
+			i = j
+		default:
+			i += n
+		}
+	}
+	return out
+}
+
+const unknown = -1
+
+func mostCounted(counts map[int]int) int {
+	best, bestN, second := unknown, -1, -1
+	for k, n := range counts {
+		switch {
+		case n > bestN:
+			best, second, bestN = k, bestN, n
+		case n > second:
+			second = n
+		}
+	}
+	if bestN == second {
+		return unknown
+	}
+	return best
+}
+
+// byRules is detectLanguageWithRules of lingua-go 1.4.0: each word votes for the language whose script or unique characters it uses.
+func byRules(ws []string, among Languages) int {
+	single := map[int]int{}
+	for s, l := range scriptLanguage {
+		if l != unknown && among.Has(l) {
+			single[s] = l
+		}
+	}
+	total := map[int]int{}
+	for _, w := range ws {
+		votes := map[int]int{}
+		for _, r := range w {
+			matched := false
+			for s, l := range single {
+				if unicode.Is(scriptTables[s], r) {
+					votes[l]++
+					matched = true
+					break
+				}
+			}
+			if matched {
+				continue
+			}
+			switch {
+			case unicode.Is(unicode.Han, r):
+				votes[languageZh]++
+			case unicode.In(r, unicode.Hiragana, unicode.Katakana):
+				votes[languageJa]++
+			case unicode.In(r, unicode.Latin, unicode.Cyrillic, unicode.Devanagari):
+				for l, lang := range LinguaLanguages {
+					if lang.unique != "" && among.Has(l) && strings.ContainsRune(lang.unique, r) {
+						votes[l]++
+					}
+				}
+			}
+		}
+		_, zh := votes[languageZh]
+		_, ja := votes[languageJa]
+		vote := unknown
+		switch {
+		case len(votes) == 0:
+		case len(votes) == 1:
+			for l := range votes {
+				vote = l
+			}
+		case zh && ja:
+			vote = languageJa
+		default:
+			vote = mostCounted(votes)
+		}
+		if vote != unknown && !among.Has(vote) {
+			vote = unknown
+		}
+		total[vote]++
+	}
+	if float64(total[unknown]) < float64(len(ws))*0.5 {
+		delete(total, unknown)
+	}
+	switch len(total) {
+	case 0:
+		return unknown
+	case 1:
+		for l := range total {
+			return l
+		}
+	case 2:
+		_, zh := total[languageZh]
+		_, ja := total[languageJa]
+		if zh && ja {
+			return languageJa
+		}
+	}
+	return mostCounted(total)
+}
+
+// byScript is filterLanguagesByRules of lingua-go 1.4.0: the languages of the script most words are written in, narrowed to those
+// sharing characters with at least half of the words.
+func byScript(ws []string, among Languages) Languages {
+	counts := map[int]int{}
+	for _, w := range ws {
+		for s := range scriptCount {
+			if isScript(s, w) {
+				counts[s]++
+				break
+			}
+		}
+	}
+	script := mostCounted(counts)
+	if len(counts) == 0 || script == unknown {
+		return among
+	}
+	var filtered Languages
+	for l, lang := range LinguaLanguages {
+		if among.Has(l) && slices.Contains(lang.scripts, script) {
+			filtered.Add(l)
+		}
+	}
+	shared := map[int]int{}
+	for _, m := range sharedCharacters {
+		for _, w := range ws {
+			for _, c := range m.chars {
+				if strings.ContainsRune(w, c) {
+					for _, l := range m.languages {
+						if filtered.Has(l) {
+							shared[l]++
+						}
+					}
+				}
+			}
+		}
+	}
+	var subset Languages
+	for l, n := range shared {
+		if float64(n) >= float64(len(ws))*0.5 {
+			subset.Add(l)
+		}
+	}
+	if subset != (Languages{}) {
+		return subset
+	}
+	return filtered
+}
+
+func (s Languages) only() (int, bool) {
+	l := unknown
+	for i := range LinguaLanguages {
+		if s.Has(i) {
+			if l != unknown {
+				return unknown, false
+			}
+			l = i
+		}
+	}
+	return l, l != unknown
+}
+
+func ngrams(ws []string, n int) [][]rune {
+	seen := map[string]bool{}
+	var out [][]rune
+	for _, w := range ws {
+		rs := []rune(w)
+		for i := 0; i+n <= len(rs); i++ {
+			if g := string(rs[i : i+n]); !seen[g] {
+				seen[g] = true
+				out = append(out, rs[i:i+n])
+			}
+		}
+	}
+	return out
+}
+
+func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
+	ws := words(text)
+	if len(ws) == 0 {
+		return unknown, false
+	}
+	if l := byRules(ws, among); l != unknown {
+		return l, true
+	}
+	filtered := byScript(ws, among)
+	if l, ok := filtered.only(); ok {
+		return l, true
+	}
+	chars := 0
+	for _, w := range ws {
+		chars += utf8.RuneCountInString(w)
+	}
+	orders := []int{1, 2, 3, 4}
+	if chars >= 120 {
+		orders = []int{3}
+	}
+	n := len(LinguaLanguages)
+	sums := make([]float64, n)
+	found := make([]bool, n)
+	var unigramCounts []int
+	for _, order := range orders {
+		orderSum := make([]float64, n)
+		var unigramHits [][]bool
+		for _, g := range ngrams(ws, order) {
+			var done Languages
+			var hit []bool
+			if order == 1 {
+				hit = make([]bool, n)
+			}
+			for _, key := range id.prefixes(g) {
+				for _, e := range id.entries[id.start[key]:id.start[key+1]] {
+					l := int(e >> 24)
+					if !filtered.Has(l) || done.Has(l) {
+						continue
+					}
+					done.Add(l)
+					orderSum[l] += id.logs[e&(1<<24-1)]
+					if hit != nil {
+						hit[l] = true
+					}
+				}
+			}
+			if hit != nil {
+				unigramHits = append(unigramHits, hit)
+			}
+		}
+		someFound := false
+		for l := range n {
+			if orderSum[l] < 0 {
+				sums[l] += orderSum[l]
+				found[l] = true
+				someFound = true
+			}
+		}
+		if order == 1 {
+			unigramCounts = make([]int, n)
+			for _, hit := range unigramHits {
+				for l := range n {
+					if hit[l] && (!someFound || orderSum[l] < 0) {
+						unigramCounts[l]++
+					}
+				}
+			}
+		}
+	}
+	best, bestScore, secondScore := unknown, math.Inf(-1), math.Inf(-1)
+	for l := range n {
+		score := sums[l]
+		if unigramCounts != nil && unigramCounts[l] > 0 {
+			score /= float64(unigramCounts[l])
+		}
+		if !found[l] || score == 0 {
+			continue
+		}
+		switch {
+		case best == unknown || score > bestScore:
+			best, bestScore, secondScore = l, score, bestScore
+		case score > secondScore:
+			secondScore = score
+		}
+	}
+	if best == unknown || bestScore == secondScore {
+		return unknown, false
+	}
+	return best, true
+}
+
+func (id *LanguageID) prefixes(g []rune) []int32 {
+	var keys [maxOrder]int32
+	k := 0
+	node := 0
+	for _, r := range g {
+		if node = id.trie.child(node, r); node < 0 {
+			break
+		}
+		if v := id.trie.value[node]; v >= 0 {
+			keys[k] = v
+			k++
+		}
+	}
+	slices.Reverse(keys[:k])
+	return keys[:k]
+}
+
+func LanguagesOf(codes []gen.DetectableLanguage) Languages {
+	if len(codes) == 0 {
+		return AllLanguages()
+	}
+	var s Languages
+	for _, c := range codes {
+		if l, ok := linguaIndex[string(c)]; ok {
+			s.Add(l)
+		}
+	}
+	return s
+}
+
+func (id *LanguageID) Result(among Languages, v string) gen.DetectLanguageResult {
+	l, ok := id.Detect(v, among)
+	if !ok {
+		return gen.DetectLanguageResult{Reason: gen.NewOptDetectLanguageResultReason(gen.DetectLanguageResultReasonUndetermined)}
+	}
+	return gen.DetectLanguageResult{Language: gen.NewOptDetectableLanguage(gen.DetectableLanguage(LinguaLanguages[l].Code))}
+}

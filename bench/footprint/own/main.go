@@ -19,6 +19,8 @@ func main() {
 	dates := compare.Dates()
 	jieba := compare.Jieba()
 	ipadic := compare.IPADIC()
+	languageID := compare.LanguageID()
+	languages := ops.AllLanguages()
 	reference := time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
 	measure.Run(func(v string) {
 		ops.Normalize(o, v)
@@ -31,6 +33,7 @@ func main() {
 		jieba.Cut(v, false)
 		jieba.Cut(v, true)
 		ipadic.Cut(v, true)
+		languageID.Detect(v, languages)
 		py.Convert(ops.PinyinOptions{Style: gen.PinyinRequestStyleMarks, Separator: " "}, v)
 		for _, c := range chinese {
 			c.Full.Convert(v)

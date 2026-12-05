@@ -29,6 +29,7 @@
 - `convertKana`：平假名与片假名互换，按 Unicode 一一对应；ー 与半角片假名不动（半角用 `normalizeText`）。
 - `normalizeDate`：按语言把写出来的日期读成 ISO 8601（`2026年12月4日`、`4 de diciembre de 2026`、`12/4/26` 都成为 `2026-12-04`；只有年月时 `2026-12`），读数据包 `dates`（CLDR 48 的月名、星期名、各地区数字日期的年月日顺序与序数后缀）；读不了的给出原因：不是日期、没有年份、日期不存在。月名与星期名不带重音也认（decembre），只要去掉重音后在那个语言里仍只对应一个名字。两位年份按参照日（默认今天）照 ICU 的规则取。只读公历：别的历法的年份、时刻与“明天”这类相对的说法归日历的功能，不在这里。
 - `segmentWords`：分词，可带词性，读数据包 `jieba`。中文（zh 与 cmn，不分简繁与地区；粤语 yue 不算）照 jieba 0.42.1 切：词典里概率最大的切法，词典外连着的单字由它的隐马尔可夫模型定，结果与 jieba 的 Python 包逐词一致；值里的每个字（含空白与标点）都在一个词里。`partOfSpeech` 给出 jieba 的词性标记（n、v、nr、ns、m、eng、x 等），这时照 `jieba.posseg` 切，`%` 与 `-` 不并进字母数字块，有几处与不带词性时不同。日文（ja）照 MeCab 0.996 用 mecab-ipadic 2.7.0-20070801 切（数据包 `ipadic`），结果与 MeCab 逐词一致；词之间的空白不算词（与 MeCab 相同）；词性是 IPAdic 的前四个特征（名詞-固有名詞-地域-一般）。还不切的语言给出原因 `unsupported-language`。
+- `detectLanguage`：判断每个值是哪种语言，给出 ISO 639-1 代码（nb 是书面挪威语，nn 是新挪威语），读数据包 `lingua`。照 lingua-go 1.4.0 的高精度模式在它的 75 种语言里判断：先按文字与少数语言才用的字母定，再比各语言的字母一到四元组的概率；只看字母，数字、标点与符号不算。`languages` 只在给出的语言里判断（至少两种）。没有字母、或两种语言一样可能时给出原因 `undetermined`。一两个词的短值常常判错：Tatoeba 上 20 个字以下的句子约六成判对，更长的约八成，两者都支持的 54 种语言里约九成（`bench/results/2026-12-05-lingua/accuracy.txt`）。
 - `sortTexts`：按一种语言的规则排序，给出排好的下标；读数据包 `collation`。照 ICU 78 的做法实现 Unicode 排序算法：根排序是 CLDR 48 的 FractionalUCA.txt（Unicode 17），各语言的规则是 CLDR 48 的排序规则，在一种语言第一次用到时建成表，结果与 ICU 78.3 一致。中文默认按拼音（汉字排在拉丁字母之前），`zh-u-co-stroke` 与繁体按笔画，另有注音、部首（`unihan`）、西班牙语传统、德语电话簿、表情（`und-u-co-emoji`）等排序；`-u-` 里可设 `ka`、`kb`、`kc`、`kf`、`kn`、`kr`、`kv`，强度由请求定。CLDR 标为 unconfirmed 与 provisional 的规则不用（与 ICU 相同）。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
@@ -42,6 +43,7 @@
 | `pinyin` | pinyin-data 的单字读音与 phrase-pinyin-data 的词的读音 | MIT 与 Unicode License v3（单字读音出自 Unihan）；署名同上 | 改 `data/pinyin.go` 的两个版本标签，再 `fetch`、`build`，同上 |
 | `jieba` | jieba 0.42.1 的词典 dict.txt（34.9 万词，词频与词性）与 finalseg、posseg 的概率表（Python 字面量读成行） | MIT；署名同上 | 改 `data/jieba.go` 的 `jiebaTag`，再 `fetch`、`build`，同上；照 `bench/results/2026-12-05-jieba/` 的脚本用新版 jieba 重新生成对照与 `tests/cases/segment-words.json` |
 | `ipadic` | mecab-ipadic 2.7.0-20070801 的词表（39.2 万词，含读音等全部特征）、连接代价、字类与未知词，从 EUC-JP 按 JIS X 0208 的对应读成 UTF-8 | IPADIC 许可（NAIST 与 ICOT，允许再分发，须附它的 NO WARRANTY 一节：包里带着 COPYING 全文）；署名同上 | 新版的源文件改 `data/mecab.go` 的 `ipadicVersion`，再 `fetch`、`build`，同上；词表的读入顺序 `ipadicFileOrder` 照 `bench/results/2026-12-05-ipadic/fileorder.py` 从参照的 sys.dic 重新读出，再用那里的脚本重新对照与生成用例 |
+| `lingua` | lingua-go v1.4.0 的 75 种语言的字母一到四元组模型（protocol buffer 读成行：概率表，再按字节序排好的 n 元组与各语言的概率编号）；不收五元组 | Apache-2.0（包里带着 LICENSE 全文）；署名同上 | 改 `data/lingua.go` 的 `linguaTag`，再 `fetch`、`build`，同上；用 `bench/results/2026-12-05-lingua/` 的程序与改过的新版 lingua-go 重新对照、生成 `tests/cases/detect-language.json` |
 | `collation` | CLDR 48 的根排序表 FractionalUCA.txt、136 个语言的排序规则与排序的上级语言（supplementalData.xml） | Unicode License v3；署名同上 | 改 `data/collation.go` 的 `cldrTag`，按新版 `common/collation/` 改 `cldrCollationLocales`，再 `fetch`、`build`，同上；包建好时把每种规则都建一遍，建不了的不出包。再照 `bench/results/2026-12-05-collation/` 的 `verify_test.go.txt` 与 `compare.js` 对照新版的 CollationTest 与 ICU |
 
 ## 性能目标
@@ -52,7 +54,7 @@
 - 字符集转换：每 KiB 输入 20 µs 以内；
 - 排序：1000 个短文本一次 2 ms 以内（单独量的部分“排序 1000 个值”）；
 - 整个包的常驻内存（不含数据包）2 MiB 以内：各编码的码表在第一次用到时才建，全部编码都用过时约 1.2 MiB（随语言与功能增多再定）。
-- 数据包读入后的常驻内存按包另算，各包的目标从包的大小定：不超过包文件的 2 倍。读入时每个键与值成为单独的字符串（每个多 16 字节的头），再加按首字的索引，约是文件的 1.7 倍；超过 2 倍说明多留了一份（例如包本身与建好的结构都留着）。opencc：包文件 2.6 MB，读入后约 3.5 MiB；pinyin：包文件 3.4 MB，读入后约 3.2 MiB（键与值合进一块内存，读音用编号）。collation：包文件 3.7 MB，读入后 2.9 MB；各语言的规则在第一次用到时才建，用过 11 个常用语言与中文的拼音、笔画后 6.0 MB（1.6 倍）。dates：包文件 0.16 MB，读入后 0.25 MB（1.6 倍），用过 11 个常用语言后 0.29 MB（1.8 倍），766 个区域全部建过 2.4 MB（`bench/results/2026-12-05-dates/memory.txt`）。jieba：包文件 16.8 MB，读入后 14.1 MB（0.84 倍，词典是按字排的前缀树），分过 9.2 万行后不变（`bench/results/2026-12-05-jieba/memory.txt`）。ipadic：包文件 57.8 MB（词的全部特征都在包里），读入后 23.4 MB（0.4 倍：内存里只留词性的编号），分过 25.4 万行后不变（`bench/results/2026-12-05-ipadic/memory.txt`）。2 倍的目标管读入后与常用的情况；collation 的 151 种规则全部建过是 9.1 MB（2.4 倍），dates 的全部区域建过约 15 倍，都只记下、不算超出：那些表只在有人用到那种规则或区域时才建（`bench/results/2026-12-05-collation/memory.txt`）。
+- 数据包读入后的常驻内存按包另算，各包的目标从包的大小定：不超过包文件的 2 倍。读入时每个键与值成为单独的字符串（每个多 16 字节的头），再加按首字的索引，约是文件的 1.7 倍；超过 2 倍说明多留了一份（例如包本身与建好的结构都留着）。opencc：包文件 2.6 MB，读入后约 3.5 MiB；pinyin：包文件 3.4 MB，读入后约 3.2 MiB（键与值合进一块内存，读音用编号）。collation：包文件 3.7 MB，读入后 2.9 MB；各语言的规则在第一次用到时才建，用过 11 个常用语言与中文的拼音、笔画后 6.0 MB（1.6 倍）。dates：包文件 0.16 MB，读入后 0.25 MB（1.6 倍），用过 11 个常用语言后 0.29 MB（1.8 倍），766 个区域全部建过 2.4 MB（`bench/results/2026-12-05-dates/memory.txt`）。jieba：包文件 16.8 MB，读入后 14.1 MB（0.84 倍，词典是按字排的前缀树），分过 9.2 万行后不变（`bench/results/2026-12-05-jieba/memory.txt`）。ipadic：包文件 57.8 MB（词的全部特征都在包里），读入后 23.4 MB（0.4 倍：内存里只留词性的编号），分过 25.4 万行后不变（`bench/results/2026-12-05-ipadic/memory.txt`）。lingua：包文件 115.8 MB，读入后 80.8 MB（0.7 倍：概率按值去重，n 元组放进按字的前缀树）；读入时一块一块复制出包里的行，进程峰值约 500 MB，载入约 0.9 s（`bench/results/2026-12-05-lingua/memory.txt`）。2 倍的目标管读入后与常用的情况；collation 的 151 种规则全部建过是 9.1 MB（2.4 倍），dates 的全部区域建过约 15 倍，都只记下、不算超出：那些表只在有人用到那种规则或区域时才建（`bench/results/2026-12-05-collation/memory.txt`）。
 
 ## 候选与选择
 
@@ -75,4 +77,4 @@ Go 1.27.4。
 
 ## 许可证
 
-Apache-2.0。`tests/cases/segment-words.json`、`bench/results/2026-12-05-jieba/` 与 `bench/results/2026-12-05-ipadic/` 用到的中文与日文句子来自 Tatoeba（https://tatoeba.org），许可是 CC BY 2.0 FR。
+Apache-2.0。`tests/cases/segment-words.json`、`tests/cases/detect-language.json`、`bench/results/2026-12-05-jieba/`、`bench/results/2026-12-05-ipadic/` 与 `bench/results/2026-12-05-lingua/` 用到的句子来自 Tatoeba（https://tatoeba.org），许可是 CC BY 2.0 FR。

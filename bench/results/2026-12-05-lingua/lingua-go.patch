@@ -1,0 +1,44 @@
+--- a/detector.go	2026-12-05 00:15:03.165849590 +0100
++++ b/detector.go	2026-12-05 03:41:02.532187036 +0100
+@@ -28,6 +28,7 @@
+ 	"google.golang.org/protobuf/proto"
+ 	"io"
+ 	"math"
++	"os"
+ 	"sort"
+ 	"strings"
+ 	"sync"
+@@ -320,6 +321,12 @@
+ 		ngramLengthRange = []int{3}
+ 	} else {
+ 		ngramLengthRange = []int{1, 2, 3, 4, 5}
++		if o := os.Getenv("LGX_ORDERS"); o != "" {
++			ngramLengthRange = nil
++			for _, c := range o {
++				ngramLengthRange = append(ngramLengthRange, int(c-'0'))
++			}
++		}
+ 	}
+ 
+ 	probabilityChannel := make(chan map[Language]float64, len(ngramLengthRange))
+@@ -573,11 +580,20 @@
+ 		intersectedLanguages := make([]Language, len(filteredLanguages))
+ 
+ 		if len(probabilities) > 0 {
++			if os.Getenv("LGX_FIX") != "" {
++				intersectedLanguages = intersectedLanguages[:0]
++				for _, language := range filteredLanguages {
++					if _, exists := probabilities[language]; exists {
++						intersectedLanguages = append(intersectedLanguages, language)
++					}
++				}
++			} else {
+ 			for i, language := range filteredLanguages {
+ 				if _, exists := probabilities[language]; exists {
+ 					intersectedLanguages[i] = language
+ 				}
+ 			}
++			}
+ 		} else {
+ 			copy(intersectedLanguages, filteredLanguages)
+ 		}

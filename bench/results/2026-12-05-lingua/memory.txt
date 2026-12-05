@@ -1,0 +1,17 @@
+Heap after loading (runtime.MemStats.HeapAlloc after GC) and peak RSS (/usr/bin/time %M) of a process that loads the detector and runs eval.tsv; not timed readings.
+lingua.gpk: 115777234 bytes.
+== own (memory_main.go.txt)
+load 942.135501ms heap 80.8 MB
+peak rss 509124 KB
+== whatlanggo (zzeval_main.go.txt)
+whatlanggo load heap ~0 (tables are package variables)
+whatlanggo peak rss 16368 KB
+== getlang (zzeval_main.go.txt)
+getlang load heap ~0 (tables are package variables)
+getlang peak rss 20152 KB
+== lingua-low (zzeval_main.go.txt)
+lingua-low load heap 54.6 MB
+lingua-low peak rss 158828 KB
+== lingua (zzeval_main.go.txt)
+lingua load heap 1028.0 MB
+lingua peak rss 2120304 KB

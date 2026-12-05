@@ -1,0 +1,55 @@
+// lgv compares ops.LanguageID with lingua-go 1.4.0 (patched: LGX_ORDERS, LGX_FIX) on lines "code<TAB>text".
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/pemistahl/lingua-go"
+
+	"github.com/ZhijieGears/lexical/data"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+func main() {
+	b, _ := os.ReadFile(os.Args[2])
+	p, err := datapack.Parse(b)
+	if err != nil {
+		panic(err)
+	}
+	t0 := time.Now()
+	id, err := data.LanguageIDOf(p)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("load", time.Since(t0))
+	ref := lingua.NewLanguageDetectorBuilder().FromAllLanguages().WithPreloadedLanguageModels().Build()
+	f, _ := os.Open(os.Args[1])
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 1<<20), 1<<20)
+	all := ops.AllLanguages()
+	n, diff := 0, 0
+	for sc.Scan() {
+		_, text, _ := strings.Cut(sc.Text(), "\t")
+		n++
+		want := "und"
+		if l, ok := ref.DetectLanguageOf(text); ok {
+			want = strings.ToLower(l.IsoCode639_1().String())
+		}
+		got := "und"
+		if l, ok := id.Detect(text, all); ok {
+			got = ops.LinguaLanguages[l].Code
+		}
+		if got != want {
+			diff++
+			if diff <= 40 {
+				fmt.Printf("DIFF\t%s\t%s\t%q\n", want, got, text)
+			}
+		}
+	}
+	fmt.Println("lines", n, "differences", diff)
+}

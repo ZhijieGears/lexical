@@ -84,7 +84,7 @@ var run = map[string]func(c map[string]any) marshaler{
 	},
 }
 
-var withData = map[string]bool{"normalize-date.json": true, "segment-words.json": true, "convert-chinese.json": true, "to-pinyin.json": true, "sort-texts.json": true}
+var withData = map[string]bool{"normalize-date.json": true, "segment-words.json": true, "detect-language.json": true, "convert-chinese.json": true, "to-pinyin.json": true, "sort-texts.json": true}
 
 func TestCases(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join("..", "tests", "cases", "*.json"))

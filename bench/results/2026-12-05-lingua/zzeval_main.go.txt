@@ -1,0 +1,134 @@
+// zzeval measures the accuracy of language detectors on Tatoeba sentences: argv[1] is a file of lines
+// "tatoeba-code<TAB>sentence"; the output is accuracy by detector, by language and by length.
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"runtime"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/abadojack/whatlanggo"
+	"github.com/pemistahl/lingua-go"
+	"github.com/rylans/getlang"
+	"golang.org/x/text/language"
+)
+
+func base(code string) string {
+	t, err := language.All.Parse(code)
+	if err != nil {
+		return "?" + code
+	}
+	b, _ := t.Base()
+	return b.String()
+}
+
+func heap() uint64 {
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	return m.HeapAlloc
+}
+
+func main() {
+	f, _ := os.Open(os.Args[1])
+	type item struct{ lang, text string }
+	var items []item
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 1<<20), 1<<20)
+	for sc.Scan() {
+		l, t, _ := strings.Cut(sc.Text(), "\t")
+		items = append(items, item{base(l), t})
+	}
+	which := os.Args[2]
+	h0 := heap()
+	var detect func(string) string
+	switch which {
+	case "whatlanggo":
+		detect = func(s string) string { return base(whatlanggo.Detect(s).Lang.Iso6393()) }
+	case "getlang":
+		detect = func(s string) string { return base(getlang.FromString(s).LanguageCode()) }
+	case "pred":
+		pf, _ := os.ReadFile(os.Args[3])
+		lines := strings.Split(strings.TrimSpace(string(pf)), "\n")
+		i := 0
+		detect = func(string) string {
+			p := strings.Split(lines[i], "\t")
+			i++
+			return base(p[1])
+		}
+	case "lingua", "lingua-low":
+		b := lingua.NewLanguageDetectorBuilder().FromAllLanguages().WithPreloadedLanguageModels()
+		if which == "lingua-low" {
+			b = b.WithLowAccuracyMode()
+		}
+		d := b.Build()
+		detect = func(s string) string {
+			l, ok := d.DetectLanguageOf(s)
+			if !ok {
+				return "und"
+			}
+			return base(strings.ToLower(l.IsoCode639_1().String()))
+		}
+	}
+	h1 := heap()
+	supported := map[string]bool{}
+	switch which {
+	case "whatlanggo":
+		for k := range whatlanggo.Langs {
+			supported[base(k.Iso6393())] = true
+		}
+	case "lingua", "lingua-low":
+		for _, l := range lingua.AllLanguages() {
+			supported[base(strings.ToLower(l.IsoCode639_1().String()))] = true
+		}
+	case "pred":
+		lf, _ := os.ReadFile(os.Args[4])
+		for _, l := range strings.Fields(string(lf)) {
+			supported[base(l)] = true
+		}
+	case "getlang":
+		for _, it := range items {
+			supported[it.lang] = true
+		}
+	}
+	ok := map[string]int{}
+	all := map[string]int{}
+	bucket := func(s string) string {
+		n := len([]rune(s))
+		switch {
+		case n < 20:
+			return "len<20"
+		case n < 50:
+			return "len20-49"
+		default:
+			return "len50+"
+		}
+	}
+	t0 := time.Now()
+	for _, it := range items {
+		got := detect(it.text)
+		for _, k := range []string{"all", it.lang, bucket(it.text)} {
+			if k == it.lang && !supported[it.lang] {
+				k = "unsupported:" + it.lang
+			}
+			all[k]++
+			if got == it.lang {
+				ok[k]++
+			}
+		}
+	}
+	el := time.Since(t0)
+	fmt.Printf("%s load heap %.1f MB, %v per text\n", which, float64(h1-h0)/1e6, el/time.Duration(len(items)))
+	var keys []string
+	for k := range all {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		fmt.Printf("%s\t%d/%d\t%.3f\n", k, ok[k], all[k], float64(ok[k])/float64(all[k]))
+	}
+}

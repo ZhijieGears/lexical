@@ -9,6 +9,7 @@ const (
 	ConvertChineseOperation OperationName = "ConvertChinese"
 	ConvertKanaOperation    OperationName = "ConvertKana"
 	DecodeTextOperation     OperationName = "DecodeText"
+	DetectLanguageOperation OperationName = "DetectLanguage"
 	EncodeTextOperation     OperationName = "EncodeText"
 	MapPrivateUseOperation  OperationName = "MapPrivateUse"
 	NormalizeDateOperation  OperationName = "NormalizeDate"

@@ -1,0 +1,1592 @@
+[
+ {
+  "file": "LICENSE",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/LICENSE",
+  "retrieved": "2026-12-05",
+  "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+ },
+ {
+  "file": "af-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/af/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "8836d1334b4fe86b5ec10f0478ee9a5c843a6f6c300295ad5d2bed19a774bae3"
+ },
+ {
+  "file": "af-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/af/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "703619604350a62c56076a21358da78d37b4081cec60ef80c7b7c3d954292679"
+ },
+ {
+  "file": "af-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/af/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "72aa37972c9ecb355d2ccfdfa3bb3d858177a4c3b744dacee40a8028083e9218"
+ },
+ {
+  "file": "af-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/af/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b475f666c6ddc211d6c0f0241ccfd4d6de192c4a9d088074047e93e062f8db16"
+ },
+ {
+  "file": "ar-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ar/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3a524edbe5afd16e5c6db5e4e83fc5542339a55441cb90462024e03f739d8f4c"
+ },
+ {
+  "file": "ar-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ar/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "850e1028fb1360cd6f013bb1fb3810ada1bdb55bffdb6e5cf474ec26cc951219"
+ },
+ {
+  "file": "ar-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ar/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f61208e0ec57d4c88b5e9ef8c789ce93de3f1ab383cb38f4ae26ee1ff98553c7"
+ },
+ {
+  "file": "ar-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ar/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e977cc10da3df68c17f1cf7bed6cf3c65d14b6a1ca26edbfac5cdb9382f484ae"
+ },
+ {
+  "file": "az-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/az/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3f73fdf4f001f024b58b562c698784d067546cc5b2bba32802fbb7055973c0e7"
+ },
+ {
+  "file": "az-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/az/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3f57f0ce614b5cb73497320960f2a791c7335be8200153ce42aa551a0a20f691"
+ },
+ {
+  "file": "az-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/az/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6e8f2dd3dd3fc96e044fa169d0121ee34b2f9b7c590924fd5870327788cdd811"
+ },
+ {
+  "file": "az-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/az/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "db0efd8374b7737ad408f1b1f83e99e96b0f2d31a29493c78ac4b336660b690b"
+ },
+ {
+  "file": "be-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/be/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "cf01852a8c367fc82d158295c7ffb953f80143760bf99b9c13b091e7c2256bc4"
+ },
+ {
+  "file": "be-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/be/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "febd6214663b75e19bec447e1bf1e1790657fe5f8970cae440cd808de2a620bb"
+ },
+ {
+  "file": "be-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/be/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6d0555cb0aee16b774a6d354e3ad967e66afb64dd380b015625f0390a60ee9e1"
+ },
+ {
+  "file": "be-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/be/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1f593163bbda30dc92435f69730985ce58dc8a3782f42f0edc0571b1e63a63f0"
+ },
+ {
+  "file": "bg-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bg/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e7154d460eb6454c91f2646939f9da937e1bed23a88a718053c80ff75f208d54"
+ },
+ {
+  "file": "bg-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bg/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "df354334786a7e55e988dd7f6fbd83b856f21eb500b087578f7d12fc627a59c3"
+ },
+ {
+  "file": "bg-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bg/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "be6c6c3ab4780cbfff1e81a1d6a954f5110aeb70a9a9fb95126f26927a19cc75"
+ },
+ {
+  "file": "bg-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bg/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6197460fefbdac55aedc1feac846f856912992bc3d00564ae92831ca83236223"
+ },
+ {
+  "file": "bn-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bn/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "47f2beeec091a3298959e5702179c267920cb39aec45b7a672fa57be7f87168a"
+ },
+ {
+  "file": "bs-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bs/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "aaaabd3182813c1ca245dfd9268a98b461088769d159170e63fa94f6f564c28d"
+ },
+ {
+  "file": "bs-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bs/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "5895dc0b1032c6a48b40c796dac525bf48f8f6ddfb658e618b348306f461c837"
+ },
+ {
+  "file": "bs-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bs/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "25e5ea0c07930f5edcbde23d8b7f69baa058e30192c91860f1c6d37414dcb641"
+ },
+ {
+  "file": "bs-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/bs/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "8f47f2b2c4d3e63750c3b5221ce8a1d47bee6ce419ed0fbd35f9de17e1bfb65f"
+ },
+ {
+  "file": "ca-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ca/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "857420b1a3e7d13ffd97b74ad97c38a18bfde3ad4eebca8fe16a241c585b5cc8"
+ },
+ {
+  "file": "ca-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ca/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "69510db12c521f34d765d471c4695a19d74c1ee5da34cac36a86e18b8bfdea6d"
+ },
+ {
+  "file": "ca-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ca/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0b0af8f6d14d16cb26cd64af2a3815e15a38358227cdd0db47691c264a81e474"
+ },
+ {
+  "file": "ca-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ca/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "244804d4539bb46470530c03c124c0347e035724780ee1c6749c5f5321090f87"
+ },
+ {
+  "file": "cs-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cs/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e0b76b9df59fbdaae4d1ebe2b094aee5c80753413758ebdca5f97a38253e5931"
+ },
+ {
+  "file": "cs-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cs/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e820402036f114eab2f8abb85e1459cc2476cdf653a207dc460a3603017a00dc"
+ },
+ {
+  "file": "cs-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cs/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "c748e92f7f963e034bb65dfa3f8d9965ff96c109a94e92f9f94ffaa1fa35020b"
+ },
+ {
+  "file": "cs-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cs/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "39160a41f22c96be36a619209fdce540f8bded9ee4b4b4e451a19a292fab0efb"
+ },
+ {
+  "file": "cy-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cy/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "08aa030f30cf80325d78d42474ed2238d23c3f7ec6401ccc2ca23cef72167435"
+ },
+ {
+  "file": "cy-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cy/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f35648abc78a9644e8df80505f5c6c4dc7d05eba55d0da716b13d61e21dd3993"
+ },
+ {
+  "file": "cy-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cy/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "922ceb2d747e8ab3ca1891cb74306c461a732b8b0ef520ef11ce64ac86b485fe"
+ },
+ {
+  "file": "cy-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/cy/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "9e0bf4faea540015f5b5b24a4f9b510011b1132950e4a849b0c798a16cd9181b"
+ },
+ {
+  "file": "da-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/da/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2219efd80586769876bc2dbb21e64416d793e2df1443a23b525507487a04d72f"
+ },
+ {
+  "file": "da-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/da/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6463dc0dbc765add4b7000ba39b20e7f5304d466083fdccc77006e535c04b3db"
+ },
+ {
+  "file": "da-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/da/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "5d1556af7fc8c77440e869c273f4e915afb99eb5c4a31b0f2ba01026060b39cd"
+ },
+ {
+  "file": "da-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/da/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2f9714aef4c9a818545b8d9b217a190bcf1dd47f66fd7fcffefee6cb60eec3c0"
+ },
+ {
+  "file": "de-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/de/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2f216da63f82352730f4198a7e0588dfb5c35335b22acf05a27a913613143af3"
+ },
+ {
+  "file": "de-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/de/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "252abee27fb3ea7507abdf6aa32eb63ce1855cb35319cc9d6a31d45a03fe7d54"
+ },
+ {
+  "file": "de-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/de/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2e6d710e77dc97165982cea296fd19323c2683b35e7c311ac6dc708b45ad5a35"
+ },
+ {
+  "file": "de-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/de/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ce1aed43880d5aa1df3b8843b3f75cf5b279c0bae2b0bfe97afef19fdc14163e"
+ },
+ {
+  "file": "el-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/el/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "80253465c85b494528994c14ae58a8e4b81eaa63cc62c592c79e95b94740abdf"
+ },
+ {
+  "file": "en-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/en/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "05d5e2cb924765990b15bbaacf5a1fb95d7a5a453ef54512bb9a5f3b0d4304d6"
+ },
+ {
+  "file": "en-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/en/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "67bb98f62faf10ff66b4274e95f63e041749ab71476572590f984b4368e21405"
+ },
+ {
+  "file": "en-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/en/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0632822b6d679197b7529918e7074f31368c5f969d95f0851224e0950c58ee03"
+ },
+ {
+  "file": "en-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/en/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "7460db69f4b595a3a6df74856e1f73e343c968d91d465fc27a60a383433969a5"
+ },
+ {
+  "file": "eo-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eo/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "60d75db9334c156a0a6bbd52cadf36af1765706ac648c14c3ac748a5ff80a69a"
+ },
+ {
+  "file": "eo-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eo/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b2531842eb38f9f69d06b3de9d9b6e994f401c8049ac9a59cb10a37f7908d841"
+ },
+ {
+  "file": "eo-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eo/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "c50ad21c55ff7a992ee6e479f2ddc70c8563a2f450d6220f590998a478dc257c"
+ },
+ {
+  "file": "eo-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eo/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "4906b294c4de16e1219ab35de31afc051252c2148369238e27c706389309e568"
+ },
+ {
+  "file": "es-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/es/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "995fe75bcbfe524637617020fd11633d620289bde7be6bb1ac837c1340a2e3ed"
+ },
+ {
+  "file": "es-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/es/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "5c84b7a01239e847a58ab4800cac956d68556a32634dd8be704456c775e34609"
+ },
+ {
+  "file": "es-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/es/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "273dee3e4b9a2f14e30c9518044f257b96f540d49684abb38764db296875ef3b"
+ },
+ {
+  "file": "es-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/es/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ca37eb82144eeb3ce1171993879ae41f33adbf74115b77264f76e1c8636843f3"
+ },
+ {
+  "file": "et-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/et/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ba7b2c84b51a33029b65831f717bdb9d5f618742680ab4d7e9d134e1d524784a"
+ },
+ {
+  "file": "et-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/et/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "eb72173cd33664cd7f3805406f8ac54d275d7dd56594aab1904e1bffa954b86e"
+ },
+ {
+  "file": "et-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/et/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "985c1207a63299e2fe9b8145c82658ba1360e3ddb37ffad6671ab3fd7155e93c"
+ },
+ {
+  "file": "et-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/et/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "27f6f480583f0a1ee1300a672c57564e9c38650c944a2ebe108f6be82fe2f0ae"
+ },
+ {
+  "file": "eu-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eu/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2ebc5c69f986d86116575daea02a7738372abfc95d52b1bb2533e9f7057c88d9"
+ },
+ {
+  "file": "eu-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eu/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2f90b4a94486ec2eb045b30a7a9967a2a241f92dacd3bf570513a11181b3d608"
+ },
+ {
+  "file": "eu-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eu/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f43a3239593bee901ced2ae43e18f33d276bf886690fefeada52cf5d69d60468"
+ },
+ {
+  "file": "eu-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/eu/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "99b6cdf296466758a10a535dbd683be4b3beebc4b928b3eb07a9dbe1d83f0df9"
+ },
+ {
+  "file": "fa-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fa/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0dc5eb3954f13023c5066a12b0edf519fe9d62640f35d12374c3b584fe6cb9f2"
+ },
+ {
+  "file": "fa-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fa/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "19d5de036f5dbbd7658f91cfd33b5b9fab9e4c58ad14515fdde28cf1f0afc7d4"
+ },
+ {
+  "file": "fa-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fa/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "240820032e1c7ac253ef1bd7ecedcbed3763d129be7e631a37068914f4383bf3"
+ },
+ {
+  "file": "fa-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fa/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ededa95e5953c0c69da17551bec94224246d2cc1246797254364bf33018d771a"
+ },
+ {
+  "file": "fi-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fi/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "343c1d5eed1c6ab33ec9e294dffc85a2fa4b22fa424fdace61ff0cfe6f9c8d5a"
+ },
+ {
+  "file": "fi-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fi/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "4969d0122945690ff41b60dd8f5631c90fc8259f489604bb5703ffdeacdbfb9d"
+ },
+ {
+  "file": "fi-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fi/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "584bc35ea18e6572fc4adcdba29de3c1e1bf08fa65472831962f15a58d4673c8"
+ },
+ {
+  "file": "fi-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fi/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "d7b8d9ed21a3786c57bea4f366b922601acdf2df5acc1e1fb72078a45fc03bfd"
+ },
+ {
+  "file": "fr-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fr/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e5173ade525c05b33b1778cecbabfb4a0fbc7c7e9a9f01d11008cf38060612af"
+ },
+ {
+  "file": "fr-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fr/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3475a9915e1504f9cc362051c71b578f154cb26e7c8f5b47bfa56e329dfb2e62"
+ },
+ {
+  "file": "fr-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fr/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "c6e2a7b5b1266605a5a8a1181d72263bcc389582ab9f74b7a60ad855443287e6"
+ },
+ {
+  "file": "fr-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/fr/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6368473f04489ddc756b81a0cb7a901b1b015f6a1a05e6e3a912bc7ecbe4588e"
+ },
+ {
+  "file": "ga-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ga/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "74db108333dd0e0d10681e5cb563ea9fc115ab4cd15b6fd0ba85eb0e0de1ae5d"
+ },
+ {
+  "file": "ga-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ga/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1a62e2fbefc49169c84dfb05d546c9949a656f1e0c585743f5a33895fc5e2846"
+ },
+ {
+  "file": "ga-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ga/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "d1f3fd7599d41b299993ef4234324d0db9b4d29604b0034c66d957a860840626"
+ },
+ {
+  "file": "ga-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ga/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "710f210bf421403a33e1861c890d90ff6264585c27b58cdf353c415a1d1626da"
+ },
+ {
+  "file": "gu-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/gu/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6faed1bd31739ac957a0d3b0896aabb803a99c1693c565a8dd0c8344c7e63fdc"
+ },
+ {
+  "file": "he-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/he/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "64dace1ce7f1b4793847872e6df44e33ecb0f061d2b6ff495f1005d901cfdd37"
+ },
+ {
+  "file": "hi-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hi/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1e831d2b29f42a2aab4767efeb4be08610c367c3dbc59eaaa806fc9c2e2299db"
+ },
+ {
+  "file": "hi-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hi/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "33a5cd953308c14351eae7625a5cb8212faedcabffb838592083d540bb32427c"
+ },
+ {
+  "file": "hi-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hi/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a17242388c860be623d192bef7984316a5a2c9e4f3f875c1973ce8d721363f4b"
+ },
+ {
+  "file": "hi-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hi/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "589f647dcf6efaca23766847a93846252ea3a4effb2e9dcefdd7f52931ddbb5b"
+ },
+ {
+  "file": "hr-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hr/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1d46edb72d7cf39a09937fd6026d4cf10ca21918f49267726d652931ef0b29bb"
+ },
+ {
+  "file": "hr-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hr/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "4f686357c1b52a9d78556dfb6866935a7808f7956bcfbad479263d03df7d0440"
+ },
+ {
+  "file": "hr-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hr/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ee58eff09ae43b42c802e34b20650c11981b5a09e5503efc64475c042f6403b8"
+ },
+ {
+  "file": "hr-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hr/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a9c865820251e8876023f63b6c88b5ba96152c12198ba4440f9ae741df42c62a"
+ },
+ {
+  "file": "hu-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hu/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "5907480cc9fb18b1d604718e6bbb71e1724e043d2d40a6fb382f52d2d72fda66"
+ },
+ {
+  "file": "hu-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hu/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6e9fe0419fcc161f5a7de12aacaa14782c23af7c9fd6d15a0276109f875a8004"
+ },
+ {
+  "file": "hu-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hu/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3c2d0edb6f241bb468788f9190e47b2b5c0503143e92942f4fcff640c906998d"
+ },
+ {
+  "file": "hu-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hu/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "488345473c08c9c2c5aec441c0d4614ca75e207deede4d7ec904007d4bf90cea"
+ },
+ {
+  "file": "hy-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/hy/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "48266c10e2adcbc83b3d554d2ac690035a41ec05577ed03605650401900b62a2"
+ },
+ {
+  "file": "id-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/id/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "59cdc943f2edfad59e61b9fbe17c692c46d9bb11bce803dd235bdc7a37a0ced6"
+ },
+ {
+  "file": "id-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/id/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f8d756c12d29c8afd8e4fb3facd7b1448d4c993e4505f8e11438263ed228e407"
+ },
+ {
+  "file": "id-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/id/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b3cd1e9b88897cff0bfedc9722a14ee6e254c4f236f3c09aaaf62afee8c3d9f7"
+ },
+ {
+  "file": "id-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/id/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "17e71b4e4b85685fe09b150f99c4aff4d40afad525f64d36930079ca6501daf1"
+ },
+ {
+  "file": "is-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/is/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ccce495c7056a95f559d03af4cb565f2f54c2faf94c16748c55c316f88f55958"
+ },
+ {
+  "file": "is-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/is/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "619241131caeb108700a7fa2bcdf1623269fd7bdcfc86ffa118f4a5646871a83"
+ },
+ {
+  "file": "is-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/is/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "296018ba9613e9bfec3c128b66f49fa0a0f69205b523c4b0759a15201958b792"
+ },
+ {
+  "file": "is-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/is/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e33e4e88ee4f6e2ad3d3b88ec8040c5be4744029fe90e2ede7444a3def8038ff"
+ },
+ {
+  "file": "it-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/it/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "476ba815215c90a27624442729e1f0ec792514c18ea75dac828df61a37538cc9"
+ },
+ {
+  "file": "it-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/it/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "87202efe1a895ae229c152612058daaece04f15555c21b0eefd3ddfc816c73e7"
+ },
+ {
+  "file": "it-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/it/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2b21e661938c31b85568daec4e234a5c304d8ff1bb55dc1b6f563d1908b8aa2e"
+ },
+ {
+  "file": "it-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/it/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b4c6c6ef949d0e1d2e6917e27229017296a2994c7eb576ba6c879ab488edd7a2"
+ },
+ {
+  "file": "ja-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ja/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "bab4abf30c04be805cce7e771c88e9a2f70caaad297cdbbe7d338342ad983b02"
+ },
+ {
+  "file": "ka-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ka/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "424be72f2526397443dc50c3044bcdf6170a67f727cb7889776f1c084ef7acd7"
+ },
+ {
+  "file": "kk-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/kk/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3181c175c55f5ffd3f4d00e3e0c3a3ba093058b05da350b0161bec1a5f703a09"
+ },
+ {
+  "file": "kk-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/kk/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "8af41d10259d2cb9e504f6547c91e2579f791597effd99e75f6bf2c566924750"
+ },
+ {
+  "file": "kk-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/kk/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3535fab998f7ed8148487eb5a0f9896ea2c084e9ac0c0e0e32bbba4d7bb6288e"
+ },
+ {
+  "file": "kk-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/kk/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2cbf9895a4ebfe7b144d1259c9d3e113c9427929b671e8f6eaa58bf9d53560d9"
+ },
+ {
+  "file": "ko-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ko/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "c75ffd6f0cb5ab2a1992a2ea7603cd507b6b826660ae3b12015836da984b6515"
+ },
+ {
+  "file": "la-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/la/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f412ba70efa9ed7c984a74eeaba6dee3e2665ba74d78bf56b09133d692c67c56"
+ },
+ {
+  "file": "la-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/la/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e1be7133f35c1998ec99bdd30f416de4b837ce82a787f159c2a2d4ec6811d6fd"
+ },
+ {
+  "file": "la-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/la/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "aa48ac193ee564f184d0f103c2783e9df187a56de61a050ace5f3e6bb3045d2e"
+ },
+ {
+  "file": "la-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/la/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "96ec4f31ddbb1413104aa2ae64e17af3198d85754b39948ade20e046aa771cc1"
+ },
+ {
+  "file": "lg-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lg/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "d8914b1b58f28bbe226b70a487a721df7d4e0d1f236b261e40afb6fbeed23873"
+ },
+ {
+  "file": "lg-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lg/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "fcb7e2db32b364701ecedc99c216f53e9940c6e5dd8080e01bf752791b06f8c3"
+ },
+ {
+  "file": "lg-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lg/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "dc12c4244d8842ed4176f8e80da353504e7eaad9094b62708d9d00e5935182a1"
+ },
+ {
+  "file": "lg-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lg/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "7f94f786c847bd9c20c75898ce78081991c63ca97518f6c21a3f547f38e17737"
+ },
+ {
+  "file": "lt-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lt/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6b1c1f238654213ec79655827ee8f585a450b92a24baca545219d810398efd4b"
+ },
+ {
+  "file": "lt-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lt/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "970b837958d0aabd67539e26e8ec393472f8f7e5688749f0ede08626db5aee3d"
+ },
+ {
+  "file": "lt-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lt/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "dc1ce9dec3be6008a77e44b24687e1423bae4e541c808e1d9ccbfc805eb2970e"
+ },
+ {
+  "file": "lt-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lt/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "417248741f7550812c0609c664506456492d164ec741a0ac8e38e47494d41eee"
+ },
+ {
+  "file": "lv-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lv/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f6992916d59e6fc58ab67b4a7b82a644c5ae9de7613779bbff034e86deb83f9f"
+ },
+ {
+  "file": "lv-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lv/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "7c31a5a0e28a27b8f514a34d6b4b21117627cc7c4cc3ef1ef66fab6c0ebab603"
+ },
+ {
+  "file": "lv-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lv/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2d91f6e4d543392e0520a10c33aa981407435a2d0880ef5ce31b57d279d3b176"
+ },
+ {
+  "file": "lv-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/lv/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "9d1e1dde6a76f32ee65c1ac30f0dc94dc35adb67e58abc048c9b58b02fd4201f"
+ },
+ {
+  "file": "mi-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mi/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3095294561ddcfd1ddc802f5d10ea87491541f78a92960f52d2f4a0580a58f18"
+ },
+ {
+  "file": "mi-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mi/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2cecd84e02952d7d148fe607c23e10dde87c1fae5c785038105f2f2a886d7e46"
+ },
+ {
+  "file": "mi-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mi/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b24feb5997bf3e64aed7a950a33311602e65d630ab95370808aded137bb106e3"
+ },
+ {
+  "file": "mi-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mi/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "06d0081b92e9a01b48d1c5ab884abe416eb68ea2b6beac39a86655ef09ec6c66"
+ },
+ {
+  "file": "mk-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mk/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f9b008759b73cb346b97cc9663a2f41956a9b4fc7853f66d0b349cb6985c5410"
+ },
+ {
+  "file": "mk-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mk/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "aa8a93d73e93c061a1896152de0fb2429bf46829ae61027db1a395da20a34ab7"
+ },
+ {
+  "file": "mk-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mk/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "64a204ffd2ca0a1207bad688a2513b5f7c88010aadb9c8901632d3049e204ada"
+ },
+ {
+  "file": "mk-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mk/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "7bad76de07121540cd570957189145796bb4d9b304afd03b5aeb407a23e668af"
+ },
+ {
+  "file": "mn-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mn/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2bf724977e605d9b8cd4896885a1036c4e4fe437261adcd25e45ac0db9f928ca"
+ },
+ {
+  "file": "mn-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mn/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3f3bf5672ebab49f2fa2b2092fea9a19a01a3e1fb5999bbe7437764ee38416d9"
+ },
+ {
+  "file": "mn-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mn/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "386139ec88d9091620b2a17621af8cbb768f03befdb16d8c442ec96aa74f9f5b"
+ },
+ {
+  "file": "mn-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mn/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "935ae2e12687809ab10a093c3c23b2f3a939165f626fbf20a045c1672ca7f3bf"
+ },
+ {
+  "file": "mr-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mr/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "63dcee7745ff6a7ebad325c616e6cf46d1562c73ea543996f9dfef1fb98441b5"
+ },
+ {
+  "file": "mr-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mr/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "80e697dc0adb93d57fbd1c23f400d4253730539c9c03c337b55a0b1b3c0970f7"
+ },
+ {
+  "file": "mr-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mr/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "699395731dd9e2b821ccb3e814a580c8242d552970ca11f16a57d94eecf0e4d7"
+ },
+ {
+  "file": "mr-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/mr/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0b08e647aaa3d961a1e96352030a64d9c2d639fc899f5501fc4ff9a8a3868b3e"
+ },
+ {
+  "file": "ms-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ms/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ec55efd764225cde96021da68d5e1b4dedb84cbcfb497e3816efc04c8b8f4d4f"
+ },
+ {
+  "file": "ms-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ms/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f8f9a7bdc0d971dc200fc1a8c697e3150e7048d9255ea6e23d5ce02d74920d50"
+ },
+ {
+  "file": "ms-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ms/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "79f4b189635a425d4dd7e66a361f26d0a68befcfba69e74cbfec764dcddf2efa"
+ },
+ {
+  "file": "ms-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ms/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a2d7fcfa4085f0f788f5f68e19cdcb64895d5ae19886de313845538eae5f0973"
+ },
+ {
+  "file": "nb-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nb/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "102c5b82b923510f5828ce48d472fda1a1012316253e3873cf739c4f9466dbdf"
+ },
+ {
+  "file": "nb-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nb/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0d558a58f0256200ff39ad413d1e557d6edbc676fd591bfc4251726e6b1505a2"
+ },
+ {
+  "file": "nb-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nb/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0bad18f0e438eafed6992f827c584c7ee02f1838be85d47f34c9daafb8f839b4"
+ },
+ {
+  "file": "nb-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nb/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6d9a2e4951f30a5d60609054a122cb5faf68ce980f986639434ffb2c7ec12526"
+ },
+ {
+  "file": "nl-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nl/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "9c03dc04855f8739fda2d69ae5ebdd8e46884a7a80b22742057f63b4a9d84b97"
+ },
+ {
+  "file": "nl-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nl/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6d7396fe3af8863d1c846d845371847e4c6f1f0cb488bb87d184b287d0835a4a"
+ },
+ {
+  "file": "nl-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nl/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "779a5e620cd56580d75fe1679de05bc80706f4b509397ee3d8425b5003f8853c"
+ },
+ {
+  "file": "nl-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nl/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1972a29562cd5be3df72228357bdd21ab7dbc568b5721c30a402ecda3fd3b963"
+ },
+ {
+  "file": "nn-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nn/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "37436828d0b12a1c0e3c8678ade002623af8d5229423995cd6650cb1fae43e5c"
+ },
+ {
+  "file": "nn-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nn/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e37245738870b7827e09f9ea5a47719941f644e3af0afc211e532a7c45c12c15"
+ },
+ {
+  "file": "nn-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nn/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0f1f102ccb5820a6d13ec31398080c5f4996f76b348972e7142b9919cc351691"
+ },
+ {
+  "file": "nn-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/nn/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "bcc505dcd04d050ead8ed6eed54e224aaeccd7f9c8e5ad0e803e86d1baeddf2e"
+ },
+ {
+  "file": "pa-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pa/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1d5660e9139971144f75445ae881c6f3690bc2c94995db98f478a9d97caace70"
+ },
+ {
+  "file": "pl-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pl/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "5effd2a72e61b90c3f335e870a537fdc7f395fbb73889a3f1496b3a602052c2f"
+ },
+ {
+  "file": "pl-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pl/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "02190d87a6898f63ac523cf687f5cd1eaf45d883acc9e7355311cafa5a591d31"
+ },
+ {
+  "file": "pl-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pl/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f7c95b7381f7e747b7691fb486cf3bfe4b15e60be9cc02cfc8e52557e201902d"
+ },
+ {
+  "file": "pl-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pl/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a1b4b127e014449a685bb24038f8f1120242d4a6d12338310efd881d24600280"
+ },
+ {
+  "file": "pt-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pt/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b6436d94cda33e4e1a3918da641409fe23b419b3ad7014164a5f092113c2d5e6"
+ },
+ {
+  "file": "pt-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pt/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "7d1ebd22b49930259c1fc4f328280808eb26be9d4ec2ad4335186ed588dcf738"
+ },
+ {
+  "file": "pt-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pt/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e96cd475a700e7c105b997af18248e38ba49fd164d3a6a57c248a8b952ed79fe"
+ },
+ {
+  "file": "pt-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/pt/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f1f5b15de6f3d4cea01fade81ba14d64afba69e823af6c665393fd35a04399cf"
+ },
+ {
+  "file": "ro-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ro/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "44ccfcd14e87c5072830a4d4b1a2ac9d176929c6a4b9f5dd02d2b48b11c2ec7b"
+ },
+ {
+  "file": "ro-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ro/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ec4848e34a892edc38c36fb440c26c7f3afd9f9683a49994b21a5c56efe30aa1"
+ },
+ {
+  "file": "ro-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ro/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "569e7fd911e9a8624be275f91219129c0a91bf9a1a04f51fd877c0faae098ae3"
+ },
+ {
+  "file": "ro-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ro/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "73a07df080bc81885f867943efa3c6575b1ccf533389caefe784848cebc89b20"
+ },
+ {
+  "file": "ru-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ru/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e5eb1f8595cb9db31c0616608c83b55fd6a57ade31bc58509d917f0b7297859a"
+ },
+ {
+  "file": "ru-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ru/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ff7a6c161d85dd71cb45f835b5eb0f29c282ee41233b7b6ade86c903e6978dc0"
+ },
+ {
+  "file": "ru-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ru/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "d3d67e151182763215fde3376404f763457ab93689634695cd8281173e76925d"
+ },
+ {
+  "file": "ru-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ru/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "8e32003fb211407dd0ec2b67ed10ec510d6f536e1d8c3217524e3e24d08e4519"
+ },
+ {
+  "file": "sk-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sk/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "643225837275bf1c7bbd5a45930f62d427457aa366e026b05c92f8ac8a838c9c"
+ },
+ {
+  "file": "sk-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sk/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ce6041116aec4de5c7388a8a152c470cd581fdf5a194c1632ca81e39dd110242"
+ },
+ {
+  "file": "sk-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sk/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "453fcbd72be126bff634bfb41ddb262ebc0e80d23b472ac08542f5ee2b192522"
+ },
+ {
+  "file": "sk-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sk/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "71d881ad3a3ee377a547f52dd079c4fea14c47d4738f49e0aa6467b5a7ac7295"
+ },
+ {
+  "file": "sl-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sl/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "060c004c0e316d156049a91fdc604feead27cba686f0d0f7fb447082446ad789"
+ },
+ {
+  "file": "sl-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sl/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b2392d308e6aeb48a80c3a00a6680231191c8dc242a60848fd5e991d54bd14c5"
+ },
+ {
+  "file": "sl-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sl/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a8806d40dfa6fe4caa5fd45849205612e647bb576384a1232e829dfcef855895"
+ },
+ {
+  "file": "sl-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sl/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ea29f88266a589d176b36f61e78567b4cf9d5246626ad7e07b512c0c1916535c"
+ },
+ {
+  "file": "sn-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sn/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "bb170aba330f9373887ebcc0db9e9fa74a4214db69fdef1576c90113cf8d9daf"
+ },
+ {
+  "file": "sn-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sn/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "da85001c3ce41207015acfc43d8e35344bbc7e0d23fa5db71f0a82eef2fe1a75"
+ },
+ {
+  "file": "sn-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sn/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "aa12c343b6b546af217587bfa0a763caf69302071ff161c942c1238665473c77"
+ },
+ {
+  "file": "sn-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sn/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "512cc360aa8a2ae1e3fa77bd77534a6ffc53e1cb161c3346c848d3767ae70c8f"
+ },
+ {
+  "file": "so-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/so/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "7850eb610ef8b6b9a43665d7a86162c0e74c566d02a779980db9e90503226b64"
+ },
+ {
+  "file": "so-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/so/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "eef7892bf5e98e91fec576f43aec0aeb9f34f7ef73fa954b03e3aa2003707b9e"
+ },
+ {
+  "file": "so-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/so/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "be6df6f1b34785f2ea62d268f6d65b5cd5710e3c95b2922bce7aa74c33132a15"
+ },
+ {
+  "file": "so-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/so/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "12b71eb88f01c7bf066597b287ef707f4bebd72609fa137f954d4152f16d83d4"
+ },
+ {
+  "file": "sq-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sq/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ee9c28ce2ba51fa15ee7ea709fa79773ad9e744c9f163e9e80ae94740251d3ab"
+ },
+ {
+  "file": "sq-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sq/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "fd283a64346d2e7a4ccb0793d7bad026ac80661b6e071e29a44e44c459d28f58"
+ },
+ {
+  "file": "sq-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sq/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "d9d4257a69d5f44371ad520779594d05c67ac6e1b75a12a3af9ba90cf83e07d3"
+ },
+ {
+  "file": "sq-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sq/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3d59394394ad2adbc3044af49e909caad76249dbb34b438815fd790b1ca9ec21"
+ },
+ {
+  "file": "sr-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sr/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "2a966e6e083eddfab641bac3594a7ef7d231572eb1e865af687aa5b2bd244f70"
+ },
+ {
+  "file": "sr-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sr/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "bb0793f2c0d9ee5f5e12ea357ff15c1957167928bd901c0476f89a658ca1e28d"
+ },
+ {
+  "file": "sr-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sr/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e7f5c0da4ee073de1a859c615fa60aa32fa4e42309cad98d4c89d24aed3aacbd"
+ },
+ {
+  "file": "sr-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sr/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0e25350122b6a50a6310170af8cdc8754ba62dd8fd77ef9f2e1ad2020fc9875d"
+ },
+ {
+  "file": "st-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/st/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "c0af3da04b7e289773f0aec640325f23205bd5d7b9df88d55350bb1c501f3d89"
+ },
+ {
+  "file": "st-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/st/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "29c002b5c348dc4045b7effef933aee4f7f679160b4ed2cf6430706b5fa2ed81"
+ },
+ {
+  "file": "st-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/st/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "795947150ccacf7c10d48449d05c70ec595331ac174f37d134507ee1400eea3d"
+ },
+ {
+  "file": "st-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/st/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f0e2e8b6513b3e4f6de9dfb013828f9995c78bb9269665250fcf9c80cc7de053"
+ },
+ {
+  "file": "sv-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sv/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "b5a8cf073bacc6c4d4e22e5023196bbff93d8e809aa169ddce5b907160fa62a3"
+ },
+ {
+  "file": "sv-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sv/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "d3bec89a5b156ce8412dd7f5b110088e91edac27a153476bf5f755aa877d58df"
+ },
+ {
+  "file": "sv-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sv/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f982ae1924b45218f264e39517a3174fbd79fe551b6588739cfa8077450451cb"
+ },
+ {
+  "file": "sv-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sv/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "8cf49d27cdce731f29a5f193883b6ddde8e8f009f9f50973885fd1738724ba74"
+ },
+ {
+  "file": "sw-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sw/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1a500320fd698b790bb6527b8e4244bc2ad99f6443ac491054ac4bd456f7ca52"
+ },
+ {
+  "file": "sw-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sw/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "81fad2ad47aac44f0398eff52ff6b64dbe6f73060b08b6e6112a3c6aababb863"
+ },
+ {
+  "file": "sw-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sw/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "bbb58c41e0e5692c0421519219b701bd2892128cc5675a4660cd4fa29cc48595"
+ },
+ {
+  "file": "sw-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/sw/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a6d1635f9d359e04131669b9a8b32c633b73f42e8b05ec7095cf86d3eb230c4f"
+ },
+ {
+  "file": "ta-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ta/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "8dfb5ab7e15bfdfc537a71f87e88452bdd2e45cbeb2ba49b9f21f632d995ad65"
+ },
+ {
+  "file": "te-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/te/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "660901fc79c5f5699de4f59f0a7436298be923ddbd98e8422989dc9dd320ac79"
+ },
+ {
+  "file": "th-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/th/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1943387ed82e0731726d32bae090aa3ad9f222b653aa08958d6770b1a88ea5af"
+ },
+ {
+  "file": "th-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/th/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e311be605c3192e26b623036f36360e8789dd53ba6b9c5ad35184d8ec746fa50"
+ },
+ {
+  "file": "th-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/th/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "554bacdf2d9a5f252956d0fa4643d435106bca0615bbdde77c9ed80477340eee"
+ },
+ {
+  "file": "th-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/th/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "094c28abb3faed4ceb33907f57d84f0dfbc6c6d531a3023eea70c6057f545706"
+ },
+ {
+  "file": "tl-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tl/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "11dd6a37ce9fe7219b0bacd97d08bbd86f2d63eddc1c5e832248311b196af262"
+ },
+ {
+  "file": "tl-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tl/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "bf964e293b5b709de2628c25a03414c94acb37237565f6f70004e007cf456037"
+ },
+ {
+  "file": "tl-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tl/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "c0eba2a6575d2d6c6f6da7f1c9bdf622c78c5c90cb14cd21a5a7b030a98b34ce"
+ },
+ {
+  "file": "tl-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tl/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a1851cdf2c78b226ba101ce6c9ae273f717180e6019c2450fc8bbf9286244492"
+ },
+ {
+  "file": "tn-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tn/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3a44fc57447b3d16c10942e2f1cc52f22c9afb2e4ad0a7d7c7265f4f64f598d5"
+ },
+ {
+  "file": "tn-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tn/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "061f54426c6f5af9dee797f462870d191d373b0b93fc3835e8f941cc360df225"
+ },
+ {
+  "file": "tn-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tn/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0cec11dce75bced0701bee34d7b03611c96856d593a80375a3fba76bd6905524"
+ },
+ {
+  "file": "tn-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tn/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "4864d4e481ec7c00a9c323ee8e96a66a5b0be6e1cf9184397fa0d99a3a5563de"
+ },
+ {
+  "file": "tr-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tr/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6e911c0f9724665065e3796d9b3884ece78ba88049b655074b9c5342e7a783f0"
+ },
+ {
+  "file": "tr-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tr/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1d287f498e75f26e73dd2c834903f1c4fb821f1bd53888f9409aa9d6f7515611"
+ },
+ {
+  "file": "tr-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tr/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6b56c32c2340d9a5d5cba5bb1f3cde4dc49d0d8e270b30faab88128fddb3de02"
+ },
+ {
+  "file": "tr-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/tr/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "29d2fbee54b00b8de201a174f9aba0e55ce9e20a98f474f976c64905e9470a53"
+ },
+ {
+  "file": "ts-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ts/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6675bcfd4b3d1e0957e5310ea33f3559e52a2f37dcd12c14183cf056a4b03870"
+ },
+ {
+  "file": "ts-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ts/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6c0e98c200e8038ff89180029fd26a3388ef932d4577e4b3e32bca8c6dcb11c6"
+ },
+ {
+  "file": "ts-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ts/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "58ea89a5b644f569337ee8994179c40c1898ff2891e6158b0d788db277feb737"
+ },
+ {
+  "file": "ts-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ts/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "8b27197562a75f4875c5d429506c435d13d481b54bebaed7f5c7c20a5af1140f"
+ },
+ {
+  "file": "uk-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/uk/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "7989a06a0824e796f5d608e40a8f743b735819ed3f37b87047a45ce946b9f889"
+ },
+ {
+  "file": "uk-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/uk/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ef58a5ae3078596a1dc1f4ceafb336e4f1938f483f1add0e53f5e760572d1b74"
+ },
+ {
+  "file": "uk-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/uk/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "76fc9f20970100d7d72101f2718fff47078a629ea8db4fb7243c9391672542b1"
+ },
+ {
+  "file": "uk-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/uk/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "d31f0260a90121e7a17384fc74b5860c9487b7e021fa665a5b57514bc1c8c6eb"
+ },
+ {
+  "file": "ur-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ur/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "0d48c1f60e9ac7679ca98d6d41cc3f00671adb4940950c575480bfade8fba51a"
+ },
+ {
+  "file": "ur-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ur/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "10da8c45031f18e0b14fbccaefe20585aed6e1676bae38517bc9002ab8f8fccf"
+ },
+ {
+  "file": "ur-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ur/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f9b7f71fe5bb7d07f244f49f07a15ede167bd9e472d0bac26692546d3fe4a687"
+ },
+ {
+  "file": "ur-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/ur/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "1555f34d3ad9ddb2069faf6f4e39c50ad59f4d1d3494a73abe6de8239ad0072a"
+ },
+ {
+  "file": "vi-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/vi/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "120f1b17a9024a84bc4646c79ce1d5f3891515fde6d9304877ad229697fc188f"
+ },
+ {
+  "file": "vi-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/vi/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "fef51b2d41831baecd06430b71218affdc0edb3489dfc78c50f7849aac12cb06"
+ },
+ {
+  "file": "vi-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/vi/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "cbb7e4cd17fb59e2dd07486fc0b45ec6685e4fc0576ae12fba4c1aa0a0e41233"
+ },
+ {
+  "file": "vi-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/vi/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "9dec1e5a557bf11caf078b7cef19ef93b54b28ce1333947ed2389fe9f67c7c15"
+ },
+ {
+  "file": "xh-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/xh/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "3d658ac5773c7a5ed3592cf8027b9784264920776f5d94258ee5776e66267135"
+ },
+ {
+  "file": "xh-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/xh/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "9498654c0f878c365182698f5e7ba575e2c78235a63ae9dfbf905c31da18e0d9"
+ },
+ {
+  "file": "xh-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/xh/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "fa4f030cb8152c5dbc59db5674d8101b3cda60a97df2d8131422cb59520a99cb"
+ },
+ {
+  "file": "xh-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/xh/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "f16d760f16c95ed813a8f5947980f0d4da42bc49b529ad43179447f8dda2c264"
+ },
+ {
+  "file": "yo-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/yo/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "99878a3d0234981ef7c3a494f8b4fcb30529d2ce969b7651607bf9c0e9e9df8f"
+ },
+ {
+  "file": "yo-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/yo/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "bd78126f4e47e6eb78ce8a2b3b6a56d91626bbccb6d5ac2e0a72729d0f0909f4"
+ },
+ {
+  "file": "yo-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/yo/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ac75e2bd09b9e6132ff3122b5a6900fe5409e1b80d454b661dd5c7704fbc9272"
+ },
+ {
+  "file": "yo-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/yo/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "ccb350d2f1d1db0ed3c299fba133d3443ba2d4c007cae0c1febe4817326ef275"
+ },
+ {
+  "file": "zh-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/zh/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "e5add62c5bf4593138058973595b2d84847041546ebffb1654e66c997067734a"
+ },
+ {
+  "file": "zu-bigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/zu/bigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "6e0ead81069b84346d671b8559be5281918ae15ef70eddf0d890f49b267d0229"
+ },
+ {
+  "file": "zu-quadrigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/zu/quadrigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "5cb88c7cab6d80f2ee7e61ff5c095f1490467ce77e7fa279fb9d5f372e808534"
+ },
+ {
+  "file": "zu-trigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/zu/trigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "a9f65cb3d6c9c66d123d3f56331201fd642b012de93bf49bd49fde9214fdf292"
+ },
+ {
+  "file": "zu-unigrams.pb.bin.zip",
+  "url": "https://raw.githubusercontent.com/pemistahl/lingua-go/v1.4.0/language-models/zu/unigrams.pb.bin.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "270a1e8d4802b8d4f3a6888ba4ac93443a64474c0a019f01204c47f9321ee607"
+ }
+]

@@ -1,0 +1,81 @@
+// mkcases writes tests/cases/detect-language.json: argv[1] holds lines "lingua-code<TAB>Tatoeba sentence"; the
+// expected results are what lingua-go 1.4.0 gives, built with LGX_ORDERS=1234 LGX_FIX=1 (4-grams at most, unigram
+// counts without the Afrikaans padding).
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"os"
+	"strings"
+	"unicode/utf8"
+
+	"github.com/pemistahl/lingua-go"
+)
+
+type kase struct {
+	Params   map[string]any `json:"params,omitempty"`
+	Value    string         `json:"value"`
+	Language string         `json:"language,omitempty"`
+	Reason   string         `json:"reason,omitempty"`
+}
+
+func code(l lingua.Language) string { return strings.ToLower(l.IsoCode639_1().String()) }
+
+func detect(d lingua.LanguageDetector, text string) kase {
+	if l, ok := d.DetectLanguageOf(text); ok {
+		return kase{Value: text, Language: code(l)}
+	}
+	return kase{Value: text, Reason: "undetermined"}
+}
+
+func main() {
+	all := lingua.NewLanguageDetectorBuilder().FromAllLanguages().WithPreloadedLanguageModels().Build()
+	var cases []kase
+	for _, s := range []string{"", "12345", "!!! ???", "a", "OK", "東京", "東京へ行く", "한국어", "Straße", "¿Qué?",
+		"Ελληνικά", "ŁÓDŹ", "Привет, мир!", "abc 東京 привет", "mixed 日本 語 text", "ab αβ", "ﾊﾝｶｸｶﾅ"} {
+		cases = append(cases, detect(all, s))
+	}
+	f, _ := os.Open(os.Args[1])
+	sc := bufio.NewScanner(f)
+	taken := map[string]int{}
+	byLang := map[string][]string{}
+	for sc.Scan() {
+		c, text, _ := strings.Cut(sc.Text(), "\t")
+		byLang[c] = append(byLang[c], text)
+		k := detect(all, text)
+		short := utf8.RuneCountInString(text) < 25
+		if k.Language == c && taken[c] < 3 && (taken[c] != 0 || short) {
+			taken[c]++
+			cases = append(cases, k)
+		}
+	}
+	restrict := func(codes []string, text string) {
+		var ls []lingua.Language
+		for _, c := range codes {
+			for _, l := range lingua.AllLanguages() {
+				if code(l) == c {
+					ls = append(ls, l)
+				}
+			}
+		}
+		d := lingua.NewLanguageDetectorBuilder().FromLanguages(ls...).WithPreloadedLanguageModels().Build()
+		k := detect(d, text)
+		k.Params = map[string]any{"languages": codes}
+		cases = append(cases, k)
+	}
+	for _, r := range [][]string{{"hr", "sr"}, {"nb", "nn", "da"}, {"ms", "id"}, {"es", "pt", "ca"}} {
+		for _, text := range byLang[r[0]][:3] {
+			restrict(r, text)
+		}
+	}
+	restrict([]string{"en", "de"}, "Привет, мир!")
+	restrict([]string{"en", "ru"}, "Привет, мир!")
+	restrict([]string{"zh", "ko"}, "東京")
+	out, _ := json.MarshalIndent(map[string]any{
+		"operation": "detectLanguage",
+		"note":      "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does. Hand cases, and sentences from Tatoeba (https://tatoeba.org) that it identifies correctly, licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
+		"cases":     cases,
+	}, "", " ")
+	os.Stdout.Write(append(out, '\n'))
+}

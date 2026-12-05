@@ -1204,6 +1204,552 @@ func (s *DecodeTextOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *DetectLanguageOK) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DetectLanguageOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("results")
+		e.ArrStart()
+		for _, elem := range s.Results {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfDetectLanguageOK = [1]string{
+	0: "results",
+}
+
+// Decode decodes DetectLanguageOK from json.
+func (s *DetectLanguageOK) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DetectLanguageOK to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "results":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				s.Results = make([]DetectLanguageResult, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem DetectLanguageResult
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Results = append(s.Results, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"results\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DetectLanguageOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDetectLanguageOK) {
+					name = jsonFieldsNameOfDetectLanguageOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DetectLanguageOK) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DetectLanguageOK) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *DetectLanguageRequest) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DetectLanguageRequest) encodeFields(e *jx.Encoder) {
+	{
+		if s.Languages != nil {
+			e.FieldStart("languages")
+			e.ArrStart()
+			for _, elem := range s.Languages {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		e.FieldStart("values")
+		e.ArrStart()
+		for _, elem := range s.Values {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfDetectLanguageRequest = [2]string{
+	0: "languages",
+	1: "values",
+}
+
+// Decode decodes DetectLanguageRequest from json.
+func (s *DetectLanguageRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DetectLanguageRequest to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "languages":
+			if err := func() error {
+				s.Languages = make([]DetectableLanguage, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem DetectableLanguage
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Languages = append(s.Languages, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"languages\"")
+			}
+		case "values":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				s.Values = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Values = append(s.Values, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"values\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DetectLanguageRequest")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000010,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfDetectLanguageRequest) {
+					name = jsonFieldsNameOfDetectLanguageRequest[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DetectLanguageRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DetectLanguageRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *DetectLanguageResult) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *DetectLanguageResult) encodeFields(e *jx.Encoder) {
+	{
+		if s.Language.Set {
+			e.FieldStart("language")
+			s.Language.Encode(e)
+		}
+	}
+	{
+		if s.Reason.Set {
+			e.FieldStart("reason")
+			s.Reason.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfDetectLanguageResult = [2]string{
+	0: "language",
+	1: "reason",
+}
+
+// Decode decodes DetectLanguageResult from json.
+func (s *DetectLanguageResult) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DetectLanguageResult to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "language":
+			if err := func() error {
+				s.Language.Reset()
+				if err := s.Language.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"language\"")
+			}
+		case "reason":
+			if err := func() error {
+				s.Reason.Reset()
+				if err := s.Reason.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reason\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode DetectLanguageResult")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DetectLanguageResult) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DetectLanguageResult) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DetectLanguageResultReason as json.
+func (s DetectLanguageResultReason) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes DetectLanguageResultReason from json.
+func (s *DetectLanguageResultReason) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DetectLanguageResultReason to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch DetectLanguageResultReason(v) {
+	case DetectLanguageResultReasonUndetermined:
+		*s = DetectLanguageResultReasonUndetermined
+	default:
+		*s = DetectLanguageResultReason(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s DetectLanguageResultReason) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DetectLanguageResultReason) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DetectableLanguage as json.
+func (s DetectableLanguage) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes DetectableLanguage from json.
+func (s *DetectableLanguage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DetectableLanguage to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch DetectableLanguage(v) {
+	case DetectableLanguageAf:
+		*s = DetectableLanguageAf
+	case DetectableLanguageAr:
+		*s = DetectableLanguageAr
+	case DetectableLanguageAz:
+		*s = DetectableLanguageAz
+	case DetectableLanguageBe:
+		*s = DetectableLanguageBe
+	case DetectableLanguageBg:
+		*s = DetectableLanguageBg
+	case DetectableLanguageBn:
+		*s = DetectableLanguageBn
+	case DetectableLanguageBs:
+		*s = DetectableLanguageBs
+	case DetectableLanguageCa:
+		*s = DetectableLanguageCa
+	case DetectableLanguageCs:
+		*s = DetectableLanguageCs
+	case DetectableLanguageCy:
+		*s = DetectableLanguageCy
+	case DetectableLanguageDa:
+		*s = DetectableLanguageDa
+	case DetectableLanguageDe:
+		*s = DetectableLanguageDe
+	case DetectableLanguageEl:
+		*s = DetectableLanguageEl
+	case DetectableLanguageEn:
+		*s = DetectableLanguageEn
+	case DetectableLanguageEo:
+		*s = DetectableLanguageEo
+	case DetectableLanguageEs:
+		*s = DetectableLanguageEs
+	case DetectableLanguageEt:
+		*s = DetectableLanguageEt
+	case DetectableLanguageEu:
+		*s = DetectableLanguageEu
+	case DetectableLanguageFa:
+		*s = DetectableLanguageFa
+	case DetectableLanguageFi:
+		*s = DetectableLanguageFi
+	case DetectableLanguageFr:
+		*s = DetectableLanguageFr
+	case DetectableLanguageGa:
+		*s = DetectableLanguageGa
+	case DetectableLanguageGu:
+		*s = DetectableLanguageGu
+	case DetectableLanguageHe:
+		*s = DetectableLanguageHe
+	case DetectableLanguageHi:
+		*s = DetectableLanguageHi
+	case DetectableLanguageHr:
+		*s = DetectableLanguageHr
+	case DetectableLanguageHu:
+		*s = DetectableLanguageHu
+	case DetectableLanguageHy:
+		*s = DetectableLanguageHy
+	case DetectableLanguageID:
+		*s = DetectableLanguageID
+	case DetectableLanguageIs:
+		*s = DetectableLanguageIs
+	case DetectableLanguageIt:
+		*s = DetectableLanguageIt
+	case DetectableLanguageJa:
+		*s = DetectableLanguageJa
+	case DetectableLanguageKa:
+		*s = DetectableLanguageKa
+	case DetectableLanguageKk:
+		*s = DetectableLanguageKk
+	case DetectableLanguageKo:
+		*s = DetectableLanguageKo
+	case DetectableLanguageLa:
+		*s = DetectableLanguageLa
+	case DetectableLanguageLg:
+		*s = DetectableLanguageLg
+	case DetectableLanguageLt:
+		*s = DetectableLanguageLt
+	case DetectableLanguageLv:
+		*s = DetectableLanguageLv
+	case DetectableLanguageMi:
+		*s = DetectableLanguageMi
+	case DetectableLanguageMk:
+		*s = DetectableLanguageMk
+	case DetectableLanguageMn:
+		*s = DetectableLanguageMn
+	case DetectableLanguageMr:
+		*s = DetectableLanguageMr
+	case DetectableLanguageMs:
+		*s = DetectableLanguageMs
+	case DetectableLanguageNb:
+		*s = DetectableLanguageNb
+	case DetectableLanguageNl:
+		*s = DetectableLanguageNl
+	case DetectableLanguageNn:
+		*s = DetectableLanguageNn
+	case DetectableLanguagePa:
+		*s = DetectableLanguagePa
+	case DetectableLanguagePl:
+		*s = DetectableLanguagePl
+	case DetectableLanguagePt:
+		*s = DetectableLanguagePt
+	case DetectableLanguageRo:
+		*s = DetectableLanguageRo
+	case DetectableLanguageRu:
+		*s = DetectableLanguageRu
+	case DetectableLanguageSk:
+		*s = DetectableLanguageSk
+	case DetectableLanguageSl:
+		*s = DetectableLanguageSl
+	case DetectableLanguageSn:
+		*s = DetectableLanguageSn
+	case DetectableLanguageSo:
+		*s = DetectableLanguageSo
+	case DetectableLanguageSq:
+		*s = DetectableLanguageSq
+	case DetectableLanguageSr:
+		*s = DetectableLanguageSr
+	case DetectableLanguageSt:
+		*s = DetectableLanguageSt
+	case DetectableLanguageSv:
+		*s = DetectableLanguageSv
+	case DetectableLanguageSw:
+		*s = DetectableLanguageSw
+	case DetectableLanguageTa:
+		*s = DetectableLanguageTa
+	case DetectableLanguageTe:
+		*s = DetectableLanguageTe
+	case DetectableLanguageTh:
+		*s = DetectableLanguageTh
+	case DetectableLanguageTl:
+		*s = DetectableLanguageTl
+	case DetectableLanguageTn:
+		*s = DetectableLanguageTn
+	case DetectableLanguageTr:
+		*s = DetectableLanguageTr
+	case DetectableLanguageTs:
+		*s = DetectableLanguageTs
+	case DetectableLanguageUk:
+		*s = DetectableLanguageUk
+	case DetectableLanguageUr:
+		*s = DetectableLanguageUr
+	case DetectableLanguageVi:
+		*s = DetectableLanguageVi
+	case DetectableLanguageXh:
+		*s = DetectableLanguageXh
+	case DetectableLanguageYo:
+		*s = DetectableLanguageYo
+	case DetectableLanguageZh:
+		*s = DetectableLanguageZh
+	case DetectableLanguageZu:
+		*s = DetectableLanguageZu
+	default:
+		*s = DetectableLanguage(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s DetectableLanguage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DetectableLanguage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *EncodeRequest) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -2352,6 +2898,86 @@ func (s OptDateResultReason) MarshalJSON() ([]byte, error) {
 func (s *OptDateResultReason) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptDateResultReason{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DetectLanguageResultReason as json.
+func (o OptDetectLanguageResultReason) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Str(string(o.Value))
+}
+
+// Decode decodes DetectLanguageResultReason from json.
+func (o *OptDetectLanguageResultReason) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptDetectLanguageResultReason to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptDetectLanguageResultReason) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptDetectLanguageResultReason) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptDetectLanguageResultReason{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DetectableLanguage as json.
+func (o OptDetectableLanguage) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Str(string(o.Value))
+}
+
+// Decode decodes DetectableLanguage from json.
+func (o *OptDetectableLanguage) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptDetectableLanguage to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptDetectableLanguage) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptDetectableLanguage) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptDetectableLanguage{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)

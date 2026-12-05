@@ -32,6 +32,8 @@ type Gear struct {
 	jiebaMissing     error
 	ipadic           *ops.MeCab
 	ipadicMissing    error
+	lingua           *ops.LanguageID
+	linguaMissing    error
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -80,6 +82,12 @@ func New(dataDir string) (*Gear, error) {
 	}
 	if err := load(s, "ipadic", &g.ipadicMissing, func(p *datapack.Pack) (err error) {
 		g.ipadic, err = data.MeCabOf(p)
+		return err
+	}); err != nil {
+		return nil, err
+	}
+	if err := load(s, "lingua", &g.linguaMissing, func(p *datapack.Pack) (err error) {
+		g.lingua, err = data.LanguageIDOf(p)
 		return err
 	}); err != nil {
 		return nil, err
@@ -208,6 +216,14 @@ func (g *Gear) SegmentWords(_ context.Context, req *gen.SegmentRequest) (*gen.Se
 	}
 	tags := req.PartOfSpeech.Or(false)
 	return &gen.SegmentWordsOK{Results: each(req.Values, func(v string) gen.SegmentResult { return ops.SegmentWith(seg, tags, v) })}, nil
+}
+
+func (g *Gear) DetectLanguage(_ context.Context, req *gen.DetectLanguageRequest) (*gen.DetectLanguageOK, error) {
+	if g.linguaMissing != nil {
+		return nil, g.linguaMissing
+	}
+	among := ops.LanguagesOf(req.Languages)
+	return &gen.DetectLanguageOK{Results: each(req.Values, func(v string) gen.DetectLanguageResult { return g.lingua.Result(among, v) })}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

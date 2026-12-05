@@ -34,6 +34,22 @@ type Handler interface {
 	//
 	// POST /charset/decode
 	DecodeText(ctx context.Context, req *DecodeRequest) (*DecodeTextOK, error)
+	// DetectLanguage implements detectLanguage operation.
+	//
+	// Detects as lingua-go 1.4.0 does in its high accuracy mode, among its 75 languages: rules on the
+	// script and on characters only a few languages use, then the sum of the log probabilities of the
+	// value's letter n-grams (1 to 4 letters; trigrams alone from 120 letters on) under each language's
+	// model. The value is lowercased and only its letters count: digits, punctuation and symbols are
+	// ignored. Three changes from lingua-go: no 5-gram models (they hold most of its size and add little
+	// accuracy), the unigram counts do not favour Afrikaans, and words split evenly between two scripts
+	// keep the languages of every script.
+	//
+	// languages limits the languages considered. A value without letters, or one two languages explain
+	// equally well, gets the reason undetermined. Short values are often wrong: one or two words can
+	// belong to many languages.
+	//
+	// POST /text/detect-language
+	DetectLanguage(ctx context.Context, req *DetectLanguageRequest) (*DetectLanguageOK, error)
 	// EncodeText implements encodeText operation.
 	//
 	// Follows the encoders of the WHATWG Encoding Standard. A character the encoding cannot represent

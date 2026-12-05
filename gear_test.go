@@ -21,7 +21,7 @@ import (
 
 var dataDir string
 
-var packages = []string{"collation", "dates", "ipadic", "jieba", "opencc", "pinyin"}
+var packages = []string{"collation", "dates", "ipadic", "jieba", "lingua", "opencc", "pinyin"}
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
@@ -217,6 +217,9 @@ func TestRejectedRequests(t *testing.T) {
 		{"bad reference", "/text/normalize-date", map[string]any{"language": "en", "reference": "4/12/2026", "values": []string{"a"}}},
 		{"no segment language", "/text/segment-words", map[string]any{"values": []string{"我"}}},
 		{"segment value too long", "/text/segment-words", map[string]any{"language": "zh", "values": []string{strings.Repeat("我", 4097)}}},
+		{"undetectable language", "/text/detect-language", map[string]any{"languages": []string{"en", "yue"}, "values": []string{"a"}}},
+		{"one language to detect", "/text/detect-language", map[string]any{"languages": []string{"en"}, "values": []string{"a"}}},
+		{"detect value too long", "/text/detect-language", map[string]any{"values": []string{strings.Repeat("a", 4097)}}},
 		{"no kana target", "/text/convert-kana", map[string]any{"values": []string{"a"}}},
 	}
 	for _, c := range cases {
@@ -241,6 +244,7 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 		"/text/sort":            map[string]any{"language": "en", "values": []string{"a"}},
 		"/text/normalize-date":  map[string]any{"language": "en", "values": []string{"2026-12-04"}},
 		"/text/segment-words":   map[string]any{"language": "zh", "values": []string{"我"}},
+		"/text/detect-language": map[string]any{"values": []string{"hello"}},
 	} {
 		code, _, body := post(t, s.URL+path, req)
 		var p map[string]any

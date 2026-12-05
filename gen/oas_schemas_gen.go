@@ -478,6 +478,661 @@ func (s *DecodeTextOK) SetResults(val []DecodeResult) {
 	s.Results = val
 }
 
+type DetectLanguageOK struct {
+	Results []DetectLanguageResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *DetectLanguageOK) GetResults() []DetectLanguageResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *DetectLanguageOK) SetResults(val []DetectLanguageResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/DetectLanguageRequest
+type DetectLanguageRequest struct {
+	// Consider only these languages; all of them when absent.
+	Languages []DetectableLanguage `json:"languages"`
+	Values    []string             `json:"values"`
+}
+
+// GetLanguages returns the value of Languages.
+func (s *DetectLanguageRequest) GetLanguages() []DetectableLanguage {
+	return s.Languages
+}
+
+// GetValues returns the value of Values.
+func (s *DetectLanguageRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetLanguages sets the value of Languages.
+func (s *DetectLanguageRequest) SetLanguages(val []DetectableLanguage) {
+	s.Languages = val
+}
+
+// SetValues sets the value of Values.
+func (s *DetectLanguageRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/DetectLanguageResult
+type DetectLanguageResult struct {
+	Language OptDetectableLanguage         `json:"language"`
+	Reason   OptDetectLanguageResultReason `json:"reason"`
+}
+
+// GetLanguage returns the value of Language.
+func (s *DetectLanguageResult) GetLanguage() OptDetectableLanguage {
+	return s.Language
+}
+
+// GetReason returns the value of Reason.
+func (s *DetectLanguageResult) GetReason() OptDetectLanguageResultReason {
+	return s.Reason
+}
+
+// SetLanguage sets the value of Language.
+func (s *DetectLanguageResult) SetLanguage(val OptDetectableLanguage) {
+	s.Language = val
+}
+
+// SetReason sets the value of Reason.
+func (s *DetectLanguageResult) SetReason(val OptDetectLanguageResultReason) {
+	s.Reason = val
+}
+
+type DetectLanguageResultReason string
+
+const (
+	DetectLanguageResultReasonUndetermined DetectLanguageResultReason = "undetermined"
+)
+
+// AllValues returns all DetectLanguageResultReason values.
+func (DetectLanguageResultReason) AllValues() []DetectLanguageResultReason {
+	return []DetectLanguageResultReason{
+		DetectLanguageResultReasonUndetermined,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s DetectLanguageResultReason) MarshalText() ([]byte, error) {
+	switch s {
+	case DetectLanguageResultReasonUndetermined:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *DetectLanguageResultReason) UnmarshalText(data []byte) error {
+	switch DetectLanguageResultReason(data) {
+	case DetectLanguageResultReasonUndetermined:
+		*s = DetectLanguageResultReasonUndetermined
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// ISO 639-1 code of a language detectLanguage tells apart (nb is Norwegian Bokmål, nn Nynorsk).
+// Ref: #/components/schemas/DetectableLanguage
+type DetectableLanguage string
+
+const (
+	DetectableLanguageAf DetectableLanguage = "af"
+	DetectableLanguageAr DetectableLanguage = "ar"
+	DetectableLanguageAz DetectableLanguage = "az"
+	DetectableLanguageBe DetectableLanguage = "be"
+	DetectableLanguageBg DetectableLanguage = "bg"
+	DetectableLanguageBn DetectableLanguage = "bn"
+	DetectableLanguageBs DetectableLanguage = "bs"
+	DetectableLanguageCa DetectableLanguage = "ca"
+	DetectableLanguageCs DetectableLanguage = "cs"
+	DetectableLanguageCy DetectableLanguage = "cy"
+	DetectableLanguageDa DetectableLanguage = "da"
+	DetectableLanguageDe DetectableLanguage = "de"
+	DetectableLanguageEl DetectableLanguage = "el"
+	DetectableLanguageEn DetectableLanguage = "en"
+	DetectableLanguageEo DetectableLanguage = "eo"
+	DetectableLanguageEs DetectableLanguage = "es"
+	DetectableLanguageEt DetectableLanguage = "et"
+	DetectableLanguageEu DetectableLanguage = "eu"
+	DetectableLanguageFa DetectableLanguage = "fa"
+	DetectableLanguageFi DetectableLanguage = "fi"
+	DetectableLanguageFr DetectableLanguage = "fr"
+	DetectableLanguageGa DetectableLanguage = "ga"
+	DetectableLanguageGu DetectableLanguage = "gu"
+	DetectableLanguageHe DetectableLanguage = "he"
+	DetectableLanguageHi DetectableLanguage = "hi"
+	DetectableLanguageHr DetectableLanguage = "hr"
+	DetectableLanguageHu DetectableLanguage = "hu"
+	DetectableLanguageHy DetectableLanguage = "hy"
+	DetectableLanguageID DetectableLanguage = "id"
+	DetectableLanguageIs DetectableLanguage = "is"
+	DetectableLanguageIt DetectableLanguage = "it"
+	DetectableLanguageJa DetectableLanguage = "ja"
+	DetectableLanguageKa DetectableLanguage = "ka"
+	DetectableLanguageKk DetectableLanguage = "kk"
+	DetectableLanguageKo DetectableLanguage = "ko"
+	DetectableLanguageLa DetectableLanguage = "la"
+	DetectableLanguageLg DetectableLanguage = "lg"
+	DetectableLanguageLt DetectableLanguage = "lt"
+	DetectableLanguageLv DetectableLanguage = "lv"
+	DetectableLanguageMi DetectableLanguage = "mi"
+	DetectableLanguageMk DetectableLanguage = "mk"
+	DetectableLanguageMn DetectableLanguage = "mn"
+	DetectableLanguageMr DetectableLanguage = "mr"
+	DetectableLanguageMs DetectableLanguage = "ms"
+	DetectableLanguageNb DetectableLanguage = "nb"
+	DetectableLanguageNl DetectableLanguage = "nl"
+	DetectableLanguageNn DetectableLanguage = "nn"
+	DetectableLanguagePa DetectableLanguage = "pa"
+	DetectableLanguagePl DetectableLanguage = "pl"
+	DetectableLanguagePt DetectableLanguage = "pt"
+	DetectableLanguageRo DetectableLanguage = "ro"
+	DetectableLanguageRu DetectableLanguage = "ru"
+	DetectableLanguageSk DetectableLanguage = "sk"
+	DetectableLanguageSl DetectableLanguage = "sl"
+	DetectableLanguageSn DetectableLanguage = "sn"
+	DetectableLanguageSo DetectableLanguage = "so"
+	DetectableLanguageSq DetectableLanguage = "sq"
+	DetectableLanguageSr DetectableLanguage = "sr"
+	DetectableLanguageSt DetectableLanguage = "st"
+	DetectableLanguageSv DetectableLanguage = "sv"
+	DetectableLanguageSw DetectableLanguage = "sw"
+	DetectableLanguageTa DetectableLanguage = "ta"
+	DetectableLanguageTe DetectableLanguage = "te"
+	DetectableLanguageTh DetectableLanguage = "th"
+	DetectableLanguageTl DetectableLanguage = "tl"
+	DetectableLanguageTn DetectableLanguage = "tn"
+	DetectableLanguageTr DetectableLanguage = "tr"
+	DetectableLanguageTs DetectableLanguage = "ts"
+	DetectableLanguageUk DetectableLanguage = "uk"
+	DetectableLanguageUr DetectableLanguage = "ur"
+	DetectableLanguageVi DetectableLanguage = "vi"
+	DetectableLanguageXh DetectableLanguage = "xh"
+	DetectableLanguageYo DetectableLanguage = "yo"
+	DetectableLanguageZh DetectableLanguage = "zh"
+	DetectableLanguageZu DetectableLanguage = "zu"
+)
+
+// AllValues returns all DetectableLanguage values.
+func (DetectableLanguage) AllValues() []DetectableLanguage {
+	return []DetectableLanguage{
+		DetectableLanguageAf,
+		DetectableLanguageAr,
+		DetectableLanguageAz,
+		DetectableLanguageBe,
+		DetectableLanguageBg,
+		DetectableLanguageBn,
+		DetectableLanguageBs,
+		DetectableLanguageCa,
+		DetectableLanguageCs,
+		DetectableLanguageCy,
+		DetectableLanguageDa,
+		DetectableLanguageDe,
+		DetectableLanguageEl,
+		DetectableLanguageEn,
+		DetectableLanguageEo,
+		DetectableLanguageEs,
+		DetectableLanguageEt,
+		DetectableLanguageEu,
+		DetectableLanguageFa,
+		DetectableLanguageFi,
+		DetectableLanguageFr,
+		DetectableLanguageGa,
+		DetectableLanguageGu,
+		DetectableLanguageHe,
+		DetectableLanguageHi,
+		DetectableLanguageHr,
+		DetectableLanguageHu,
+		DetectableLanguageHy,
+		DetectableLanguageID,
+		DetectableLanguageIs,
+		DetectableLanguageIt,
+		DetectableLanguageJa,
+		DetectableLanguageKa,
+		DetectableLanguageKk,
+		DetectableLanguageKo,
+		DetectableLanguageLa,
+		DetectableLanguageLg,
+		DetectableLanguageLt,
+		DetectableLanguageLv,
+		DetectableLanguageMi,
+		DetectableLanguageMk,
+		DetectableLanguageMn,
+		DetectableLanguageMr,
+		DetectableLanguageMs,
+		DetectableLanguageNb,
+		DetectableLanguageNl,
+		DetectableLanguageNn,
+		DetectableLanguagePa,
+		DetectableLanguagePl,
+		DetectableLanguagePt,
+		DetectableLanguageRo,
+		DetectableLanguageRu,
+		DetectableLanguageSk,
+		DetectableLanguageSl,
+		DetectableLanguageSn,
+		DetectableLanguageSo,
+		DetectableLanguageSq,
+		DetectableLanguageSr,
+		DetectableLanguageSt,
+		DetectableLanguageSv,
+		DetectableLanguageSw,
+		DetectableLanguageTa,
+		DetectableLanguageTe,
+		DetectableLanguageTh,
+		DetectableLanguageTl,
+		DetectableLanguageTn,
+		DetectableLanguageTr,
+		DetectableLanguageTs,
+		DetectableLanguageUk,
+		DetectableLanguageUr,
+		DetectableLanguageVi,
+		DetectableLanguageXh,
+		DetectableLanguageYo,
+		DetectableLanguageZh,
+		DetectableLanguageZu,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s DetectableLanguage) MarshalText() ([]byte, error) {
+	switch s {
+	case DetectableLanguageAf:
+		return []byte(s), nil
+	case DetectableLanguageAr:
+		return []byte(s), nil
+	case DetectableLanguageAz:
+		return []byte(s), nil
+	case DetectableLanguageBe:
+		return []byte(s), nil
+	case DetectableLanguageBg:
+		return []byte(s), nil
+	case DetectableLanguageBn:
+		return []byte(s), nil
+	case DetectableLanguageBs:
+		return []byte(s), nil
+	case DetectableLanguageCa:
+		return []byte(s), nil
+	case DetectableLanguageCs:
+		return []byte(s), nil
+	case DetectableLanguageCy:
+		return []byte(s), nil
+	case DetectableLanguageDa:
+		return []byte(s), nil
+	case DetectableLanguageDe:
+		return []byte(s), nil
+	case DetectableLanguageEl:
+		return []byte(s), nil
+	case DetectableLanguageEn:
+		return []byte(s), nil
+	case DetectableLanguageEo:
+		return []byte(s), nil
+	case DetectableLanguageEs:
+		return []byte(s), nil
+	case DetectableLanguageEt:
+		return []byte(s), nil
+	case DetectableLanguageEu:
+		return []byte(s), nil
+	case DetectableLanguageFa:
+		return []byte(s), nil
+	case DetectableLanguageFi:
+		return []byte(s), nil
+	case DetectableLanguageFr:
+		return []byte(s), nil
+	case DetectableLanguageGa:
+		return []byte(s), nil
+	case DetectableLanguageGu:
+		return []byte(s), nil
+	case DetectableLanguageHe:
+		return []byte(s), nil
+	case DetectableLanguageHi:
+		return []byte(s), nil
+	case DetectableLanguageHr:
+		return []byte(s), nil
+	case DetectableLanguageHu:
+		return []byte(s), nil
+	case DetectableLanguageHy:
+		return []byte(s), nil
+	case DetectableLanguageID:
+		return []byte(s), nil
+	case DetectableLanguageIs:
+		return []byte(s), nil
+	case DetectableLanguageIt:
+		return []byte(s), nil
+	case DetectableLanguageJa:
+		return []byte(s), nil
+	case DetectableLanguageKa:
+		return []byte(s), nil
+	case DetectableLanguageKk:
+		return []byte(s), nil
+	case DetectableLanguageKo:
+		return []byte(s), nil
+	case DetectableLanguageLa:
+		return []byte(s), nil
+	case DetectableLanguageLg:
+		return []byte(s), nil
+	case DetectableLanguageLt:
+		return []byte(s), nil
+	case DetectableLanguageLv:
+		return []byte(s), nil
+	case DetectableLanguageMi:
+		return []byte(s), nil
+	case DetectableLanguageMk:
+		return []byte(s), nil
+	case DetectableLanguageMn:
+		return []byte(s), nil
+	case DetectableLanguageMr:
+		return []byte(s), nil
+	case DetectableLanguageMs:
+		return []byte(s), nil
+	case DetectableLanguageNb:
+		return []byte(s), nil
+	case DetectableLanguageNl:
+		return []byte(s), nil
+	case DetectableLanguageNn:
+		return []byte(s), nil
+	case DetectableLanguagePa:
+		return []byte(s), nil
+	case DetectableLanguagePl:
+		return []byte(s), nil
+	case DetectableLanguagePt:
+		return []byte(s), nil
+	case DetectableLanguageRo:
+		return []byte(s), nil
+	case DetectableLanguageRu:
+		return []byte(s), nil
+	case DetectableLanguageSk:
+		return []byte(s), nil
+	case DetectableLanguageSl:
+		return []byte(s), nil
+	case DetectableLanguageSn:
+		return []byte(s), nil
+	case DetectableLanguageSo:
+		return []byte(s), nil
+	case DetectableLanguageSq:
+		return []byte(s), nil
+	case DetectableLanguageSr:
+		return []byte(s), nil
+	case DetectableLanguageSt:
+		return []byte(s), nil
+	case DetectableLanguageSv:
+		return []byte(s), nil
+	case DetectableLanguageSw:
+		return []byte(s), nil
+	case DetectableLanguageTa:
+		return []byte(s), nil
+	case DetectableLanguageTe:
+		return []byte(s), nil
+	case DetectableLanguageTh:
+		return []byte(s), nil
+	case DetectableLanguageTl:
+		return []byte(s), nil
+	case DetectableLanguageTn:
+		return []byte(s), nil
+	case DetectableLanguageTr:
+		return []byte(s), nil
+	case DetectableLanguageTs:
+		return []byte(s), nil
+	case DetectableLanguageUk:
+		return []byte(s), nil
+	case DetectableLanguageUr:
+		return []byte(s), nil
+	case DetectableLanguageVi:
+		return []byte(s), nil
+	case DetectableLanguageXh:
+		return []byte(s), nil
+	case DetectableLanguageYo:
+		return []byte(s), nil
+	case DetectableLanguageZh:
+		return []byte(s), nil
+	case DetectableLanguageZu:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *DetectableLanguage) UnmarshalText(data []byte) error {
+	switch DetectableLanguage(data) {
+	case DetectableLanguageAf:
+		*s = DetectableLanguageAf
+		return nil
+	case DetectableLanguageAr:
+		*s = DetectableLanguageAr
+		return nil
+	case DetectableLanguageAz:
+		*s = DetectableLanguageAz
+		return nil
+	case DetectableLanguageBe:
+		*s = DetectableLanguageBe
+		return nil
+	case DetectableLanguageBg:
+		*s = DetectableLanguageBg
+		return nil
+	case DetectableLanguageBn:
+		*s = DetectableLanguageBn
+		return nil
+	case DetectableLanguageBs:
+		*s = DetectableLanguageBs
+		return nil
+	case DetectableLanguageCa:
+		*s = DetectableLanguageCa
+		return nil
+	case DetectableLanguageCs:
+		*s = DetectableLanguageCs
+		return nil
+	case DetectableLanguageCy:
+		*s = DetectableLanguageCy
+		return nil
+	case DetectableLanguageDa:
+		*s = DetectableLanguageDa
+		return nil
+	case DetectableLanguageDe:
+		*s = DetectableLanguageDe
+		return nil
+	case DetectableLanguageEl:
+		*s = DetectableLanguageEl
+		return nil
+	case DetectableLanguageEn:
+		*s = DetectableLanguageEn
+		return nil
+	case DetectableLanguageEo:
+		*s = DetectableLanguageEo
+		return nil
+	case DetectableLanguageEs:
+		*s = DetectableLanguageEs
+		return nil
+	case DetectableLanguageEt:
+		*s = DetectableLanguageEt
+		return nil
+	case DetectableLanguageEu:
+		*s = DetectableLanguageEu
+		return nil
+	case DetectableLanguageFa:
+		*s = DetectableLanguageFa
+		return nil
+	case DetectableLanguageFi:
+		*s = DetectableLanguageFi
+		return nil
+	case DetectableLanguageFr:
+		*s = DetectableLanguageFr
+		return nil
+	case DetectableLanguageGa:
+		*s = DetectableLanguageGa
+		return nil
+	case DetectableLanguageGu:
+		*s = DetectableLanguageGu
+		return nil
+	case DetectableLanguageHe:
+		*s = DetectableLanguageHe
+		return nil
+	case DetectableLanguageHi:
+		*s = DetectableLanguageHi
+		return nil
+	case DetectableLanguageHr:
+		*s = DetectableLanguageHr
+		return nil
+	case DetectableLanguageHu:
+		*s = DetectableLanguageHu
+		return nil
+	case DetectableLanguageHy:
+		*s = DetectableLanguageHy
+		return nil
+	case DetectableLanguageID:
+		*s = DetectableLanguageID
+		return nil
+	case DetectableLanguageIs:
+		*s = DetectableLanguageIs
+		return nil
+	case DetectableLanguageIt:
+		*s = DetectableLanguageIt
+		return nil
+	case DetectableLanguageJa:
+		*s = DetectableLanguageJa
+		return nil
+	case DetectableLanguageKa:
+		*s = DetectableLanguageKa
+		return nil
+	case DetectableLanguageKk:
+		*s = DetectableLanguageKk
+		return nil
+	case DetectableLanguageKo:
+		*s = DetectableLanguageKo
+		return nil
+	case DetectableLanguageLa:
+		*s = DetectableLanguageLa
+		return nil
+	case DetectableLanguageLg:
+		*s = DetectableLanguageLg
+		return nil
+	case DetectableLanguageLt:
+		*s = DetectableLanguageLt
+		return nil
+	case DetectableLanguageLv:
+		*s = DetectableLanguageLv
+		return nil
+	case DetectableLanguageMi:
+		*s = DetectableLanguageMi
+		return nil
+	case DetectableLanguageMk:
+		*s = DetectableLanguageMk
+		return nil
+	case DetectableLanguageMn:
+		*s = DetectableLanguageMn
+		return nil
+	case DetectableLanguageMr:
+		*s = DetectableLanguageMr
+		return nil
+	case DetectableLanguageMs:
+		*s = DetectableLanguageMs
+		return nil
+	case DetectableLanguageNb:
+		*s = DetectableLanguageNb
+		return nil
+	case DetectableLanguageNl:
+		*s = DetectableLanguageNl
+		return nil
+	case DetectableLanguageNn:
+		*s = DetectableLanguageNn
+		return nil
+	case DetectableLanguagePa:
+		*s = DetectableLanguagePa
+		return nil
+	case DetectableLanguagePl:
+		*s = DetectableLanguagePl
+		return nil
+	case DetectableLanguagePt:
+		*s = DetectableLanguagePt
+		return nil
+	case DetectableLanguageRo:
+		*s = DetectableLanguageRo
+		return nil
+	case DetectableLanguageRu:
+		*s = DetectableLanguageRu
+		return nil
+	case DetectableLanguageSk:
+		*s = DetectableLanguageSk
+		return nil
+	case DetectableLanguageSl:
+		*s = DetectableLanguageSl
+		return nil
+	case DetectableLanguageSn:
+		*s = DetectableLanguageSn
+		return nil
+	case DetectableLanguageSo:
+		*s = DetectableLanguageSo
+		return nil
+	case DetectableLanguageSq:
+		*s = DetectableLanguageSq
+		return nil
+	case DetectableLanguageSr:
+		*s = DetectableLanguageSr
+		return nil
+	case DetectableLanguageSt:
+		*s = DetectableLanguageSt
+		return nil
+	case DetectableLanguageSv:
+		*s = DetectableLanguageSv
+		return nil
+	case DetectableLanguageSw:
+		*s = DetectableLanguageSw
+		return nil
+	case DetectableLanguageTa:
+		*s = DetectableLanguageTa
+		return nil
+	case DetectableLanguageTe:
+		*s = DetectableLanguageTe
+		return nil
+	case DetectableLanguageTh:
+		*s = DetectableLanguageTh
+		return nil
+	case DetectableLanguageTl:
+		*s = DetectableLanguageTl
+		return nil
+	case DetectableLanguageTn:
+		*s = DetectableLanguageTn
+		return nil
+	case DetectableLanguageTr:
+		*s = DetectableLanguageTr
+		return nil
+	case DetectableLanguageTs:
+		*s = DetectableLanguageTs
+		return nil
+	case DetectableLanguageUk:
+		*s = DetectableLanguageUk
+		return nil
+	case DetectableLanguageUr:
+		*s = DetectableLanguageUr
+		return nil
+	case DetectableLanguageVi:
+		*s = DetectableLanguageVi
+		return nil
+	case DetectableLanguageXh:
+		*s = DetectableLanguageXh
+		return nil
+	case DetectableLanguageYo:
+		*s = DetectableLanguageYo
+		return nil
+	case DetectableLanguageZh:
+		*s = DetectableLanguageZh
+		return nil
+	case DetectableLanguageZu:
+		*s = DetectableLanguageZu
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/EncodeRequest
 type EncodeRequest struct {
 	Encoding Encoding `json:"encoding"`
@@ -1181,6 +1836,98 @@ func (o OptDateResultReason) Get() (v DateResultReason, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptDateResultReason) Or(d DateResultReason) DateResultReason {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptDetectLanguageResultReason returns new OptDetectLanguageResultReason with value set to v.
+func NewOptDetectLanguageResultReason(v DetectLanguageResultReason) OptDetectLanguageResultReason {
+	return OptDetectLanguageResultReason{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDetectLanguageResultReason is optional DetectLanguageResultReason.
+type OptDetectLanguageResultReason struct {
+	Value DetectLanguageResultReason
+	Set   bool
+}
+
+// IsSet returns true if OptDetectLanguageResultReason was set.
+func (o OptDetectLanguageResultReason) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDetectLanguageResultReason) Reset() {
+	var v DetectLanguageResultReason
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDetectLanguageResultReason) SetTo(v DetectLanguageResultReason) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDetectLanguageResultReason) Get() (v DetectLanguageResultReason, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDetectLanguageResultReason) Or(d DetectLanguageResultReason) DetectLanguageResultReason {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptDetectableLanguage returns new OptDetectableLanguage with value set to v.
+func NewOptDetectableLanguage(v DetectableLanguage) OptDetectableLanguage {
+	return OptDetectableLanguage{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDetectableLanguage is optional DetectableLanguage.
+type OptDetectableLanguage struct {
+	Value DetectableLanguage
+	Set   bool
+}
+
+// IsSet returns true if OptDetectableLanguage was set.
+func (o OptDetectableLanguage) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDetectableLanguage) Reset() {
+	var v DetectableLanguage
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDetectableLanguage) SetTo(v DetectableLanguage) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDetectableLanguage) Get() (v DetectableLanguage, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDetectableLanguage) Or(d DetectableLanguage) DetectableLanguage {
 	if v, ok := o.Get(); ok {
 		return v
 	}
