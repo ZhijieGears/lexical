@@ -1,0 +1,41 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 011add2; 2026-12-04T23:59:34Z
+# parts: 汉字转拼音, 繁简转换; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/汉字转拼音/c0-12                	   77775	       747.1 B/value	        11.69 allocs/value	      1635 cpu-ns/value	      1171 ns/value
+BenchmarkText/汉字转拼音/c0-12                	   81925	       747.1 B/value	        11.69 allocs/value	      1714 cpu-ns/value	      1249 ns/value
+BenchmarkText/汉字转拼音/c0-12                	   67281	       747.1 B/value	        11.69 allocs/value	      1668 cpu-ns/value	      1201 ns/value
+BenchmarkText/汉字转拼音/c0-12                	   89752	       747.1 B/value	        11.69 allocs/value	      1620 cpu-ns/value	      1155 ns/value
+BenchmarkText/汉字转拼音/c0-12                	   80892	       747.1 B/value	        11.69 allocs/value	      1696 cpu-ns/value	      1227 ns/value
+BenchmarkText/汉字转拼音/c1-12                	   29684	       635.2 B/value	        33.31 allocs/value	      3411 cpu-ns/value	      3014 ns/value
+BenchmarkText/汉字转拼音/c1-12                	   33216	       634.0 B/value	        33.31 allocs/value	      3111 cpu-ns/value	      2727 ns/value
+BenchmarkText/汉字转拼音/c1-12                	   34082	       635.3 B/value	        33.31 allocs/value	      3133 cpu-ns/value	      2751 ns/value
+BenchmarkText/汉字转拼音/c1-12                	   37172	       636.0 B/value	        33.31 allocs/value	      3173 cpu-ns/value	      2766 ns/value
+BenchmarkText/汉字转拼音/c1-12                	   34171	       635.1 B/value	        33.31 allocs/value	      3377 cpu-ns/value	      2970 ns/value
+BenchmarkText/繁简转换/c0-12                 	   23044	       120.0 B/value	         6.317 allocs/value	      1312 cpu-ns/value	      1227 ns/value
+BenchmarkText/繁简转换/c0-12                 	   27445	       120.0 B/value	         6.317 allocs/value	      1120 cpu-ns/value	      1031 ns/value
+BenchmarkText/繁简转换/c0-12                 	   24019	       120.0 B/value	         6.317 allocs/value	      1243 cpu-ns/value	      1158 ns/value
+BenchmarkText/繁简转换/c0-12                 	   19448	       120.0 B/value	         6.317 allocs/value	      1358 cpu-ns/value	      1278 ns/value
+BenchmarkText/繁简转换/c0-12                 	   24051	       120.0 B/value	         6.317 allocs/value	      1260 cpu-ns/value	      1178 ns/value
+BenchmarkText/繁简转换/c1-12                 	   13491	      1640 B/value	        28.00 allocs/value	      2831 cpu-ns/value	      2144 ns/value
+BenchmarkText/繁简转换/c1-12                 	   13869	      1640 B/value	        28.00 allocs/value	      2766 cpu-ns/value	      2063 ns/value
+BenchmarkText/繁简转换/c1-12                 	   13767	      1640 B/value	        28.00 allocs/value	      2763 cpu-ns/value	      2095 ns/value
+BenchmarkText/繁简转换/c1-12                 	   13960	      1640 B/value	        28.00 allocs/value	      2793 cpu-ns/value	      2094 ns/value
+BenchmarkText/繁简转换/c1-12                 	   14782	      1640 B/value	        28.00 allocs/value	      2642 cpu-ns/value	      1972 ns/value
+BenchmarkText/繁简转换/c2-12                 	   19344	      1722 B/value	        29.37 allocs/value	      2173 cpu-ns/value	      1493 ns/value
+BenchmarkText/繁简转换/c2-12                 	   17850	      1722 B/value	        29.37 allocs/value	      2315 cpu-ns/value	      1627 ns/value
+BenchmarkText/繁简转换/c2-12                 	   18817	      1722 B/value	        29.37 allocs/value	      2215 cpu-ns/value	      1569 ns/value
+BenchmarkText/繁简转换/c2-12                 	   17336	      1722 B/value	        29.37 allocs/value	      2294 cpu-ns/value	      1624 ns/value
+BenchmarkText/繁简转换/c2-12                 	   17830	      1722 B/value	        29.37 allocs/value	      2368 cpu-ns/value	      1669 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	30.768s
+footprint baseline heap_bytes 523168
+footprint own heap_bytes 10589240
+footprint go-pinyin heap_bytes 2292368
+footprint longbridge-opencc heap_bytes 36791144
+footprint liuzl-gocc heap_bytes 36726904
+# other programs used 4.47 cores during the round (limit 12.00)
