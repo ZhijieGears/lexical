@@ -1,0 +1,36 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 2e5e54b; 2026-12-05T03:04:20Z
+# parts: 语言识别; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/语言识别/c0-12              	     100	      9936 B/value	       137.9 allocs/value	     44882 cpu-ns/value	     43436 ns/value
+BenchmarkText/语言识别/c0-12              	     116	      9936 B/value	       137.9 allocs/value	     43476 cpu-ns/value	     42354 ns/value
+BenchmarkText/语言识别/c0-12              	     100	      9936 B/value	       137.9 allocs/value	     44221 cpu-ns/value	     43444 ns/value
+BenchmarkText/语言识别/c0-12              	     100	      9936 B/value	       137.9 allocs/value	     43430 cpu-ns/value	     42418 ns/value
+BenchmarkText/语言识别/c0-12              	     100	      9936 B/value	       137.9 allocs/value	     43427 cpu-ns/value	     42358 ns/value
+BenchmarkText/语言识别/c1-12              	      45	      9510 B/value	        85.80 allocs/value	    109112 cpu-ns/value	    107502 ns/value
+BenchmarkText/语言识别/c1-12              	      44	      9510 B/value	        85.80 allocs/value	    109352 cpu-ns/value	    108216 ns/value
+BenchmarkText/语言识别/c1-12              	      46	      9510 B/value	        85.80 allocs/value	    109568 cpu-ns/value	    108451 ns/value
+BenchmarkText/语言识别/c1-12              	      45	      9510 B/value	        85.80 allocs/value	    109158 cpu-ns/value	    107996 ns/value
+BenchmarkText/语言识别/c1-12              	      45	      9510 B/value	        85.80 allocs/value	    110891 cpu-ns/value	    109771 ns/value
+BenchmarkText/语言识别/c2-12              	      24	     33597 B/value	       847.0 allocs/value	    466320 cpu-ns/value	    195710 ns/value
+BenchmarkText/语言识别/c2-12              	      21	     33595 B/value	       846.9 allocs/value	    505085 cpu-ns/value	    205447 ns/value
+BenchmarkText/语言识别/c2-12              	      22	     33568 B/value	       846.7 allocs/value	    467940 cpu-ns/value	    198001 ns/value
+BenchmarkText/语言识别/c2-12              	      24	     33569 B/value	       846.8 allocs/value	    450584 cpu-ns/value	    184920 ns/value
+BenchmarkText/语言识别/c2-12              	      24	     33568 B/value	       846.8 allocs/value	    463086 cpu-ns/value	    192720 ns/value
+BenchmarkText/语言识别/c3-12              	      44	     22336 B/value	       643.1 allocs/value	    112699 cpu-ns/value	    107407 ns/value
+BenchmarkText/语言识别/c3-12              	      45	     22333 B/value	       643.1 allocs/value	    113449 cpu-ns/value	    107698 ns/value
+BenchmarkText/语言识别/c3-12              	      44	     22332 B/value	       643.1 allocs/value	    117934 cpu-ns/value	    111874 ns/value
+BenchmarkText/语言识别/c3-12              	      44	     22332 B/value	       643.1 allocs/value	    115073 cpu-ns/value	    108779 ns/value
+BenchmarkText/语言识别/c3-12              	      45	     22333 B/value	       643.1 allocs/value	    115171 cpu-ns/value	    108915 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	33.417s
+footprint baseline heap_bytes 636440
+footprint own heap_bytes 142169728
+footprint whatlanggo heap_bytes 1002560
+footprint lingua-go heap_bytes 1022945896
+footprint lingua-go-low heap_bytes 57620904
+# other programs used 1.36 cores during the round (limit 12.00)
