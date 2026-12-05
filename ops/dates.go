@@ -106,11 +106,63 @@ func (d *Dates) locale(name string) *dateLocale {
 			add(dateEntry{text: t, kind: 'i'})
 		}
 	}
+	addStripped(data, add)
 	for _, es := range l.entries {
 		slices.SortFunc(es, func(a, b dateEntry) int { return len(b.text) - len(a.text) })
 	}
 	d.built[name] = l
 	return l
+}
+
+func addStripped(data DateLocaleData, add func(dateEntry)) {
+	months := map[string]map[int]bool{}
+	ignored := map[string]bool{}
+	for t, m := range data.Months {
+		if s := stripDiacritics(t); s != t {
+			if months[s] == nil {
+				months[s] = map[int]bool{}
+			}
+			months[s][m] = true
+		}
+	}
+	for t := range data.Ignore {
+		if s := stripDiacritics(t); s != t {
+			ignored[s] = true
+		}
+	}
+	exact := func(s string) bool {
+		_, m := data.Months[s]
+		_, l := data.Labels[s]
+		return m || l || data.Ignore[s]
+	}
+	for s, ms := range months {
+		if len(ms) == 1 && !ignored[s] && !exact(s) {
+			for m := range ms {
+				add(dateEntry{text: s, kind: 'm', month: m})
+			}
+		}
+	}
+	for s := range ignored {
+		if months[s] == nil && !exact(s) {
+			add(dateEntry{text: s, kind: 'i'})
+		}
+	}
+}
+
+// stripDiacritics removes the marks of the Combining Diacritical Marks block (U+0300–U+036F) after canonical
+// decomposition (https://www.unicode.org/charts/PDF/U0300.pdf).
+func stripDiacritics(s string) string {
+	d := norm.NFD.String(s)
+	out := strings.Map(func(r rune) rune {
+		if r >= 0x300 && r <= 0x36f {
+			return -1
+		}
+		return r
+	}, d)
+	if out == d {
+		return s
+	}
+	return norm.NFC.String(out)
 }
 
 // resolve finds the locale for a tag: language, the script when it is not the language's likely script, and the

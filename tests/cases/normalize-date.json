@@ -1,6 +1,6 @@
 {
  "operation": "normalizeDate",
- "note": "Hand cases, and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar; two-digit years are read against the reference 2026-12-05.",
+ "note": "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar; two-digit years are read against the reference 2026-12-05.",
  "cases": [
   {
    "params": {
@@ -265,6 +265,54 @@
    },
    "value": "2026年12月4日 星期五",
    "date": "2026-12-04"
+  },
+  {
+   "params": {
+    "language": "fr",
+    "reference": "2026-12-05"
+   },
+   "value": "4 decembre 2026",
+   "date": "2026-12-04"
+  },
+  {
+   "params": {
+    "language": "fr",
+    "reference": "2026-12-05"
+   },
+   "value": "4 dec. 2026",
+   "date": "2026-12-04"
+  },
+  {
+   "params": {
+    "language": "de",
+    "reference": "2026-12-05"
+   },
+   "value": "4. Marz 2026",
+   "date": "2026-03-04"
+  },
+  {
+   "params": {
+    "language": "es",
+    "reference": "2026-12-05"
+   },
+   "value": "miercoles, 2 de diciembre de 2026",
+   "date": "2026-12-02"
+  },
+  {
+   "params": {
+    "language": "vi",
+    "reference": "2026-12-05"
+   },
+   "value": "4 thang 12, 2026",
+   "date": "2026-12-04"
+  },
+  {
+   "params": {
+    "language": "pt",
+    "reference": "2026-12-05"
+   },
+   "value": "sabado, 7 de marco de 2026",
+   "date": "2026-03-07"
   },
   {
    "params": {

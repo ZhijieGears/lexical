@@ -60,7 +60,12 @@ type Handler interface {
 	// language in Unicode CLDR 48 (Gregorian calendar); ordinal suffixes (4th, 1er) are those of its CLDR
 	// number spell-out rules. A leading four-digit year is read in ISO 8601 order (year, month, day) in
 	// every language. A year of one or two digits is read as ICU 78 reads it: within the hundred years
-	// that start 80 years before the reference day.
+	// that start 80 years before the reference day. Month and weekday names may be written without their
+	// diacritics (decembre) where that form still stands for one name of the language.
+	//
+	// Only Gregorian dates are read: years of other calendars (Buddhist, Japanese eras, Hijri), times of
+	// day and relative expressions (tomorrow, next Friday) belong to the calendar functions, not to this
+	// operation.
 	//
 	// The result is YYYY-MM-DD, or YYYY-MM and YYYY when the value has no day or no month (December 2026).
 	// A value that is not a date gets a reason instead: unrecognized (words that are not part of a date in
