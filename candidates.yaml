@@ -19,8 +19,8 @@ functions:
       note: "数据包 pinyin：单字读音来自 pinyin-data v0.16.1（MIT，由 Unihan 的读音加人工校正合成，第一个读音最常用），词的读音来自 phrase-pinyin-data v0.20.1 的 pinyin.txt（MIT）；不用它的 large_pinyin.txt，那里加进了汉典网的数据（许可不清楚）与 CC-CEDICT（CC BY-SA 4.0）。多音字按最长的词定读音，词典里没有的取最常用的读音。与 pypinyin 0.55.0（同一作者，自带较早的同源数据）在 10 万行语料上 99.45% 的行一致，不同的是它的数据较早或较新（例如 佛罗里达 的 佛：本包 fó，pypinyin fú）与它没有的生僻字（bench/results/2026-12-05-pinyin/）。go-pinyin 只有单字读音，多音字取第一个读音。用例：自己写的 13/13，go-pinyin 6/13"
       refs: [{title: 汉语拼音方案（1958）与 GB/T 16159-2012 汉语拼音正词法基本规则}, {title: pinyin-data v0.16.1, url: https://github.com/mozillazg/pinyin-data/tree/v0.16.1}, {title: phrase-pinyin-data v0.20.1, url: https://github.com/mozillazg/phrase-pinyin-data/tree/v0.20.1}, {title: "UAX #38 Unicode Han Database", url: https://www.unicode.org/reports/tr38/}]
       candidates:
-        - {own: true, lang: go, cases: 13/13, ns: [1208, 1201], cpu: [1696, 1668], alloc: [747, 747], mem: [10065208, 10066072]}
-        - {name: mozillazg/go-pinyin, project: https://github.com/mozillazg/go-pinyin, version: v0.21.0, lang: go, license: MIT, cases: 6/13, ns: [3105, 2766], cpu: [3499, 3173], alloc: [635, 635], mem: [1769584, 1769200]}
+        - {own: true, chosen: true, lang: go, cases: 13/13, ns: [1208, 1201], cpu: [1696, 1668], alloc: [747, 747], mem: [10065208, 10066072]}
+        - {name: mozillazg/go-pinyin, project: https://github.com/mozillazg/go-pinyin, version: v0.21.0, lang: go, license: MIT, cases: 6/13, ns: [3105, 2766], cpu: [3499, 3173], alloc: [635, 635], mem: [1769584, 1769200], why: "只有单字读音，多音字一律取第一个读音（银行、了解、重庆都错），数字写法没有轻声的 5、ü 写成 v；两轮都慢 2.3–2.6 倍。码表编在程序里，常驻内存比数据包小（约 1.2 MB 对约 3.3 MB）"}
     - {part: 平假名与片假名、假名转罗马字, status: 未开始, note: 只要规则：平片假名按 Unicode 一一对应；罗马字有修正黑本式、训令式（ISO 3602）与护照的黑本式，长音的写法各不同，要先定支持哪几种。汉字转假名要日文分词的读音词典}
     - {part: 各文字的拉丁转写, status: 未开始, note: "西里尔、希腊等字母文字有一一对应的标准（ISO 9、ISO 843），表小，可以写在代码里；CLDR 的转写规则（Unicode License v3）覆盖更多文字，规则多，做成数据包"}
   "错别字纠正":
