@@ -1,7 +1,6 @@
 package compare
 
 import (
-	"encoding/json"
 	"fmt"
 	"slices"
 	"strings"
@@ -140,24 +139,8 @@ var Parts = []Part{
 		{Own, ownDecode, "own"},
 		{"golang.org/x/text encoding", xtextDecode, "xtext-encoding"},
 	}},
-	{"Unicode 排序与各语言的规则", "sort-texts.json", all, "order", []Candidate{
-		{"golang.org/x/text collate", func(c map[string]any, _ string) string {
-			var values []string
-			list, _ := c["value"].([]any)
-			for _, v := range list {
-				values = append(values, str(v))
-			}
-			b, err := json.Marshal(ops.Sort(ops.SortOptions{
-				Language: param(c, "language", ""),
-				Numeric:  param(c, "numeric", false),
-				Strength: gen.SortRequestStrength(param(c, "strength", "tertiary")),
-			}, values).Order)
-			if err != nil {
-				panic(err)
-			}
-			return string(b)
-		}, "own"},
-	}},
+	{"Unicode 排序与各语言的规则", "sort-texts.json", shortList, "order", sortCandidates},
+	{"排序 1000 个值", "sort-texts.json", thousand, "order", sortCandidates},
 	{"繁简转换", "convert-chinese.json", all, "text", []Candidate{
 		{Own, ownChinese, "own"},
 		{"longbridgeapp/opencc", longbridgeChinese, "longbridge-opencc"},

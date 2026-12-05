@@ -1,0 +1,254 @@
+package data
+
+import (
+	"bufio"
+	"encoding/json"
+	"encoding/xml"
+	"math/rand"
+	"os"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/ZhijieGears/lexical/gen"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+// TestZZVerify checks the collation built from data/collation/sources:
+//   - CollationTest_CLDR_NON_IGNORABLE.txt and CollationTest_CLDR_SHIFTED.txt (CLDR 48, common/uca) list
+//     strings in root order; sorting each list must keep it as it is.
+//   - It writes tailorings.json and settings.json for compare.js: strings and lexical's order of them.
+//
+// The CollationTest files are in common/uca of https://unicode.org/Public/cldr/48/cldr-common-48.zip (sha256
+// 06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74). Lone surrogates are left out.
+//
+// COLLCHECK is the directory with the CollationTest files and for the output. With COLLSHORT set, zh uses
+// its alt="short" collations, which ICU builds instead of the full ones.
+func TestZZVerify(t *testing.T) {
+	dir := os.Getenv("COLLCHECK")
+	if dir == "" {
+		t.Skip()
+	}
+	root, err := os.OpenRoot("collation/sources")
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, err := collationData(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if os.Getenv("COLLSHORT") != "" {
+		b, err := root.ReadFile("collation-zh.xml")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var x ldmlCollations
+		if err := xml.Unmarshal(b, &x); err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range x.Collations.List {
+			if c.Alt == "short" {
+				d.Rules["zh/"+c.Type] = c.Rules
+			}
+		}
+	}
+	c, err := ops.NewCollation(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	conformance(t, c, dir)
+	tailorings(t, c, d, dir)
+	settings(t, c, dir)
+}
+
+func conformance(t *testing.T, c *ops.Collation, dir string) {
+	for _, f := range []string{"NON_IGNORABLE", "SHIFTED"} {
+		file, err := os.Open(dir + "/CollationTest_CLDR_" + f + ".txt")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var list []string
+		sc := bufio.NewScanner(file)
+		for sc.Scan() {
+			line := sc.Text()
+			if line == "" || line[0] == '#' {
+				continue
+			}
+			hex := strings.Split(line, ";")[0]
+			// Lone surrogates cannot be in a Go string; the files have them to test UTF-16 handling.
+			if slices.ContainsFunc(strings.Fields(hex), func(f string) bool { return len(f) == 4 && f[:2] >= "D8" && f[:2] <= "DF" }) {
+				continue
+			}
+			text, err := codePoints(hex)
+			if err != nil {
+				t.Fatal(err)
+			}
+			list = append(list, text)
+		}
+		file.Close()
+		lang := "und"
+		if f == "SHIFTED" {
+			lang = "und-u-ka-shifted"
+		}
+		r, err := c.Sort(ops.SortOptions{Language: lang}, list)
+		if err != nil {
+			t.Fatal(err)
+		}
+		moved := 0
+		for i, k := range r.Order {
+			if i != k {
+				moved++
+				if moved <= 10 {
+					t.Errorf("%s: line %d sorted to %d: %+q", f, k, i, list[k])
+				}
+			}
+		}
+		t.Logf("%s: %d strings, %d moved", f, len(list), moved)
+	}
+}
+
+type verifyJob struct {
+	Tag         string   `json:"tag"`
+	Sensitivity string   `json:"sensitivity,omitempty"`
+	Strings     []string `json:"strings"`
+	Order       []int    `json:"order"`
+}
+
+var bcpCollationType = map[string]string{"phonebook": "phonebk", "traditional": "trad", "dictionary": "dict", "gb2312han": "gb2312"}
+
+// tailorings sorts, for every collation type of every locale, the strings its rules name together with a
+// sample and random pairs of both.
+func tailorings(t *testing.T, c *ops.Collation, d ops.CollationData, dir string) {
+	sample := strings.Fields("a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 9 10 ä ö ü å æ ø é è ê ë ñ ç ß ł ś ź ż č š ž ř ě ů ő ű ı İ ğ ş ā ī ū ǎ ǐ ǒ ǔ - _ , . ! ? ' \" ( ) @ # $ % & * + = / ~ ¥ € £ 中 国 人 一 乙 丁 七 了 阿 啊 爱 张 李 王 赵 长 安 白 日 本 語 ア あ ァ ぁ カ か ガ が ー 가 나 다 각 ㄱ α β γ Α Β ω а б в г д е ё ж я Я ა ბ א ב ع ب ت ก ข ค")
+	keys := make([]string, 0, len(d.Rules))
+	for k := range d.Rules {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	rng := rand.New(rand.NewSource(1))
+	var jobs []verifyJob
+	for _, k := range keys {
+		loc, typ, _ := strings.Cut(k, "/")
+		if strings.HasPrefix(typ, "private") || strings.HasPrefix(typ, "search") {
+			continue
+		}
+		tag := strings.ReplaceAll(loc, "_", "-")
+		if tag == "root" {
+			tag = "und"
+		}
+		if typ != "standard" {
+			b := typ
+			if v, ok := bcpCollationType[typ]; ok {
+				b = v
+			}
+			tag += "-u-co-" + b
+		}
+		strs := append(ruleStrings(d.Rules[k]), sample...)
+		n := len(strs)
+		for i := 0; i < n && i < 3000; i++ {
+			strs = append(strs, strs[rng.Intn(n)]+strs[rng.Intn(n)])
+		}
+		slices.Sort(strs)
+		strs = slices.Compact(strs)
+		rng.Shuffle(len(strs), func(i, j int) { strs[i], strs[j] = strs[j], strs[i] })
+		r, err := c.Sort(ops.SortOptions{Language: tag}, strs)
+		if err != nil {
+			t.Errorf("%s: %v", k, err)
+			continue
+		}
+		jobs = append(jobs, verifyJob{Tag: tag, Strings: strs, Order: r.Order})
+	}
+	writeJobs(t, dir+"/tailorings.json", jobs)
+}
+
+// ruleStrings takes the strings between the operators of rules, up to four characters each; ranges and
+// settings are left out.
+func ruleStrings(rules string) []string {
+	var out []string
+	for _, line := range strings.Split(rules, "\n") {
+		if i := strings.IndexByte(line, '#'); i >= 0 {
+			line = line[:i]
+		}
+		if strings.Contains(line, "[") {
+			continue
+		}
+		f := strings.FieldsFunc(line, func(r rune) bool { return strings.ContainsRune("&<=*,;|/' \t\r", r) })
+		for _, s := range f {
+			if strings.HasPrefix(s, `\u`) || strings.ContainsRune(s, '-') {
+				continue
+			}
+			rs := []rune(s)
+			if len(rs) <= 4 {
+				out = append(out, s)
+			}
+			for _, r := range rs {
+				out = append(out, string(r))
+			}
+		}
+	}
+	return out
+}
+
+// settings sorts random strings with each -u- key that Node's Intl.Collator also takes as an option.
+func settings(t *testing.T, c *ops.Collation, dir string) {
+	pieces := strings.Fields("a b c z A B Z ä Ä å æ ø ö é è ê ë ñ ç ß ı İ i I ch Ch CH ll ü ü Ü 0 1 2 9 10 007 99 100 1000 12345678 ١٢ ३ ０ ½ ² - _ , . ! ' ( ) @ & + / € $ 中 国 一 長 阿 ア あ ァ ぁ カ か ガ が ー 가 각 α Α ω я Я ё ก ข เก ا ب ψ ﬁ ǅ Ǆ ǆ ㈠ ① ⑩")
+	pieces = append(pieces, " ", "́", "̈", " ")
+	locales := strings.Fields("en de sv zh ja ko th fr-CA ar ru el tr da es-u-co-trad de-u-co-phonebk zh-TW zh-HK zh-Hant yue yue-CN sr sr-Latn sr-ME sr-Cyrl-ME bs-Cyrl pa-PK uz-Arab az-IR ha-NE en-US-u-va-posix de-AT fi-u-co-trad mt cs hr lt ka hi ml vi zh-u-co-big5han ja-u-co-private-kana")
+	strength := map[string]gen.SortRequestStrength{
+		"base": gen.SortRequestStrengthPrimary, "accent": gen.SortRequestStrengthSecondary,
+		"variant": gen.SortRequestStrengthTertiary, "case": gen.SortRequestStrengthPrimary,
+		"punct": gen.SortRequestStrengthTertiary,
+	}
+	rng := rand.New(rand.NewSource(2))
+	var jobs []verifyJob
+	for _, l := range locales {
+		for _, ext := range []string{"", "kn", "kf-upper", "kf-lower", "kn-kf-upper"} {
+			for _, sens := range []string{"base", "accent", "variant", "case", "punct"} {
+				set := map[string]bool{}
+				for len(set) < 300 {
+					var sb strings.Builder
+					for k := 1 + rng.Intn(3); k > 0; k-- {
+						sb.WriteString(pieces[rng.Intn(len(pieces))])
+					}
+					set[sb.String()] = true
+				}
+				list := make([]string, 0, len(set))
+				for s := range set {
+					list = append(list, s)
+				}
+				slices.Sort(list)
+				rng.Shuffle(len(list), func(i, j int) { list[i], list[j] = list[j], list[i] })
+				tag := withKeys(l, ext)
+				ours := withKeys(tag, map[string]string{"case": "kc", "punct": "ka-shifted"}[sens])
+				r, err := c.Sort(ops.SortOptions{Language: ours, Strength: strength[sens]}, list)
+				if err != nil {
+					t.Fatal(ours, err)
+				}
+				jobs = append(jobs, verifyJob{Tag: tag, Sensitivity: sens, Strings: list, Order: r.Order})
+			}
+		}
+	}
+	writeJobs(t, dir+"/settings.json", jobs)
+}
+
+func withKeys(tag, keys string) string {
+	switch {
+	case keys == "":
+		return tag
+	case strings.Contains(tag, "-u-"):
+		return tag + "-" + keys
+	default:
+		return tag + "-u-" + keys
+	}
+}
+
+func writeJobs(t *testing.T, path string, jobs []verifyJob) {
+	b, err := json.Marshal(jobs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, b, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("%s: %d jobs", path, len(jobs))
+}

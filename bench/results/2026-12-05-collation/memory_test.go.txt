@@ -1,0 +1,49 @@
+package data
+
+import (
+	"fmt"
+	"os"
+	"runtime"
+	"testing"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+func heap() uint64 {
+	runtime.GC()
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	return m.HeapAlloc
+}
+
+// TestZZMem gives the heap the collation takes: loaded from the package in COLLPACK, then with the
+// tailorings that requests build as they need them.
+func TestZZMem(t *testing.T) {
+	if os.Getenv("COLLPACK") == "" {
+		t.Skip()
+	}
+	base := heap()
+	p, err := datapack.Open(os.Getenv("COLLPACK"), "collation.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := CollationOf(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p = nil
+	fmt.Println("loaded", heap()-base)
+	for _, l := range []string{"en", "de", "sv", "ja", "ko", "es", "fi", "fr", "tr", "cs", "und"} {
+		c.Sort(ops.SortOptions{Language: l}, []string{"a"})
+	}
+	fmt.Println("small tailorings", heap()-base)
+	for _, l := range []string{"zh", "zh-Hant", "zh-u-co-zhuyin", "zh-u-co-unihan"} {
+		c.Sort(ops.SortOptions{Language: l}, []string{"a"})
+		fmt.Println(l, heap()-base)
+	}
+	c.Check()
+	fmt.Println("all", heap()-base)
+	runtime.KeepAlive(c)
+}

@@ -21,7 +21,7 @@ import (
 
 var dataDir string
 
-var packages = []string{"opencc", "pinyin"}
+var packages = []string{"collation", "opencc", "pinyin"}
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
@@ -231,6 +231,7 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 	for path, req := range map[string]any{
 		"/text/convert-chinese": map[string]any{"conversion": "s2t", "values": []string{"汉"}},
 		"/text/pinyin":          map[string]any{"values": []string{"汉"}},
+		"/text/sort":            map[string]any{"language": "en", "values": []string{"a"}},
 	} {
 		code, _, body := post(t, s.URL+path, req)
 		var p map[string]any

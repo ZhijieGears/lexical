@@ -8,13 +8,12 @@ import (
 	"github.com/ZhijieGears/lexical/bench/footprint/measure"
 )
 
-var languages = []string{"cs", "de", "en", "es", "fi", "fr", "ja", "sv", "tr", "und", "zh", "zh-Hant", "zh-u-co-stroke"}
-
 func main() {
 	o := ops.NormalizeOptions{Width: gen.NormalizeRequestWidthAll, Digits: true, Whitespace: true, Form: gen.NormalizeRequestFormNFKC}
 	encodings := gen.Encoding("").AllValues()
 	chinese := compare.OpenCC()
 	py := compare.Pinyin()
+	collation := compare.Collation()
 	measure.Run(func(v string) {
 		ops.Normalize(o, v)
 		ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v)
@@ -28,8 +27,8 @@ func main() {
 			ops.Encode(e, v)
 		}
 	}, func(l []string) {
-		for _, lang := range languages {
-			ops.Sort(ops.SortOptions{Language: lang, Strength: gen.SortRequestStrengthTertiary}, l)
+		for _, lang := range compare.SortLanguages {
+			_, _ = collation.Sort(ops.SortOptions{Language: lang, Strength: gen.SortRequestStrengthTertiary}, l)
 		}
 	})
 }

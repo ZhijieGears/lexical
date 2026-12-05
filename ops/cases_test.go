@@ -45,19 +45,6 @@ func str(v any) string {
 type marshaler interface{ MarshalJSON() ([]byte, error) }
 
 var run = map[string]func(c map[string]any) marshaler{
-	"sort-texts.json": func(c map[string]any) marshaler {
-		var values []string
-		vs, _ := c["value"].([]any)
-		for _, v := range vs {
-			values = append(values, str(v))
-		}
-		r := Sort(SortOptions{
-			Language: param(c, "language", ""),
-			Numeric:  param(c, "numeric", false),
-			Strength: gen.SortRequestStrength(param(c, "strength", "tertiary")),
-		}, values)
-		return &r
-	},
 	"decode-text.json": func(c map[string]any) marshaler {
 		b, err := base64.StdEncoding.DecodeString(str(c["value"]))
 		if err != nil {
@@ -85,7 +72,7 @@ var run = map[string]func(c map[string]any) marshaler{
 	},
 }
 
-var withData = map[string]bool{"convert-chinese.json": true, "to-pinyin.json": true}
+var withData = map[string]bool{"convert-chinese.json": true, "to-pinyin.json": true, "sort-texts.json": true}
 
 func TestCases(t *testing.T) {
 	files, _ := filepath.Glob(filepath.Join("..", "tests", "cases", "*.json"))

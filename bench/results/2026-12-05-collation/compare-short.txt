@@ -1,0 +1,6 @@
+Node v24.21.0, ICU 78.3, CLDR 48.0, Unicode 17.0
+jobs 126, checked 121, adjacent pairs 159264, jobs with differences 0, ICU compare() prefix quirk 0
+Node has no data for: aa -> en-US, cu -> en-US, sgs -> en-US, ssy -> en-US, vo -> en-US
+Node v24.21.0, ICU 78.3, CLDR 48.0, Unicode 17.0
+jobs 1050, checked 1000, adjacent pairs 299000, jobs with differences 0, ICU compare() prefix quirk 22
+Node has no data for: yue -> en-US, yue-u-kn -> en-US, yue-u-kf-upper -> en-US, yue-u-kf-lower -> en-US, yue-u-kn-kf-upper -> en-US, yue-CN -> en-US, yue-CN-u-kn -> en-US, yue-CN-u-kf-upper -> en-US, yue-CN-u-kf-lower -> en-US, yue-CN-u-kn-kf-upper -> en-US

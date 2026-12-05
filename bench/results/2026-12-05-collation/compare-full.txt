@@ -1,0 +1,6 @@
+zh-u-co-pinyin  -> zh-u-co-pinyin default n=48370 diffs=13711 "(㵔" > "(代)" | "(䶒" > "(企)" | ")𡵖峎𡷐䅰" > ")𡨛" | "㏤㲥" > "㏤㥔" | "𱚱" > "阿" | "𥥩" > "锕"
+zh-u-co-stroke  -> zh-u-co-stroke stroke n=105778 diffs=4896 "2𰑂" > "2点" | "𪛙" > "丨" | "𬼂" > "乙" | "𠃉" > "𠃊" | "𠃎" > "𠃑" | "𰀀" > "丩"
+zh-u-co-zhuyin  -> zh-u-co-zhuyin zhuyin n=45298 diffs=3779 "(𧑑" > "(澠" | "(𨝭" > "㈹" | "(𧴸" > "㈵" | "(𤛁" > "㈪" | ")𠹔" > ")傥" | ")𡹪" > ")𪃾"
+Node v24.21.0, ICU 78.3, CLDR 48.0, Unicode 17.0
+jobs 126, checked 121, adjacent pairs 279570, jobs with differences 3, ICU compare() prefix quirk 0
+Node has no data for: aa -> en-US, cu -> en-US, sgs -> en-US, ssy -> en-US, vo -> en-US

@@ -1,0 +1,8 @@
+=== RUN   TestZZVerify
+    zz_verify_test.go:106: NON_IGNORABLE: 206268 strings, 0 moved
+    zz_verify_test.go:106: SHIFTED: 227779 strings, 0 moved
+    zz_verify_test.go:253: $COLLCHECK/tailorings.json: 126 jobs
+    zz_verify_test.go:253: $COLLCHECK/settings.json: 1050 jobs
+--- PASS: TestZZVerify (0.68s)
+PASS
+ok  	github.com/ZhijieGears/lexical/data	0.691s

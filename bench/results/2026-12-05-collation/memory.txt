@@ -1,0 +1,13 @@
+=== RUN   TestZZMem
+loaded 2932312
+small tailorings 4301544
+zh 5148568
+zh-Hant 6025208
+zh-u-co-zhuyin 6669688
+zh-u-co-unihan 6700528
+all 9080512
+--- PASS: TestZZMem (0.16s)
+PASS
+ok  	github.com/ZhijieGears/lexical/data	0.165s
+collation.gpk 3724453 bytes
+go version go1.27.4 linux/amd64

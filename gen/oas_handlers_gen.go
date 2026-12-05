@@ -842,10 +842,13 @@ func (s *Server) handleNormalizeTextRequest(args [0]string, argsEscaped bool, w 
 
 // handleSortTextsRequest handles sortTexts operation.
 //
-// The Unicode Collation Algorithm with the collation rules of CLDR 23 (Unicode 6.2) for the language:
-// for example zh sorts by pinyin, zh-u-co-stroke and zh-Hant by stroke count, ja by the Japanese
-// rules, es puts ñ after n. A language without rules of its own sorts by the CLDR root order. Equal
-// texts keep their order.
+// The Unicode Collation Algorithm with the root order and the collation rules of CLDR 48 (Unicode 17)
+// for the language, as ICU applies them: for example zh sorts by pinyin, zh-u-co-stroke and zh-Hant by
+// stroke count, ja by the Japanese rules, es puts ñ after n. A language without rules of its own
+// sorts by the root order. The -u- extension may set co (collation type), ka (shifted ignores spaces
+// and punctuation), kb (accents backwards), kc (case level), kf (upper or lower case first), kn
+// (numeric), kr (script order) and kv (what shifted ignores); strength is set by the request. Equal
+// texts keep their order. Needs the data package collation.
 //
 // POST /text/sort
 func (s *Server) handleSortTextsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

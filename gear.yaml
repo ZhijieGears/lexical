@@ -15,6 +15,14 @@ config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
 data:
+  - name: collation
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/collation/2026.12.05/collation.gpk
+    size: 3724453
+    sha256: c6d5c5090986d81bd15cf87878a3c6a7cb092644f678efbfdcab7d5fa2a8d77b
+    license: Unicode-3.0
+    attribution: Unicode CLDR 48 root collation (FractionalUCA.txt) and collation tailorings, Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
   - name: opencc
     format: 1
     version: "2026.12.04"

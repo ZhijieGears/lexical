@@ -19,10 +19,12 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	chinese        map[string]data.OpenCCConversion
-	chineseMissing error
-	pinyin         *ops.Pinyin
-	pinyinMissing  error
+	chinese          map[string]data.OpenCCConversion
+	chineseMissing   error
+	pinyin           *ops.Pinyin
+	pinyinMissing    error
+	collation        *ops.Collation
+	collationMissing error
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -54,6 +56,12 @@ func New(dataDir string) (*Gear, error) {
 	if err := load(s, "pinyin", &g.pinyinMissing, func(p *datapack.Pack) error {
 		g.pinyin = data.PinyinOf(p)
 		return nil
+	}); err != nil {
+		return nil, err
+	}
+	if err := load(s, "collation", &g.collationMissing, func(p *datapack.Pack) (err error) {
+		g.collation, err = data.CollationOf(p)
+		return err
 	}); err != nil {
 		return nil, err
 	}
@@ -101,11 +109,17 @@ func (g *Gear) MapPrivateUse(_ context.Context, req *gen.PrivateUseRequest) (*ge
 }
 
 func (g *Gear) SortTexts(_ context.Context, req *gen.SortRequest) (*gen.SortResult, error) {
-	r := ops.Sort(ops.SortOptions{
+	if g.collationMissing != nil {
+		return nil, g.collationMissing
+	}
+	r, err := g.collation.Sort(ops.SortOptions{
 		Language: req.Language,
 		Numeric:  req.Numeric.Or(false),
 		Strength: req.Strength.Or(gen.SortRequestStrengthTertiary),
 	}, req.Values)
+	if err != nil {
+		return nil, err
+	}
 	return &r, nil
 }
 
