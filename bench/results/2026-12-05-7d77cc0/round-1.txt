@@ -1,0 +1,30 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 7d77cc0; 2026-12-05T01:32:40Z
+# parts: 日期的写法; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/日期的写法/c0-12                	    1237	       639.0 B/value	        11.84 allocs/value	      1982 cpu-ns/value	      1671 ns/value
+BenchmarkText/日期的写法/c0-12                	    1245	       639.0 B/value	        11.84 allocs/value	      1950 cpu-ns/value	      1644 ns/value
+BenchmarkText/日期的写法/c0-12                	    1227	       639.0 B/value	        11.84 allocs/value	      1948 cpu-ns/value	      1643 ns/value
+BenchmarkText/日期的写法/c0-12                	    1279	       639.0 B/value	        11.84 allocs/value	      1946 cpu-ns/value	      1639 ns/value
+BenchmarkText/日期的写法/c0-12                	    1210	       639.0 B/value	        11.84 allocs/value	      1931 cpu-ns/value	      1632 ns/value
+BenchmarkText/日期的写法/c1-12                	      10	     13738 B/value	       275.3 allocs/value	    177923 cpu-ns/value	    172200 ns/value
+BenchmarkText/日期的写法/c1-12                	      10	     13729 B/value	       275.3 allocs/value	    180306 cpu-ns/value	    174474 ns/value
+BenchmarkText/日期的写法/c1-12                	      12	     13993 B/value	       275.5 allocs/value	    177289 cpu-ns/value	    170846 ns/value
+BenchmarkText/日期的写法/c1-12                	      12	     13697 B/value	       275.2 allocs/value	    175905 cpu-ns/value	    169373 ns/value
+BenchmarkText/日期的写法/c1-12                	      12	     13666 B/value	       275.2 allocs/value	    178316 cpu-ns/value	    171825 ns/value
+BenchmarkText/日期的写法/c2-12                	    2550	       635.9 B/value	         9.746 allocs/value	       978.4 cpu-ns/value	       683.4 ns/value
+BenchmarkText/日期的写法/c2-12                	    2755	       635.9 B/value	         9.746 allocs/value	       976.0 cpu-ns/value	       682.4 ns/value
+BenchmarkText/日期的写法/c2-12                	    2827	       635.9 B/value	         9.746 allocs/value	       975.6 cpu-ns/value	       676.6 ns/value
+BenchmarkText/日期的写法/c2-12                	    2922	       635.9 B/value	         9.746 allocs/value	       968.1 cpu-ns/value	       675.2 ns/value
+BenchmarkText/日期的写法/c2-12                	    2896	       635.9 B/value	         9.746 allocs/value	       970.9 cpu-ns/value	       681.8 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	18.006s
+footprint baseline heap_bytes 571944
+footprint own heap_bytes 17995744
+footprint go-dateparser heap_bytes 4756904
+footprint dateparse heap_bytes 588592
+# other programs used 0.12 cores during the round (limit 12.00)
