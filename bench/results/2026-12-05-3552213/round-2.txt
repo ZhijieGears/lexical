@@ -1,0 +1,64 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 3552213; 2026-12-05T01:18:07Z
+# parts: 平假名与片假名、假名转罗马字, 谚文转罗马字, 西里尔字母的拉丁转写; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/平假名与片假名、假名转罗马字/c0-12                                  	   28641	       180.3 B/value	         4.268 allocs/value	      1093 cpu-ns/value	       971.1 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c0-12                                  	   31453	       180.3 B/value	         4.268 allocs/value	      1045 cpu-ns/value	       920.6 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c0-12                                  	   33487	       180.3 B/value	         4.268 allocs/value	      1028 cpu-ns/value	       903.6 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c0-12                                  	   30258	       180.3 B/value	         4.268 allocs/value	      1071 cpu-ns/value	       947.6 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c0-12                                  	   33776	       180.3 B/value	         4.268 allocs/value	       981.7 cpu-ns/value	       860.1 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c1-12                                  	    1618	     23415 B/value	       171.4 allocs/value	     36840 cpu-ns/value	     20368 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c1-12                                  	    1568	     23415 B/value	       171.4 allocs/value	     36924 cpu-ns/value	     20446 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c1-12                                  	    1279	     23415 B/value	       171.4 allocs/value	     36998 cpu-ns/value	     20765 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c1-12                                  	    1342	     23415 B/value	       171.4 allocs/value	     35990 cpu-ns/value	     20064 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c1-12                                  	    1528	     23415 B/value	       171.4 allocs/value	     38757 cpu-ns/value	     21940 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c2-12                                  	   29578	       304.6 B/value	        16.12 allocs/value	      1129 cpu-ns/value	       926.9 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c2-12                                  	   31227	       304.6 B/value	        16.12 allocs/value	      1122 cpu-ns/value	       921.0 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c2-12                                  	   31327	       304.6 B/value	        16.12 allocs/value	      1070 cpu-ns/value	       868.7 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c2-12                                  	   29587	       304.6 B/value	        16.12 allocs/value	      1093 cpu-ns/value	       898.4 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c2-12                                  	   30908	       304.6 B/value	        16.12 allocs/value	      1143 cpu-ns/value	       939.3 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c3-12                                  	   23721	       203.0 B/value	        12.81 allocs/value	      1191 cpu-ns/value	      1063 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c3-12                                  	   24885	       203.2 B/value	        12.81 allocs/value	      1226 cpu-ns/value	      1089 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c3-12                                  	   28894	       202.9 B/value	        12.81 allocs/value	      1271 cpu-ns/value	      1140 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c3-12                                  	   26342	       203.1 B/value	        12.81 allocs/value	      1315 cpu-ns/value	      1185 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c3-12                                  	   28195	       203.0 B/value	        12.81 allocs/value	      1239 cpu-ns/value	      1105 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c4-12                                  	   42680	       210.0 B/value	         7.244 allocs/value	       819.3 cpu-ns/value	       680.5 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c4-12                                  	   45682	       210.0 B/value	         7.244 allocs/value	       787.0 cpu-ns/value	       649.9 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c4-12                                  	   49312	       210.0 B/value	         7.244 allocs/value	       739.8 cpu-ns/value	       607.7 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c4-12                                  	   44803	       210.0 B/value	         7.244 allocs/value	       758.9 cpu-ns/value	       623.8 ns/value
+BenchmarkText/平假名与片假名、假名转罗马字/c4-12                                  	   51126	       210.0 B/value	         7.244 allocs/value	       743.0 cpu-ns/value	       612.0 ns/value
+BenchmarkText/谚文转罗马字/c0-12                                          	   57642	        76.00 B/value	         3.196 allocs/value	       461.5 cpu-ns/value	       411.0 ns/value
+BenchmarkText/谚文转罗马字/c0-12                                          	   52707	        76.00 B/value	         3.196 allocs/value	       462.6 cpu-ns/value	       412.4 ns/value
+BenchmarkText/谚文转罗马字/c0-12                                          	   55788	        76.00 B/value	         3.196 allocs/value	       484.9 cpu-ns/value	       431.1 ns/value
+BenchmarkText/谚文转罗马字/c0-12                                          	   53571	        76.00 B/value	         3.196 allocs/value	       450.5 cpu-ns/value	       398.1 ns/value
+BenchmarkText/谚文转罗马字/c0-12                                          	   53023	        76.00 B/value	         3.196 allocs/value	       455.2 cpu-ns/value	       404.3 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c0-12                                      	   27504	       103.8 B/value	         4.143 allocs/value	      1128 cpu-ns/value	      1059 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c0-12                                      	   28006	       103.8 B/value	         4.143 allocs/value	      1104 cpu-ns/value	      1034 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c0-12                                      	   26726	       103.8 B/value	         4.143 allocs/value	      1152 cpu-ns/value	      1082 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c0-12                                      	   26173	       103.8 B/value	         4.143 allocs/value	      1172 cpu-ns/value	      1103 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c0-12                                      	   26223	       103.8 B/value	         4.143 allocs/value	      1193 cpu-ns/value	      1122 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c1-12                                      	   15362	       449.1 B/value	        35.67 allocs/value	      2209 cpu-ns/value	      1890 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c1-12                                      	   14811	       449.1 B/value	        35.67 allocs/value	      2295 cpu-ns/value	      1974 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c1-12                                      	   14523	       449.1 B/value	        35.67 allocs/value	      2272 cpu-ns/value	      1949 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c1-12                                      	   15002	       449.1 B/value	        35.67 allocs/value	      2275 cpu-ns/value	      1942 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c1-12                                      	   15273	       449.1 B/value	        35.67 allocs/value	      2225 cpu-ns/value	      1907 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c2-12                                      	   60621	        77.71 B/value	         2.024 allocs/value	       533.4 cpu-ns/value	       481.8 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c2-12                                      	   61281	        77.71 B/value	         2.024 allocs/value	       513.5 cpu-ns/value	       460.9 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c2-12                                      	   70905	        77.71 B/value	         2.024 allocs/value	       479.7 cpu-ns/value	       426.9 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c2-12                                      	   64236	        77.71 B/value	         2.024 allocs/value	       563.2 cpu-ns/value	       512.4 ns/value
+BenchmarkText/西里尔字母的拉丁转写/c2-12                                      	   61402	        77.71 B/value	         2.024 allocs/value	       514.6 cpu-ns/value	       460.6 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	54.812s
+footprint baseline heap_bytes 559504
+footprint own heap_bytes 15845680
+footprint krconv heap_bytes 622424
+footprint kana-tools heap_bytes 672432
+footprint gojp-kana heap_bytes 657392
+footprint yosida95-romaji heap_bytes 594064
+footprint iuliia-go heap_bytes 671248
+footprint translit heap_bytes 567096
+# other programs used 4.18 cores during the round (limit 12.00)

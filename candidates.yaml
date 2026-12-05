@@ -26,25 +26,25 @@ functions:
       note: "只要规则，写在代码里。平片假名按 Unicode 一一对应（convertKana）。罗马字三种，由参数 japanese 选：修正黑本式（默认，照 BGN/PCGN 的表与注释：ん 一律 n、元音与 y 前加 '，促音双写、ch 前写 t，长音加长音符号，ii 与 ei 照写）、训令式与日本式（1954 年内阁告示第 1 号的第 1 表与第 2 表，长音加 ^）；外来语的音告示不规定，取 BGN/PCGN 的写法。不查词典分不出词与汉字的边界：助词 は へ 写成 ha he，跨词的同元音也写成长音（BGN 的 ほそお Hoso'o 不收）。汉字转假名要日文分词的读音词典。四个 Go 库都只有一种写法，长音都不加符号（ou、oo 照写或省掉），ん 在元音前的 ' 多数没有，外来语的小假名写错（ティー 写成 tei、ti-）"
       refs: [{title: "BGN/PCGN, Romanization of Japanese Kana (1976 agreement)", url: https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf}, {title: 昭和29年内閣告示第1号 ローマ字のつづり方（ISO 3602 的依据）}, {title: Unicode Hiragana 与 Katakana 区块, url: https://www.unicode.org/charts/PDF/U3040.pdf}]
       candidates:
-        - {own: true, chosen: true, lang: go, cases: 41/41}
-        - {name: goark/krconv, project: https://github.com/goark/krconv, version: v0.2.3, lang: go, license: Apache-2.0, cases: 6/41, why: "只有黑本式，ん 在 b、m、p 前写 m（旧式），长音照写 ou、oo，ん 在元音前不加 '，外来语的小假名错（ティー 写成 tei）"}
-        - {name: mochi-co/kana-tools, project: https://github.com/mochi-co/kana-tools, version: v1.1.0, lang: go, license: MIT, cases: 12/41, why: "只有一种写法，长音照写 ou、oo，ぢゃ 写成 dya、を 写成 wo（黑本式与训令式混着），ー 写成 -"}
-        - {name: gojp/kana, project: https://github.com/gojp/kana, version: v0.1.0, lang: go, license: MIT, cases: 9/41, why: "按输入法的写法：元音前的 ん 写成 nn，っち 写成 cchi，づ 写成 du，ー 写成 -，长音照写"}
-        - {name: yosida95/romaji, project: https://github.com/yosida95/romaji, version: v0.0.0-20231016095711-a64b218381e0, lang: go, license: BSD-3-Clause, cases: 0/41, why: "护照的黑本式：全大写，长音省掉（おお 写成 o），ん 在 b、m、p 前写 m，元音前写 n-；没有发布版本"}
+        - {own: true, cases: 41/41, ns: [829, 921], cpu: [948, 1045], alloc: [180, 180], mem: [15283744, 15286176], chosen: true, lang: go}
+        - {name: goark/krconv, project: https://github.com/goark/krconv, version: v0.2.3, lang: go, license: Apache-2.0, cases: 6/41, ns: [20452, 20446], cpu: [36974, 36924], alloc: [23415, 23415], mem: [64264, 62920], why: "只有黑本式，ん 在 b、m、p 前写 m（旧式），长音照写 ou、oo，ん 在元音前不加 '，外来语的小假名错（ティー 写成 tei）"}
+        - {name: mochi-co/kana-tools, project: https://github.com/mochi-co/kana-tools, version: v1.1.0, lang: go, license: MIT, cases: 12/41, ns: [891, 921], cpu: [1096, 1122], alloc: [305, 305], mem: [112816, 112928], why: "只有一种写法，长音照写 ou、oo，ぢゃ 写成 dya、を 写成 wo（黑本式与训令式混着），ー 写成 -"}
+        - {name: gojp/kana, project: https://github.com/gojp/kana, version: v0.1.0, lang: go, license: MIT, cases: 9/41, ns: [1015, 1105], cpu: [1146, 1239], alloc: [203, 203], mem: [92488, 97888], why: "按输入法的写法：元音前的 ん 写成 nn，っち 写成 cchi，づ 写成 du，ー 写成 -，长音照写"}
+        - {name: yosida95/romaji, project: https://github.com/yosida95/romaji, version: v0.0.0-20231016095711-a64b218381e0, lang: go, license: BSD-3-Clause, cases: 0/41, ns: [643, 624], cpu: [780, 759], alloc: [210, 210], mem: [28824, 34560], why: "护照的黑本式：全大写，长音省掉（おお 写成 o），ん 在 b、m、p 前写 m，元音前写 n-；没有发布版本"}
     - part: 谚文转罗马字
       status: 进行中
       note: "只要规则，写在代码里。韩国的罗马字标记法（文化体育观光部告示第 2014-42 号），由参数 korean 选：revised（默认）按发音写出同化、腭化、ㅎ 的送气，音节之间的辅音组合照 BGN/PCGN 的表 3（ㄴㄹ 写 ll，ㄱㄷㅂ 在 ㅎ 前按名词保留 h，n-g、k-k、t-t、p-p 加连字符）；revised-transliteration 照第 3 章第 8 项逐字母写，可以还原谚文。要词典的不做：合成词插入的 ㄴ（학여울）、读作 nn 的 ㄴㄹ（신문로）、动词里 ㅎ 前的送气（잡혀）。朝鲜用的 McCune–Reischauer 没有做。Go 里找到的 srevinsaju/korean-romanizer-go 是 GPL-3.0，不能用在 Apache-2.0 的 Gear 里，没有比"
       refs: [{title: 국어의 로마자 표기법（문화체육관광부 고시 제2014-42호）, url: https://www.korean.go.kr/front_eng/roman/roman_01.do}, {title: "BGN/PCGN, Romanization of Korean for the Republic of Korea (2011 agreement)", url: https://assets.publishing.service.gov.uk/media/6329b09f8fa8f53cb8a85db8/ROMANIZATION_OF_KOREAN-__MOCT_for_ROK.pdf}]
       candidates:
-        - {own: true, chosen: true, lang: go, cases: 56/56}
+        - {own: true, cases: 56/56, ns: [418, 411], cpu: [468, 462], alloc: [76, 76], mem: [15283744, 15286176], chosen: true, lang: go}
     - part: 西里尔字母的拉丁转写
       status: 进行中
       note: "只要规则，写在代码里。由参数 cyrillic 选：iso9（默认）照 ISO 9:1995 的三张表，斯拉夫与非斯拉夫语言的字母一一对应、可以还原；bgn-pcgn 照 BGN/PCGN 1947 的俄语系统（zh、kh、ts、shch，词首与元音、й ъ ь 后的 е ё 写 ye yë），它的注 3（非俄语名字里的间隔点）是可选的、不用：它自己的表把 Якутск 写成 Yakutsk；俄语没有的字母照 ISO 9 写。两个 Go 库都只有俄语：别的语言的字母原样留着；iuliia-go 的 ё 原样留着、照注 3 加间隔点，translit 的 BGN 不写 ye、软硬音符号用 ′ ″"
       refs: [{title: "ISO 9:1995（表照 Wikipedia 所列）", url: https://en.wikipedia.org/wiki/ISO_9}, {title: "BGN/PCGN, Romanization of Russian (1947 system)", url: https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf}]
       candidates:
-        - {own: true, chosen: true, lang: go, cases: 42/42}
-        - {name: mehanizm/iuliia-go, project: https://github.com/mehanizm/iuliia-go, version: v1.0.2, lang: go, license: MIT, cases: 34/42, note: "iso9 用它的 gost_779（GOST 7.79-2000 A 式，即 ISO 9 的俄语部分）", why: "只有俄语，乌克兰、塞尔维亚、哈萨克等字母与旧字母原样留着；ё 原样留成西里尔字母（gost_779 与 bgn_pcgn 都是），BGN/PCGN 照可选的注 3 加间隔点（Yakut·sk）"}
-        - {name: essentialkaos/translit, project: https://github.com/essentialkaos/translit, version: v3.0.1, lang: go, license: Apache-2.0, cases: 31/42, note: iso9 用 ISO9A，bgn-pcgn 用 BGN, why: "只有俄语；ISO 9 的 ъ ь 写成 ″ ′ 而不是 ʺ ʹ，BGN 不写 ye（Zmeevka），软音符号写成 ′"}
+        - {own: true, cases: 42/42, ns: [1283, 1082], cpu: [1348, 1152], alloc: [104, 104], mem: [15283744, 15286176], chosen: true, lang: go}
+        - {name: mehanizm/iuliia-go, project: https://github.com/mehanizm/iuliia-go, version: v1.0.2, lang: go, license: MIT, cases: 34/42, ns: [1997, 1942], cpu: [2327, 2272], alloc: [449, 449], mem: [106024, 111744], note: "iso9 用它的 gost_779（GOST 7.79-2000 A 式，即 ISO 9 的俄语部分）", why: "只有俄语，乌克兰、塞尔维亚、哈萨克等字母与旧字母原样留着；ё 原样留成西里尔字母（gost_779 与 bgn_pcgn 都是），BGN/PCGN 照可选的注 3 加间隔点（Yakut·sk）"}
+        - {name: essentialkaos/translit, project: https://github.com/essentialkaos/translit, version: v3.0.1, lang: go, license: Apache-2.0, cases: 31/42, ns: [474, 461], cpu: [527, 515], alloc: [78, 78], mem: [12864, 7592], note: iso9 用 ISO9A，bgn-pcgn 用 BGN, why: "只有俄语；ISO 9 的 ъ ь 写成 ″ ′ 而不是 ʺ ʹ，BGN 不写 ye（Zmeevka），软音符号写成 ′"}
     - {part: 希腊等其他字母文字的拉丁转写, status: 未开始, note: "希腊（ISO 843）、亚美尼亚、格鲁吉亚等字母文字有一一对应的标准，表小，可以写在代码里；CLDR 的转写规则（Unicode License v3）覆盖更多文字，规则多，做成数据包。先定要支持哪几种"}
   "错别字纠正":
     - {part: 拼写纠错（以空格分词的语言）, status: 未开始, note: "按编辑距离与词频（SymSpell 一类）；词频表是数据包，来源候选：SymSpell 带的英文词频（MIT）、Hunspell 词典（各语言许可不同，西班牙语可选 MPL-1.1）；先定要支持哪几种语言"}
