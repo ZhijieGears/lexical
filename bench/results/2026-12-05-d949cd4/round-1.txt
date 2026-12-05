@@ -1,0 +1,34 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit d949cd4; 2026-12-05T02:28:38Z
+# parts: 日文分词, 日文词性; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/日文分词/c0-12              	     573	     13646 B/value	        65.95 allocs/value	     16608 cpu-ns/value	     11768 ns/value
+BenchmarkText/日文分词/c0-12              	     560	     13646 B/value	        65.95 allocs/value	     15800 cpu-ns/value	     11451 ns/value
+BenchmarkText/日文分词/c0-12              	     567	     13646 B/value	        65.95 allocs/value	     15907 cpu-ns/value	     11596 ns/value
+BenchmarkText/日文分词/c0-12              	     583	     13646 B/value	        65.95 allocs/value	     15863 cpu-ns/value	     11456 ns/value
+BenchmarkText/日文分词/c0-12              	     578	     13646 B/value	        65.95 allocs/value	     15923 cpu-ns/value	     11459 ns/value
+BenchmarkText/日文分词/c1-12              	     535	      5667 B/value	        49.33 allocs/value	     14781 cpu-ns/value	     12325 ns/value
+BenchmarkText/日文分词/c1-12              	     511	      5668 B/value	        49.34 allocs/value	     15351 cpu-ns/value	     12627 ns/value
+BenchmarkText/日文分词/c1-12              	     523	      5669 B/value	        49.34 allocs/value	     14610 cpu-ns/value	     12035 ns/value
+BenchmarkText/日文分词/c1-12              	     535	      5668 B/value	        49.34 allocs/value	     14488 cpu-ns/value	     11954 ns/value
+BenchmarkText/日文分词/c1-12              	     532	      5668 B/value	        49.33 allocs/value	     14861 cpu-ns/value	     12260 ns/value
+BenchmarkText/日文词性/c0-12              	     943	     14460 B/value	        84.36 allocs/value	     18727 cpu-ns/value	     12526 ns/value
+BenchmarkText/日文词性/c0-12              	     931	     14460 B/value	        84.36 allocs/value	     19019 cpu-ns/value	     12738 ns/value
+BenchmarkText/日文词性/c0-12              	     950	     14460 B/value	        84.36 allocs/value	     19522 cpu-ns/value	     12671 ns/value
+BenchmarkText/日文词性/c0-12              	     952	     14461 B/value	        84.36 allocs/value	     19623 cpu-ns/value	     12759 ns/value
+BenchmarkText/日文词性/c0-12              	    1002	     14461 B/value	        84.36 allocs/value	     18920 cpu-ns/value	     12456 ns/value
+BenchmarkText/日文词性/c1-12              	     882	      7781 B/value	       104.4 allocs/value	     18752 cpu-ns/value	     14896 ns/value
+BenchmarkText/日文词性/c1-12              	     904	      7779 B/value	       104.4 allocs/value	     18708 cpu-ns/value	     14921 ns/value
+BenchmarkText/日文词性/c1-12              	     864	      7779 B/value	       104.4 allocs/value	     18548 cpu-ns/value	     15290 ns/value
+BenchmarkText/日文词性/c1-12              	     866	      7778 B/value	       104.4 allocs/value	     18225 cpu-ns/value	     14969 ns/value
+BenchmarkText/日文词性/c1-12              	     907	      7779 B/value	       104.4 allocs/value	     18526 cpu-ns/value	     14804 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	25.000s
+footprint baseline heap_bytes 609640
+footprint own heap_bytes 60852304
+footprint kagome-ipa heap_bytes 93496184
+# other programs used 1.08 cores during the round (limit 12.00)

@@ -25,16 +25,16 @@ functions:
       note: "segmentWords 的 ja：照 MeCab 0.996 自己写（tokenizer.cpp 与 viterbi.cpp）：词典的词与按字类（char.def、unk.def）造的未知词连成格，取连接代价（matrix.def）与词代价之和最小的路径；词前的空白不算词。同代价时取哪个也照 MeCab：同一写法的词按 mecab-dict-index 读词表的顺序（ipadic 1.0.0 Python 包构建时的目录顺序，从它的 sys.dic 读出），格里按后放进的先比。数据包 ipadic 是 mecab-ipadic 2.7.0-20070801 的源文件（EUC-JP，按 JIS X 0208 的对应读成 UTF-8：〜 − ‖ 不读成 Windows 的 ～ － ∥）：39.2 万词与读音等全部特征、1316×1316 的连接代价、字类与未知词；载入后堆上 23.4 MB（包 57.8 MB）。与 MeCab 0.996（fugashi 1.5.2 加 ipadic 1.0.0）对照：Tatoeba 的 24.9 万句日文、手写的句子与 5000 句随机拼接，共 254040 行逐词一致、词性也一致（bench/results/2026-12-05-ipadic/）；那个 Python 包的 unk.def 把未知的符号标成 記号-一般，源文件是 名詞-サ変接続（代价与 id 相同，只差标记），这里照源文件。用例 177 个，取自 MeCab 的输出"
       refs: [{title: MeCab 0.996, url: https://github.com/taku910/mecab/tree/master/mecab/src}, {title: mecab-ipadic 2.7.0-20070801, url: https://deb.debian.org/debian/pool/main/m/mecab-ipadic/}, {title: Tatoeba（CC BY 2.0 FR）, url: https://tatoeba.org/}]
       candidates:
-        - {own: true, chosen: true, lang: go, uses: [golang.org/x/text encoding/japanese v0.44.0], cases: 177/177}
-        - {name: ikawaha/kagome, project: https://github.com/ikawaha/kagome, version: v2.11.1, lang: go, license: Apache-2.0, cases: 175/177, note: "kagome-dict/ipa v1.2.7（同一份 mecab-ipadic 2.7.0-20070801，词典编进程序）", why: "源文件按 Windows 的对应读成 UTF-8（〜 − ‖ 成了 ～ － ∥），输入里的 〜 − 查不到词典里的词，～ － 反而查到"}
+        - {own: true, cases: 177/177, ns: [11459, 11611], cpu: [15907, 16153], alloc: [13646, 13646], mem: [60242664, 60238800], chosen: true, lang: go, uses: [golang.org/x/text encoding/japanese v0.44.0]}
+        - {name: ikawaha/kagome, project: https://github.com/ikawaha/kagome, version: v2.11.1, lang: go, license: Apache-2.0, cases: 175/177, ns: [12260, 12309], cpu: [14781, 14846], alloc: [5668, 5668], mem: [92886544, 92879656], note: "kagome-dict/ipa v1.2.7（同一份 mecab-ipadic 2.7.0-20070801，词典编进程序）", why: "源文件按 Windows 的对应读成 UTF-8（〜 − ‖ 成了 ～ － ∥），输入里的 〜 − 查不到词典里的词，～ － 反而查到"}
         - {name: UniDic（unidic-mecab 2.1.2）, project: https://clrd.ninjal.ac.jp/unidic/, version: 2.1.2, lang: data, license: BSD-3-Clause, why: "没有做：源文件 140 MB（压缩），连接代价 5981×5981 几乎全不为 0（内存里 72 MB），词 75.6 万；数据包约 200 MB 以上、载入后约 100 MB 以上，源文件超过 GitHub 单个文件 100 MB 的上限，不能照现在的做法放进仓库。kagome-dict/uni v1.2.7 是同一版。要不要做、源文件放在哪由维护者定"}
         - {name: Sudachi（SudachiDict）, project: https://github.com/WorksApplications/SudachiDict, version: v20261015, lang: data, license: Apache-2.0, why: "没有做：切法是 Sudachi 自己的（三种粒度的切分、文字的规范化），Go 里没有实现；词典比 UniDic 还大。要不要做由维护者定"}
     - part: 日文词性
       status: 进行中
       note: "segmentWords 的 ja 带 partOfSpeech：IPAdic 的词性，取前四个特征、去掉空的（*），用 - 连起来（名詞-固有名詞-地域-一般）。切法与不带词性时相同。用例 86 个"
       candidates:
-        - {own: true, chosen: true, lang: go, uses: [golang.org/x/text encoding/japanese v0.44.0], cases: 86/86}
-        - {name: ikawaha/kagome, project: https://github.com/ikawaha/kagome, version: v2.11.1, lang: go, license: Apache-2.0, cases: 83/86, note: kagome-dict/ipa v1.2.7, why: "同上（〜 − ‖ 的对应）；同一写法、同代价的词取的不同（なお 取 副詞，MeCab 取 接続詞）"}
+        - {own: true, cases: 86/86, ns: [12671, 12043], cpu: [19019, 18411], alloc: [14460, 14461], mem: [60242664, 60238800], chosen: true, lang: go, uses: [golang.org/x/text encoding/japanese v0.44.0]}
+        - {name: ikawaha/kagome, project: https://github.com/ikawaha/kagome, version: v2.11.1, lang: go, license: Apache-2.0, cases: 83/86, ns: [14921, 14470], cpu: [18548, 18110], alloc: [7779, 7779], mem: [92886544, 92879656], note: kagome-dict/ipa v1.2.7, why: "同上（〜 − ‖ 的对应）；同一写法、同代价的词取的不同（なお 取 副詞，MeCab 取 接続詞）"}
     - {part: 泰文等东南亚文字的分词, status: 未开始, note: 来源候选是 ICU 的泰、老、高棉、缅甸文词典（Unicode License v3，可再分发）；先定要支持哪几种语言}
   "文字转写：繁简转换、拼音（多音字）、日文假名与罗马字、各文字的拉丁转写":
     - part: 繁简转换

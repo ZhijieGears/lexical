@@ -66,5 +66,5 @@ func kagomeJapanese(t func() *tokenizer.Tokenizer) func(c map[string]any, v stri
 
 var japaneseCandidates = []Candidate{
 	{Own, ownJapanese, "own"},
-	{"ikawaha/kagome（IPAdic）", kagomeJapanese(KagomeIPA), "kagome-ipa"},
+	{"ikawaha/kagome", kagomeJapanese(KagomeIPA), "kagome-ipa"},
 }
