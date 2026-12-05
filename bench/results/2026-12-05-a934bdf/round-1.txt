@@ -1,0 +1,59 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit a934bdf; 2026-12-05T02:04:15Z
+# parts: 中文分词, 中文词性; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/中文分词/c0-12              	    1201	      4903 B/value	        60.74 allocs/value	      6938 cpu-ns/value	      5781 ns/value
+BenchmarkText/中文分词/c0-12              	    1129	      4903 B/value	        60.74 allocs/value	      6766 cpu-ns/value	      5708 ns/value
+BenchmarkText/中文分词/c0-12              	    1084	      4903 B/value	        60.74 allocs/value	      6801 cpu-ns/value	      5768 ns/value
+BenchmarkText/中文分词/c0-12              	    1077	      4903 B/value	        60.74 allocs/value	      6719 cpu-ns/value	      5702 ns/value
+BenchmarkText/中文分词/c0-12              	    1009	      4903 B/value	        60.74 allocs/value	      6838 cpu-ns/value	      5817 ns/value
+2026/12/05 03:04:22 Dict files path:  [/home/zhijie/Desktop/github/launchpad/gears/B4-语言理解与生成/lexical@segment/data/jieba/sources/dict.txt]
+2026/12/05 03:04:22 Load the gse dictionary: "/home/zhijie/Desktop/github/launchpad/gears/B4-语言理解与生成/lexical@segment/data/jieba/sources/dict.txt" 
+2026/12/05 03:04:22 Gse dictionary loaded finished.
+BenchmarkText/中文分词/c1-12              	     507	      9240 B/value	       179.2 allocs/value	     16359 cpu-ns/value	     12473 ns/value
+BenchmarkText/中文分词/c1-12              	     508	      9236 B/value	       179.2 allocs/value	     16330 cpu-ns/value	     12376 ns/value
+BenchmarkText/中文分词/c1-12              	     500	      9237 B/value	       179.2 allocs/value	     16524 cpu-ns/value	     12506 ns/value
+BenchmarkText/中文分词/c1-12              	     511	      9240 B/value	       179.2 allocs/value	     16404 cpu-ns/value	     12437 ns/value
+BenchmarkText/中文分词/c1-12              	     457	      9236 B/value	       179.2 allocs/value	     16898 cpu-ns/value	     13026 ns/value
+BenchmarkText/中文分词/c2-12              	    1269	      3377 B/value	        36.89 allocs/value	      6159 cpu-ns/value	      4809 ns/value
+BenchmarkText/中文分词/c2-12              	    1321	      3377 B/value	        36.89 allocs/value	      6330 cpu-ns/value	      4774 ns/value
+BenchmarkText/中文分词/c2-12              	    1398	      3377 B/value	        36.89 allocs/value	      6189 cpu-ns/value	      4746 ns/value
+BenchmarkText/中文分词/c2-12              	    1350	      3377 B/value	        36.89 allocs/value	      6266 cpu-ns/value	      4777 ns/value
+BenchmarkText/中文分词/c2-12              	    1419	      3377 B/value	        36.89 allocs/value	      6104 cpu-ns/value	      4640 ns/value
+BenchmarkText/中文分词/c3-12              	     219	      9573 B/value	       211.1 allocs/value	     40976 cpu-ns/value	     30515 ns/value
+BenchmarkText/中文分词/c3-12              	     208	      9571 B/value	       211.1 allocs/value	     42151 cpu-ns/value	     31044 ns/value
+BenchmarkText/中文分词/c3-12              	     214	      9566 B/value	       211.1 allocs/value	     41835 cpu-ns/value	     30925 ns/value
+BenchmarkText/中文分词/c3-12              	     213	      9568 B/value	       211.1 allocs/value	     41259 cpu-ns/value	     30421 ns/value
+BenchmarkText/中文分词/c3-12              	     206	      9567 B/value	       211.1 allocs/value	     42755 cpu-ns/value	     31588 ns/value
+BenchmarkText/中文词性/c0-12              	     346	     22139 B/value	       109.8 allocs/value	     50322 cpu-ns/value	     38522 ns/value
+BenchmarkText/中文词性/c0-12              	     343	     22139 B/value	       109.8 allocs/value	     50128 cpu-ns/value	     38576 ns/value
+BenchmarkText/中文词性/c0-12              	     342	     22139 B/value	       109.8 allocs/value	     50809 cpu-ns/value	     38809 ns/value
+BenchmarkText/中文词性/c0-12              	     342	     22139 B/value	       109.8 allocs/value	     51019 cpu-ns/value	     39455 ns/value
+BenchmarkText/中文词性/c0-12              	     342	     22139 B/value	       109.8 allocs/value	     50368 cpu-ns/value	     38493 ns/value
+BenchmarkText/中文词性/c1-12              	    2323	      6546 B/value	        80.69 allocs/value	      9633 cpu-ns/value	      6178 ns/value
+BenchmarkText/中文词性/c1-12              	    2385	      6546 B/value	        80.69 allocs/value	      9530 cpu-ns/value	      6187 ns/value
+BenchmarkText/中文词性/c1-12              	    2244	      6546 B/value	        80.69 allocs/value	      9979 cpu-ns/value	      6434 ns/value
+BenchmarkText/中文词性/c1-12              	    2378	      6546 B/value	        80.69 allocs/value	      9628 cpu-ns/value	      6247 ns/value
+BenchmarkText/中文词性/c1-12              	    2408	      6546 B/value	        80.69 allocs/value	      9616 cpu-ns/value	      6270 ns/value
+BenchmarkText/中文词性/c2-12              	    1773	      4504 B/value	        65.15 allocs/value	     10203 cpu-ns/value	      7839 ns/value
+BenchmarkText/中文词性/c2-12              	    1768	      4504 B/value	        65.15 allocs/value	     10012 cpu-ns/value	      7647 ns/value
+BenchmarkText/中文词性/c2-12              	    1863	      4504 B/value	        65.15 allocs/value	      9893 cpu-ns/value	      7629 ns/value
+BenchmarkText/中文词性/c2-12              	    1904	      4504 B/value	        65.15 allocs/value	      9894 cpu-ns/value	      7692 ns/value
+BenchmarkText/中文词性/c2-12              	    1858	      4504 B/value	        65.15 allocs/value	      9863 cpu-ns/value	      7598 ns/value
+BenchmarkText/中文词性/c3-12              	      13	     44790 B/value	       236.7 allocs/value	    997533 cpu-ns/value	    956236 ns/value
+BenchmarkText/中文词性/c3-12              	      14	     44782 B/value	       236.7 allocs/value	    976879 cpu-ns/value	    946415 ns/value
+BenchmarkText/中文词性/c3-12              	      14	     44683 B/value	       236.7 allocs/value	    984944 cpu-ns/value	    951049 ns/value
+BenchmarkText/中文词性/c3-12              	      14	     44779 B/value	       236.7 allocs/value	    976608 cpu-ns/value	    942214 ns/value
+BenchmarkText/中文词性/c3-12              	      14	     44683 B/value	       236.7 allocs/value	    981787 cpu-ns/value	    949296 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	49.834s
+footprint baseline heap_bytes 596072
+footprint own heap_bytes 36604304
+footprint gse heap_bytes 95364512
+footprint gojieba heap_bytes 607928
+footprint jiebago heap_bytes 98656232
+# other programs used 1.11 cores during the round (limit 12.00)
