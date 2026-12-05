@@ -64,7 +64,7 @@ func tgzFiles(sources *os.Root, file string, keep func(name string) bool) (map[s
 			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 		if h.Typeflag == tar.TypeReg && keep(h.Name) {
-			if out[h.Name], err = io.ReadAll(io.LimitReader(t, 1<<24)); err != nil {
+			if out[h.Name], err = io.ReadAll(io.LimitReader(t, 1<<27)); err != nil {
 				return nil, fmt.Errorf("%s %s: %w", file, h.Name, err)
 			}
 		}

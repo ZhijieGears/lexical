@@ -30,6 +30,8 @@ type Gear struct {
 	datesMissing     error
 	jieba            *ops.Jieba
 	jiebaMissing     error
+	ipadic           *ops.MeCab
+	ipadicMissing    error
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -72,6 +74,12 @@ func New(dataDir string) (*Gear, error) {
 	}
 	if err := load(s, "jieba", &g.jiebaMissing, func(p *datapack.Pack) (err error) {
 		g.jieba, err = data.JiebaOf(p)
+		return err
+	}); err != nil {
+		return nil, err
+	}
+	if err := load(s, "ipadic", &g.ipadicMissing, func(p *datapack.Pack) (err error) {
+		g.ipadic, err = data.MeCabOf(p)
 		return err
 	}); err != nil {
 		return nil, err
@@ -186,11 +194,17 @@ func (g *Gear) NormalizeDate(_ context.Context, req *gen.DateRequest) (*gen.Norm
 
 func (g *Gear) SegmentWords(_ context.Context, req *gen.SegmentRequest) (*gen.SegmentWordsOK, error) {
 	var seg func(string, bool) []ops.Word
-	if ops.SegmentLanguage(req.Language) == "zh" {
+	switch ops.SegmentLanguage(req.Language) {
+	case "zh":
 		if g.jiebaMissing != nil {
 			return nil, g.jiebaMissing
 		}
 		seg = g.jieba.Cut
+	case "ja":
+		if g.ipadicMissing != nil {
+			return nil, g.ipadicMissing
+		}
+		seg = g.ipadic.Cut
 	}
 	tags := req.PartOfSpeech.Or(false)
 	return &gen.SegmentWordsOK{Results: each(req.Values, func(v string) gen.SegmentResult { return ops.SegmentWith(seg, tags, v) })}, nil

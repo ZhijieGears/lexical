@@ -21,7 +21,7 @@ import (
 
 var dataDir string
 
-var packages = []string{"collation", "dates", "jieba", "opencc", "pinyin"}
+var packages = []string{"collation", "dates", "ipadic", "jieba", "opencc", "pinyin"}
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {

@@ -176,6 +176,8 @@ var Parts = []Part{
 	}},
 	{"中文分词", "segment-words.json", both(isChinese, not(tagged)), "words", segmentCandidates},
 	{"中文词性", "segment-words.json", both(isChinese, tagged), "words", segmentCandidates},
+	{"日文分词", "segment-words.json", both(isJapanese, not(tagged)), "words", japaneseCandidates},
+	{"日文词性", "segment-words.json", both(isJapanese, tagged), "words", japaneseCandidates},
 	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
 		{Own, func(c map[string]any, v string) string {
 			return ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v).Text

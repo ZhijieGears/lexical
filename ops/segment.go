@@ -11,8 +11,11 @@ func SegmentLanguage(tag string) string {
 	if err != nil {
 		return ""
 	}
-	if b, _ := t.Base(); b.String() == "zh" {
+	switch b, _ := t.Base(); b.String() {
+	case "zh":
 		return "zh"
+	case "ja":
+		return "ja"
 	}
 	return ""
 }

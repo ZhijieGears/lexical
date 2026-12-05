@@ -1,0 +1,9 @@
+=== RUN   TestZZVerifyJa
+lines 254040, differ 0
+--- PASS: TestZZVerifyJa (2.81s)
+PASS
+ok  	github.com/ZhijieGears/lexical/data	2.823s
+corpus.txt sha256 a638471d674b1e692207cdfe634ea67607e5edc97f2517e12b259ee1b13c364a
+ref.txt sha256 828a2517075fd47ff34e3b449929d64ea1fbb382af13e2663e92460a8df615da
+fugashi 1.5.2 ipadic 1.0.0
+go version go1.27.4 linux/amd64

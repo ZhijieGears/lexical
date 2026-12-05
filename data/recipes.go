@@ -6,6 +6,7 @@ var Recipes = map[string]build.Recipe{
 	"collation": collationPackage,
 	"dates":     datesPackage,
 	"jieba":     jiebaPackage,
+	"ipadic":    ipadicPackage,
 	"opencc":    opencc,
 	"pinyin":    pinyinPackage,
 }

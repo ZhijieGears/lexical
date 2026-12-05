@@ -1361,6 +1361,12 @@ func (s *Server) handleRomanizeRequest(args [0]string, argsEscaped bool, w http.
 // letters and digits, x other; the ICTCLAS set), and jieba splits a few runs differently then: % and -
 // do not join the Latin letters and digits around them.
 //
+// Japanese (ja) is split as MeCab 0.996 splits it with mecab-ipadic 2.7.0-20070801: the path of least
+// cost through the dictionary words and the unknown words made by character class. Spaces between
+// words are not words, as in MeCab. With partOfSpeech the words get IPAdic's part of speech, its first
+// four features without the empty ones (名詞-固有名詞-地域-一般, 助詞-格助詞-一般,
+// 動詞-自立).
+//
 // A language this operation does not split yet gets the reason unsupported-language instead of words.
 //
 // POST /text/segment-words

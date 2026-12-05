@@ -1,0 +1,10 @@
+=== RUN   TestZZMemJa
+load time 415.832203ms
+loaded 23417536
+per line 8.288µs
+common 23417680
+--- PASS: TestZZMemJa (2.55s)
+PASS
+ok  	github.com/ZhijieGears/lexical/data	2.553s
+ipadic.gpk 57822747 bytes
+go version go1.27.4 linux/amd64

@@ -19,9 +19,7 @@ type Word struct {
 // path through the dictionary words (jieba/__init__.py), with the hidden Markov models of jieba/finalseg and
 // jieba/posseg for the runs of characters the dictionary does not cover.
 type Jieba struct {
-	runes    []rune
-	first    []uint32
-	count    []uint16
+	trie     *runeTrie
 	freq     []uint32
 	tag      []uint16
 	tags     []string
@@ -250,74 +248,23 @@ func NewJieba(rows func(each func(kind, key, value string) error) error) (*Jieba
 	return j, nil
 }
 
-// A prefix of a word is a node with frequency 0, as gen_pfdict of jieba 0.42.1 adds them.
+// A prefix of a word is a node without a word, as gen_pfdict of jieba 0.42.1 adds them with frequency 0.
 func (j *Jieba) buildTrie(words []dictWord) {
 	slices.SortFunc(words, func(a, b dictWord) int { return strings.Compare(a.text, b.text) })
 	words = slices.CompactFunc(words, func(a, b dictWord) bool { return a.text == b.text })
-	rs := make([][]rune, len(words))
+	keys := make([][]rune, len(words))
+	j.freq, j.tag = make([]uint32, len(words)), make([]uint16, len(words))
 	for i, w := range words {
-		rs[i] = []rune(w.text)
+		keys[i], j.freq[i], j.tag[i] = []rune(w.text), w.freq, w.tag
 	}
-	j.runes = append(j.runes, 0)
-	j.first = append(j.first, 0)
-	j.count = append(j.count, 0)
-	j.freq = append(j.freq, 0)
-	j.tag = append(j.tag, 0)
-	type span struct{ node, lo, hi, depth int }
-	queue := []span{{0, 0, len(words), 0}}
-	for len(queue) > 0 {
-		s := queue[0]
-		queue = queue[1:]
-		lo := s.lo
-		if lo < s.hi && len(rs[lo]) == s.depth {
-			j.freq[s.node] = words[lo].freq
-			j.tag[s.node] = words[lo].tag
-			lo++
-		}
-		j.first[s.node] = uint32(len(j.runes)) //nolint:gosec // under a million nodes
-		for lo < s.hi {
-			r := rs[lo][s.depth]
-			hi := lo + 1
-			for hi < s.hi && rs[hi][s.depth] == r {
-				hi++
-			}
-			child := len(j.runes)
-			j.runes = append(j.runes, r)
-			j.first = append(j.first, 0)
-			j.count = append(j.count, 0)
-			j.freq = append(j.freq, 0)
-			j.tag = append(j.tag, 0)
-			j.count[s.node]++
-			queue = append(queue, span{child, lo, hi, s.depth + 1})
-			lo = hi
-		}
-	}
-}
-
-func (j *Jieba) child(node int, r rune) int {
-	lo, hi := int(j.first[node]), int(j.first[node])+int(j.count[node])
-	for lo < hi {
-		m := (lo + hi) / 2
-		switch {
-		case j.runes[m] < r:
-			lo = m + 1
-		case j.runes[m] > r:
-			hi = m
-		default:
-			return m
-		}
-	}
-	return -1
+	j.trie = newRuneTrie(keys)
 }
 
 func (j *Jieba) lookup(word []rune) (freq uint32, tag string) {
-	node := 0
-	for _, r := range word {
-		if node = j.child(node, r); node < 0 {
-			return 0, ""
-		}
+	if v := j.trie.lookup(word); v >= 0 {
+		return j.freq[v], j.tags[j.tag[v]]
 	}
-	return j.freq[node], j.tags[j.tag[node]]
+	return 0, ""
 }
 
 // Python's str.isspace, which re's \s follows for str patterns
@@ -387,12 +334,12 @@ func (j *Jieba) cutDAG(s []rune, tags bool, emit func([]rune, string)) {
 		starts[k] = len(ends)
 		node := 0
 		for i := k; i < n; i++ {
-			if node = j.child(node, s[i]); node < 0 {
+			if node = j.trie.child(node, s[i]); node < 0 {
 				break
 			}
-			if j.freq[node] > 0 {
+			if v := j.trie.value[node]; v >= 0 && j.freq[v] > 0 {
 				ends = append(ends, i)
-				freqs = append(freqs, j.freq[node])
+				freqs = append(freqs, j.freq[v])
 			}
 		}
 		if len(ends) == starts[k] {
