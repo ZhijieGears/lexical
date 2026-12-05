@@ -7,12 +7,13 @@ import (
 	"github.com/ikawaha/kagome-dict/ipa"
 	"github.com/ikawaha/kagome/v2/tokenizer"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/lexical/data"
 	"github.com/ZhijieGears/lexical/ops"
 )
 
 var IPADIC = sync.OnceValue(func() *ops.MeCab {
-	m, err := data.MeCabOf(pack("ipadic"))
+	m, err := data.MeCabOf(packs("ipadic")[datapack.LangUnit+"ja"])
 	if err != nil {
 		panic(err)
 	}

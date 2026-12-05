@@ -11,12 +11,13 @@ import (
 	jiebagoPos "github.com/wangbin/jiebago/posseg"
 	"github.com/yanyiwu/gojieba"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/lexical/data"
 	"github.com/ZhijieGears/lexical/ops"
 )
 
 var Jieba = sync.OnceValue(func() *ops.Jieba {
-	j, err := data.JiebaOf(pack("jieba"))
+	j, err := data.JiebaOf(packs("jieba")[datapack.LangUnit+"zh"])
 	if err != nil {
 		panic(err)
 	}

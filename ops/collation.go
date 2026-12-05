@@ -2,6 +2,7 @@ package ops
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"sort"
 	"strings"
@@ -231,7 +232,20 @@ type hanRange struct {
 	index       int
 }
 
+// Collation is the root collation with the rules of the languages loaded; With adds a language's rules and shares
+// the root, so that each language's package loads on its own (launchpad docs/platform/gears.md section 3.3).
 type Collation struct {
+	*collationRoot
+	rules    map[string]string
+	defaults map[string]string
+	parents  map[string]string
+	locales  map[string]bool
+
+	mu         sync.Mutex
+	tailorings map[string]*tailoring
+}
+
+type collationRoot struct {
 	root           *ceTable
 	han            []hanRange
 	hanCount       int
@@ -241,25 +255,32 @@ type Collation struct {
 	numericPrimary uint32
 	hanGroupStart  uint32
 	variableTop    uint32
-	rules          map[string]string
-	defaults       map[string]string
-	parents        map[string]string
-	locales        map[string]bool
-
-	mu         sync.Mutex
-	tailorings map[string]*tailoring
 }
 
-func NewCollation(d CollationData) (*Collation, error) {
+func withRules(root *collationRoot, rules, defaults, parents map[string]string) *Collation {
 	c := &Collation{
-		root: newCETable(nil), digits: d.Digits, groups: d.Groups, numericPrimary: d.NumericPrimary,
-		rules: d.Rules, defaults: d.Defaults, parents: d.Parents, tailorings: map[string]*tailoring{},
+		collationRoot: root, rules: rules, defaults: defaults, parents: parents, locales: map[string]bool{},
+		tailorings: map[string]*tailoring{},
 	}
-	c.locales = map[string]bool{}
-	for k := range d.Rules {
+	for k := range rules {
 		l, _ := splitCollationKey(k)
 		c.locales[l] = true
 	}
+	return c
+}
+
+func (c *Collation) With(d CollationData) *Collation {
+	merged := func(a, b map[string]string) map[string]string {
+		m := maps.Clone(a)
+		maps.Copy(m, b)
+		return m
+	}
+	return withRules(c.collationRoot, merged(c.rules, d.Rules), merged(c.defaults, d.Defaults), merged(c.parents, d.Parents))
+}
+
+func NewCollation(d CollationData) (*Collation, error) {
+	c := withRules(&collationRoot{root: newCETable(nil), digits: d.Digits, groups: d.Groups, numericPrimary: d.NumericPrimary},
+		d.Rules, d.Defaults, d.Parents)
 	for _, r := range d.Han {
 		if r[1] < r[0] {
 			return nil, fmt.Errorf("han range %X..%X", r[0], r[1])

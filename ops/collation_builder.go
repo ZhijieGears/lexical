@@ -1421,3 +1421,22 @@ func (b *builder) makeTailoredCEs() error {
 	}
 	return nil
 }
+
+// CollationImports gives the locales whose rules the rules import ([import …], UTS #35 part 5, section 3.12).
+func CollationImports(rules string) []string {
+	var out []string
+	for rest := rules; ; {
+		i := strings.Index(rest, "[import ")
+		if i < 0 {
+			return out
+		}
+		rest = rest[i+len("[import "):]
+		j := strings.IndexByte(rest, ']')
+		if j < 0 {
+			return out
+		}
+		locale, _ := importTag(strings.TrimSpace(rest[:j]))
+		out = append(out, locale)
+		rest = rest[j:]
+	}
+}

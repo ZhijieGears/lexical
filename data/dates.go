@@ -409,18 +409,45 @@ func splitMap(s string, each func(k, v string)) {
 	}
 }
 
-func DatesOf(p *datapack.Pack) *ops.Dates {
+func DatesOf(packs ...*datapack.Pack) *ops.Dates {
 	locales := map[string]func() ops.DateLocaleData{}
-	for r := range p.Rows() {
-		locales[p.Value(r, "locale")] = func() ops.DateLocaleData {
-			d := ops.DateLocaleData{
-				Order: p.Value(r, "order"), Months: map[string]int{}, Labels: map[string]byte{}, Ignore: map[string]bool{},
+	for _, p := range packs {
+		for r := range p.Rows() {
+			locales[p.Value(r, "locale")] = func() ops.DateLocaleData {
+				d := ops.DateLocaleData{
+					Order: p.Value(r, "order"), Months: map[string]int{}, Labels: map[string]byte{}, Ignore: map[string]bool{},
+				}
+				splitMap(p.Value(r, "months"), func(k, v string) { d.Months[k], _ = strconv.Atoi(v) })
+				splitMap(p.Value(r, "labels"), func(k, v string) { d.Labels[k] = v[0] })
+				splitMap(p.Value(r, "ignore"), func(k, _ string) { d.Ignore[k] = true })
+				return d
 			}
-			splitMap(p.Value(r, "months"), func(k, v string) { d.Months[k], _ = strconv.Atoi(v) })
-			splitMap(p.Value(r, "labels"), func(k, v string) { d.Labels[k] = v[0] })
-			splitMap(p.Value(r, "ignore"), func(k, _ string) { d.Ignore[k] = true })
-			return d
 		}
 	}
 	return ops.NewDates(locales)
+}
+
+func datesUnits() []string {
+	out := []string{datapack.CommonUnit}
+	for _, l := range datesLanguages {
+		out = append(out, datapack.LangUnit+l)
+	}
+	return out
+}
+
+// datesSplit puts each locale in the package of its language and root (und), where every locale ends, in the common
+// package; cldr-json 48.0.0 gives every locale resolved, so a language's package needs no other language's locales.
+func datesSplit(rows []datapack.Row) (map[string][]datapack.Row, error) {
+	out := map[string][]datapack.Row{}
+	for _, r := range rows {
+		unit := datapack.CommonUnit
+		if l, _, _ := strings.Cut(r.Values["locale"], "-"); l != "und" {
+			if !slices.Contains(datesLanguages, l) {
+				return nil, fmt.Errorf("locale %s: its language is not in datesLanguages", r.Values["locale"])
+			}
+			unit = datapack.LangUnit + l
+		}
+		out[unit] = append(out[unit], r)
+	}
+	return out, nil
 }

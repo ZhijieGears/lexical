@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strings"
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
@@ -22,8 +23,8 @@ var Manifest []byte
 type Gear struct {
 	chinese   func() (loaded[map[string]data.OpenCCConversion], error)
 	pinyin    func() (loaded[*ops.Pinyin], error)
-	collation func() (loaded[*ops.Collation], error)
-	dates     func() (loaded[*ops.Dates], error)
+	collation map[string]func() (loaded[*ops.Collation], error)
+	dates     map[string]func() (loaded[*ops.Dates], error)
 	jieba     func() (loaded[*ops.Jieba], error)
 	ipadic    func() (loaded[*ops.MeCab], error)
 	lingua    func() (loaded[*ops.LanguageID], error)
@@ -37,19 +38,54 @@ type loaded[T any] struct {
 }
 
 // packUnit registers the unit that builds a data package's derived structure under the package's name, so that
-// loading it opens the package (gearkit v0.4.2, Units).
+// loading it opens the package (gearkit v0.4.2, Units). The structure carries datapack.ErrMissing when the package,
+// or one it is built on, is not installed: an operation that needs it answers gear.data_missing, the others work
+// (launchpad docs/platform/gears.md section 3.3).
 func packUnit[T any](units *gearkit.Units, s *datapack.Set, name string, read func(*datapack.Pack) (T, error)) func() (loaded[T], error) {
 	return gearkit.Unit(units, name, func() (loaded[T], error) {
+		var v T
 		p, err := s.Get(name)
+		if err == nil {
+			v, err = read(p)
+		}
 		if errors.Is(err, datapack.ErrMissing) {
 			return loaded[T]{missing: err}, nil
 		}
-		if err != nil {
-			return loaded[T]{}, err
-		}
-		v, err := read(p)
 		return loaded[T]{v: v}, err
 	})
+}
+
+// langUnits registers the units of a table split by language (launchpad docs/platform/gears.md section 3.3): under
+// "" the one built from <table>-common alone, under each language of the manifest the one built from
+// <table>-lang-<language> on top of it.
+func langUnits[T any](units *gearkit.Units, s *datapack.Set, m datapack.Manifest, table string,
+	common func(*datapack.Pack) (T, error), lang func(common T, p *datapack.Pack) (T, error),
+) map[string]func() (loaded[T], error) {
+	out := map[string]func() (loaded[T], error){"": packUnit(units, s, datapack.CommonPackage(table), common)}
+	for _, d := range m.Data {
+		l, ok := strings.CutPrefix(d.Name, datapack.LangPackage(table, ""))
+		if !ok {
+			continue
+		}
+		out[l] = packUnit(units, s, d.Name, func(p *datapack.Pack) (T, error) {
+			c, err := use(out[""])
+			if err != nil {
+				return c, err
+			}
+			return lang(c, p)
+		})
+	}
+	return out
+}
+
+// byLanguage gives the structure for a language tag: its language's, or the common one for a language the table has
+// no package for (the root locale, UTS #35 part 1, section 4.1.3).
+func byLanguage[T any](units map[string]func() (loaded[T], error), tag string) (T, error) {
+	u, ok := units[ops.Language(tag)]
+	if !ok {
+		u = units[""]
+	}
+	return use(u)
 }
 
 func use[T any](unit func() (loaded[T], error)) (T, error) {
@@ -74,14 +110,29 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
+	commonPack := func(table string) (*datapack.Pack, error) { return s.Get(datapack.CommonPackage(table)) }
 	g := &Gear{
-		chinese:   packUnit(units, s, "opencc", data.OpenCCConverters),
-		pinyin:    packUnit(units, s, "pinyin", func(p *datapack.Pack) (*ops.Pinyin, error) { return data.PinyinOf(p), nil }),
-		collation: packUnit(units, s, "collation", data.CollationOf),
-		dates:     packUnit(units, s, "dates", func(p *datapack.Pack) (*ops.Dates, error) { return data.DatesOf(p), nil }),
-		jieba:     packUnit(units, s, "jieba", data.JiebaOf),
-		ipadic:    packUnit(units, s, "ipadic", data.MeCabOf),
-		lingua:    packUnit(units, s, "lingua", data.LanguageIDOf),
+		chinese: packUnit(units, s, datapack.LangPackage("opencc", "zh"), data.OpenCCConverters),
+		pinyin: packUnit(units, s, datapack.LangPackage("pinyin", "zh"), func(p *datapack.Pack) (*ops.Pinyin, error) {
+			return data.PinyinOf(p), nil
+		}),
+		collation: langUnits(units, s, m, "collation", func(p *datapack.Pack) (*ops.Collation, error) { return data.CollationOf(p) },
+			func(c *ops.Collation, p *datapack.Pack) (*ops.Collation, error) { return data.CollationWith(c, p) }),
+		dates: langUnits(units, s, m, "dates", func(p *datapack.Pack) (*ops.Dates, error) { return data.DatesOf(p), nil },
+			func(_ *ops.Dates, p *datapack.Pack) (*ops.Dates, error) {
+				common, err := commonPack("dates")
+				if err != nil {
+					return nil, err
+				}
+				return data.DatesOf(common, p), nil
+			}),
+		jieba:  packUnit(units, s, datapack.LangPackage("jieba", "zh"), data.JiebaOf),
+		ipadic: packUnit(units, s, datapack.LangPackage("ipadic", "ja"), data.MeCabOf),
+		lingua: packUnit(units, s, "lingua", data.LanguageIDOf),
 	}
 	for _, u := range ops.Units() {
 		gearkit.Unit(units, u.Name, func() (struct{}, error) {
@@ -128,7 +179,7 @@ func (g *Gear) MapPrivateUse(_ context.Context, req *gen.PrivateUseRequest) (*ge
 }
 
 func (g *Gear) SortTexts(_ context.Context, req *gen.SortRequest) (*gen.SortResult, error) {
-	collation, err := use(g.collation)
+	collation, err := byLanguage(g.collation, req.Language)
 	if err != nil {
 		return nil, err
 	}
@@ -182,7 +233,7 @@ func (g *Gear) ConvertKana(_ context.Context, req *gen.ConvertKanaRequest) (*gen
 }
 
 func (g *Gear) NormalizeDate(_ context.Context, req *gen.DateRequest) (*gen.NormalizeDateOK, error) {
-	dates, err := use(g.dates)
+	dates, err := byLanguage(g.dates, req.Language)
 	if err != nil {
 		return nil, err
 	}

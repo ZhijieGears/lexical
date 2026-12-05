@@ -3,6 +3,7 @@ package data
 import (
 	"encoding/xml"
 	"fmt"
+	"maps"
 	"os"
 	"slices"
 	"strconv"
@@ -518,10 +519,36 @@ func sortedKeys(m map[string]string) []string {
 	return ks
 }
 
-func CollationOf(p *datapack.Pack) (*ops.Collation, error) {
-	d := ops.CollationData{
+func newCollationData() ops.CollationData {
+	return ops.CollationData{
 		Digits: map[rune]uint8{}, Rules: map[string]string{}, Defaults: map[string]string{}, Parents: map[string]string{},
 	}
+}
+
+func CollationOf(common *datapack.Pack, langs ...*datapack.Pack) (*ops.Collation, error) {
+	d := newCollationData()
+	if err := readCollation(common, &d); err != nil {
+		return nil, err
+	}
+	slices.SortFunc(d.Groups, func(a, b ops.CollationGroup) int { return int(int64(a.Start) - int64(b.Start)) })
+	c, err := ops.NewCollation(d)
+	if err != nil || len(langs) == 0 {
+		return c, err
+	}
+	return CollationWith(c, langs...)
+}
+
+func CollationWith(c *ops.Collation, langs ...*datapack.Pack) (*ops.Collation, error) {
+	d := newCollationData()
+	for _, p := range langs {
+		if err := readCollation(p, &d); err != nil {
+			return nil, err
+		}
+	}
+	return c.With(d), nil
+}
+
+func readCollation(p *datapack.Pack, d *ops.CollationData) error {
 	parseCEs := func(s string) ([]uint64, error) {
 		var ces []uint64
 		for _, f := range strings.Fields(s) {
@@ -598,9 +625,97 @@ func CollationOf(p *datapack.Pack) (*ops.Collation, error) {
 			d.Parents[key] = value
 		}
 		if err != nil {
-			return nil, fmt.Errorf("collation row %s %q: %w", kind, key, err)
+			return fmt.Errorf("collation row %s %q: %w", kind, key, err)
 		}
 	}
-	slices.SortFunc(d.Groups, func(a, b ops.CollationGroup) int { return int(int64(a.Start) - int64(b.Start)) })
-	return ops.NewCollation(d)
+	return nil
+}
+
+func collationLanguage(locale string) string {
+	l, _, _ := strings.Cut(locale, "_")
+	return l
+}
+
+// collationLanguages are the languages with collation rows in CLDR 48.0: a locale with rules (collation files
+// without one, such as it, or with only draft ones, such as bal, sort by root), a default type or a collation parent
+// (supplementalData.xml: yue under zh_Hant and zh_Hans). collationSplit fails when the build gives another set.
+var collationLanguages = []string{
+	"aa", "af", "am", "ar", "as", "az", "be", "bg", "blo", "bn", "bo", "br", "bs", "ca", "ceb", "chr", "cs",
+	"cu", "cy", "da", "de", "dsb", "ee", "el", "en", "eo", "es", "et", "fa", "ff", "fi", "fil", "fo", "fr",
+	"fy", "gl", "gu", "ha", "haw", "he", "hi", "hr", "hsb", "hu", "hy", "ig", "is", "ja", "ka", "kk", "kl",
+	"km", "kn", "ko", "kok", "ku", "ky", "lkt", "ln", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "mt", "my",
+	"ne", "no", "nso", "om", "or", "pa", "pl", "ps", "ro", "ru", "se", "sgs", "si", "sk", "sl", "smn", "sq",
+	"sr", "ssy", "sv", "ta", "te", "th", "tk", "tn", "to", "tr", "ug", "uk", "ur", "uz", "vi", "vo", "wo", "yi",
+	"yo", "yue", "zh",
+}
+
+func collationUnits() []string {
+	out := []string{datapack.CommonUnit}
+	for _, l := range collationLanguages {
+		out = append(out, datapack.LangUnit+l)
+	}
+	return out
+}
+
+// collationSplit puts the root collation and root's rules in the common package and the rules, defaults and parents
+// of a language's locales in its package, together with those of the locales they import, name as parent or truncate
+// to, which may be another language's (CLDR 48.0: bs imports hr, fa_AF imports ps).
+func collationSplit(rows []datapack.Row) (map[string][]datapack.Row, error) {
+	out := map[string][]datapack.Row{}
+	byLocale := map[string][]datapack.Row{}
+	needs := map[string][]string{}
+	for _, r := range rows {
+		kind, key, value := r.Values["kind"], r.Values["key"], r.Values["value"]
+		var locale string
+		switch kind {
+		case "rules":
+			locale, _, _ = strings.Cut(key, "/")
+			needs[locale] = append(needs[locale], ops.CollationImports(value)...)
+		case "default":
+			locale = key
+		case "parent":
+			locale = key
+			needs[locale] = append(needs[locale], value)
+		}
+		if locale == "" || locale == "root" {
+			out[datapack.CommonUnit] = append(out[datapack.CommonUnit], r)
+			continue
+		}
+		byLocale[locale] = append(byLocale[locale], r)
+	}
+	var langs []string
+	for l := range byLocale {
+		langs = append(langs, collationLanguage(l))
+	}
+	slices.Sort(langs)
+	if langs = slices.Compact(langs); !slices.Equal(langs, collationLanguages) {
+		return nil, fmt.Errorf("the collation rows have the languages %q, not collationLanguages", langs)
+	}
+	units := collationUnits()
+	for _, unit := range units[1:] {
+		lang := strings.TrimPrefix(unit, datapack.LangUnit)
+		var todo []string
+		for l := range byLocale {
+			if collationLanguage(l) == lang {
+				todo = append(todo, l)
+			}
+		}
+		seen := map[string]bool{}
+		for len(todo) > 0 {
+			l := todo[len(todo)-1]
+			todo = todo[:len(todo)-1]
+			if seen[l] || l == "root" {
+				continue
+			}
+			seen[l] = true
+			todo = append(todo, needs[l]...)
+			if k := strings.LastIndexByte(l, '_'); k >= 0 {
+				todo = append(todo, l[:k])
+			}
+		}
+		for _, l := range slices.Sorted(maps.Keys(seen)) {
+			out[unit] = append(out[unit], byLocale[l]...)
+		}
+	}
+	return out, nil
 }

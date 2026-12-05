@@ -29,10 +29,10 @@ func trimTrailingSlashes(u *url.URL) {
 type Invoker interface {
 	// ConvertChinese invokes convertChinese operation.
 	//
-	// Runs an OpenCC conversion with the dictionaries of the opencc data package: the longest dictionary
-	// phrase at each position wins, so a simplified character with several traditional forms takes the one
-	// its phrase needs. Text that no dictionary covers stays as it is. Without the opencc data package the
-	// operation answers gear.data_missing.
+	// Runs an OpenCC conversion with the dictionaries of the opencc-lang-zh data package: the longest
+	// dictionary phrase at each position wins, so a simplified character with several traditional forms
+	// takes the one its phrase needs. Text that no dictionary covers stays as it is. Without the
+	// opencc-lang-zh data package the operation answers gear.data_missing.
 	//
 	// POST /text/convert-chinese
 	ConvertChinese(ctx context.Context, request *ConvertChineseRequest) (*ConvertChineseOK, error)
@@ -165,15 +165,17 @@ type Invoker interface {
 	// sorts by the root order. The -u- extension may set co (collation type), ka (shifted ignores spaces
 	// and punctuation), kb (accents backwards), kc (case level), kf (upper or lower case first), kn
 	// (numeric), kr (script order) and kv (what shifted ignores); strength is set by the request. Equal
-	// texts keep their order. Needs the data package collation.
+	// texts keep their order. Needs the data package collation-common and, for a language with rules of
+	// its own, collation-lang-; without them the operation answers gear.data_missing.
 	//
 	// POST /text/sort
 	SortTexts(ctx context.Context, request *SortRequest) (*SortResult, error)
 	// ToPinyin invokes toPinyin operation.
 	//
 	// Each character takes the reading its phrase gives (the longest dictionary phrase at each position),
-	// otherwise its most common reading, from the pinyin data package. Characters without a reading are
-	// copied as they are. Without the pinyin data package the operation answers gear.data_missing.
+	// otherwise its most common reading, from the pinyin-lang-zh data package. Characters without a
+	// reading are copied as they are. Without the pinyin-lang-zh data package the operation answers
+	// gear.data_missing.
 	//
 	// POST /text/pinyin
 	ToPinyin(ctx context.Context, request *PinyinRequest) (*ToPinyinOK, error)
@@ -220,10 +222,10 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 
 // ConvertChinese invokes convertChinese operation.
 //
-// Runs an OpenCC conversion with the dictionaries of the opencc data package: the longest dictionary
-// phrase at each position wins, so a simplified character with several traditional forms takes the one
-// its phrase needs. Text that no dictionary covers stays as it is. Without the opencc data package the
-// operation answers gear.data_missing.
+// Runs an OpenCC conversion with the dictionaries of the opencc-lang-zh data package: the longest
+// dictionary phrase at each position wins, so a simplified character with several traditional forms
+// takes the one its phrase needs. Text that no dictionary covers stays as it is. Without the
+// opencc-lang-zh data package the operation answers gear.data_missing.
 //
 // POST /text/convert-chinese
 func (c *Client) ConvertChinese(ctx context.Context, request *ConvertChineseRequest) (*ConvertChineseOK, error) {
@@ -1126,7 +1128,8 @@ func (c *Client) sendSegmentWords(ctx context.Context, request *SegmentRequest) 
 // sorts by the root order. The -u- extension may set co (collation type), ka (shifted ignores spaces
 // and punctuation), kb (accents backwards), kc (case level), kf (upper or lower case first), kn
 // (numeric), kr (script order) and kv (what shifted ignores); strength is set by the request. Equal
-// texts keep their order. Needs the data package collation.
+// texts keep their order. Needs the data package collation-common and, for a language with rules of
+// its own, collation-lang-; without them the operation answers gear.data_missing.
 //
 // POST /text/sort
 func (c *Client) SortTexts(ctx context.Context, request *SortRequest) (*SortResult, error) {
@@ -1210,8 +1213,9 @@ func (c *Client) sendSortTexts(ctx context.Context, request *SortRequest) (res *
 // ToPinyin invokes toPinyin operation.
 //
 // Each character takes the reading its phrase gives (the longest dictionary phrase at each position),
-// otherwise its most common reading, from the pinyin data package. Characters without a reading are
-// copied as they are. Without the pinyin data package the operation answers gear.data_missing.
+// otherwise its most common reading, from the pinyin-lang-zh data package. Characters without a
+// reading are copied as they are. Without the pinyin-lang-zh data package the operation answers
+// gear.data_missing.
 //
 // POST /text/pinyin
 func (c *Client) ToPinyin(ctx context.Context, request *PinyinRequest) (*ToPinyinOK, error) {

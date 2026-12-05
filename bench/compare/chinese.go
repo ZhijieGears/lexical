@@ -31,30 +31,40 @@ func sources(name string) string {
 	return filepath.Join(dir, "data", name, "sources")
 }
 
-func pack(name string) *datapack.Pack {
-	root, err := os.OpenRoot(sources(name))
+func packs(table string) map[string]*datapack.Pack {
+	root, err := os.OpenRoot(sources(table))
 	if err != nil {
 		panic(err)
 	}
 	defer func() { _ = root.Close() }()
-	meta, rows, err := data.Recipes()[name].Build(root, nil)
-	if err != nil {
-		panic(err)
+	r := data.Recipes()[table]
+	builds := map[string]func(*os.Root, []datapack.Source) (datapack.Meta, []datapack.Row, error){"": r.Build}
+	if r.Units != nil {
+		builds = map[string]func(*os.Root, []datapack.Source) (datapack.Meta, []datapack.Row, error){}
+		for _, u := range r.Units {
+			builds[u] = r.Unit(u).Build
+		}
 	}
-	meta.Name, meta.Snapshot = name, true
-	b, err := datapack.Build(meta, rows)
-	if err != nil {
-		panic(err)
+	out := map[string]*datapack.Pack{}
+	for u, b := range builds {
+		meta, rows, err := b(root, nil)
+		if err != nil {
+			panic(err)
+		}
+		meta.Name, meta.Snapshot = table+"-"+u, true
+		b, err := datapack.Build(meta, rows)
+		if err != nil {
+			panic(err)
+		}
+		if out[u], err = datapack.Parse(b); err != nil {
+			panic(err)
+		}
 	}
-	p, err := datapack.Parse(b)
-	if err != nil {
-		panic(err)
-	}
-	return p
+	return out
 }
 
 var OpenCC = sync.OnceValue(func() map[string]data.OpenCCConversion {
-	cs, err := data.OpenCCConverters(pack("opencc"))
+	cs, err := data.OpenCCConverters(packs("opencc")[datapack.LangUnit+"zh"])
 	if err != nil {
 		panic(err)
 	}

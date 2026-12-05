@@ -8,12 +8,13 @@ import (
 
 	gopinyin "github.com/mozillazg/go-pinyin"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/lexical/data"
 	"github.com/ZhijieGears/lexical/gen"
 	"github.com/ZhijieGears/lexical/ops"
 )
 
-var Pinyin = sync.OnceValue(func() *ops.Pinyin { return data.PinyinOf(pack("pinyin")) })
+var Pinyin = sync.OnceValue(func() *ops.Pinyin { return data.PinyinOf(packs("pinyin")[datapack.LangUnit+"zh"]) })
 
 func pinyinOptions(c map[string]any) ops.PinyinOptions {
 	return ops.PinyinOptions{

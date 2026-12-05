@@ -2,6 +2,8 @@ package compare
 
 import (
 	"fmt"
+	"maps"
+	"slices"
 	"sync"
 	"time"
 
@@ -14,7 +16,7 @@ import (
 	"github.com/ZhijieGears/lexical/ops"
 )
 
-var Dates = sync.OnceValue(func() *ops.Dates { return data.DatesOf(pack("dates")) })
+var Dates = sync.OnceValue(func() *ops.Dates { return data.DatesOf(slices.Collect(maps.Values(packs("dates")))...) })
 
 func dateReference(c map[string]any) time.Time {
 	t, err := time.Parse(time.DateOnly, param(c, "reference", ""))

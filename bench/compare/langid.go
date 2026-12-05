@@ -12,7 +12,7 @@ import (
 )
 
 var LanguageID = sync.OnceValue(func() *ops.LanguageID {
-	id, err := data.LanguageIDOf(pack("lingua"))
+	id, err := data.LanguageIDOf(packs("lingua")[""])
 	if err != nil {
 		panic(err)
 	}

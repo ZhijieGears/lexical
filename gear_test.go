@@ -273,10 +273,47 @@ func operationsWithoutTheirDataPackage(t *testing.T, s *httptest.Server) {
 	}
 }
 
-func TestManifestListsTheBuiltPackages(t *testing.T) {
+// Built from the recorded sources, every package of every table is the one gear.yaml lists (gearkit v0.4.2 build
+// release).
+func TestPackagesAreTheReleasedOnes(t *testing.T) {
 	for _, name := range packages {
-		if err := build.Run(Manifest, data.Recipes(), []string{"release", name, filepath.Join(dataDir, name+".gpk")}, io.Discard); err != nil {
-			t.Error(err)
+		if err := build.Run(Manifest, data.Recipes(), []string{"release", name, dataDir}, io.Discard); err != nil {
+			t.Errorf("%s: %v", name, err)
 		}
+	}
+}
+
+// Installed alone, the common package of a table split by language serves the languages CLDR has no data for (root)
+// and leaves the others data_missing instead of answering them from root (launchpad docs/platform/gears.md
+// section 3.3).
+func TestLanguageNotInstalled(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"collation-common.gpk", "dates-common.gpk"} {
+		b, err := os.ReadFile(filepath.Join(dataDir, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for mode, c := range gearkit.LoadModes() {
+		t.Run(mode, func(t *testing.T) {
+			s := serverWith(t, dir, c)
+			for _, tag := range []string{"xx", "und", "en"} {
+				want := http.StatusOK
+				if tag == "en" {
+					want = http.StatusServiceUnavailable
+				}
+				for path, req := range map[string]any{
+					"/text/sort":           map[string]any{"language": tag, "values": []string{"b", "a"}},
+					"/text/normalize-date": map[string]any{"language": tag, "values": []string{"2026-12-05"}},
+				} {
+					if code, _, body := post(t, s.URL+path, req); code != want {
+						t.Errorf("%s %s: %d %s, want %d", path, tag, code, body, want)
+					}
+				}
+			}
+		})
 	}
 }

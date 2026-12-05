@@ -2,11 +2,14 @@ package compare
 
 import (
 	"encoding/json"
+	"maps"
 	"slices"
 	"sync"
 
 	"golang.org/x/text/collate"
 	"golang.org/x/text/language"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
 
 	"github.com/ZhijieGears/lexical/data"
 	"github.com/ZhijieGears/lexical/gen"
@@ -16,7 +19,10 @@ import (
 var SortLanguages = []string{"cs", "de", "en", "es", "fi", "fr", "ja", "sv", "tr", "und", "zh", "zh-Hant", "zh-u-co-stroke"}
 
 var Collation = sync.OnceValue(func() *ops.Collation {
-	c, err := data.CollationOf(pack("collation"))
+	ps := packs("collation")
+	common := ps[datapack.CommonUnit]
+	delete(ps, datapack.CommonUnit)
+	c, err := data.CollationOf(common, slices.Collect(maps.Values(ps))...)
 	if err != nil {
 		panic(err)
 	}
