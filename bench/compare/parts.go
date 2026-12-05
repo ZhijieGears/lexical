@@ -96,6 +96,10 @@ func encodings(names ...string) func(map[string]any) bool {
 
 func all(map[string]any) bool { return true }
 
+func both(f, g func(map[string]any) bool) func(map[string]any) bool {
+	return func(c map[string]any) bool { return f(c) && g(c) }
+}
+
 func not(f func(map[string]any) bool) func(map[string]any) bool {
 	return func(c map[string]any) bool { return !f(c) }
 }
@@ -170,6 +174,8 @@ var Parts = []Part{
 		{"markusmobius/go-dateparser", goDateparser, "go-dateparser"},
 		{"araddon/dateparse", araddonDateparse, "dateparse"},
 	}},
+	{"中文分词", "segment-words.json", both(isChinese, not(tagged)), "words", segmentCandidates},
+	{"中文词性", "segment-words.json", both(isChinese, tagged), "words", segmentCandidates},
 	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
 		{Own, func(c map[string]any, v string) string {
 			return ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v).Text

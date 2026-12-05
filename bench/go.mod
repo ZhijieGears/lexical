@@ -10,6 +10,7 @@ require (
 	github.com/araddon/dateparse v0.0.0-20210429162001-6b43995a97de
 	github.com/axgle/mahonia v0.0.0-20180208002826-3358181d7394
 	github.com/essentialkaos/translit/v3 v3.0.1
+	github.com/go-ego/gse v1.3.3
 	github.com/goark/krconv v0.2.3
 	github.com/gojp/kana v0.1.0
 	github.com/ktnyt/go-moji v1.0.0
@@ -20,6 +21,8 @@ require (
 	github.com/mochi-co/kana-tools v1.1.0
 	github.com/mozillazg/go-pinyin v0.21.0
 	github.com/rusq/gomojimoji v0.0.1
+	github.com/wangbin/jiebago v0.3.2
+	github.com/yanyiwu/gojieba v1.4.7
 	github.com/yosida95/romaji v0.0.0-20231016095711-a64b218381e0
 	golang.org/x/text v0.44.0
 )
@@ -45,6 +48,7 @@ require (
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/tetratelabs/wazero v1.12.0 // indirect
+	github.com/vcaesar/cedar v0.50.1 // indirect
 	github.com/wasilibs/go-re2 v1.12.0 // indirect
 	github.com/wasilibs/wazero-helpers v0.0.0-20250123031827-cd30c44769bb // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect

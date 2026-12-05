@@ -122,6 +122,20 @@ func encodeRomanizeRequest(
 	return nil
 }
 
+func encodeSegmentWordsRequest(
+	req *SegmentRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeSortTextsRequest(
 	req *SortRequest,
 	r *http.Request,

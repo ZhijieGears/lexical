@@ -59,6 +59,14 @@ func (s *RomanizeRequest) setDefaults() {
 }
 
 // setDefaults set default value of fields.
+func (s *SegmentRequest) setDefaults() {
+	{
+		val := bool(false)
+		s.PartOfSpeech.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *SortRequest) setDefaults() {
 	{
 		val := bool(false)

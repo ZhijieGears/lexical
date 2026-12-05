@@ -28,6 +28,8 @@ type Gear struct {
 	collationMissing error
 	dates            *ops.Dates
 	datesMissing     error
+	jieba            *ops.Jieba
+	jiebaMissing     error
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -64,6 +66,12 @@ func New(dataDir string) (*Gear, error) {
 	}
 	if err := load(s, "collation", &g.collationMissing, func(p *datapack.Pack) (err error) {
 		g.collation, err = data.CollationOf(p)
+		return err
+	}); err != nil {
+		return nil, err
+	}
+	if err := load(s, "jieba", &g.jiebaMissing, func(p *datapack.Pack) (err error) {
+		g.jieba, err = data.JiebaOf(p)
 		return err
 	}); err != nil {
 		return nil, err
@@ -174,6 +182,18 @@ func (g *Gear) NormalizeDate(_ context.Context, req *gen.DateRequest) (*gen.Norm
 	}
 	o := ops.DateOptions{Language: req.Language, Reference: req.Reference.Or(time.Now().UTC())}
 	return &gen.NormalizeDateOK{Results: each(req.Values, func(v string) gen.DateResult { return g.dates.Normalize(o, v) })}, nil
+}
+
+func (g *Gear) SegmentWords(_ context.Context, req *gen.SegmentRequest) (*gen.SegmentWordsOK, error) {
+	var seg func(string, bool) []ops.Word
+	if ops.SegmentLanguage(req.Language) == "zh" {
+		if g.jiebaMissing != nil {
+			return nil, g.jiebaMissing
+		}
+		seg = g.jieba.Cut
+	}
+	tags := req.PartOfSpeech.Or(false)
+	return &gen.SegmentWordsOK{Results: each(req.Values, func(v string) gen.SegmentResult { return ops.SegmentWith(seg, tags, v) })}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

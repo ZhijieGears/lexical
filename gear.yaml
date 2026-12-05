@@ -14,6 +14,7 @@ operations:
   romanize: {call: request}
   convertKana: {call: request}
   normalizeDate: {call: request}
+  segmentWords: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
@@ -34,6 +35,14 @@ data:
     sha256: bd0794c2bdc1863dd8eb9e067f72fd689a3d92b4e8a4eabb63bbc94688dd74ec
     license: Unicode-3.0
     attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
+  - name: jieba
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/jieba/2026.12.05/jieba.gpk
+    size: 16796482
+    sha256: e1f6edfcfe539d4a38759f6347b0f03471575bb0806ab1cd15a9e7cb19120c14
+    license: MIT
+    attribution: jieba v0.42.1, Copyright Sun Junyi, licensed under the MIT License (https://github.com/fxsjy/jieba)
   - name: opencc
     format: 1
     version: "2026.12.04"

@@ -13,7 +13,7 @@ import (
 	"github.com/ZhijieGears/lexical/data"
 )
 
-func pack(name string) *datapack.Pack {
+func sources(name string) string {
 	dir, err := os.Getwd()
 	if err != nil {
 		panic(err)
@@ -28,7 +28,11 @@ func pack(name string) *datapack.Pack {
 		}
 		dir = parent
 	}
-	root, err := os.OpenRoot(filepath.Join(dir, "data", name, "sources"))
+	return filepath.Join(dir, "data", name, "sources")
+}
+
+func pack(name string) *datapack.Pack {
+	root, err := os.OpenRoot(sources(name))
 	if err != nil {
 		panic(err)
 	}

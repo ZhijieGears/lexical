@@ -1,0 +1,62 @@
+package data
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+)
+
+// TestZZVerify segments the lines of CORPUS with the package in JIEBAPACK and compares them with jieba 0.42.1's
+// jieba.cut (REFCUT) and jieba.posseg.cut (REFPOS); tokens joined by U+0001, word and tag by U+0002.
+func TestZZVerify(t *testing.T) {
+	if os.Getenv("CORPUS") == "" {
+		t.Skip()
+	}
+	p, err := datapack.Open(os.Getenv("JIEBAPACK"), "jieba.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	j, err := JiebaOf(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	read := func(name string) []string {
+		b, err := os.ReadFile(os.Getenv(name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return strings.Split(strings.TrimSuffix(string(b), "\n"), "\n")
+	}
+	corpus, refCut, refPos := read("CORPUS"), read("REFCUT"), read("REFPOS")
+	out := bufio.NewWriter(os.Stdout)
+	defer out.Flush()
+	badCut, badPos := 0, 0
+	for i, line := range corpus {
+		var a, b []string
+		for _, w := range j.Cut(line, false) {
+			a = append(a, w.Text)
+		}
+		for _, w := range j.Cut(line, true) {
+			b = append(b, w.Text+"\x02"+w.Tag)
+		}
+		got := strings.ReplaceAll(strings.Join(a, "\x01"), "\n", "\\n")
+		if got != refCut[i] {
+			badCut++
+			if badCut <= 20 {
+				fmt.Fprintf(out, "CUT %d %q\n got  %q\n want %q\n", i, line, got, refCut[i])
+			}
+		}
+		got = strings.ReplaceAll(strings.Join(b, "\x01"), "\n", "\\n")
+		if got != refPos[i] {
+			badPos++
+			if badPos <= 20 {
+				fmt.Fprintf(out, "POS %d %q\n got  %q\n want %q\n", i, line, got, refPos[i])
+			}
+		}
+	}
+	fmt.Fprintf(out, "lines %d, cut differs %d, posseg differs %d\n", len(corpus), badCut, badPos)
+}

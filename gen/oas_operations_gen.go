@@ -14,6 +14,7 @@ const (
 	NormalizeDateOperation  OperationName = "NormalizeDate"
 	NormalizeTextOperation  OperationName = "NormalizeText"
 	RomanizeOperation       OperationName = "Romanize"
+	SegmentWordsOperation   OperationName = "SegmentWords"
 	SortTextsOperation      OperationName = "SortTexts"
 	ToPinyinOperation       OperationName = "ToPinyin"
 )

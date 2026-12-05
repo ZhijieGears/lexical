@@ -2,7 +2,23 @@ lang: go
 functions:
   "分词与词性（按语言；中文、日文、泰文这类不以空格分词的语言要专门分词）":
     - {part: 以空格分词的语言, status: 未开始, note: "英语、西班牙语等按 UAX #29 的词边界切分，不要词典；词性要词典或模型"}
-    - {part: 中文分词与词性, status: 未开始, note: "词典是数据包：词、词频与词性。来源候选：jieba 的词典（MIT）、go-ego/gse 带的词典（Apache-2.0，模块 56 MB）、HanLP 的词典（Apache-2.0）；比较对象是 gse 与 gojieba（MIT，要 cgo）。先要维护者定来源"}
+    - part: 中文分词
+      status: 进行中
+      note: "segmentWords：照 jieba 0.42.1 自己写（jieba.cut，开 HMM）：词典的最大概率路径，词典外连着的单字交给 finalseg 的隐马尔可夫模型（B、M、E、S 四态）；连续的汉字、字母、数字与 +#&._%- 成块，其余逐字成词，空白与换行原样成词。数据包 jieba（MIT）是 dict.txt（34.9 万词，词频与词性）与 finalseg、posseg 的概率表，构建程序把 Python 字面量的表读成行；载入后堆上约 14 MB（包 16.8 MB）。与 jieba 0.42.1 的 Python 包对照：Tatoeba 的 8.9 万句中文、手写的混排句与 3000 句随机拼接，共 92385 行，分词与词性逐词一致（bench/results/2026-12-05-jieba/）。用例 177 个，取自 jieba 的输出。三个 Go 库都载入同一份 dict.txt（gojieba 用它自带的 cppjieba 副本）"
+      refs: [{title: jieba 0.42.1, url: https://github.com/fxsjy/jieba/tree/v0.42.1}, {title: Tatoeba（CC BY 2.0 FR）, url: https://tatoeba.org/}]
+      candidates:
+        - {own: true, chosen: true, lang: go, uses: [golang.org/x/text language v0.44.0], cases: 177/177}
+        - {name: go-ego/gse, project: https://github.com/go-ego/gse, version: v1.3.3, lang: go, license: Apache-2.0, cases: 153/177, note: "LoadDict 载入 jieba 的 dict.txt，Cut 开 HMM", why: "HMM 与单字的合并规则和 jieba 不同（很晚、除了 连成词），百分数、全角字母与引号前后切法不同"}
+        - {name: yanyiwu/gojieba, project: https://github.com/yanyiwu/gojieba, version: v1.4.7, lang: go, license: MIT, cases: 165/177, note: "cppjieba 的 Go 封装，要 cgo；词典与模型用它自带的", why: "cppjieba 的切法与 jieba 0.42.1 有出入（很晚、没学、云计算 连成词，4.5.6 与 50% 切法不同，\r\n 不成一个词）；要 cgo，词典在 C 的堆上"}
+        - {name: wangbin/jiebago, project: https://github.com/wangbin/jiebago, version: v0.3.2, lang: go, license: MIT, cases: 175/177, note: "jieba 0.3x 的 Go 移植，载入 jieba 0.42.1 的 dict.txt", why: "照的是旧版 jieba：% 与 - 不并进字母数字块（50% 切成 50 与 %）；2020 年以后没有更新"}
+    - part: 中文词性
+      status: 进行中
+      note: "segmentWords 带 partOfSpeech：照 jieba 0.42.1 的 jieba.posseg.cut，词典里的词取词典的词性，词典外的连续单字由 posseg 的隐马尔可夫模型（词位与词性的组合，约 250 个状态）同时切分与标注；标记是 jieba 的（ICTCLAS 一类：n、v、nr、ns、m、eng、x……）。这时 % 与 - 不并进字母数字块，切法与不带词性时有几处不同，这是 jieba 的行为。用例 85 个"
+      candidates:
+        - {own: true, chosen: true, lang: go, uses: [golang.org/x/text language v0.44.0], cases: 85/85}
+        - {name: go-ego/gse, project: https://github.com/go-ego/gse, version: v1.3.3, lang: go, license: Apache-2.0, cases: 34/85, note: Pos, why: "人名等词典外的词切成单字（李 小 福），字母与数字都标 x"}
+        - {name: yanyiwu/gojieba, project: https://github.com/yanyiwu/gojieba, version: v1.4.7, lang: go, license: MIT, cases: 36/85, note: Tag, why: "词典外的词不跑词性模型，一律标 x（李小福、云计算）"}
+        - {name: wangbin/jiebago, project: https://github.com/wangbin/jiebago, version: v0.3.2, lang: go, license: MIT, cases: 82/85, note: posseg, why: "旧版 jieba：字母数字块按字母与数字再切（abc 123 def），基本平面以外的汉字标注不同"}
     - {part: 日文分词与词性, status: 未开始, note: "词典是数据包：形态素、读音与词性。来源候选：IPAdic（kagome-dict/ipa 打包，MIT，模块 23 MB）、UniDic（kagome-dict/uni，模块 87 MB；UniDic 本身是 BSD-3-Clause 等三选一）、Sudachi 词典（Apache-2.0）；比较对象是 ikawaha/kagome（Apache-2.0）"}
     - {part: 泰文等东南亚文字的分词, status: 未开始, note: 来源候选是 ICU 的泰、老、高棉、缅甸文词典（Unicode License v3，可再分发）；先定要支持哪几种语言}
   "文字转写：繁简转换、拼音（多音字）、日文假名与罗马字、各文字的拉丁转写":

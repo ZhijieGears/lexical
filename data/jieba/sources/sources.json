@@ -1,0 +1,50 @@
+[
+ {
+  "file": "dict.txt",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/dict.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8"
+ },
+ {
+  "file": "finalseg-prob_emit.py",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/finalseg/prob_emit.py",
+  "retrieved": "2026-12-05",
+  "sha256": "27d46b1c9efe4dd148fde8be042a21be40e3562d0c7f1273f9de7abae12ebb8d"
+ },
+ {
+  "file": "finalseg-prob_start.py",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/finalseg/prob_start.py",
+  "retrieved": "2026-12-05",
+  "sha256": "14c5706ced5cd3b42eb4873d4b88f7f52a7bdf80fbd767bc4423d361e20c5330"
+ },
+ {
+  "file": "finalseg-prob_trans.py",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/finalseg/prob_trans.py",
+  "retrieved": "2026-12-05",
+  "sha256": "54dfbc252ed71480d4f0cdfdf516ecfbe44efd0f6c3c64b158e7039f2906c91b"
+ },
+ {
+  "file": "posseg-char_state_tab.py",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/posseg/char_state_tab.py",
+  "retrieved": "2026-12-05",
+  "sha256": "9de75c6c08fcb9b72d6546fcfc7c23a6385152a5515c7cd3fad6aedd0f1c0a6c"
+ },
+ {
+  "file": "posseg-prob_emit.py",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/posseg/prob_emit.py",
+  "retrieved": "2026-12-05",
+  "sha256": "dd82a34938b4059be6026ffed621c3f7121013ae587038269ee8419bdaaada81"
+ },
+ {
+  "file": "posseg-prob_start.py",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/posseg/prob_start.py",
+  "retrieved": "2026-12-05",
+  "sha256": "b43aaebcd8b21c2d7e9f67efaeb22c26835e47083356cba0c23ef6d9a37eb8f2"
+ },
+ {
+  "file": "posseg-prob_trans.py",
+  "url": "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/posseg/prob_trans.py",
+  "retrieved": "2026-12-05",
+  "sha256": "24328e8b81388f3b0eed6127f597cad8ef9f54cbd44efe1db486e0c2ddd0cbbc"
+ }
+]

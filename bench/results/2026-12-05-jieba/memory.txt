@@ -1,0 +1,9 @@
+=== RUN   TestZZMem
+load time 213.741215ms
+loaded 14101184
+common 14101408
+--- PASS: TestZZMem (4.40s)
+PASS
+ok  	github.com/ZhijieGears/lexical/data	4.407s
+jieba.gpk 16796482 bytes
+go version go1.27.4 linux/amd64

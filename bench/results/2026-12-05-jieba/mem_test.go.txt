@@ -1,0 +1,64 @@
+package data
+
+import (
+	"fmt"
+	"os"
+	"runtime"
+	"testing"
+	"time"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+)
+
+func heap() uint64 {
+	runtime.GC()
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	return m.HeapAlloc
+}
+
+// TestZZMem gives the heap the segmenter takes, loaded from the package in JIEBAPACK, then after segmenting the
+// lines of CORPUS with and without parts of speech; and the time loading takes.
+func TestZZMem(t *testing.T) {
+	if os.Getenv("JIEBAPACK") == "" {
+		t.Skip()
+	}
+	base := heap()
+	t0 := time.Now()
+	p, err := datapack.Open(os.Getenv("JIEBAPACK"), "jieba.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	j, err := JiebaOf(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fmt.Println("load time", time.Since(t0))
+	p = nil
+	fmt.Println("loaded", heap()-base)
+	b, _ := os.ReadFile(os.Getenv("CORPUS"))
+	for _, l := range splitLines(string(b)) {
+		j.Cut(l, false)
+		j.Cut(l, true)
+	}
+	b = nil
+	fmt.Println("common", heap()-base)
+	runtime.KeepAlive(j)
+}
+
+func splitLines(s string) []string {
+	var out []string
+	for len(s) > 0 {
+		i := 0
+		for i < len(s) && s[i] != '\n' {
+			i++
+		}
+		out = append(out, s[:i])
+		if i < len(s) {
+			i++
+		}
+		s = s[i:]
+	}
+	return out
+}

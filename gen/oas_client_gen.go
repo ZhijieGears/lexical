@@ -122,6 +122,19 @@ type Invoker interface {
 	//
 	// POST /text/romanize
 	Romanize(ctx context.Context, request *RomanizeRequest) (*RomanizeOK, error)
+	// SegmentWords invokes segmentWords operation.
+	//
+	// Chinese (zh or Mandarin cmn, with any script or region; not Cantonese yue) is split as jieba 0.42.1
+	// splits it, with its dictionary and its hidden Markov model for words the dictionary lacks; every
+	// character of the value is in exactly one word, spaces and punctuation included. With partOfSpeech
+	// the words get jieba's tags (n noun, v verb, nr person name, ns place name, m number, eng Latin
+	// letters and digits, x other; the ICTCLAS set), and jieba splits a few runs differently then: % and -
+	// do not join the Latin letters and digits around them.
+	//
+	// A language this operation does not split yet gets the reason unsupported-language instead of words.
+	//
+	// POST /text/segment-words
+	SegmentWords(ctx context.Context, request *SegmentRequest) (*SegmentWordsOK, error)
 	// SortTexts invokes sortTexts operation.
 	//
 	// The Unicode Collation Algorithm with the root order and the collation rules of CLDR 48 (Unicode 17)
@@ -887,6 +900,96 @@ func (c *Client) sendRomanize(ctx context.Context, request *RomanizeRequest) (re
 
 	stage = "DecodeResponse"
 	result, err := decodeRomanizeResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// SegmentWords invokes segmentWords operation.
+//
+// Chinese (zh or Mandarin cmn, with any script or region; not Cantonese yue) is split as jieba 0.42.1
+// splits it, with its dictionary and its hidden Markov model for words the dictionary lacks; every
+// character of the value is in exactly one word, spaces and punctuation included. With partOfSpeech
+// the words get jieba's tags (n noun, v verb, nr person name, ns place name, m number, eng Latin
+// letters and digits, x other; the ICTCLAS set), and jieba splits a few runs differently then: % and -
+// do not join the Latin letters and digits around them.
+//
+// A language this operation does not split yet gets the reason unsupported-language instead of words.
+//
+// POST /text/segment-words
+func (c *Client) SegmentWords(ctx context.Context, request *SegmentRequest) (*SegmentWordsOK, error) {
+	res, err := c.sendSegmentWords(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendSegmentWords(ctx context.Context, request *SegmentRequest) (res *SegmentWordsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("segmentWords"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/segment-words"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, SegmentWordsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/segment-words"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeSegmentWordsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeSegmentWordsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

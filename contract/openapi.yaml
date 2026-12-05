@@ -293,6 +293,36 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/DateResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /text/segment-words:
+    post:
+      operationId: segmentWords
+      summary: Splits text into words, with their parts of speech when asked
+      description: |
+        Chinese (zh or Mandarin cmn, with any script or region; not Cantonese yue) is split as jieba 0.42.1 splits it, with its dictionary
+        and its hidden Markov model for words the dictionary lacks; every character of the value is in exactly one
+        word, spaces and punctuation included. With partOfSpeech the words get jieba's tags (n noun, v verb, nr
+        person name, ns place name, m number, eng Latin letters and digits, x other; the ICTCLAS set), and jieba
+        splits a few runs differently then: % and - do not join the Latin letters and digits around them.
+
+        A language this operation does not split yet gets the reason unsupported-language instead of words.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SegmentRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/SegmentResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -482,6 +512,37 @@ components:
         reason:
           type: string
           enum: [unrecognized, no-year, invalid-date]
+    SegmentRequest:
+      type: object
+      required: [language, values]
+      properties:
+        language:
+          type: string
+          maxLength: 64
+          description: BCP 47 language tag of the values
+        partOfSpeech:
+          type: boolean
+          default: false
+          description: Tag each word with its part of speech
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 4096}
+    SegmentResult:
+      type: object
+      properties:
+        words:
+          type: array
+          items:
+            type: object
+            required: [text]
+            properties:
+              text: {type: string}
+              tag: {type: string, description: Part of speech, only with partOfSpeech}
+        reason:
+          type: string
+          enum: [unsupported-language]
     TextResult:
       type: object
       required: [text]

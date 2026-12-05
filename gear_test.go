@@ -21,7 +21,7 @@ import (
 
 var dataDir string
 
-var packages = []string{"collation", "dates", "opencc", "pinyin"}
+var packages = []string{"collation", "dates", "jieba", "opencc", "pinyin"}
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
@@ -215,6 +215,8 @@ func TestRejectedRequests(t *testing.T) {
 		{"unknown cyrillic system", "/text/romanize", map[string]any{"cyrillic": "gost", "values": []string{"a"}}},
 		{"no date language", "/text/normalize-date", map[string]any{"values": []string{"2026-12-04"}}},
 		{"bad reference", "/text/normalize-date", map[string]any{"language": "en", "reference": "4/12/2026", "values": []string{"a"}}},
+		{"no segment language", "/text/segment-words", map[string]any{"values": []string{"我"}}},
+		{"segment value too long", "/text/segment-words", map[string]any{"language": "zh", "values": []string{strings.Repeat("我", 4097)}}},
 		{"no kana target", "/text/convert-kana", map[string]any{"values": []string{"a"}}},
 	}
 	for _, c := range cases {
@@ -238,6 +240,7 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 		"/text/pinyin":          map[string]any{"values": []string{"汉"}},
 		"/text/sort":            map[string]any{"language": "en", "values": []string{"a"}},
 		"/text/normalize-date":  map[string]any{"language": "en", "values": []string{"2026-12-04"}},
+		"/text/segment-words":   map[string]any{"language": "zh", "values": []string{"我"}},
 	} {
 		code, _, body := post(t, s.URL+path, req)
 		var p map[string]any
@@ -249,6 +252,10 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 	code, _, body := post(t, s.URL+"/text/normalize", map[string]any{"values": []string{"Ａ"}})
 	if code != http.StatusOK {
 		t.Errorf("normalize without data packages: %d %s", code, body)
+	}
+	code, _, body = post(t, s.URL+"/text/segment-words", map[string]any{"language": "en", "values": []string{"a"}})
+	if code != http.StatusOK || !strings.Contains(string(body), "unsupported-language") {
+		t.Errorf("segmenting a language without a data package: %d %s", code, body)
 	}
 }
 

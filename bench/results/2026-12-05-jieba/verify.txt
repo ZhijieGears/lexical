@@ -1,0 +1,10 @@
+=== RUN   TestZZVerify
+lines 92385, cut differs 0, posseg differs 0
+--- PASS: TestZZVerify (4.53s)
+PASS
+ok  	github.com/ZhijieGears/lexical/data	4.534s
+corpus.txt sha256 f94d1a5987c7b9a3d0be45e02ebd6fa34799bf960accbec853b263e599efa1a3
+ref-cut.txt sha256 3e4f5e3c259a7c2a6a83e37d7e421d51a1e9589048ec96afeea2cbeb73bdea73
+ref-pos.txt sha256 ed1807b1127474842d9c7071de419eeb64e84179d8a2ec16ec5d01793c0eece7
+jieba 0.42.1
+go version go1.27.4 linux/amd64

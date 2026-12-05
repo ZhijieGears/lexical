@@ -17,6 +17,7 @@ func main() {
 	py := compare.Pinyin()
 	collation := compare.Collation()
 	dates := compare.Dates()
+	jieba := compare.Jieba()
 	reference := time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
 	measure.Run(func(v string) {
 		ops.Normalize(o, v)
@@ -26,6 +27,8 @@ func main() {
 			dates.Normalize(ops.DateOptions{Language: lang, Reference: reference}, v)
 		}
 		ops.ConvertKana(gen.ConvertKanaRequestToKatakana, v)
+		jieba.Cut(v, false)
+		jieba.Cut(v, true)
 		py.Convert(ops.PinyinOptions{Style: gen.PinyinRequestStyleMarks, Separator: " "}, v)
 		for _, c := range chinese {
 			c.Full.Convert(v)

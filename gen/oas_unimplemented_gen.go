@@ -132,6 +132,22 @@ func (UnimplementedHandler) Romanize(ctx context.Context, req *RomanizeRequest) 
 	return r, ht.ErrNotImplemented
 }
 
+// SegmentWords implements segmentWords operation.
+//
+// Chinese (zh or Mandarin cmn, with any script or region; not Cantonese yue) is split as jieba 0.42.1
+// splits it, with its dictionary and its hidden Markov model for words the dictionary lacks; every
+// character of the value is in exactly one word, spaces and punctuation included. With partOfSpeech
+// the words get jieba's tags (n noun, v verb, nr person name, ns place name, m number, eng Latin
+// letters and digits, x other; the ICTCLAS set), and jieba splits a few runs differently then: % and -
+// do not join the Latin letters and digits around them.
+//
+// A language this operation does not split yet gets the reason unsupported-language instead of words.
+//
+// POST /text/segment-words
+func (UnimplementedHandler) SegmentWords(ctx context.Context, req *SegmentRequest) (r *SegmentWordsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // SortTexts implements sortTexts operation.
 //
 // The Unicode Collation Algorithm with the root order and the collation rules of CLDR 48 (Unicode 17)

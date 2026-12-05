@@ -1463,6 +1463,52 @@ func (o OptRomanizeRequestKorean) Or(d RomanizeRequestKorean) RomanizeRequestKor
 	return d
 }
 
+// NewOptSegmentResultReason returns new OptSegmentResultReason with value set to v.
+func NewOptSegmentResultReason(v SegmentResultReason) OptSegmentResultReason {
+	return OptSegmentResultReason{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSegmentResultReason is optional SegmentResultReason.
+type OptSegmentResultReason struct {
+	Value SegmentResultReason
+	Set   bool
+}
+
+// IsSet returns true if OptSegmentResultReason was set.
+func (o OptSegmentResultReason) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSegmentResultReason) Reset() {
+	var v SegmentResultReason
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSegmentResultReason) SetTo(v SegmentResultReason) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSegmentResultReason) Get() (v SegmentResultReason, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSegmentResultReason) Or(d SegmentResultReason) SegmentResultReason {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptSortRequestStrength returns new OptSortRequestStrength with value set to v.
 func NewOptSortRequestStrength(v SortRequestStrength) OptSortRequestStrength {
 	return OptSortRequestStrength{
@@ -2108,6 +2154,145 @@ func (s *RomanizeRequestKorean) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// Ref: #/components/schemas/SegmentRequest
+type SegmentRequest struct {
+	// BCP 47 language tag of the values.
+	Language string `json:"language"`
+	// Tag each word with its part of speech.
+	PartOfSpeech OptBool  `json:"partOfSpeech"`
+	Values       []string `json:"values"`
+}
+
+// GetLanguage returns the value of Language.
+func (s *SegmentRequest) GetLanguage() string {
+	return s.Language
+}
+
+// GetPartOfSpeech returns the value of PartOfSpeech.
+func (s *SegmentRequest) GetPartOfSpeech() OptBool {
+	return s.PartOfSpeech
+}
+
+// GetValues returns the value of Values.
+func (s *SegmentRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetLanguage sets the value of Language.
+func (s *SegmentRequest) SetLanguage(val string) {
+	s.Language = val
+}
+
+// SetPartOfSpeech sets the value of PartOfSpeech.
+func (s *SegmentRequest) SetPartOfSpeech(val OptBool) {
+	s.PartOfSpeech = val
+}
+
+// SetValues sets the value of Values.
+func (s *SegmentRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/SegmentResult
+type SegmentResult struct {
+	Words  []SegmentResultWordsItem `json:"words"`
+	Reason OptSegmentResultReason   `json:"reason"`
+}
+
+// GetWords returns the value of Words.
+func (s *SegmentResult) GetWords() []SegmentResultWordsItem {
+	return s.Words
+}
+
+// GetReason returns the value of Reason.
+func (s *SegmentResult) GetReason() OptSegmentResultReason {
+	return s.Reason
+}
+
+// SetWords sets the value of Words.
+func (s *SegmentResult) SetWords(val []SegmentResultWordsItem) {
+	s.Words = val
+}
+
+// SetReason sets the value of Reason.
+func (s *SegmentResult) SetReason(val OptSegmentResultReason) {
+	s.Reason = val
+}
+
+type SegmentResultReason string
+
+const (
+	SegmentResultReasonUnsupportedLanguage SegmentResultReason = "unsupported-language"
+)
+
+// AllValues returns all SegmentResultReason values.
+func (SegmentResultReason) AllValues() []SegmentResultReason {
+	return []SegmentResultReason{
+		SegmentResultReasonUnsupportedLanguage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SegmentResultReason) MarshalText() ([]byte, error) {
+	switch s {
+	case SegmentResultReasonUnsupportedLanguage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SegmentResultReason) UnmarshalText(data []byte) error {
+	switch SegmentResultReason(data) {
+	case SegmentResultReasonUnsupportedLanguage:
+		*s = SegmentResultReasonUnsupportedLanguage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type SegmentResultWordsItem struct {
+	Text string `json:"text"`
+	// Part of speech.
+	Tag OptString `json:"tag"`
+}
+
+// GetText returns the value of Text.
+func (s *SegmentResultWordsItem) GetText() string {
+	return s.Text
+}
+
+// GetTag returns the value of Tag.
+func (s *SegmentResultWordsItem) GetTag() OptString {
+	return s.Tag
+}
+
+// SetText sets the value of Text.
+func (s *SegmentResultWordsItem) SetText(val string) {
+	s.Text = val
+}
+
+// SetTag sets the value of Tag.
+func (s *SegmentResultWordsItem) SetTag(val OptString) {
+	s.Tag = val
+}
+
+type SegmentWordsOK struct {
+	Results []SegmentResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *SegmentWordsOK) GetResults() []SegmentResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *SegmentWordsOK) SetResults(val []SegmentResult) {
+	s.Results = val
 }
 
 // Ref: #/components/schemas/SortRequest
