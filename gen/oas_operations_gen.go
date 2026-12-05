@@ -11,6 +11,7 @@ const (
 	DecodeTextOperation     OperationName = "DecodeText"
 	EncodeTextOperation     OperationName = "EncodeText"
 	MapPrivateUseOperation  OperationName = "MapPrivateUse"
+	NormalizeDateOperation  OperationName = "NormalizeDate"
 	NormalizeTextOperation  OperationName = "NormalizeText"
 	RomanizeOperation       OperationName = "Romanize"
 	SortTextsOperation      OperationName = "SortTexts"

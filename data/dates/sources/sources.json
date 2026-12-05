@@ -1,0 +1,14 @@
+[
+ {
+  "file": "cldr-dates-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-dates-full/-/cldr-dates-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "72fece9f1c86dc2a5e5ae71fdece65f0dc9907ce4371453b3033cb6ed0c2438b"
+ },
+ {
+  "file": "cldr-rbnf.tgz",
+  "url": "https://registry.npmjs.org/cldr-rbnf/-/cldr-rbnf-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "5df0463366e349b39ec7857fdd39cb4fa29c269374f8b762988c9c15f81bb6b4"
+ }
+]

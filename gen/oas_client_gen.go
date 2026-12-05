@@ -71,6 +71,23 @@ type Invoker interface {
 	//
 	// POST /charset/map-private-use
 	MapPrivateUse(ctx context.Context, request *PrivateUseRequest) (*MapPrivateUseOK, error)
+	// NormalizeDate invokes normalizeDate operation.
+	//
+	// Each value is one date as people write it: 2026年12月4日, 4 de diciembre de 2026, Friday,
+	// December 4th, 2026, 12/4/26, 2026-12-04. Month names, weekday names, the order of day, month and
+	// year in numeric dates and the marks after numbers (年 月 日, 년 월 일) are those of the
+	// language in Unicode CLDR 48 (Gregorian calendar); ordinal suffixes (4th, 1er) are those of its CLDR
+	// number spell-out rules. A leading four-digit year is read in ISO 8601 order (year, month, day) in
+	// every language. A year of one or two digits is read as ICU 78 reads it: within the hundred years
+	// that start 80 years before the reference day.
+	//
+	// The result is YYYY-MM-DD, or YYYY-MM and YYYY when the value has no day or no month (December 2026).
+	// A value that is not a date gets a reason instead: unrecognized (words that are not part of a date in
+	// that language, a time of day, more numbers than fields), no-year (12/4, 4 December), invalid-date
+	// (31/02/2026).
+	//
+	// POST /text/normalize-date
+	NormalizeDate(ctx context.Context, request *DateRequest) (*NormalizeDateOK, error)
 	// NormalizeText invokes normalizeText operation.
 	//
 	// The steps run in this order: width, digits, whitespace, then the Unicode normalisation form.
@@ -583,6 +600,100 @@ func (c *Client) sendMapPrivateUse(ctx context.Context, request *PrivateUseReque
 
 	stage = "DecodeResponse"
 	result, err := decodeMapPrivateUseResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// NormalizeDate invokes normalizeDate operation.
+//
+// Each value is one date as people write it: 2026年12月4日, 4 de diciembre de 2026, Friday,
+// December 4th, 2026, 12/4/26, 2026-12-04. Month names, weekday names, the order of day, month and
+// year in numeric dates and the marks after numbers (年 月 日, 년 월 일) are those of the
+// language in Unicode CLDR 48 (Gregorian calendar); ordinal suffixes (4th, 1er) are those of its CLDR
+// number spell-out rules. A leading four-digit year is read in ISO 8601 order (year, month, day) in
+// every language. A year of one or two digits is read as ICU 78 reads it: within the hundred years
+// that start 80 years before the reference day.
+//
+// The result is YYYY-MM-DD, or YYYY-MM and YYYY when the value has no day or no month (December 2026).
+// A value that is not a date gets a reason instead: unrecognized (words that are not part of a date in
+// that language, a time of day, more numbers than fields), no-year (12/4, 4 December), invalid-date
+// (31/02/2026).
+//
+// POST /text/normalize-date
+func (c *Client) NormalizeDate(ctx context.Context, request *DateRequest) (*NormalizeDateOK, error) {
+	res, err := c.sendNormalizeDate(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendNormalizeDate(ctx context.Context, request *DateRequest) (res *NormalizeDateOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("normalizeDate"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/normalize-date"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, NormalizeDateOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/normalize-date"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeNormalizeDateRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeNormalizeDateResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

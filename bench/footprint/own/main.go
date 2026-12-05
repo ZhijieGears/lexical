@@ -1,6 +1,8 @@
 package main
 
 import (
+	"time"
+
 	"github.com/ZhijieGears/lexical/gen"
 	"github.com/ZhijieGears/lexical/ops"
 
@@ -14,10 +16,15 @@ func main() {
 	chinese := compare.OpenCC()
 	py := compare.Pinyin()
 	collation := compare.Collation()
+	dates := compare.Dates()
+	reference := time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
 	measure.Run(func(v string) {
 		ops.Normalize(o, v)
 		ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v)
 		ops.Romanize(ops.RomanizeOptions{Japanese: gen.RomanizeRequestJapaneseHepburn, Korean: gen.RomanizeRequestKoreanRevised, Cyrillic: gen.RomanizeRequestCyrillicIso9}, v)
+		for _, lang := range []string{"en", "zh", "de", "ja", "es"} {
+			dates.Normalize(ops.DateOptions{Language: lang, Reference: reference}, v)
+		}
 		ops.ConvertKana(gen.ConvertKanaRequestToKatakana, v)
 		py.Convert(ops.PinyinOptions{Style: gen.PinyinRequestStyleMarks, Separator: " "}, v)
 		for _, c := range chinese {

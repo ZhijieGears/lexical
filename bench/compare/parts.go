@@ -165,6 +165,11 @@ var Parts = []Part{
 		{"mehanizm/iuliia-go", iuliiaRomanize, "iuliia-go"},
 		{"essentialkaos/translit", translitRomanize, "translit"},
 	}},
+	{"日期的写法", "normalize-date.json", all, "date", []Candidate{
+		{Own, ownDate, "own"},
+		{"markusmobius/go-dateparser", goDateparser, "go-dateparser"},
+		{"araddon/dateparse", araddonDateparse, "dateparse"},
+	}},
 	{"私用区码位映射", "map-private-use.json", all, "text", []Candidate{
 		{Own, func(c map[string]any, v string) string {
 			return ops.MapPrivateUse(gen.PrivateUseRequestMappingGb18030, v).Text

@@ -72,6 +72,26 @@ func (UnimplementedHandler) MapPrivateUse(ctx context.Context, req *PrivateUseRe
 	return r, ht.ErrNotImplemented
 }
 
+// NormalizeDate implements normalizeDate operation.
+//
+// Each value is one date as people write it: 2026年12月4日, 4 de diciembre de 2026, Friday,
+// December 4th, 2026, 12/4/26, 2026-12-04. Month names, weekday names, the order of day, month and
+// year in numeric dates and the marks after numbers (年 月 日, 년 월 일) are those of the
+// language in Unicode CLDR 48 (Gregorian calendar); ordinal suffixes (4th, 1er) are those of its CLDR
+// number spell-out rules. A leading four-digit year is read in ISO 8601 order (year, month, day) in
+// every language. A year of one or two digits is read as ICU 78 reads it: within the hundred years
+// that start 80 years before the reference day.
+//
+// The result is YYYY-MM-DD, or YYYY-MM and YYYY when the value has no day or no month (December 2026).
+// A value that is not a date gets a reason instead: unrecognized (words that are not part of a date in
+// that language, a time of day, more numbers than fields), no-year (12/4, 4 December), invalid-date
+// (31/02/2026).
+//
+// POST /text/normalize-date
+func (UnimplementedHandler) NormalizeDate(ctx context.Context, req *DateRequest) (r *NormalizeDateOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // NormalizeText implements normalizeText operation.
 //
 // The steps run in this order: width, digits, whitespace, then the Unicode normalisation form.

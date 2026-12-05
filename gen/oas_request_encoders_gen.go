@@ -80,6 +80,20 @@ func encodeMapPrivateUseRequest(
 	return nil
 }
 
+func encodeNormalizeDateRequest(
+	req *DateRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeNormalizeTextRequest(
 	req *NormalizeRequest,
 	r *http.Request,

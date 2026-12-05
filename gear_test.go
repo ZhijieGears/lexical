@@ -21,7 +21,7 @@ import (
 
 var dataDir string
 
-var packages = []string{"collation", "opencc", "pinyin"}
+var packages = []string{"collation", "dates", "opencc", "pinyin"}
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
@@ -213,6 +213,8 @@ func TestRejectedRequests(t *testing.T) {
 		{"long separator", "/text/pinyin", map[string]any{"separator": "123456789", "values": []string{"a"}}},
 		{"unknown japanese system", "/text/romanize", map[string]any{"japanese": "wapuro", "values": []string{"a"}}},
 		{"unknown cyrillic system", "/text/romanize", map[string]any{"cyrillic": "gost", "values": []string{"a"}}},
+		{"no date language", "/text/normalize-date", map[string]any{"values": []string{"2026-12-04"}}},
+		{"bad reference", "/text/normalize-date", map[string]any{"language": "en", "reference": "4/12/2026", "values": []string{"a"}}},
 		{"no kana target", "/text/convert-kana", map[string]any{"values": []string{"a"}}},
 	}
 	for _, c := range cases {
@@ -235,6 +237,7 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 		"/text/convert-chinese": map[string]any{"conversion": "s2t", "values": []string{"汉"}},
 		"/text/pinyin":          map[string]any{"values": []string{"汉"}},
 		"/text/sort":            map[string]any{"language": "en", "values": []string{"a"}},
+		"/text/normalize-date":  map[string]any{"language": "en", "values": []string{"2026-12-04"}},
 	} {
 		code, _, body := post(t, s.URL+path, req)
 		var p map[string]any

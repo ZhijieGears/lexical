@@ -256,6 +256,39 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/TextResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /text/normalize-date:
+    post:
+      operationId: normalizeDate
+      summary: Reads dates written in the ways of a language and gives them in ISO 8601
+      description: |
+        Each value is one date as people write it: 2026年12月4日, 4 de diciembre de 2026, Friday, December 4th, 2026,
+        12/4/26, 2026-12-04. Month names, weekday names, the order of day, month and year in numeric dates and the
+        marks after numbers (年 月 日, 년 월 일) are those of the language in Unicode CLDR 48 (Gregorian calendar);
+        ordinal suffixes (4th, 1er) are those of its CLDR number spell-out rules. A leading four-digit year is read
+        in ISO 8601 order (year, month, day) in every language. A year of one or two digits is read as ICU 78 reads
+        it: within the hundred years that start 80 years before the reference day.
+
+        The result is YYYY-MM-DD, or YYYY-MM and YYYY when the value has no day or no month (December 2026). A value
+        that is not a date gets a reason instead: unrecognized (words that are not part of a date in that language,
+        a time of day, more numbers than fields), no-year (12/4, 4 December), invalid-date (31/02/2026).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DateResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -421,6 +454,30 @@ components:
         to:
           type: string
           enum: [hiragana, katakana]
+    DateRequest:
+      type: object
+      required: [language, values]
+      properties:
+        language:
+          type: string
+          maxLength: 64
+          description: BCP 47 language tag; the region chooses the order of numeric dates (en-US 12/4/2026, en-GB 4/12/2026)
+        reference:
+          type: string
+          format: date
+          description: The day two-digit years are read against; today (UTC) by default.
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 256}
+    DateResult:
+      type: object
+      properties:
+        date: {type: string, description: 'ISO 8601: YYYY-MM-DD, YYYY-MM or YYYY'}
+        reason:
+          type: string
+          enum: [unrecognized, no-year, invalid-date]
     TextResult:
       type: object
       required: [text]

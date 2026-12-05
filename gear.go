@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -25,6 +26,8 @@ type Gear struct {
 	pinyinMissing    error
 	collation        *ops.Collation
 	collationMissing error
+	dates            *ops.Dates
+	datesMissing     error
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -62,6 +65,12 @@ func New(dataDir string) (*Gear, error) {
 	if err := load(s, "collation", &g.collationMissing, func(p *datapack.Pack) (err error) {
 		g.collation, err = data.CollationOf(p)
 		return err
+	}); err != nil {
+		return nil, err
+	}
+	if err := load(s, "dates", &g.datesMissing, func(p *datapack.Pack) error {
+		g.dates = data.DatesOf(p)
+		return nil
 	}); err != nil {
 		return nil, err
 	}
@@ -157,6 +166,14 @@ func (g *Gear) Romanize(_ context.Context, req *gen.RomanizeRequest) (*gen.Roman
 
 func (g *Gear) ConvertKana(_ context.Context, req *gen.ConvertKanaRequest) (*gen.ConvertKanaOK, error) {
 	return &gen.ConvertKanaOK{Results: each(req.Values, func(v string) gen.TextResult { return ops.ConvertKana(req.To, v) })}, nil
+}
+
+func (g *Gear) NormalizeDate(_ context.Context, req *gen.DateRequest) (*gen.NormalizeDateOK, error) {
+	if g.datesMissing != nil {
+		return nil, g.datesMissing
+	}
+	o := ops.DateOptions{Language: req.Language, Reference: req.Reference.Or(time.Now().UTC())}
+	return &gen.NormalizeDateOK{Results: each(req.Values, func(v string) gen.DateResult { return g.dates.Normalize(o, v) })}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

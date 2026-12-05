@@ -1,0 +1,45 @@
+package data
+
+import (
+	"fmt"
+	"os"
+	"runtime"
+	"testing"
+	"time"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+func heap() uint64 {
+	runtime.GC()
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	return m.HeapAlloc
+}
+
+// TestZZMem gives the heap the dates take: loaded from the package in DATESPACK, then with the locales of 11
+// common languages built, then with all locales built.
+func TestZZMem(t *testing.T) {
+	if os.Getenv("DATESPACK") == "" {
+		t.Skip()
+	}
+	base := heap()
+	p, err := datapack.Open(os.Getenv("DATESPACK"), "dates.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := DatesOf(p)
+	fmt.Println("loaded", heap()-base)
+	ref := time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
+	for _, l := range []string{"en", "zh", "de", "ja", "es", "fr", "ru", "ko", "pt", "it", "ar"} {
+		d.Normalize(ops.DateOptions{Language: l, Reference: ref}, "4 December 2026")
+	}
+	fmt.Println("common", heap()-base)
+	for r := range p.Rows() {
+		d.Normalize(ops.DateOptions{Language: p.Value(r, "locale"), Reference: ref}, "4 December 2026")
+	}
+	fmt.Println("all", heap()-base)
+	runtime.KeepAlive(d)
+}

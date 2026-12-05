@@ -4,6 +4,7 @@ package gen
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/go-faster/errors"
 )
@@ -288,6 +289,121 @@ func (s *ConvertKanaRequestTo) UnmarshalText(data []byte) error {
 		return nil
 	case ConvertKanaRequestToKatakana:
 		*s = ConvertKanaRequestToKatakana
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/DateRequest
+type DateRequest struct {
+	// BCP 47 language tag; the region chooses the order of numeric dates (en-US 12/4/2026, en-GB
+	// 4/12/2026).
+	Language string `json:"language"`
+	// The day two-digit years are read against; today (UTC) by default.
+	Reference OptDate  `json:"reference"`
+	Values    []string `json:"values"`
+}
+
+// GetLanguage returns the value of Language.
+func (s *DateRequest) GetLanguage() string {
+	return s.Language
+}
+
+// GetReference returns the value of Reference.
+func (s *DateRequest) GetReference() OptDate {
+	return s.Reference
+}
+
+// GetValues returns the value of Values.
+func (s *DateRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetLanguage sets the value of Language.
+func (s *DateRequest) SetLanguage(val string) {
+	s.Language = val
+}
+
+// SetReference sets the value of Reference.
+func (s *DateRequest) SetReference(val OptDate) {
+	s.Reference = val
+}
+
+// SetValues sets the value of Values.
+func (s *DateRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/DateResult
+type DateResult struct {
+	// ISO 8601: YYYY-MM-DD, YYYY-MM or YYYY.
+	Date   OptString           `json:"date"`
+	Reason OptDateResultReason `json:"reason"`
+}
+
+// GetDate returns the value of Date.
+func (s *DateResult) GetDate() OptString {
+	return s.Date
+}
+
+// GetReason returns the value of Reason.
+func (s *DateResult) GetReason() OptDateResultReason {
+	return s.Reason
+}
+
+// SetDate sets the value of Date.
+func (s *DateResult) SetDate(val OptString) {
+	s.Date = val
+}
+
+// SetReason sets the value of Reason.
+func (s *DateResult) SetReason(val OptDateResultReason) {
+	s.Reason = val
+}
+
+type DateResultReason string
+
+const (
+	DateResultReasonUnrecognized DateResultReason = "unrecognized"
+	DateResultReasonNoYear       DateResultReason = "no-year"
+	DateResultReasonInvalidDate  DateResultReason = "invalid-date"
+)
+
+// AllValues returns all DateResultReason values.
+func (DateResultReason) AllValues() []DateResultReason {
+	return []DateResultReason{
+		DateResultReasonUnrecognized,
+		DateResultReasonNoYear,
+		DateResultReasonInvalidDate,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s DateResultReason) MarshalText() ([]byte, error) {
+	switch s {
+	case DateResultReasonUnrecognized:
+		return []byte(s), nil
+	case DateResultReasonNoYear:
+		return []byte(s), nil
+	case DateResultReasonInvalidDate:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *DateResultReason) UnmarshalText(data []byte) error {
+	switch DateResultReason(data) {
+	case DateResultReasonUnrecognized:
+		*s = DateResultReasonUnrecognized
+		return nil
+	case DateResultReasonNoYear:
+		*s = DateResultReasonNoYear
+		return nil
+	case DateResultReasonInvalidDate:
+		*s = DateResultReasonInvalidDate
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -732,6 +848,20 @@ func (s *MapPrivateUseOK) SetResults(val []PrivateUseResult) {
 	s.Results = val
 }
 
+type NormalizeDateOK struct {
+	Results []DateResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *NormalizeDateOK) GetResults() []DateResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *NormalizeDateOK) SetResults(val []DateResult) {
+	s.Results = val
+}
+
 // Ref: #/components/schemas/NormalizeRequest
 type NormalizeRequest struct {
 	Values []string `json:"values"`
@@ -959,6 +1089,98 @@ func (o OptBool) Get() (v bool, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptBool) Or(d bool) bool {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptDate returns new OptDate with value set to v.
+func NewOptDate(v time.Time) OptDate {
+	return OptDate{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDate is optional time.Time.
+type OptDate struct {
+	Value time.Time
+	Set   bool
+}
+
+// IsSet returns true if OptDate was set.
+func (o OptDate) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDate) Reset() {
+	var v time.Time
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDate) SetTo(v time.Time) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDate) Get() (v time.Time, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDate) Or(d time.Time) time.Time {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptDateResultReason returns new OptDateResultReason with value set to v.
+func NewOptDateResultReason(v DateResultReason) OptDateResultReason {
+	return OptDateResultReason{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDateResultReason is optional DateResultReason.
+type OptDateResultReason struct {
+	Value DateResultReason
+	Set   bool
+}
+
+// IsSet returns true if OptDateResultReason was set.
+func (o OptDateResultReason) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDateResultReason) Reset() {
+	var v DateResultReason
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDateResultReason) SetTo(v DateResultReason) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDateResultReason) Get() (v DateResultReason, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDateResultReason) Or(d DateResultReason) DateResultReason {
 	if v, ok := o.Get(); ok {
 		return v
 	}

@@ -13,6 +13,7 @@ operations:
   toPinyin: {call: request}
   romanize: {call: request}
   convertKana: {call: request}
+  normalizeDate: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
@@ -25,6 +26,14 @@ data:
     sha256: c6d5c5090986d81bd15cf87878a3c6a7cb092644f678efbfdcab7d5fa2a8d77b
     license: Unicode-3.0
     attribution: Unicode CLDR 48 root collation (FractionalUCA.txt) and collation tailorings, Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
+  - name: dates
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/dates/2026.12.05/dates.gpk
+    size: 159497
+    sha256: bd0794c2bdc1863dd8eb9e067f72fd689a3d92b4e8a4eabb63bbc94688dd74ec
+    license: Unicode-3.0
+    attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
   - name: opencc
     format: 1
     version: "2026.12.04"
