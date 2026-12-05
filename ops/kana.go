@@ -39,7 +39,9 @@ const (
 // Kunrei-shiki ones are table 1 of the Cabinet Notice No. 1 of 1954 (ローマ字のつづり方), the Nihon-shiki ones add
 // di, du, dya, kwa, wi, we, wo of its table 2. The notice leaves the spelling of the sounds of loanwords free; those
 // take the BGN/PCGN spellings, with sy-, zy-, ty- where Kunrei-shiki writes the row so.
-var kanaSpellings = func() map[[2]rune][3]string {
+var kanaSpellings = lazy[map[[2]rune][3]string]{build: buildKanaSpellings}
+
+func buildKanaSpellings() map[[2]rune][3]string {
 	m := map[[2]rune][3]string{}
 	same := func(kana, latin string) { m[kanaKey(kana)] = [3]string{latin, latin, latin} }
 	for _, row := range []struct{ kana, latin string }{
@@ -114,7 +116,7 @@ var kanaSpellings = func() map[[2]rune][3]string {
 		same(kana, latin)
 	}
 	return m
-}()
+}
 
 func kanaKey(kana string) [2]rune {
 	var k [2]rune
@@ -138,10 +140,13 @@ func appendHiragana(h []rune, r rune) []rune {
 
 const prolongedSound = 'ー'
 
-var (
-	macron     = map[byte]string{'a': "ā", 'i': "ī", 'u': "ū", 'e': "ē", 'o': "ō"}
-	circumflex = map[byte]string{'a': "â", 'i': "î", 'u': "û", 'e': "ê", 'o': "ô"}
-)
+func longVowel(v byte, circumflex bool) string {
+	i := strings.IndexByte("aiueo", v)
+	if circumflex {
+		return [...]string{"â", "î", "û", "ê", "ô"}[i]
+	}
+	return [...]string{"ā", "ī", "ū", "ē", "ō"}[i]
+}
 
 type kanaUnit struct {
 	latin string
@@ -156,22 +161,20 @@ func romanizeKana(sys kanaSystem, run []rune) string {
 	for _, r := range run {
 		hira = appendHiragana(hira, r)
 	}
+	spellings := kanaSpellings.get()
 	units := make([]kanaUnit, 0, len(hira))
 	for i := 0; i < len(hira); {
 		if i+1 < len(hira) {
-			if sp, ok := kanaSpellings[[2]rune{hira[i], hira[i+1]}]; ok {
+			if sp, ok := spellings[[2]rune{hira[i], hira[i+1]}]; ok {
 				units = append(units, kanaUnit{latin: sp[sys], kana: [2]rune{hira[i], hira[i+1]}})
 				i += 2
 				continue
 			}
 		}
-		units = append(units, kanaUnit{latin: kanaSpellings[[2]rune{hira[i]}][sys], kana: [2]rune{hira[i]}})
+		units = append(units, kanaUnit{latin: spellings[[2]rune{hira[i]}][sys], kana: [2]rune{hira[i]}})
 		i++
 	}
-	marks := macron
-	if sys != hepburn {
-		marks = circumflex
-	}
+	circumflex := sys != hepburn
 	out := make([]byte, 0, len(units)*3)
 	lastVowel := func() byte {
 		if len(out) > 0 && strings.IndexByte("aiueo", out[len(out)-1]) >= 0 {
@@ -184,7 +187,7 @@ func romanizeKana(sys kanaSystem, run []rune) string {
 		switch u.kana {
 		case [2]rune{prolongedSound}:
 			if v := lastVowel(); v != 0 && !long {
-				out = append(out[:len(out)-1], marks[v]...)
+				out = append(out[:len(out)-1], longVowel(v, circumflex)...)
 				long = true
 			} else {
 				out = utf8.AppendRune(out, prolongedSound)
@@ -222,7 +225,7 @@ func romanizeKana(sys kanaSystem, run []rune) string {
 				lengthen = v == 'o'
 			}
 			if lengthen {
-				out = append(out[:len(out)-1], marks[v]...)
+				out = append(out[:len(out)-1], longVowel(v, circumflex)...)
 				long = true
 				continue
 			}

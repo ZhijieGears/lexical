@@ -15,11 +15,11 @@ cases=[]
 for v in hand+random.sample(tat,150):
     cases.append({'params':{'language':'zh'},'value':v,'words':[{'text':w} for w in jieba.cut(v)]})
 for v in hand+random.sample(tat,60):
-    cases.append({'params':{'language':'zh','partOfSpeech':True},'value':v,'words':[{'text':w,'tag':t} for w,t in pseg.cut(v)]})
+    cases.append({'params':{'language':'zh','part_of_speech':True},'value':v,'words':[{'text':w,'tag':t} for w,t in pseg.cut(v)]})
 for lang,v in [('zh-Hant-TW','我們中出了一個叛徒'),('zh-yue','佢哋聽日去香港'),('cmn-Hans-CN','我爱北京天安门')]:
     cases.append({'params':{'language':lang},'value':v,'words':[{'text':w} for w in jieba.cut(v)]})
 for lang in ['en','fr','und','x-invalid-']:
     cases.append({'params':{'language':lang},'value':'Hello, world','reason':'unsupported-language'})
-out={'operation':'segmentWords','note':'Expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with partOfSpeech) gives. Hand cases, and Chinese sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).','cases':cases}
+out={'operation':'segmentWords','note':'Expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Hand cases, and Chinese sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).','cases':cases}
 open(sys.argv[2],'w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,indent=1)+'\n')
 print(len(cases))

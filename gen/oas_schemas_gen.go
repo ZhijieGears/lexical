@@ -37,7 +37,7 @@ type ConvertChineseRequest struct {
 	// When converting to Simplified Chinese, keep the characters whose simplified form is missing from
 	// common fonts (OpenCC marks them as a tofu risk: not in PingFang or Source Han), instead of writing
 	// the rare form.
-	FontSafe OptBool  `json:"fontSafe"`
+	FontSafe OptBool  `json:"font_safe"`
 	Values   []string `json:"values"`
 }
 
@@ -2908,7 +2908,7 @@ type SegmentRequest struct {
 	// BCP 47 language tag of the values.
 	Language string `json:"language"`
 	// Tag each word with its part of speech.
-	PartOfSpeech OptBool  `json:"partOfSpeech"`
+	PartOfSpeech OptBool  `json:"part_of_speech"`
 	Values       []string `json:"values"`
 }
 

@@ -4,7 +4,6 @@ import (
 	"encoding/xml"
 	"fmt"
 	"os"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -61,8 +60,8 @@ var collationPackage = build.Recipe{
 }
 
 var (
-	ceBracket = regexp.MustCompile(`\[([^\]]*)\]`)
-	parentRe  = regexp.MustCompile(`<parentLocale parent="([^"]+)" locales="([^"]+)"`)
+	ceBracket = lazyRegexp{expr: `\[([^\]]*)\]`}
+	parentRe  = lazyRegexp{expr: `<parentLocale parent="([^"]+)" locales="([^"]+)"`}
 )
 
 func hexWeight(field string, width int) (uint64, error) {
@@ -103,7 +102,7 @@ type fractionalLine struct {
 
 func parseFractionalCEs(body string, d *ops.CollationData) ([]uint64, error) {
 	var ces []uint64
-	for _, m := range ceBracket.FindAllStringSubmatch(body, -1) {
+	for _, m := range ceBracket.get().FindAllStringSubmatch(body, -1) {
 		parts := strings.Split(m[1], ",")
 		for i := range parts {
 			parts[i] = strings.TrimSpace(parts[i])
@@ -194,7 +193,7 @@ func collationData(sources *os.Root) (ops.CollationData, error) {
 		return d, fmt.Errorf("supplementalData.xml has no collation parents")
 	}
 	end := strings.Index(s[start:], "</parentLocales>")
-	for _, m := range parentRe.FindAllStringSubmatch(s[start:start+end], -1) {
+	for _, m := range parentRe.get().FindAllStringSubmatch(s[start:start+end], -1) {
 		for _, l := range strings.Fields(m[2]) {
 			d.Parents[l] = m[1]
 		}

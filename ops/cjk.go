@@ -1,7 +1,6 @@
 package ops
 
 import (
-	"sync"
 	"unicode/utf8"
 
 	"golang.org/x/text/encoding"
@@ -36,7 +35,7 @@ func pairIndex(e encoding.Encoding, n int, bytesOf func(p int) []byte) []rune {
 	return t
 }
 
-var big5Index = sync.OnceValue(func() []rune {
+var big5Index = lazy[[]rune]{build: func() []rune {
 	return pairIndex(traditionalchinese.Big5, 126*157, func(p int) []byte {
 		trail := low(p % 157)
 		if trail < 0x3F {
@@ -46,15 +45,15 @@ var big5Index = sync.OnceValue(func() []rune {
 		}
 		return []byte{low(p/157 + 0x81), trail}
 	})
-})
+}}
 
-var eucKRIndex = sync.OnceValue(func() []rune {
+var eucKRIndex = lazy[[]rune]{build: func() []rune {
 	return pairIndex(korean.EUCKR, 126*190, func(p int) []byte {
 		return []byte{low(p/190 + 0x81), low(p%190 + 0x41)}
 	})
-})
+}}
 
-var jis0208Index = sync.OnceValue(func() []rune {
+var jis0208Index = lazy[[]rune]{build: func() []rune {
 	return pairIndex(japanese.ShiftJIS, 60*188, func(p int) []byte {
 		if p >= 8836 && p <= 10715 {
 			return nil
@@ -72,13 +71,13 @@ var jis0208Index = sync.OnceValue(func() []rune {
 		}
 		return []byte{lead, trail}
 	})
-})
+}}
 
-var jis0212Index = sync.OnceValue(func() []rune {
+var jis0212Index = lazy[[]rune]{build: func() []rune {
 	return pairIndex(japanese.EUCJP, 94*94, func(p int) []byte {
 		return []byte{0x8F, low(p/94 + 0xA1), low(p%94 + 0xA1)}
 	})
-})
+}}
 
 func lookup(t []rune, p int) rune {
 	if p < 0 || p >= len(t) {
@@ -122,7 +121,7 @@ func twoByte(b []byte, single func(c byte) (rune, bool), isLead func(c byte) boo
 }
 
 func decodeBig5(b []byte) string {
-	t := big5Index()
+	t := big5Index.get()
 	return twoByte(b,
 		func(c byte) (rune, bool) { return rune(c), c < 0x80 },
 		func(c byte) bool { return c >= 0x81 && c <= 0xFE },
@@ -162,7 +161,7 @@ func decodeBig5(b []byte) string {
 }
 
 func decodeEUCKR(b []byte) string {
-	t := eucKRIndex()
+	t := eucKRIndex.get()
 	return twoByte(b,
 		func(c byte) (rune, bool) { return rune(c), c < 0x80 },
 		func(c byte) bool { return c >= 0x81 && c <= 0xFE },
@@ -179,7 +178,7 @@ func decodeEUCKR(b []byte) string {
 }
 
 func decodeShiftJIS(b []byte) string {
-	t := jis0208Index()
+	t := jis0208Index.get()
 	return twoByte(b,
 		func(c byte) (rune, bool) {
 			switch {
@@ -216,7 +215,7 @@ func decodeShiftJIS(b []byte) string {
 }
 
 func decodeEUCJP(b []byte) string {
-	t0208, t0212 := jis0208Index(), jis0212Index()
+	t0208, t0212 := jis0208Index.get(), jis0212Index.get()
 	d := decodeBuf{out: make([]byte, 0, len(b)*2)}
 	for i := 0; i < len(b); i++ {
 		c := b[i]
@@ -282,7 +281,7 @@ const (
 )
 
 func decodeISO2022JP(b []byte) string {
-	t := jis0208Index()
+	t := jis0208Index.get()
 	d := decodeBuf{out: make([]byte, 0, len(b)*2)}
 	state, outState := isoASCII, isoASCII
 	var lead byte
@@ -412,8 +411,8 @@ func reverse(t []rune, from int, skip func(p int) bool) *pointerOf {
 
 // The Big5 encoder of the WHATWG Encoding Standard, section 11.1.2: no HKSCS pointers below (0xA1 - 0x81) * 157,
 // and the last pointer for six code points that the index lists twice.
-var big5Encode = sync.OnceValue(func() *pointerOf {
-	t := big5Index()
+var big5Encode = lazy[*pointerOf]{build: func() *pointerOf {
+	t := big5Index.get()
 	m := reverse(t, (0xA1-0x81)*157, nil)
 	for _, r := range []rune{0x2550, 0x255E, 0x2561, 0x256A, 0x5341, 0x5345} {
 		for p := len(t) - 1; p >= 0; p-- {
@@ -424,16 +423,16 @@ var big5Encode = sync.OnceValue(func() *pointerOf {
 		}
 	}
 	return m
-})
+}}
 
-var eucKREncode = sync.OnceValue(func() *pointerOf { return reverse(eucKRIndex(), 0, nil) })
+var eucKREncode = lazy[*pointerOf]{build: func() *pointerOf { return reverse(eucKRIndex.get(), 0, nil) }}
 
 // Section 12.3.2: index Shift_JIS pointer leaves out the pointers 8272 to 8835.
-var shiftJISEncode = sync.OnceValue(func() *pointerOf {
-	return reverse(jis0208Index(), 0, func(p int) bool { return p >= 8272 && p <= 8835 })
-})
+var shiftJISEncode = lazy[*pointerOf]{build: func() *pointerOf {
+	return reverse(jis0208Index.get(), 0, func(p int) bool { return p >= 8272 && p <= 8835 })
+}}
 
-var jis0208Encode = sync.OnceValue(func() *pointerOf { return reverse(jis0208Index(), 0, nil) })
+var jis0208Encode = lazy[*pointerOf]{build: func() *pointerOf { return reverse(jis0208Index.get(), 0, nil) }}
 
 type encodeBuf struct {
 	out []byte
@@ -446,7 +445,7 @@ func (e *encodeBuf) unmappable() {
 }
 
 func encodeBig5(s string) ([]byte, int) {
-	m := big5Encode()
+	m := big5Encode.get()
 	e := encodeBuf{out: make([]byte, 0, len(s))}
 	for _, r := range s {
 		if r < 0x80 {
@@ -470,7 +469,7 @@ func encodeBig5(s string) ([]byte, int) {
 }
 
 func encodeEUCKR(s string) ([]byte, int) {
-	m := eucKREncode()
+	m := eucKREncode.get()
 	e := encodeBuf{out: make([]byte, 0, len(s))}
 	for _, r := range s {
 		if r < 0x80 {
@@ -501,7 +500,7 @@ func jisCommon(r rune) (rune, byte, bool) {
 }
 
 func encodeShiftJIS(s string) ([]byte, int) {
-	m := shiftJISEncode()
+	m := shiftJISEncode.get()
 	e := encodeBuf{out: make([]byte, 0, len(s))}
 	for _, r := range s {
 		r, b, single := jisCommon(r)
@@ -538,7 +537,7 @@ func encodeShiftJIS(s string) ([]byte, int) {
 }
 
 func encodeEUCJP(s string) ([]byte, int) {
-	m := jis0208Encode()
+	m := jis0208Encode.get()
 	e := encodeBuf{out: make([]byte, 0, len(s))}
 	for _, r := range s {
 		r, b, single := jisCommon(r)
@@ -563,17 +562,19 @@ func encodeEUCJP(s string) ([]byte, int) {
 }
 
 // index-iso-2022-jp-katakana of the WHATWG Encoding Standard (2024-09-18): U+FF61 to U+FF9F.
-var isoKatakanaIndex = []rune("。「」、・ヲァィゥェォャュョッー" +
-	"アイウエオカキクケコサシスセソタ" +
-	"チツテトナニヌネノハヒフヘホマミ" +
-	"ムメモヤユヨラリルレロワン゛゜")
+var isoKatakanaIndex = lazy[[]rune]{build: func() []rune {
+	return []rune("。「」、・ヲァィゥェォャュョッー" +
+		"アイウエオカキクケコサシスセソタ" +
+		"チツテトナニヌネノハヒフヘホマミ" +
+		"ムメモヤユヨラリルレロワン゛゜")
+}}
 
 var isoEscapes = [...][]byte{isoASCII: {0x1B, 0x28, 0x42}, isoRoman: {0x1B, 0x28, 0x4A}, isoLead: {0x1B, 0x24, 0x42}}
 
 // The ISO-2022-JP encoder of the WHATWG Encoding Standard, section 12.2.2; an unmappable character becomes "?" in
 // the ASCII state.
 func encodeISO2022JP(s string) ([]byte, int) {
-	m := jis0208Encode()
+	m := jis0208Encode.get()
 	e := encodeBuf{out: make([]byte, 0, len(s)+8)}
 	state := isoASCII
 	to := func(next iso2022State) {
@@ -604,7 +605,7 @@ func encodeISO2022JP(s string) ([]byte, int) {
 		case r == 0x2212:
 			r = 0xFF0D
 		case r >= 0xFF61 && r <= 0xFF9F:
-			r = isoKatakanaIndex[r-0xFF61]
+			r = isoKatakanaIndex.get()[r-0xFF61]
 		}
 		p, ok := m.get(r)
 		if !ok {

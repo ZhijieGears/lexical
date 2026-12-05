@@ -20,93 +20,79 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	chinese          map[string]data.OpenCCConversion
-	chineseMissing   error
-	pinyin           *ops.Pinyin
-	pinyinMissing    error
-	collation        *ops.Collation
-	collationMissing error
-	dates            *ops.Dates
-	datesMissing     error
-	jieba            *ops.Jieba
-	jiebaMissing     error
-	ipadic           *ops.MeCab
-	ipadicMissing    error
-	lingua           *ops.LanguageID
-	linguaMissing    error
+	chinese   func() (loaded[map[string]data.OpenCCConversion], error)
+	pinyin    func() (loaded[*ops.Pinyin], error)
+	collation func() (loaded[*ops.Collation], error)
+	dates     func() (loaded[*ops.Dates], error)
+	jieba     func() (loaded[*ops.Jieba], error)
+	ipadic    func() (loaded[*ops.MeCab], error)
+	lingua    func() (loaded[*ops.LanguageID], error)
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-func load(s *datapack.Set, name string, missing *error, read func(*datapack.Pack) error) error {
-	p, err := s.Get(name)
-	switch {
-	case errors.Is(err, datapack.ErrMissing):
-		*missing = err
-		return nil
-	case err != nil:
-		return err
-	}
-	return read(p)
+type loaded[T any] struct {
+	v       T
+	missing error
 }
 
-func New(dataDir string) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest)
-	if err != nil {
-		return nil, err
-	}
-	g := &Gear{}
-	if err := load(s, "opencc", &g.chineseMissing, func(p *datapack.Pack) (err error) {
-		g.chinese, err = data.OpenCCConverters(p)
-		return err
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "pinyin", &g.pinyinMissing, func(p *datapack.Pack) error {
-		g.pinyin = data.PinyinOf(p)
-		return nil
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "collation", &g.collationMissing, func(p *datapack.Pack) (err error) {
-		g.collation, err = data.CollationOf(p)
-		return err
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "jieba", &g.jiebaMissing, func(p *datapack.Pack) (err error) {
-		g.jieba, err = data.JiebaOf(p)
-		return err
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "ipadic", &g.ipadicMissing, func(p *datapack.Pack) (err error) {
-		g.ipadic, err = data.MeCabOf(p)
-		return err
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "lingua", &g.linguaMissing, func(p *datapack.Pack) (err error) {
-		g.lingua, err = data.LanguageIDOf(p)
-		return err
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "dates", &g.datesMissing, func(p *datapack.Pack) error {
-		g.dates = data.DatesOf(p)
-		return nil
-	}); err != nil {
-		return nil, err
-	}
-	return g, nil
+// packUnit registers the unit that builds a data package's derived structure under the package's name, so that
+// loading it opens the package (gearkit v0.4.2, Units).
+func packUnit[T any](units *gearkit.Units, s *datapack.Set, name string, read func(*datapack.Pack) (T, error)) func() (loaded[T], error) {
+	return gearkit.Unit(units, name, func() (loaded[T], error) {
+		p, err := s.Get(name)
+		if errors.Is(err, datapack.ErrMissing) {
+			return loaded[T]{missing: err}, nil
+		}
+		if err != nil {
+			return loaded[T]{}, err
+		}
+		v, err := read(p)
+		return loaded[T]{v: v}, err
+	})
 }
 
-func Open(dataDir string) (http.Handler, error) {
-	g, err := New(dataDir)
+func use[T any](unit func() (loaded[T], error)) (T, error) {
+	l, err := unit()
+	if err == nil {
+		err = l.missing
+	}
+	return l.v, err
+}
+
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}
 	return Handler(g)
+}
+
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
+	units := gearkit.NewUnits(c)
+	s, err := units.Data(dataDir, Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
+	g := &Gear{
+		chinese:   packUnit(units, s, "opencc", data.OpenCCConverters),
+		pinyin:    packUnit(units, s, "pinyin", func(p *datapack.Pack) (*ops.Pinyin, error) { return data.PinyinOf(p), nil }),
+		collation: packUnit(units, s, "collation", data.CollationOf),
+		dates:     packUnit(units, s, "dates", func(p *datapack.Pack) (*ops.Dates, error) { return data.DatesOf(p), nil }),
+		jieba:     packUnit(units, s, "jieba", data.JiebaOf),
+		ipadic:    packUnit(units, s, "ipadic", data.MeCabOf),
+		lingua:    packUnit(units, s, "lingua", data.LanguageIDOf),
+	}
+	for _, u := range ops.Units() {
+		gearkit.Unit(units, u.Name, func() (struct{}, error) {
+			u.Load()
+			return struct{}{}, nil
+		})
+	}
+	if err := units.Start(); err != nil {
+		return nil, nil, err
+	}
+	return g, units, nil
 }
 
 func each[V, R any](values []V, f func(V) R) []R {
@@ -142,10 +128,11 @@ func (g *Gear) MapPrivateUse(_ context.Context, req *gen.PrivateUseRequest) (*ge
 }
 
 func (g *Gear) SortTexts(_ context.Context, req *gen.SortRequest) (*gen.SortResult, error) {
-	if g.collationMissing != nil {
-		return nil, g.collationMissing
+	collation, err := use(g.collation)
+	if err != nil {
+		return nil, err
 	}
-	r, err := g.collation.Sort(ops.SortOptions{
+	r, err := collation.Sort(ops.SortOptions{
 		Language: req.Language,
 		Numeric:  req.Numeric.Or(false),
 		Strength: req.Strength.Or(gen.SortRequestStrengthTertiary),
@@ -157,10 +144,11 @@ func (g *Gear) SortTexts(_ context.Context, req *gen.SortRequest) (*gen.SortResu
 }
 
 func (g *Gear) ConvertChinese(_ context.Context, req *gen.ConvertChineseRequest) (*gen.ConvertChineseOK, error) {
-	if g.chineseMissing != nil {
-		return nil, g.chineseMissing
+	chinese, err := use(g.chinese)
+	if err != nil {
+		return nil, err
 	}
-	conv, ok := g.chinese[string(req.Conversion)]
+	conv, ok := chinese[string(req.Conversion)]
 	if !ok {
 		return nil, fmt.Errorf("the opencc data package has no conversion %s", req.Conversion)
 	}
@@ -172,11 +160,12 @@ func (g *Gear) ConvertChinese(_ context.Context, req *gen.ConvertChineseRequest)
 }
 
 func (g *Gear) ToPinyin(_ context.Context, req *gen.PinyinRequest) (*gen.ToPinyinOK, error) {
-	if g.pinyinMissing != nil {
-		return nil, g.pinyinMissing
+	pinyin, err := use(g.pinyin)
+	if err != nil {
+		return nil, err
 	}
 	o := ops.PinyinOptions{Style: req.Style.Or(gen.PinyinRequestStyleMarks), Separator: req.Separator.Or(" ")}
-	return &gen.ToPinyinOK{Results: each(req.Values, func(v string) gen.PinyinResult { return g.pinyin.Convert(o, v) })}, nil
+	return &gen.ToPinyinOK{Results: each(req.Values, func(v string) gen.PinyinResult { return pinyin.Convert(o, v) })}, nil
 }
 
 func (g *Gear) Romanize(_ context.Context, req *gen.RomanizeRequest) (*gen.RomanizeOK, error) {
@@ -193,37 +182,41 @@ func (g *Gear) ConvertKana(_ context.Context, req *gen.ConvertKanaRequest) (*gen
 }
 
 func (g *Gear) NormalizeDate(_ context.Context, req *gen.DateRequest) (*gen.NormalizeDateOK, error) {
-	if g.datesMissing != nil {
-		return nil, g.datesMissing
+	dates, err := use(g.dates)
+	if err != nil {
+		return nil, err
 	}
 	o := ops.DateOptions{Language: req.Language, Reference: req.Reference.Or(time.Now().UTC())}
-	return &gen.NormalizeDateOK{Results: each(req.Values, func(v string) gen.DateResult { return g.dates.Normalize(o, v) })}, nil
+	return &gen.NormalizeDateOK{Results: each(req.Values, func(v string) gen.DateResult { return dates.Normalize(o, v) })}, nil
 }
 
 func (g *Gear) SegmentWords(_ context.Context, req *gen.SegmentRequest) (*gen.SegmentWordsOK, error) {
 	var seg func(string, bool) []ops.Word
 	switch ops.SegmentLanguage(req.Language) {
 	case "zh":
-		if g.jiebaMissing != nil {
-			return nil, g.jiebaMissing
+		jieba, err := use(g.jieba)
+		if err != nil {
+			return nil, err
 		}
-		seg = g.jieba.Cut
+		seg = jieba.Cut
 	case "ja":
-		if g.ipadicMissing != nil {
-			return nil, g.ipadicMissing
+		ipadic, err := use(g.ipadic)
+		if err != nil {
+			return nil, err
 		}
-		seg = g.ipadic.Cut
+		seg = ipadic.Cut
 	}
 	tags := req.PartOfSpeech.Or(false)
 	return &gen.SegmentWordsOK{Results: each(req.Values, func(v string) gen.SegmentResult { return ops.SegmentWith(seg, tags, v) })}, nil
 }
 
 func (g *Gear) DetectLanguage(_ context.Context, req *gen.DetectLanguageRequest) (*gen.DetectLanguageOK, error) {
-	if g.linguaMissing != nil {
-		return nil, g.linguaMissing
+	lingua, err := use(g.lingua)
+	if err != nil {
+		return nil, err
 	}
 	among := ops.LanguagesOf(req.Languages)
-	return &gen.DetectLanguageOK{Results: each(req.Values, func(v string) gen.DetectLanguageResult { return g.lingua.Result(among, v) })}, nil
+	return &gen.DetectLanguageOK{Results: each(req.Values, func(v string) gen.DetectLanguageResult { return lingua.Result(among, v) })}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

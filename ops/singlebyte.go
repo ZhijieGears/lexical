@@ -2,10 +2,12 @@ package ops
 
 import (
 	"bytes"
+	"slices"
 	"sync"
 	"unicode/utf8"
 
-	"golang.org/x/text/encoding/htmlindex"
+	"golang.org/x/text/encoding"
+	"golang.org/x/text/encoding/charmap"
 
 	"github.com/ZhijieGears/lexical/gen"
 )
@@ -20,16 +22,82 @@ var singleByteTables sync.Map
 // golang.org/x/text v0.44.0 decodes the bytes 0x80 to 0x9F that a code page leaves undefined to U+FFFD; the
 // single-byte indexes of the WHATWG Encoding Standard map them to the C1 control of the same value and agree with
 // x/text everywhere else.
+// singleByteEncoding gives the golang.org/x/text v0.44.0 code page of each single-byte encoding of the contract,
+// the ones its encoding/htmlindex gives for the WHATWG names.
+func singleByteEncoding(name gen.Encoding) encoding.Encoding {
+	switch name { //nolint:exhaustive // the multi-byte encodings are multiByteCodec's
+	case gen.EncodingIbm866:
+		return charmap.CodePage866
+	case gen.EncodingIso88592:
+		return charmap.ISO8859_2
+	case gen.EncodingIso88593:
+		return charmap.ISO8859_3
+	case gen.EncodingIso88594:
+		return charmap.ISO8859_4
+	case gen.EncodingIso88595:
+		return charmap.ISO8859_5
+	case gen.EncodingIso88596:
+		return charmap.ISO8859_6
+	case gen.EncodingIso88597:
+		return charmap.ISO8859_7
+	case gen.EncodingIso88598:
+		return charmap.ISO8859_8
+	case gen.EncodingIso885910:
+		return charmap.ISO8859_10
+	case gen.EncodingIso885913:
+		return charmap.ISO8859_13
+	case gen.EncodingIso885914:
+		return charmap.ISO8859_14
+	case gen.EncodingIso885915:
+		return charmap.ISO8859_15
+	case gen.EncodingIso885916:
+		return charmap.ISO8859_16
+	case gen.EncodingKoi8R:
+		return charmap.KOI8R
+	case gen.EncodingKoi8U:
+		return charmap.KOI8U
+	case gen.EncodingMacintosh:
+		return charmap.Macintosh
+	case gen.EncodingWindows874:
+		return charmap.Windows874
+	case gen.EncodingWindows1250:
+		return charmap.Windows1250
+	case gen.EncodingWindows1251:
+		return charmap.Windows1251
+	case gen.EncodingWindows1252:
+		return charmap.Windows1252
+	case gen.EncodingWindows1253:
+		return charmap.Windows1253
+	case gen.EncodingWindows1254:
+		return charmap.Windows1254
+	case gen.EncodingWindows1255:
+		return charmap.Windows1255
+	case gen.EncodingWindows1256:
+		return charmap.Windows1256
+	case gen.EncodingWindows1257:
+		return charmap.Windows1257
+	case gen.EncodingWindows1258:
+		return charmap.Windows1258
+	case gen.EncodingXMACCyrillic:
+		return charmap.MacintoshCyrillic
+	}
+	panic("not a single-byte encoding: " + string(name))
+}
+
+func singleByteEncodings() []gen.Encoding {
+	return slices.DeleteFunc(gen.Encoding("").AllValues(), func(e gen.Encoding) bool {
+		_, ok := multiByteCodec(e)
+		return ok
+	})
+}
+
 func singleByteTable(name gen.Encoding) *singleByte {
 	if t, ok := singleByteTables.Load(name); ok {
 		if t, ok := t.(*singleByte); ok {
 			return t
 		}
 	}
-	e, err := htmlindex.Get(string(name))
-	if err != nil {
-		panic(err)
-	}
+	e := singleByteEncoding(name)
 	t := &singleByte{encode: map[rune]byte{}}
 	d := e.NewDecoder()
 	buf := make([]byte, 4)

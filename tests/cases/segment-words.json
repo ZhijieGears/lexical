@@ -1,6 +1,6 @@
 {
  "operation": "segmentWords",
- "note": "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with partOfSpeech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). Hand cases, and Chinese and Japanese sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
+ "note": "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). Hand cases, and Chinese and Japanese sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
  "cases": [
   {
    "params": {
@@ -5352,7 +5352,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我来到北京清华大学",
    "words": [
@@ -5377,7 +5377,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "他来到了网易杭研大厦",
    "words": [
@@ -5414,7 +5414,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "小明硕士毕业于中国科学院计算所，后在日本京都大学深造",
    "words": [
@@ -5463,7 +5463,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "工信处女干事每月经过下属科室都要亲口交代24口交换机等技术性器件的安装工作",
    "words": [
@@ -5548,7 +5548,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "iPhone 15 Pro售价7999元，涨幅3.5%",
    "words": [
@@ -5605,7 +5605,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "C++和C#都是编程语言，AT&T是公司",
    "words": [
@@ -5654,7 +5654,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "2026年12月4日 星期五\r\n下午3点",
    "words": [
@@ -5711,7 +5711,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "　全角空格　与\t制表符",
    "words": [
@@ -5748,7 +5748,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "……“你好”，他说。",
    "words": [
@@ -5793,7 +5793,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ｉＰｈｏｎｅ１５",
    "words": [
@@ -5834,7 +5834,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "网址是www.example.com_v2，邮箱a-b@c.d",
    "words": [
@@ -5915,7 +5915,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "abc123def 4.5.6 .5 50%off",
    "words": [
@@ -5960,7 +5960,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "𠀀𠀁中文𪚥",
    "words": [
@@ -5985,7 +5985,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "\u001c分隔\u001f",
    "words": [
@@ -6006,7 +6006,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "",
    "words": []
@@ -6014,7 +6014,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": " ",
    "words": [
@@ -6027,7 +6027,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "龘龘龘龘龘龘",
    "words": [
@@ -6060,7 +6060,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "結婚的和尚未結婚的",
    "words": [
@@ -6093,7 +6093,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "李小福是创新办主任也是云计算方面的专家",
    "words": [
@@ -6150,7 +6150,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "永和服装饰品有限公司",
    "words": [
@@ -6175,7 +6175,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我们中出了一个叛徒",
    "words": [
@@ -6208,7 +6208,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "韩冰冰喜欢吃冰棍儿",
    "words": [
@@ -6237,7 +6237,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "王二麻子去了长春市南关区",
    "words": [
@@ -6266,7 +6266,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "1.5倍速播放",
    "words": [
@@ -6287,7 +6287,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "这是一个伸手不见五指的黑夜",
    "words": [
@@ -6320,7 +6320,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "你很聰明，你應該明白這個。",
    "words": [
@@ -6365,7 +6365,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "咱们一起去图书馆学习，你说怎么样？",
    "words": [
@@ -6414,7 +6414,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "星期日買了咖哩的材料。",
    "words": [
@@ -6451,7 +6451,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我完全無法接受這位公使的言論。",
    "words": [
@@ -6496,7 +6496,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我只有5000日元。",
    "words": [
@@ -6525,7 +6525,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "咳嗽糖浆有股甘草的味道。",
    "words": [
@@ -6566,7 +6566,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "她幫助了她的朋友們。",
    "words": [
@@ -6607,7 +6607,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "汤姆现在住在波士顿。",
    "words": [
@@ -6640,7 +6640,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "明天预报有雪。",
    "words": [
@@ -6669,7 +6669,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "不是因为他很好，他就一定明智了。",
    "words": [
@@ -6726,7 +6726,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "他以追擊叛軍為由入侵了這個國家。",
    "words": [
@@ -6779,7 +6779,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "玛丽在哪里？",
    "words": [
@@ -6804,7 +6804,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "你相信她嗎?",
    "words": [
@@ -6833,7 +6833,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "這不是給你的。",
    "words": [
@@ -6866,7 +6866,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "周圍只有我在用數位相機吧？",
    "words": [
@@ -6911,7 +6911,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "有時從辦公室回家的路上他會到這家書店看一看。",
    "words": [
@@ -6976,7 +6976,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "荷兰分成十二个省。",
    "words": [
@@ -7005,7 +7005,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我特別喜歡小扁豆湯。",
    "words": [
@@ -7038,7 +7038,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "信息不是知识，知识不是智慧，智慧不是真相，真相不是美貌，美貌不是爱，爱不是音乐，音乐是最好的。",
    "words": [
@@ -7163,7 +7163,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "在这停留，这不可能。",
    "words": [
@@ -7204,7 +7204,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我的身体被冻得瑟瑟发抖。",
    "words": [
@@ -7245,7 +7245,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "瑪莉很喜歡那個小女孩。",
    "words": [
@@ -7278,7 +7278,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "学生们在探讨语言和文化。",
    "words": [
@@ -7319,7 +7319,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我要跟你一起去買麵包。",
    "words": [
@@ -7368,7 +7368,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我在给魔鬼当辩护士。",
    "words": [
@@ -7405,7 +7405,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "你以前可以從這裡看到教堂。",
    "words": [
@@ -7446,7 +7446,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "你會說義大利語嗎？",
    "words": [
@@ -7487,7 +7487,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "大家都带着铅笔吗？",
    "words": [
@@ -7524,7 +7524,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "狗會做夢嗎？",
    "words": [
@@ -7557,7 +7557,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我會看著你。",
    "words": [
@@ -7586,7 +7586,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "這個故事聽起來可能很奇怪，但卻是千真萬確的。",
    "words": [
@@ -7651,7 +7651,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "這次別迷路。",
    "words": [
@@ -7676,7 +7676,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "在我的高中，法语是一门选修课。",
    "words": [
@@ -7725,7 +7725,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "她喜歡柳橙嗎？",
    "words": [
@@ -7754,7 +7754,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我要说的只能是你知我知。",
    "words": [
@@ -7803,7 +7803,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "這輛是你的車。",
    "words": [
@@ -7836,7 +7836,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我不那麼會打網球。",
    "words": [
@@ -7873,7 +7873,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我会为此作出贡献的！",
    "words": [
@@ -7902,7 +7902,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "把麵團擀成方形。",
    "words": [
@@ -7939,7 +7939,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "谁不想活得洒脱点?",
    "words": [
@@ -7976,7 +7976,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "您是否知道，明天会不会下雨？",
    "words": [
@@ -8021,7 +8021,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "在火灾中我掉了我的鞋。",
    "words": [
@@ -8070,7 +8070,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "俄羅斯是世界上最大的國家。",
    "words": [
@@ -8111,7 +8111,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "擊掌。",
    "words": [
@@ -8128,7 +8128,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "铝的熔点大约700度。",
    "words": [
@@ -8165,7 +8165,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "只有六人出席了會議。",
    "words": [
@@ -8202,7 +8202,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "许多常见科属植物中的有效成分都是生物碱。",
    "words": [
@@ -8255,7 +8255,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "他曾是孩子们的偶像。",
    "words": [
@@ -8296,7 +8296,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "在这个房间里我很舒服。",
    "words": [
@@ -8337,7 +8337,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "您是哪國人？",
    "words": [
@@ -8366,7 +8366,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我兄弟向你送上他們的敬意。",
    "words": [
@@ -8415,7 +8415,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "这么无聊的电影！没有东西发生！",
    "words": [
@@ -8460,7 +8460,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "他结婚是为了钱。",
    "words": [
@@ -8493,7 +8493,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我正在开发一个安卓应用。",
    "words": [
@@ -8530,7 +8530,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "英文裡面很多字的字母是不發音的。",
    "words": [
@@ -8583,7 +8583,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "汤姆读了起来。",
    "words": [
@@ -8612,7 +8612,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "她常常感冒。",
    "words": [
@@ -8637,7 +8637,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "我覺得海吉拉就是一群怪人，總在街上大喊大叫，嚇得我都不敢靠近。",
    "words": [
@@ -8726,7 +8726,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "“这看上去很有意思。”Hiroshi说道。",
    "words": [
@@ -8775,7 +8775,7 @@
   {
    "params": {
     "language": "zh",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "他从酒壶里喝了一大口。",
    "words": [
@@ -15698,7 +15698,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "すもももももももものうち",
    "words": [
@@ -15735,7 +15735,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "東京都に住む。",
    "words": [
@@ -15764,7 +15764,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "  前後に空白  ",
    "words": [
@@ -15785,7 +15785,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "全角　空白",
    "words": [
@@ -15806,7 +15806,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "〜～−－‖∥¢£¬",
    "words": [
@@ -15823,7 +15823,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ｶﾀｶﾅとﾊﾝｶｸ",
    "words": [
@@ -15844,7 +15844,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ＡＢＣ１２３とabc123",
    "words": [
@@ -15881,7 +15881,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "αβγとабв",
    "words": [
@@ -15910,7 +15910,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "𠮷野家で食べた",
    "words": [
@@ -15939,7 +15939,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "2026年12月5日（土）",
    "words": [
@@ -15984,7 +15984,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "iPhone15を買った",
    "words": [
@@ -16013,7 +16013,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ヴァイオリン",
    "words": [
@@ -16026,7 +16026,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "一二三四五六七八九十百千万億兆",
    "words": [
@@ -16095,7 +16095,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "かなカナ漢字ABC123!?",
    "words": [
@@ -16128,7 +16128,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "",
    "words": []
@@ -16136,7 +16136,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "　",
    "words": [
@@ -16149,7 +16149,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ｱｲｳｴｵ",
    "words": [
@@ -16162,7 +16162,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "😀絵文字",
    "words": [
@@ -16179,7 +16179,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "0.3のシャー芯",
    "words": [
@@ -16212,7 +16212,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "メール/ニュース",
    "words": [
@@ -16233,7 +16233,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "「ちょっとカタいかな～」",
    "words": [
@@ -16266,7 +16266,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "かなり多くの人々が今なおそれを信じている。",
    "words": [
@@ -16327,7 +16327,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "外国人参政権",
    "words": [
@@ -16348,7 +16348,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "この先生きのこるには",
    "words": [
@@ -16381,7 +16381,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ーーーー",
    "words": [
@@ -16394,7 +16394,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "あああああああああああああああああああああああああああああ",
    "words": [
@@ -16463,7 +16463,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "トムが家賃を期日までに払わないのには、それなりの理由があった。",
    "words": [
@@ -16552,7 +16552,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "君は字がうまいね。",
    "words": [
@@ -16589,7 +16589,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "友人の父親が急死したのを大変気の毒に思った。",
    "words": [
@@ -16658,7 +16658,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "通行券は家に忘れた。",
    "words": [
@@ -16699,7 +16699,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "その時計は止まっている。",
    "words": [
@@ -16736,7 +16736,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "銀行は病院の左手にあります。",
    "words": [
@@ -16781,7 +16781,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼のまぬけな返答を聞いてみんなびっくりした。",
    "words": [
@@ -16846,7 +16846,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "次はもっと上手に歌えたらいいな。",
    "words": [
@@ -16895,7 +16895,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼は若いころ、多くの苦難を経験した。",
    "words": [
@@ -16956,7 +16956,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "これは主要な決定要素が存在していない興味深い例である。",
    "words": [
@@ -17033,7 +17033,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼女は自分で行かねばならなかった。",
    "words": [
@@ -17086,7 +17086,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "静かに、子供たちが眠っています。",
    "words": [
@@ -17139,7 +17139,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "もちろん僕もやるよ！",
    "words": [
@@ -17172,7 +17172,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "私は彼に明日来なさいと言った。",
    "words": [
@@ -17225,7 +17225,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼は決して政治家の圧力に屈しないだろう。",
    "words": [
@@ -17286,7 +17286,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "パソコン３台持ってるよ。",
    "words": [
@@ -17323,7 +17323,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "時々かんしゃくを抑えきれなくなる。",
    "words": [
@@ -17368,7 +17368,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ラジオはテレビに取って代わられた。",
    "words": [
@@ -17417,7 +17417,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "磯野さん一家はよくハイキングに行ったものだ。",
    "words": [
@@ -17474,7 +17474,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "いつでも、お前の味方だからな。",
    "words": [
@@ -17523,7 +17523,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "操作スイッチと緊急スイッチの距離が48㎜以上になっているか？",
    "words": [
@@ -17600,7 +17600,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "これが、いわゆるノルマン征服である。",
    "words": [
@@ -17649,7 +17649,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼女にローラースケートの仕方を教えてやりなさい。",
    "words": [
@@ -17702,7 +17702,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼の給料は安すぎて一家を支えていけない。",
    "words": [
@@ -17767,7 +17767,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "その問題は難なく克服できる。",
    "words": [
@@ -17804,7 +17804,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "もし私の助言に従っていたら、きみは今そんな困ったことになっていないのに。",
    "words": [
@@ -17909,7 +17909,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "あなたの姉さんはピアノが上手ですね。",
    "words": [
@@ -17958,7 +17958,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "私はロンドン大学の学生です。",
    "words": [
@@ -17999,7 +17999,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "電話するの忘れないでね。",
    "words": [
@@ -18040,7 +18040,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼は一日中歩いて完全に疲れていた。",
    "words": [
@@ -18105,7 +18105,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "新しいテレビを買ったんだ。",
    "words": [
@@ -18146,7 +18146,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "どうぞ、こちらの方へおこしください。",
    "words": [
@@ -18191,7 +18191,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "腕時計を直してもらったんだけど、また壊れちゃったのよね。",
    "words": [
@@ -18272,7 +18272,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "あなたの意見は私のとは全く異なる。",
    "words": [
@@ -18325,7 +18325,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "もう彼女には会わないよ。",
    "words": [
@@ -18366,7 +18366,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "トムは、何を頼んでもそつなくこなすことができます。",
    "words": [
@@ -18439,7 +18439,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ビルは旅行用に１００ドルを貯金した。",
    "words": [
@@ -18504,7 +18504,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "京都の出身ですか。",
    "words": [
@@ -18537,7 +18537,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "このビデオデッキは正しく機能しない。",
    "words": [
@@ -18578,7 +18578,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "結果はどうなったの？",
    "words": [
@@ -18615,7 +18615,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "何が彼女にプロポーズするように彼を誘惑したのか。",
    "words": [
@@ -18688,7 +18688,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "食べ過ぎに注意しなければならないことを覚えておきなさい。",
    "words": [
@@ -18761,7 +18761,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼はさよならも言わずに去って行った。",
    "words": [
@@ -18818,7 +18818,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼女が嘘をついたのは明らかだ。",
    "words": [
@@ -18871,7 +18871,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼がどこへ行ったのかまったく見当がつかない。",
    "words": [
@@ -18936,7 +18936,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼はこの町の産業を視察するために近く当地へやって来ます。",
    "words": [
@@ -19013,7 +19013,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "上司はその大変な仕事を私に割り当てた。",
    "words": [
@@ -19070,7 +19070,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "例によって、トムは遅刻した。",
    "words": [
@@ -19115,7 +19115,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "少年ながら、彼はたいへん思慮深い。",
    "words": [
@@ -19160,7 +19160,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ついにフルコンプしたぞ！",
    "words": [
@@ -19193,7 +19193,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ジムは日本が好きになった。",
    "words": [
@@ -19238,7 +19238,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "私はまだ高校生です。",
    "words": [
@@ -19271,7 +19271,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "ラッコは背泳ぎをしながら蛤を食べるのが大好きです。",
    "words": [
@@ -19336,7 +19336,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "日本は多くの自動車を外国へ輸出している。",
    "words": [
@@ -19397,7 +19397,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "私は彼が英語を話せるのを知らなかった。",
    "words": [
@@ -19458,7 +19458,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "それを聞いてうれしいよ。",
    "words": [
@@ -19495,7 +19495,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "真昼の太陽がテニスコートを目も眩むほどに照らしあげた。",
    "words": [
@@ -19568,7 +19568,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "彼はそれまで怠けていたので試験に落第した。",
    "words": [
@@ -19637,7 +19637,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "はじめ彼が何を言っているのかわからなかった。",
    "words": [
@@ -19702,7 +19702,7 @@
   {
    "params": {
     "language": "ja",
-    "partOfSpeech": true
+    "part_of_speech": true
    },
    "value": "いくつかのりんごは木になったまま腐った。",
    "words": [

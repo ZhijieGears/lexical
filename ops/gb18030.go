@@ -1,7 +1,6 @@
 package ops
 
 import (
-	"sync"
 	"unicode/utf8"
 
 	"golang.org/x/text/encoding/simplifiedchinese"
@@ -349,12 +348,12 @@ var gbRanges = [...]struct {
 	{189000, 0x10000},
 }
 
-type gbTables struct {
+type gbTable struct {
 	decode [23940]rune
 	encode [0x10000]uint16
 }
 
-var gbOnce = sync.OnceValue(buildGB)
+var gbTables = lazy[*gbTable]{build: buildGB}
 
 func gbPointer(lead, trail byte) int {
 	offset := 0x40
@@ -367,8 +366,8 @@ func gbPointer(lead, trail byte) int {
 // golang.org/x/text v0.44.0 decodes the user-defined areas and the codes in gbPrivateUse to U+FFFD and agrees with
 // index-gb18030 of the WHATWG Encoding Standard everywhere else; that index maps 0xA3 0xA0 to U+3000 instead of
 // the user-defined U+E5E5.
-func buildGB() *gbTables {
-	t := &gbTables{}
+func buildGB() *gbTable {
+	t := &gbTable{}
 	special := map[int]int{}
 	for i, e := range gbPrivateUse {
 		special[gbPointer(byte(e.code>>8), byte(e.code&0xFF))] = i
@@ -442,7 +441,7 @@ func gbRangesPointer(r rune) uint32 {
 
 // The gb18030 decoder of the WHATWG Encoding Standard, section 10.2.1, including where a failed sequence resumes.
 func decodeGB18030(b []byte) string {
-	t := gbOnce()
+	t := gbTables.get()
 	out := make([]byte, 0, len(b)*3/2)
 	for i := 0; i < len(b); {
 		c := b[i]
@@ -501,7 +500,7 @@ func decodeGB18030(b []byte) string {
 
 // The gb18030 and gbk encoders of the WHATWG Encoding Standard, section 10.2.2.
 func encodeGB18030(s string, gbk bool) ([]byte, int) {
-	t := gbOnce()
+	t := gbTables.get()
 	out := make([]byte, 0, len(s))
 	bad := 0
 	for _, r := range s {

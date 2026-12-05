@@ -14,7 +14,7 @@ functions:
         - {name: HanLP, project: https://github.com/hankcs/HanLP, version: v1.8.6, lang: java, license: Apache-2.0, why: "没有量：1.x（Java）的词典与模型可再分发，但切法是它自己的算法，Go 里没有实现；2.x 是 Python 的深度学习模型，要另写；有标准答案的语料（SIGHAN 等）只许研究用，比不了准确率。要不要另做由维护者定"}
     - part: 中文词性
       status: 进行中
-      note: "segmentWords 带 partOfSpeech：照 jieba 0.42.1 的 jieba.posseg.cut，词典里的词取词典的词性，词典外的连续单字由 posseg 的隐马尔可夫模型（词位与词性的组合，约 250 个状态）同时切分与标注；标记是 jieba 的（ICTCLAS 一类：n、v、nr、ns、m、eng、x……）。这时 % 与 - 不并进字母数字块，切法与不带词性时有几处不同，这是 jieba 的行为。用例 85 个。只有自己写的与 jieba 一致，选它；每句约 38 µs（两轮 38.6、38.0 µs），gse 与 gojieba 快 5–6 倍是因为词典外的词不跑词性模型（用例只过 34、36 个），jiebago 慢约 25 倍"
+      note: "segmentWords 带 part_of_speech：照 jieba 0.42.1 的 jieba.posseg.cut，词典里的词取词典的词性，词典外的连续单字由 posseg 的隐马尔可夫模型（词位与词性的组合，约 250 个状态）同时切分与标注；标记是 jieba 的（ICTCLAS 一类：n、v、nr、ns、m、eng、x……）。这时 % 与 - 不并进字母数字块，切法与不带词性时有几处不同，这是 jieba 的行为。用例 85 个。只有自己写的与 jieba 一致，选它；每句约 38 µs（两轮 38.6、38.0 µs），gse 与 gojieba 快 5–6 倍是因为词典外的词不跑词性模型（用例只过 34、36 个），jiebago 慢约 25 倍"
       candidates:
         - {own: true, cases: 85/85, ns: [38576, 38027], cpu: [50368, 49699], alloc: [22139, 22139], mem: [36008232, 36009032], chosen: true, lang: go, uses: [golang.org/x/text language v0.44.0]}
         - {name: go-ego/gse, project: https://github.com/go-ego/gse, version: v1.3.3, lang: go, license: Apache-2.0, cases: 34/85, ns: [6247, 6203], cpu: [9628, 9611], alloc: [6546, 6546], mem: [94768440, 94780720], note: Pos, why: "人名等词典外的词切成单字（李 小 福），字母与数字都标 x；快约 6 倍是因为词典外的词不跑 posseg 的模型"}
@@ -31,7 +31,7 @@ functions:
         - {name: Sudachi（SudachiDict）, project: https://github.com/WorksApplications/SudachiDict, version: v20261015, lang: data, license: Apache-2.0, why: "没有做：切法是 Sudachi 自己的（三种粒度的切分、文字的规范化），Go 里没有实现；词典比 UniDic 还大。要不要做由维护者定"}
     - part: 日文词性
       status: 进行中
-      note: "segmentWords 的 ja 带 partOfSpeech：IPAdic 的词性，取前四个特征、去掉空的（*），用 - 连起来（名詞-固有名詞-地域-一般）。切法与不带词性时相同。用例 86 个。自己写的两轮 12.7、12.0 µs，kagome 14.9、14.5 µs，快约 15%，选自己写的"
+      note: "segmentWords 的 ja 带 part_of_speech：IPAdic 的词性，取前四个特征、去掉空的（*），用 - 连起来（名詞-固有名詞-地域-一般）。切法与不带词性时相同。用例 86 个。自己写的两轮 12.7、12.0 µs，kagome 14.9、14.5 µs，快约 15%，选自己写的"
       candidates:
         - {own: true, cases: 86/86, ns: [12671, 12043], cpu: [19019, 18411], alloc: [14460, 14461], mem: [60242664, 60238800], chosen: true, lang: go, uses: [golang.org/x/text encoding/japanese v0.44.0]}
         - {name: ikawaha/kagome, project: https://github.com/ikawaha/kagome, version: v2.11.1, lang: go, license: Apache-2.0, cases: 83/86, ns: [14921, 14470], cpu: [18548, 18110], alloc: [7779, 7779], mem: [92886544, 92879656], note: kagome-dict/ipa v1.2.7, why: "同上（〜 − ‖ 的对应）；同一写法、同代价的词取的不同（なお 取 副詞，MeCab 取 接続詞）；慢约 15%"}
@@ -39,11 +39,11 @@ functions:
   "文字转写：繁简转换、拼音（多音字）、日文假名与罗马字、各文字的拉丁转写":
     - part: 繁简转换
       status: 进行中
-      note: "照 OpenCC 1.4.2 的做法自己写：码表与配置是数据包 opencc（Apache-2.0，署名见 README），构建程序照 OpenCC 的构建生成五张派生表；16 种转换在 14 万行语料上与 OpenCC 1.4.2 的 Python 包逐字一致，包括 fontSafe 关掉 tofu-risk 表的结果（bench/results/2026-12-05-opencc/）。两个 Go 库的码表旧，同一语料上 s2t 有 4.5%–5.7%、t2s 有 3.1%–3.7% 的行不同，t2jp 全错，hk2sp、s2hkp 没有；常驻内存约 36 MB，自己写的约 4.4 MB。用例：自己写的 41/41，longbridgeapp/opencc v0.3.13 与 liuzl/gocc（2023-12-31）各 26/41。两个 Go 库都只是逐字最长匹配加旧码表，选自己写的"
+      note: "照 OpenCC 1.4.2 的做法自己写：码表与配置是数据包 opencc（Apache-2.0，署名见 README），构建程序照 OpenCC 的构建生成五张派生表；16 种转换在 14 万行语料上与 OpenCC 1.4.2 的 Python 包逐字一致，包括 font_safe 关掉 tofu-risk 表的结果（bench/results/2026-12-05-opencc/）。两个 Go 库的码表旧，同一语料上 s2t 有 4.5%–5.7%、t2s 有 3.1%–3.7% 的行不同，t2jp 全错，hk2sp、s2hkp 没有；常驻内存约 36 MB，自己写的约 4.4 MB。用例：自己写的 41/41，longbridgeapp/opencc v0.3.13 与 liuzl/gocc（2023-12-31）各 26/41。两个 Go 库都只是逐字最长匹配加旧码表，选自己写的"
       refs: [{title: OpenCC 1.4.2, url: https://github.com/BYVoid/OpenCC/tree/ver.1.4.2}]
       candidates:
         - {own: true, cases: 41/41, ns: [1157, 1178], cpu: [1241, 1260], alloc: [120, 120], mem: [10065208, 10066072], chosen: true, lang: go}
-        - {name: longbridgeapp/opencc, project: https://github.com/longbridgeapp/opencc, version: v0.3.13, lang: go, license: Apache-2.0, cases: 26/41, ns: [2235, 2094], cpu: [2973, 2766], alloc: [1640, 1640], mem: [36262400, 36267976], why: "码表旧（同一语料上 s2t 有 4.5% 的行与 OpenCC 1.4.2 不同），没有 s2hkp、hk2sp，t2jp 全错，没有 fontSafe；两轮都慢约 1.9 倍，常驻内存多约 31 MB"}
+        - {name: longbridgeapp/opencc, project: https://github.com/longbridgeapp/opencc, version: v0.3.13, lang: go, license: Apache-2.0, cases: 26/41, ns: [2235, 2094], cpu: [2973, 2766], alloc: [1640, 1640], mem: [36262400, 36267976], why: "码表旧（同一语料上 s2t 有 4.5% 的行与 OpenCC 1.4.2 不同），没有 s2hkp、hk2sp，t2jp 全错，没有 font_safe；两轮都慢约 1.9 倍，常驻内存多约 31 MB"}
         - {name: liuzl/gocc, project: https://github.com/liuzl/gocc, version: v0.0.0-20231231122217-0372e1059ca5, lang: go, license: Apache-2.0, cases: 26/41, ns: [1708, 1624], cpu: [2404, 2294], alloc: [1722, 1722], mem: [36209424, 36203736], why: "码表旧（同一语料上 s2t 有 5.7% 的行与 OpenCC 1.4.2 不同），缺的转换与 longbridgeapp/opencc 相同；两轮都慢约 1.45 倍，常驻内存多约 31 MB"}
     - part: 汉字转拼音
       status: 进行中

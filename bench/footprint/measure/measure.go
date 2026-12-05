@@ -5,7 +5,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
+
+	"github.com/ZhijieGears/devkit/go/bench"
 
 	_ "github.com/ZhijieGears/lexical/gen"
 )
@@ -44,33 +45,28 @@ func cases(dir string) (values []string, lists [][]string) {
 	return values, lists
 }
 
+type testCase struct {
+	value string
+	list  []string
+}
+
 func Run(each func(string), list func([]string)) {
-	vs, ls := cases(filepath.Join("..", "tests", "cases"))
-	for range 100 {
+	bench.Footprint(func() []testCase {
+		vs, ls := cases(filepath.Join("..", "tests", "cases"))
+		out := make([]testCase, 0, len(vs)+len(ls))
 		for _, v := range vs {
-			if each != nil {
-				func() {
-					defer func() { _ = recover() }()
-					each(v)
-				}()
-			}
+			out = append(out, testCase{value: v})
 		}
 		for _, l := range ls {
-			if list != nil {
-				func() {
-					defer func() { _ = recover() }()
-					list(l)
-				}()
-			}
+			out = append(out, testCase{list: l})
 		}
-	}
-	runtime.GC()
-	runtime.GC()
-	var m runtime.MemStats
-	runtime.ReadMemStats(&m)
-	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
-	runtime.KeepAlive(vs)
-	runtime.KeepAlive(ls)
-	runtime.KeepAlive(each)
-	runtime.KeepAlive(list)
+		return out
+	}, func(c testCase) {
+		switch {
+		case c.list != nil && list != nil:
+			list(c.list)
+		case c.list == nil && each != nil:
+			each(c.value)
+		}
+	})
 }

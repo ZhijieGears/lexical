@@ -7,4 +7,4 @@ import (
 	"github.com/ZhijieGears/lexical/data"
 )
 
-func main() { build.Main(lexical.Manifest, data.Recipes) }
+func main() { build.Main(lexical.Manifest, data.Recipes()) }

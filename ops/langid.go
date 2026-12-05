@@ -199,53 +199,57 @@ var charsToLanguages = []struct{ chars, codes string }{
 	{"Éé", "ca cs fr hu is ga it pt sk es vi yo"},
 }
 
-var (
-	linguaIndex      = map[string]int{}
-	languageZh       int
-	languageJa       int
-	scriptLanguage   [scriptCount]int
-	sharedCharacters []struct {
+var errLinguaData = errors.New("lingua data")
+
+type linguaTable struct {
+	index          map[string]int
+	zh, ja         int
+	scriptLanguage [scriptCount]int
+	shared         []struct {
 		chars     string
 		languages []int
 	}
-	errLinguaData = errors.New("lingua data")
-)
+}
 
-func init() {
+var linguaTables = lazy[*linguaTable]{build: buildLinguaTables}
+
+func buildLinguaTables() *linguaTable {
+	t := &linguaTable{index: map[string]int{}}
 	for i, l := range LinguaLanguages {
-		linguaIndex[l.Code] = i
+		t.index[l.Code] = i
 	}
-	languageZh, languageJa = linguaIndex["zh"], linguaIndex["ja"]
+	t.zh, t.ja = t.index["zh"], t.index["ja"]
 	for s := range scriptCount {
-		scriptLanguage[s] = unknown
+		t.scriptLanguage[s] = unknown
 		for l, lang := range LinguaLanguages {
 			if slices.Contains(lang.scripts, s) {
-				if scriptLanguage[s] == unknown {
-					scriptLanguage[s] = l
+				if t.scriptLanguage[s] == unknown {
+					t.scriptLanguage[s] = l
 				} else {
-					scriptLanguage[s] = -2
+					t.scriptLanguage[s] = -2
 				}
 			}
 		}
-		if scriptLanguage[s] == -2 {
-			scriptLanguage[s] = unknown
+		if t.scriptLanguage[s] == -2 {
+			t.scriptLanguage[s] = unknown
 		}
 	}
 	for _, m := range charsToLanguages {
 		var ls []int
 		for _, c := range strings.Fields(m.codes) {
-			ls = append(ls, linguaIndex[c])
+			ls = append(ls, t.index[c])
 		}
-		sharedCharacters = append(sharedCharacters, struct {
+		t.shared = append(t.shared, struct {
 			chars     string
 			languages []int
 		}{m.chars, ls})
 	}
+	return t
 }
 
 // LinguaLanguage gives the index of a language by its ISO 639-1 code.
 func LinguaLanguage(code string) (int, bool) {
-	i, ok := linguaIndex[code]
+	i, ok := linguaTables.get().index[code]
 	return i, ok
 }
 
@@ -285,7 +289,7 @@ func NewLanguageID(rows func(each func(kind, key, value string) error) error) (*
 				id.start = append(id.start, uint32(len(id.entries))) //nolint:gosec // a few million n-grams
 				for _, f := range fields[1:] {
 					code, index, _ := strings.Cut(f, ":")
-					l, ok := linguaIndex[code]
+					l, ok := linguaTables.get().index[code]
 					i, err := strconv.Atoi(index)
 					if !ok || err != nil || i < 0 || i >= len(id.logs) || i >= 1<<24 {
 						return fmt.Errorf("%w: %s n-grams: %q", errLinguaData, key, f)
@@ -371,8 +375,9 @@ func mostCounted(counts map[int]int) int {
 
 // byRules is detectLanguageWithRules of lingua-go 1.4.0: each word votes for the language whose script or unique characters it uses.
 func byRules(ws []string, among Languages) int {
+	t := linguaTables.get()
 	single := map[int]int{}
-	for s, l := range scriptLanguage {
+	for s, l := range t.scriptLanguage {
 		if l != unknown && among.Has(l) {
 			single[s] = l
 		}
@@ -394,9 +399,9 @@ func byRules(ws []string, among Languages) int {
 			}
 			switch {
 			case unicode.Is(unicode.Han, r):
-				votes[languageZh]++
+				votes[t.zh]++
 			case unicode.In(r, unicode.Hiragana, unicode.Katakana):
-				votes[languageJa]++
+				votes[t.ja]++
 			case unicode.In(r, unicode.Latin, unicode.Cyrillic, unicode.Devanagari):
 				for l, lang := range LinguaLanguages {
 					if lang.unique != "" && among.Has(l) && strings.ContainsRune(lang.unique, r) {
@@ -405,8 +410,8 @@ func byRules(ws []string, among Languages) int {
 				}
 			}
 		}
-		_, zh := votes[languageZh]
-		_, ja := votes[languageJa]
+		_, zh := votes[t.zh]
+		_, ja := votes[t.ja]
 		vote := unknown
 		switch {
 		case len(votes) == 0:
@@ -415,7 +420,7 @@ func byRules(ws []string, among Languages) int {
 				vote = l
 			}
 		case zh && ja:
-			vote = languageJa
+			vote = t.ja
 		default:
 			vote = mostCounted(votes)
 		}
@@ -435,10 +440,10 @@ func byRules(ws []string, among Languages) int {
 			return l
 		}
 	case 2:
-		_, zh := total[languageZh]
-		_, ja := total[languageJa]
+		_, zh := total[t.zh]
+		_, ja := total[t.ja]
 		if zh && ja {
-			return languageJa
+			return t.ja
 		}
 	}
 	return mostCounted(total)
@@ -467,7 +472,7 @@ func byScript(ws []string, among Languages) Languages {
 		}
 	}
 	shared := map[int]int{}
-	for _, m := range sharedCharacters {
+	for _, m := range linguaTables.get().shared {
 		for _, w := range ws {
 			for _, c := range m.chars {
 				if strings.ContainsRune(w, c) {
@@ -634,7 +639,7 @@ func LanguagesOf(codes []gen.DetectableLanguage) Languages {
 	}
 	var s Languages
 	for _, c := range codes {
-		if l, ok := linguaIndex[string(c)]; ok {
+		if l, ok := linguaTables.get().index[string(c)]; ok {
 			s.Add(l)
 		}
 	}

@@ -9,7 +9,6 @@ import (
 	"io"
 	"os"
 	"path"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -138,8 +137,8 @@ func canonicalWords(s string) []string {
 }
 
 var (
-	rbnfOrdinalForms = regexp.MustCompile(`\{([^{}]*)\}`)
-	rbnfSubstitution = regexp.MustCompile(`=[^=]*=|[←→]+|;`)
+	rbnfOrdinalForms = lazyRegexp{expr: `\{([^{}]*)\}`}
+	rbnfSubstitution = lazyRegexp{expr: `=[^=]*=|[←→]+|;`}
 )
 
 // ordinalSuffixes reads, in CLDR 48.0 RBNF files, the suffixes of the digit ordinal rules (%digits-ordinal…, and the %%dord… sets they use)
@@ -167,12 +166,12 @@ func ordinalSuffixes(file []byte) ([]string, error) {
 		for _, r := range rules {
 			text := r[1]
 			if strings.Contains(text, "$(ordinal,") {
-				for _, m := range rbnfOrdinalForms.FindAllStringSubmatch(text, -1) {
+				for _, m := range rbnfOrdinalForms.get().FindAllStringSubmatch(text, -1) {
 					out = append(out, canonicalWords(m[1])...)
 				}
 				continue
 			}
-			out = append(out, canonicalWords(rbnfSubstitution.ReplaceAllString(text, ""))...)
+			out = append(out, canonicalWords(rbnfSubstitution.get().ReplaceAllString(text, ""))...)
 		}
 	}
 	return out, nil
@@ -207,7 +206,7 @@ func (f *cldrFormat) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-var dateSkeleton = regexp.MustCompile(`^[yMLdE]+$`)
+var dateSkeleton = lazyRegexp{expr: `^[yMLdE]+$`}
 
 func localeDates(g cldrGregorian, ordinals []string) (ops.DateLocaleData, error) {
 	d := ops.DateLocaleData{Months: map[string]int{}, Labels: map[string]byte{}, Ignore: map[string]bool{}}
@@ -268,7 +267,7 @@ func localeDates(g cldrGregorian, ordinals []string) (ops.DateLocaleData, error)
 		patterns = append(patterns, string(p))
 	}
 	for k, p := range g.DateTimeFormat.AvailableFormats {
-		if dateSkeleton.MatchString(strings.Split(k, "-")[0]) {
+		if dateSkeleton.get().MatchString(strings.Split(k, "-")[0]) {
 			patterns = append(patterns, p)
 		}
 	}

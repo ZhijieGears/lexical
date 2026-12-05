@@ -28,7 +28,7 @@ const halfwidth = "。「」、・ヲァィゥェォャュョッー" +
 	"\u0000ㅛㅜㅝㅞㅟㅠ\u0000\u0000ㅡㅢㅣ\u0000\u0000\u0000¢" +
 	"£¬¯¦¥₩\u0000│←↑→↓■○"
 
-var halfwidthTable = []rune(halfwidth)
+var halfwidthTable = lazy[[]rune]{build: func() []rune { return []rune(halfwidth) }}
 
 func foldWidth(r rune, all bool) rune {
 	switch {
@@ -48,7 +48,7 @@ func foldWidth(r rune, all bool) rune {
 		}
 	case r >= 0xFFE0 && r <= 0xFFE6 && !all:
 	case r >= 0xFF61 && r <= 0xFFEE:
-		if m := halfwidthTable[r-0xFF61]; m != 0 {
+		if m := halfwidthTable.get()[r-0xFF61]; m != 0 {
 			return m
 		}
 	}

@@ -1,6 +1,6 @@
 {
  "operation": "convertChinese",
- "note": "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for fontSafe.",
+ "note": "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe.",
  "cases": [
   {
    "params": {
@@ -278,7 +278,7 @@
   {
    "params": {
     "conversion": "t2s",
-    "fontSafe": true
+    "font_safe": true
    },
    "value": "乾坤 著作 嵼",
    "text": "乾坤 著作 嵼"
@@ -286,7 +286,7 @@
   {
    "params": {
     "conversion": "t2s",
-    "fontSafe": true
+    "font_safe": true
    },
    "value": "韛與䀹",
    "text": "韛与䀹"

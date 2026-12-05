@@ -6,7 +6,7 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 
-	"golang.org/x/text/encoding/htmlindex"
+	xunicode "golang.org/x/text/encoding/unicode"
 	"golang.org/x/text/transform"
 
 	"github.com/ZhijieGears/lexical/gen"
@@ -17,46 +17,56 @@ type codec struct {
 	encode func(string) ([]byte, int)
 }
 
-var codecs = func() map[gen.Encoding]codec {
-	m := map[gen.Encoding]codec{
-		gen.EncodingGb18030:   {decodeGB18030, func(s string) ([]byte, int) { return encodeGB18030(s, false) }},
-		gen.EncodingGbk:       {decodeGB18030, func(s string) ([]byte, int) { return encodeGB18030(s, true) }},
-		gen.EncodingBig5:      {decodeBig5, encodeBig5},
-		gen.EncodingShiftJis:  {decodeShiftJIS, encodeShiftJIS},
-		gen.EncodingEucJp:     {decodeEUCJP, encodeEUCJP},
-		gen.EncodingIso2022Jp: {decodeISO2022JP, encodeISO2022JP},
-		gen.EncodingEucKr:     {decodeEUCKR, encodeEUCKR},
-		gen.EncodingUtf8:      {decodeUTF8, func(s string) ([]byte, int) { return []byte(s), 0 }},
-		gen.EncodingUtf16le:   {func(b []byte) string { return decodeUTF16(b, false) }, func(s string) ([]byte, int) { return encodeUTF16(s, false), 0 }},
-		gen.EncodingUtf16be:   {func(b []byte) string { return decodeUTF16(b, true) }, func(s string) ([]byte, int) { return encodeUTF16(s, true), 0 }},
+func codecOf(name gen.Encoding) codec {
+	if c, ok := multiByteCodec(name); ok {
+		return c
 	}
-	for _, e := range gen.Encoding("").AllValues() {
-		if _, ok := m[e]; !ok {
-			m[e] = codec{
-				func(b []byte) string { return singleByteTable(e).decodeBytes(b) },
-				func(s string) ([]byte, int) { return singleByteTable(e).encodeString(s) },
-			}
-		}
+	return codec{
+		func(b []byte) string { return singleByteTable(name).decodeBytes(b) },
+		func(s string) ([]byte, int) { return singleByteTable(name).encodeString(s) },
 	}
-	return m
-}()
+}
+
+func multiByteCodec(name gen.Encoding) (codec, bool) {
+	switch name { //nolint:exhaustive // the single-byte encodings are singleByteTable's
+	case gen.EncodingGb18030:
+		return codec{decodeGB18030, func(s string) ([]byte, int) { return encodeGB18030(s, false) }}, true
+	case gen.EncodingGbk:
+		return codec{decodeGB18030, func(s string) ([]byte, int) { return encodeGB18030(s, true) }}, true
+	case gen.EncodingBig5:
+		return codec{decodeBig5, encodeBig5}, true
+	case gen.EncodingShiftJis:
+		return codec{decodeShiftJIS, encodeShiftJIS}, true
+	case gen.EncodingEucJp:
+		return codec{decodeEUCJP, encodeEUCJP}, true
+	case gen.EncodingIso2022Jp:
+		return codec{decodeISO2022JP, encodeISO2022JP}, true
+	case gen.EncodingEucKr:
+		return codec{decodeEUCKR, encodeEUCKR}, true
+	case gen.EncodingUtf8:
+		return codec{decodeUTF8, func(s string) ([]byte, int) { return []byte(s), 0 }}, true
+	case gen.EncodingUtf16le:
+		return codec{func(b []byte) string { return decodeUTF16(b, false) }, func(s string) ([]byte, int) { return encodeUTF16(s, false), 0 }}, true
+	case gen.EncodingUtf16be:
+		return codec{func(b []byte) string { return decodeUTF16(b, true) }, func(s string) ([]byte, int) { return encodeUTF16(s, true), 0 }}, true
+	}
+	return codec{}, false
+}
 
 func Decode(name gen.Encoding, b []byte) gen.DecodeResult {
-	text := codecs[name].decode(b)
+	text := codecOf(name).decode(b)
 	return gen.DecodeResult{Text: text, Replacements: strings.Count(text, string(utf8.RuneError))}
 }
 
 func Encode(name gen.Encoding, s string) gen.EncodeResult {
-	out, bad := codecs[name].encode(s)
+	out, bad := codecOf(name).encode(s)
 	return gen.EncodeResult{Data: out, Unmappable: bad}
 }
-
-var utf8Decoder, _ = htmlindex.Get("utf-8")
 
 // The UTF-8 decoder of golang.org/x/text v0.44.0 replaces malformed sequences as the WHATWG Encoding Standard
 // (section 8.1.1) does; the standard's decode removes a leading byte order mark.
 func decodeUTF8(b []byte) string {
-	out, _, err := transform.Bytes(utf8Decoder.NewDecoder(), bytes.TrimPrefix(b, []byte{0xEF, 0xBB, 0xBF}))
+	out, _, err := transform.Bytes(xunicode.UTF8.NewDecoder(), bytes.TrimPrefix(b, []byte{0xEF, 0xBB, 0xBF}))
 	if err != nil {
 		panic(err)
 	}

@@ -155,16 +155,16 @@ func (UnimplementedHandler) Romanize(ctx context.Context, req *RomanizeRequest) 
 //
 // Chinese (zh or Mandarin cmn, with any script or region; not Cantonese yue) is split as jieba 0.42.1
 // splits it, with its dictionary and its hidden Markov model for words the dictionary lacks; every
-// character of the value is in exactly one word, spaces and punctuation included. With partOfSpeech
+// character of the value is in exactly one word, spaces and punctuation included. With part_of_speech
 // the words get jieba's tags (n noun, v verb, nr person name, ns place name, m number, eng Latin
 // letters and digits, x other; the ICTCLAS set), and jieba splits a few runs differently then: % and -
 // do not join the Latin letters and digits around them.
 //
 // Japanese (ja) is split as MeCab 0.996 splits it with mecab-ipadic 2.7.0-20070801: the path of least
 // cost through the dictionary words and the unknown words made by character class. Spaces between
-// words are not words, as in MeCab. With partOfSpeech the words get IPAdic's part of speech, its first
-// four features without the empty ones (名詞-固有名詞-地域-一般, 助詞-格助詞-一般,
-// 動詞-自立).
+// words are not words, as in MeCab. With part_of_speech the words get IPAdic's part of speech, its
+// first four features without the empty ones (名詞-固有名詞-地域-一般,
+// 助詞-格助詞-一般, 動詞-自立).
 //
 // A language this operation does not split yet gets the reason unsupported-language instead of words.
 //

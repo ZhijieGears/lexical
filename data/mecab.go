@@ -67,9 +67,22 @@ var ipadicFileOrder = []string{
 // jisX0208 holds the characters EUC-JP decoders disagree on: the WHATWG decoder of golang.org/x/text gives the
 // Windows forms (～ － ∥ ￠ ￡ ￢), the iconv of glibc 2.39 that MeCab dictionaries are built with gives the
 // JIS X 0208 mapping (https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/JIS/JIS0208.TXT).
-var jisX0208 = map[[2]byte]rune{
-	{0xA1, 0xC1}: '\u301C', {0xA1, 0xC2}: '\u2016', {0xA1, 0xDD}: '\u2212',
-	{0xA1, 0xF1}: '\u00A2', {0xA1, 0xF2}: '\u00A3', {0xA2, 0xCC}: '\u00AC',
+func jisX0208(lead, trail byte) (rune, bool) {
+	switch [2]byte{lead, trail} {
+	case [2]byte{0xA1, 0xC1}:
+		return '\u301C', true
+	case [2]byte{0xA1, 0xC2}:
+		return '\u2016', true
+	case [2]byte{0xA1, 0xDD}:
+		return '\u2212', true
+	case [2]byte{0xA1, 0xF1}:
+		return '\u00A2', true
+	case [2]byte{0xA1, 0xF2}:
+		return '\u00A3', true
+	case [2]byte{0xA2, 0xCC}:
+		return '\u00AC', true
+	}
+	return 0, false
 }
 
 func decodeEUCJP(b []byte) (string, error) {
@@ -90,7 +103,7 @@ func decodeEUCJP(b []byte) (string, error) {
 			n = 3
 		}
 		if n == 2 && i+1 < len(b) {
-			if r, ok := jisX0208[[2]byte{b[i], b[i+1]}]; ok {
+			if r, ok := jisX0208(b[i], b[i+1]); ok {
 				if err := flush(i); err != nil {
 					return "", err
 				}

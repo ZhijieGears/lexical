@@ -39,7 +39,7 @@ func TestMain(m *testing.M) {
 		defer func() { _ = os.RemoveAll(dataDir) }()
 		for _, name := range packages {
 			args := []string{"build", name, filepath.Join("data", name, "sources"), dataDir}
-			if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+			if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
 				panic(err)
 			}
 		}
@@ -49,12 +49,12 @@ func TestMain(m *testing.M) {
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	return serverWith(t, dataDir)
+	return serverWith(t, dataDir, gearkit.Config{})
 }
 
-func serverWith(t *testing.T, dir string) *httptest.Server {
+func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
-	h, err := Open(dir)
+	h, err := Open(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -126,7 +126,12 @@ func TestManifestListsEveryOperation(t *testing.T) {
 }
 
 func TestCasesOverHTTP(t *testing.T) {
-	s := testServer(t)
+	for mode, c := range gearkit.LoadModes() {
+		t.Run(mode, func(t *testing.T) { casesOverHTTP(t, serverWith(t, dataDir, c)) })
+	}
+}
+
+func casesOverHTTP(t *testing.T, s *httptest.Server) {
 	paths := paths(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
 	if len(files) != len(paths) {
@@ -237,7 +242,12 @@ func TestRejectedRequests(t *testing.T) {
 }
 
 func TestOperationsWithoutTheirDataPackage(t *testing.T) {
-	s := serverWith(t, t.TempDir())
+	for mode, c := range gearkit.LoadModes() {
+		t.Run(mode, func(t *testing.T) { operationsWithoutTheirDataPackage(t, serverWith(t, t.TempDir(), c)) })
+	}
+}
+
+func operationsWithoutTheirDataPackage(t *testing.T, s *httptest.Server) {
 	for path, req := range map[string]any{
 		"/text/convert-chinese": map[string]any{"conversion": "s2t", "values": []string{"汉"}},
 		"/text/pinyin":          map[string]any{"values": []string{"汉"}},
@@ -265,7 +275,7 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 
 func TestManifestListsTheBuiltPackages(t *testing.T) {
 	for _, name := range packages {
-		if err := build.Run(Manifest, data.Recipes, []string{"release", name, filepath.Join(dataDir, name+".gpk")}, io.Discard); err != nil {
+		if err := build.Run(Manifest, data.Recipes(), []string{"release", name, filepath.Join(dataDir, name+".gpk")}, io.Discard); err != nil {
 			t.Error(err)
 		}
 	}

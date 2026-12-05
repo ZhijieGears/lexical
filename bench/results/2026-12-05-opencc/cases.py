@@ -24,6 +24,6 @@ for conv, texts in specs:
         cases.append({"params":{"conversion":conv},"value":t,"text":c.convert(t)})
 safe=opencc.OpenCC('t2s.json', include_tofu_risk_dictionaries=False)
 for t in ["乾坤 著作 嵼", "韛與䀹"]:
-    cases.append({"params":{"conversion":"t2s","fontSafe":True},"value":t,"text":safe.convert(t)})
-json.dump({"operation":"convertChinese","note":"Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for fontSafe.","cases":cases}, open(sys.argv[1],'w'), ensure_ascii=False, indent=1)
+    cases.append({"params":{"conversion":"t2s","font_safe":True},"value":t,"text":safe.convert(t)})
+json.dump({"operation":"convertChinese","note":"Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe.","cases":cases}, open(sys.argv[1],'w'), ensure_ascii=False, indent=1)
 for c in cases: print(c["params"], c["value"], "->", c["text"])

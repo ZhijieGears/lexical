@@ -1,5 +1,7 @@
-github.com/ZhijieGears/gearkit/go v0.2.0 h1:nZk3ZmNF8ysjsnClrVvalaMZGncvVpTSpjhXnUthZf0=
-github.com/ZhijieGears/gearkit/go v0.2.0/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
+github.com/ZhijieGears/devkit/go v0.10.3 h1:1JiAm0rPNZXQnB55TLM0eeXdAz8jvjxRQoGQ93aPx4U=
+github.com/ZhijieGears/devkit/go v0.10.3/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/gearkit/go v0.4.2 h1:X60igJEn8zMf2D8qJlvJ6wFFo5dyc3cPW/wVtUquf9E=
+github.com/ZhijieGears/gearkit/go v0.4.2/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/abadojack/whatlanggo v1.0.1 h1:19N6YogDnf71CTHm3Mp2qhYfkRdyvbgwWdd2EPxJRG4=
 github.com/abadojack/whatlanggo v1.0.1/go.mod h1:66WiQbSbJBIlOZMsvbKe5m6pzQovxCH9B/K8tQB2uoc=
 github.com/adamzy/cedar-go v0.0.0-20170805034717-80a9c64b256d h1:ir/IFJU5xbja5UaBEQLjcvn7aAU01nqU/NUyOBEU+ew=

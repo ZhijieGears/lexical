@@ -25,7 +25,7 @@ var Jieba = sync.OnceValue(func() *ops.Jieba {
 
 func jiebaDict() string { return filepath.Join(sources("jieba"), "dict.txt") }
 
-func tagged(c map[string]any) bool { return param(c, "partOfSpeech", false) }
+func tagged(c map[string]any) bool { return param(c, "part_of_speech", false) }
 
 func isChinese(c map[string]any) bool { return ops.SegmentLanguage(param(c, "language", "")) == "zh" }
 

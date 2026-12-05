@@ -38,13 +38,25 @@ func pinyinStyleOf(s gen.PinyinRequestStyle) pinyinStyle {
 
 // The tone marks of Hanyu Pinyin (GB/T 16159-2012, 汉语拼音方案): macron 1,
 // acute 2, caron 3, grave 4, none for the neutral tone, written here as 5.
-var toneMarks = map[rune]int{0x0304: 1, 0x0301: 2, 0x030C: 3, 0x0300: 4}
+func toneMark(r rune) (int, bool) {
+	switch r {
+	case 0x0304:
+		return 1, true
+	case 0x0301:
+		return 2, true
+	case 0x030C:
+		return 3, true
+	case 0x0300:
+		return 4, true
+	}
+	return 0, false
+}
 
 func syllableStyles(syl string) [styleCount]string {
 	var base []rune
 	tone := 5
 	for _, r := range norm.NFD.String(syl) {
-		if t, ok := toneMarks[r]; ok {
+		if t, ok := toneMark(r); ok {
 			tone = t
 			continue
 		}

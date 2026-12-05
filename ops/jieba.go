@@ -68,7 +68,6 @@ const (
 )
 
 var (
-	hmmStates    = map[string]int{"B": hmmB, "M": hmmM, "E": hmmE, "S": hmmS}
 	hmmRank      = [4]int{hmmB: 0, hmmE: 1, hmmM: 2, hmmS: 3}
 	hmmPrevious  = [4][2]int{hmmB: {hmmE, hmmS}, hmmM: {hmmM, hmmB}, hmmS: {hmmS, hmmE}, hmmE: {hmmB, hmmM}}
 	errJiebaData = errors.New("jieba data")
@@ -110,7 +109,8 @@ func NewJieba(rows func(each func(kind, key, value string) error) error) (*Jieba
 		return r[0], nil
 	}
 	hmm := func(s string) (int, error) {
-		i, ok := hmmStates[s]
+		i := strings.Index("BMES", s)
+		ok := len(s) == 1 && i >= 0
 		if !ok {
 			return 0, fmt.Errorf("%w: state %q", errJiebaData, s)
 		}

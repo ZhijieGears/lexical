@@ -61,26 +61,28 @@ type cyrillicTable struct {
 	longest int
 }
 
-var iso9 = func() cyrillicTable {
+var iso9 = lazy[cyrillicTable]{build: func() cyrillicTable {
 	t := cyrillicTable{letters: map[string]string{}}
 	for i := 0; i < len(iso9Pairs); i += 2 {
 		t.letters[iso9Pairs[i]] = iso9Pairs[i+1]
 		t.longest = max(t.longest, utf8.RuneCountInString(iso9Pairs[i]))
 	}
 	return t
-}()
+}}
 
 // bgnPCGN is the BGN/PCGN 1947 system for Russian, in lowercase, from
 // https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf.
 // Its notes 1 and 2 write е and ё as ye and yë at the start of a word, after a vowel and after й, ъ, ь. Its note 3,
 // middle dots for sequences of names that are not Russian, is optional and is not applied: its own table writes
 // Якутск as Yakutsk, not Yakut·sk.
-var bgnPCGN = map[rune]string{
-	'а': "a", 'б': "b", 'в': "v", 'г': "g", 'д': "d", 'е': "e", 'ё': "ë", 'ж': "zh", 'з': "z", 'и': "i", 'й': "y",
-	'к': "k", 'л': "l", 'м': "m", 'н': "n", 'о': "o", 'п': "p", 'р': "r", 'с': "s", 'т': "t", 'у': "u", 'ф': "f",
-	'х': "kh", 'ц': "ts", 'ч': "ch", 'ш': "sh", 'щ': "shch", 'ъ': "”", 'ы': "y", 'ь': "’", 'э': "e", 'ю': "yu",
-	'я': "ya",
-}
+var bgnPCGN = lazy[map[rune]string]{build: func() map[rune]string {
+	return map[rune]string{
+		'а': "a", 'б': "b", 'в': "v", 'г': "g", 'д': "d", 'е': "e", 'ё': "ë", 'ж': "zh", 'з': "z", 'и': "i", 'й': "y",
+		'к': "k", 'л': "l", 'м': "m", 'н': "n", 'о': "o", 'п': "p", 'р': "r", 'с': "s", 'т': "t", 'у': "u", 'ф': "f",
+		'х': "kh", 'ц': "ts", 'ч': "ch", 'ш': "sh", 'щ': "shch", 'ъ': "”", 'ы': "y", 'ь': "’", 'э': "e", 'ю': "yu",
+		'я': "ya",
+	}
+}}
 
 func isRussianVowel(r rune) bool {
 	return strings.ContainsRune("аеёиоуыэюя", unicode.ToLower(r))
@@ -90,7 +92,7 @@ func isCyrillic(r rune) bool { return unicode.Is(unicode.Cyrillic, r) }
 
 func bgnRussian(run []rune, i int) (string, bool) {
 	r := unicode.ToLower(run[i])
-	s, ok := bgnPCGN[r]
+	s, ok := bgnPCGN.get()[r]
 	if !ok {
 		return "", false
 	}
@@ -108,6 +110,7 @@ func bgnRussian(run []rune, i int) (string, bool) {
 
 func romanizeCyrillic(bgn bool, run []rune) string {
 	var b strings.Builder
+	iso9 := iso9.get()
 	for i := 0; i < len(run); {
 		n, s := 1, ""
 		if bgn {

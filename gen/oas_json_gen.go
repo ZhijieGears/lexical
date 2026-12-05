@@ -134,7 +134,7 @@ func (s *ConvertChineseRequest) encodeFields(e *jx.Encoder) {
 	}
 	{
 		if s.FontSafe.Set {
-			e.FieldStart("fontSafe")
+			e.FieldStart("font_safe")
 			s.FontSafe.Encode(e)
 		}
 	}
@@ -150,7 +150,7 @@ func (s *ConvertChineseRequest) encodeFields(e *jx.Encoder) {
 
 var jsonFieldsNameOfConvertChineseRequest = [3]string{
 	0: "conversion",
-	1: "fontSafe",
+	1: "font_safe",
 	2: "values",
 }
 
@@ -174,7 +174,7 @@ func (s *ConvertChineseRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"conversion\"")
 			}
-		case "fontSafe":
+		case "font_safe":
 			if err := func() error {
 				s.FontSafe.Reset()
 				if err := s.FontSafe.Decode(d); err != nil {
@@ -182,7 +182,7 @@ func (s *ConvertChineseRequest) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"fontSafe\"")
+				return errors.Wrap(err, "decode field \"font_safe\"")
 			}
 		case "values":
 			requiredBitSet[0] |= 1 << 2
@@ -4639,7 +4639,7 @@ func (s *SegmentRequest) encodeFields(e *jx.Encoder) {
 	}
 	{
 		if s.PartOfSpeech.Set {
-			e.FieldStart("partOfSpeech")
+			e.FieldStart("part_of_speech")
 			s.PartOfSpeech.Encode(e)
 		}
 	}
@@ -4655,7 +4655,7 @@ func (s *SegmentRequest) encodeFields(e *jx.Encoder) {
 
 var jsonFieldsNameOfSegmentRequest = [3]string{
 	0: "language",
-	1: "partOfSpeech",
+	1: "part_of_speech",
 	2: "values",
 }
 
@@ -4681,7 +4681,7 @@ func (s *SegmentRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"language\"")
 			}
-		case "partOfSpeech":
+		case "part_of_speech":
 			if err := func() error {
 				s.PartOfSpeech.Reset()
 				if err := s.PartOfSpeech.Decode(d); err != nil {
@@ -4689,7 +4689,7 @@ func (s *SegmentRequest) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"partOfSpeech\"")
+				return errors.Wrap(err, "decode field \"part_of_speech\"")
 			}
 		case "values":
 			requiredBitSet[0] |= 1 << 2

@@ -37,7 +37,7 @@ func pack(name string) *datapack.Pack {
 		panic(err)
 	}
 	defer func() { _ = root.Close() }()
-	meta, rows, err := data.Recipes[name].Build(root, nil)
+	meta, rows, err := data.Recipes()[name].Build(root, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -65,7 +65,7 @@ func conversion(c map[string]any) string { return param(c, "conversion", "") }
 
 func ownChinese(c map[string]any, v string) string {
 	conv := OpenCC()[conversion(c)]
-	if param(c, "fontSafe", false) {
+	if param(c, "font_safe", false) {
 		return conv.FontSafe.Convert(v)
 	}
 	return conv.Full.Convert(v)
