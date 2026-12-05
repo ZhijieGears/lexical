@@ -108,6 +108,29 @@
    "text": "12fi(株)"
   },
   {
+   "value": "ậ ậ",
+   "text": "ậ ậ"
+  },
+  {
+   "value": "Å Ω",
+   "text": "Å Ω"
+  },
+  {
+   "value": "がピ",
+   "text": "がピ"
+  },
+  {
+   "value": "क़",
+   "text": "क़"
+  },
+  {
+   "params": {
+    "form": "NFKC"
+   },
+   "value": "ⅳ ㎏ ﬁ",
+   "text": "iv kg fi"
+  },
+  {
    "value": "  a\t\tb   c  ",
    "text": "a b c"
   },

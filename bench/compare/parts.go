@@ -9,6 +9,7 @@ import (
 	"github.com/rusq/gomojimoji"
 	"golang.org/x/text/runes"
 	"golang.org/x/text/transform"
+	"golang.org/x/text/unicode/norm"
 	"golang.org/x/text/width"
 
 	"github.com/ZhijieGears/lexical/gen"
@@ -88,6 +89,32 @@ func hasWidthForm(c map[string]any) bool {
 	return strings.ContainsFunc(str(c["value"]), func(r rune) bool { return r == 0x3000 || r >= 0xFF01 && r <= 0xFFEE })
 }
 
+func xtextNorm(c map[string]any, v string) string {
+	o := options(c)
+	form := o.Form
+	o.Form = gen.NormalizeRequestFormNone
+	s := ops.Normalize(o, v).Text
+	switch form {
+	case gen.NormalizeRequestFormNFC:
+		return norm.NFC.String(s)
+	case gen.NormalizeRequestFormNFKC:
+		return norm.NFKC.String(s)
+	case gen.NormalizeRequestFormNone:
+	}
+	return s
+}
+
+func changesForm(c map[string]any) bool {
+	switch gen.NormalizeRequestForm(param(c, "form", "NFC")) {
+	case gen.NormalizeRequestFormNFC:
+		return !norm.NFC.IsNormalString(str(c["value"]))
+	case gen.NormalizeRequestFormNFKC:
+		return !norm.NFKC.IsNormalString(str(c["value"]))
+	case gen.NormalizeRequestFormNone:
+	}
+	return false
+}
+
 var cjk = []string{"big5", "euc-kr", "shift_jis", "euc-jp", "iso-2022-jp"}
 
 func encodings(names ...string) func(map[string]any) bool {
@@ -116,8 +143,11 @@ var Parts = []Part{
 		{"ktnyt/go-moji", widthThen(mojiWidth), "go-moji"},
 		{"rusq/gomojimoji", widthThen(mojimojiWidth), "gomojimoji"},
 	}},
-	{"数字与空白", "normalize-text.json", not(hasWidthForm), "text", []Candidate{
+	{"数字与空白", "normalize-text.json", both(not(hasWidthForm), not(changesForm)), "text", []Candidate{
 		{Own, normalize, "own"},
+	}},
+	{"Unicode 规范形式", "normalize-text.json", both(not(hasWidthForm), changesForm), "text", []Candidate{
+		{"golang.org/x/text unicode/norm", xtextNorm, "xtext-norm"},
 	}},
 	{"GB 18030 与 GBK 的解码", "decode-text.json", encodings("gb18030", "gbk"), "text", []Candidate{
 		{Own, ownDecode, "own"},
