@@ -448,6 +448,7 @@ functions:
     - {part: 以空格分词的语言, status: 未开始, note: '英语、西班牙语等按 UAX #29 的词边界切分，不要词典；词性要词典或模型'}
     - part: 中文分词
       status: 已发布
+      data: [jieba]
       note: segmentWords：照 jieba 0.42.1 自己写（jieba.cut，开 HMM）：词典的最大概率路径，词典外连着的单字交给 finalseg 的隐马尔可夫模型（B、M、E、S 四态）；连续的汉字、字母、数字与 +#&._%- 成块，其余逐字成词，空白与换行原样成词。数据包 jieba（MIT）是 dict.txt（34.9 万词，词频与词性）与 finalseg、posseg 的概率表，构建程序把 Python 字面量的表读成行；载入后堆上约 14 MB（包 16.8 MB）。与 jieba 0.42.1 的 Python 包对照：Tatoeba 的 8.9 万句中文、手写的混排句与 3000 句随机拼接，共 92385 行，分词与词性逐词一致（bench/results/2026-12-05-jieba/）。用例 177 个，取自 jieba 的输出。三个 Go 库都载入同一份 dict.txt（gojieba 用它自带的 cppjieba 副本）。只有自己写的与 jieba 0.42.1 逐词一致，选它；每句约 5.7 µs（两轮 5.77、5.64 µs），gojieba 快约 1.2 倍但要 cgo 且切法不同。分词还没有性能目标（待维护者定）
       refs: [{title: jieba 0.42.1, url: 'https://github.com/fxsjy/jieba/tree/v0.42.1'}, {title: Tatoeba（CC BY 2.0 FR）, url: 'https://tatoeba.org/'}]
       strong: 用例全过（177/177），与 jieba 0.42.1 在 9.2 万行上逐词一致，没有硬性缺陷；每句约 5.7 µs（两轮 5.77、5.64 µs），一次请求最多 1000 句约 6 ms，与界面的一次往返相比可以忽略（README 的性能目标）；数据包读入后 14.1 MB。测过的候选里只有 gojieba 快（约 1.2 倍），但切法不同（165/177）且要 cgo；换实现对项目没有实际差别
@@ -461,6 +462,7 @@ functions:
         - {name: jieba, project: 'https://github.com/fxsjy/jieba', version: 0.42.1, lang: python, license: MIT, roles: [reference, blueprint], fit: {extras: 关键词提取（TF-IDF、TextRank）、搜索引擎模式、并行分词、自定义词典, released: '2020-01-20', commits: 0, license_use: project, deploy: Python 包，要 Python 运行时，单独起服务, vulns: none}, note: 契约照它的输出定；Python 包 0.42.1 与自己写的在 9.2 万行上逐词对照（bench/results/2026-12-05-jieba/）, why: 纯 Python 逐字执行的动态规划与 Viterbi，运行方式注定比编译型的慢一个量级，还要单独起一个 Python 服务；当参照与重写的蓝本}
     - part: 中文词性
       status: 已发布
+      data: [jieba]
       note: segmentWords 带 part_of_speech：照 jieba 0.42.1 的 jieba.posseg.cut，词典里的词取词典的词性，词典外的连续单字由 posseg 的隐马尔可夫模型（词位与词性的组合，约 250 个状态）同时切分与标注；标记是 jieba 的（ICTCLAS 一类：n、v、nr、ns、m、eng、x……）。这时 % 与 - 不并进字母数字块，切法与不带词性时有几处不同，这是 jieba 的行为。用例 85 个。只有自己写的与 jieba 一致，选它；每句约 38 µs（两轮 38.6、38.0 µs），gse 与 gojieba 快 5–6 倍是因为词典外的词不跑词性模型（用例只过 34、36 个），jiebago 慢约 25 倍
       search:
         standard: [jieba]
@@ -484,6 +486,7 @@ functions:
         - {name: LTP, project: 'https://github.com/HIT-SCIR/ltp', version: 4.2.14, lang: python, license: Apache-2.0, fit: {extras: 命名实体、依存句法、语义角色, released: '2024-06-08', commits: 2, license_use: none, deploy: Python 包，深度学习模型（PyTorch），单独起服务, vulns: none}, why: 标注集是 863 的，不是 jieba 的，契约的标记给不出；模型只许研究用（商用要另外授权）}
     - part: 日文分词
       status: 已发布
+      data: [ipadic]
       note: segmentWords 的 ja：照 MeCab 0.996 自己写（tokenizer.cpp 与 viterbi.cpp）：词典的词与按字类（char.def、unk.def）造的未知词连成格，取连接代价（matrix.def）与词代价之和最小的路径；词前的空白不算词。同代价时取哪个也照 MeCab：同一写法的词按 mecab-dict-index 读词表的顺序（ipadic 1.0.0 Python 包构建时的目录顺序，从它的 sys.dic 读出），格里按后放进的先比。数据包 ipadic 是 mecab-ipadic 2.7.0-20070801 的源文件（EUC-JP，按 JIS X 0208 的对应读成 UTF-8：〜 − ‖ 不读成 Windows 的 ～ － ∥）：39.2 万词与读音等全部特征、1316×1316 的连接代价、字类与未知词；载入后堆上 23.4 MB（包 57.8 MB）。与 MeCab 0.996（fugashi 1.5.2 加 ipadic 1.0.0）对照：Tatoeba 的 24.9 万句日文、手写的句子与 5000 句随机拼接，共 254040 行逐词一致、词性也一致（bench/results/2026-12-05-ipadic/）；那个 Python 包的 unk.def 把未知的符号标成 記号-一般，源文件是 名詞-サ変接続（代价与 id 相同，只差标记），这里照源文件。用例 177 个，取自 MeCab 的输出。kagome 用同一份 IPAdic，切法几乎相同；自己写的与 MeCab 完全一致，词典是数据包而不编进程序，两轮都快约 6%（11.5 对 12.3 µs，CPU 时间反而多约 7%：每句分配 13.6 KB，kagome 5.7 KB），选自己写的。常驻内存是整个 own 程序（还有 jieba 等）的 60 MB，kagome 一个就 93 MB。原形与读音要不要给出、分词的性能目标，都待维护者定
       refs: [{title: MeCab 0.996, url: 'https://github.com/taku910/mecab/tree/master/mecab/src'}, {title: mecab-ipadic 2.7.0-20070801, url: 'https://deb.debian.org/debian/pool/main/m/mecab-ipadic/'}, {title: Tatoeba（CC BY 2.0 FR）, url: 'https://tatoeba.org/'}]
       strong: 用例全过（177/177），与 MeCab 0.996 在 25.4 万行上逐词一致，没有硬性缺陷；每句 11.5–11.6 µs，比测过的 kagome 快约 6%，一次请求最多 1000 句约 12 ms；数据包读入后 23.4 MB（kagome 常驻 93 MB）；换实现对项目没有实际差别
@@ -496,6 +499,7 @@ functions:
         - {name: MeCab, project: 'https://github.com/taku910/mecab', version: '0.996', lang: c++, license: BSD-3-Clause, roles: [reference, blueprint], fit: {extras: N-best、约束解析、词典与模型的训练（mecab-cost-train）, released: '2013-02-18', commits: 0, license_use: project, deploy: C++ 库与命令行：经 cgo（C++ 工具链）或子进程；mecab-python3 1.0.12 是它的 Python 封装, vulns: none}, note: 契约照它的输出定；用 mecab-python3 与 mecab-ipadic 2.7.0-20070801 的 sys.dic 与自己写的在 25.4 万行上逐词对照（bench/results/2026-12-05-ipadic/）, why: 复查时这一部分已经足够强，不再测；当参照与重写的蓝本}
     - part: 日文词性
       status: 已发布
+      data: [ipadic]
       note: segmentWords 的 ja 带 part_of_speech：IPAdic 的词性，取前四个特征、去掉空的（*），用 - 连起来（名詞-固有名詞-地域-一般）。切法与不带词性时相同。用例 86 个。自己写的两轮 12.7、12.0 µs，kagome 14.9、14.5 µs，快约 15%，选自己写的
       strong: 用例全过（86/86），没有硬性缺陷；每句 12.0–12.7 µs，比测过的 kagome 快约 15%，一次请求最多 1000 句约 13 ms；数据包与日文分词相同（读入后 23.4 MB）；换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 同日文分词：kagome 83/86，MeCab 要 cgo；自己写的用例全过、纯 Go}
@@ -507,6 +511,7 @@ functions:
   "文字转写：繁简转换、拼音（多音字）、日文假名与罗马字、各文字的拉丁转写":
     - part: 繁简转换
       status: 已发布
+      data: [opencc]
       note: 照 OpenCC 1.4.2 的做法自己写：码表与配置是数据包 opencc（Apache-2.0，署名见 README），构建程序照 OpenCC 的构建生成五张派生表；16 种转换在 14 万行语料上与 OpenCC 1.4.2 的 Python 包逐字一致，包括 font_safe 关掉 tofu-risk 表的结果（bench/results/2026-12-05-opencc/）。两个 Go 库的码表旧，同一语料上 s2t 有 4.5%–5.7%、t2s 有 3.1%–3.7% 的行不同，t2jp 全错，hk2sp、s2hkp 没有；常驻内存约 36 MB，自己写的约 4.4 MB。用例：自己写的 41/41，longbridgeapp/opencc v0.3.13 与 liuzl/gocc（2023-12-31）各 26/41。两个 Go 库都只是逐字最长匹配加旧码表，选自己写的
       refs: [{title: OpenCC 1.4.2, url: 'https://github.com/BYVoid/OpenCC/tree/ver.1.4.2'}]
       strong: 用例全过（41/41），16 种转换与 OpenCC 1.4.2 在 14 万行上逐字一致，没有硬性缺陷；每个值约 1.2 µs（两轮 1.16、1.18 µs），比两个 Go 库都快（1.45–1.9 倍），数据包读入后约 3.5 MiB；换实现对项目没有实际差别
@@ -518,6 +523,7 @@ functions:
         - {name: OpenCC, project: 'https://github.com/BYVoid/OpenCC', version: 1.4.2, lang: c++, license: Apache-2.0, roles: [reference, blueprint], fit: {extras: none, released: '2026-08-22', commits: 552, license_use: project, deploy: C++ 库：经 cgo（C++ 工具链）或 Python 包（opencc 1.4.2，C++ 扩展）, vulns: none}, note: 契约照它的 16 种转换定；Python 包 opencc 1.4.2 与自己写的在 14 万行上逐字对照（bench/results/2026-12-05-opencc/）, why: 复查时这一部分已经足够强，不再测；当参照与重写的蓝本}
     - part: 汉字转拼音
       status: 已发布
+      data: [pinyin]
       note: 数据包 pinyin：单字读音来自 pinyin-data v0.16.1（MIT，由 Unihan 的读音加人工校正合成，第一个读音最常用），词的读音来自 phrase-pinyin-data v0.20.1 的 pinyin.txt（MIT）；不用它的 large_pinyin.txt，那里加进了汉典网的数据（许可不清楚）与 CC-CEDICT（CC BY-SA 4.0）。多音字按最长的词定读音，词典里没有的取最常用的读音。与 pypinyin 0.55.0（同一作者，自带较早的同源数据）在 10 万行语料上 99.45% 的行一致，不同的是它的数据较早或较新（例如 佛罗里达 的 佛：本包 fó，pypinyin fú）与它没有的生僻字（bench/results/2026-12-05-pinyin/）。go-pinyin 只有单字读音，多音字取第一个读音。用例：自己写的 13/13，go-pinyin 6/13
       refs: [{title: 汉语拼音方案（1958）与 GB/T 16159-2012 汉语拼音正词法基本规则}, {title: pinyin-data v0.16.1, url: 'https://github.com/mozillazg/pinyin-data/tree/v0.16.1'}, {title: phrase-pinyin-data v0.20.1, url: 'https://github.com/mozillazg/phrase-pinyin-data/tree/v0.20.1'}, {title: 'UAX #38 Unicode Han Database', url: 'https://www.unicode.org/reports/tr38/'}]
       strong: 用例全过（13/13），没有硬性缺陷；每个值约 1.2 µs（两轮 1.21、1.20 µs），比 go-pinyin 快 2.3–2.6 倍，数据包读入后约 3.2 MiB；换实现对项目没有实际差别
@@ -562,6 +568,7 @@ functions:
   "语种识别":
     - part: 语言识别
       status: 已发布
+      data: [lingua]
       rate: true
       note: detectLanguage：照 lingua-go 1.4.0 的高精度模式自己写，在它的 75 种语言里判断：先按文字与少数语言才用的字母定（谚文、假名、ß、ő……），再按字母一到四元组在各语言模型下的对数概率之和取最大的；120 个字母以上只用三元组。没有字母的值、两种语言一样可能的值给 undetermined；参数 languages 只在给出的语言里判断。与 lingua-go 有三处不同：不用五元组模型（占全部 n 元组的 72%，Tatoeba 上准确率只差 0.5 个百分点）；单字计数不再把没有单字概率的语言补成南非荷兰语（原来会把西里尔文的句子判成 af）；两种文字的词一样多时保留两种文字的语言，不随机取一种。数据包 lingua 是 lingua-go v1.4.0 的一到四元组模型（Apache-2.0），115.8 MB，载入后堆上 80.8 MB，载入约 0.9 s、载入时进程峰值约 500 MB（bench/results/2026-12-05-lingua/memory.txt）；lingua-go 预载全部模型堆上 1028 MB、峰值 2.1 GB。与改了上面两处的 lingua-go 对照：Tatoeba 的 11.4 万句、2.6 万句与手写的 22 个值逐个一致（verify.txt）。准确率在 Tatoeba 的 88 种语言、每种 300 句上量（accuracy.txt）：两者都支持的 54 种语言里，自己写的 92.2%，lingua-go 高精度 92.7%、低精度 82.3%，whatlanggo 72.2%；20 个字以下的短句各种都差（自己写的 60.9%）。用例 254 个，期望值取自 lingua-go，Tatoeba 的句子只取它判对的。每句两轮 42.4、42.5 µs；lingua-go 高精度慢约 4.6 倍（195 µs，CPU 时间是它的 2.4 倍：每种 n 元组开一个 goroutine），低精度与 whatlanggo 都慢约 2.6 倍（108–109 µs），准确率也低（量时别的程序占了约 1.2–1.4 个核）。选自己写的。待维护者定：数据包 115.8 MB 现在接受，另一个做法是只用三元组（约 15 MB，准确率约 82%，与 lingua-go 低精度相当）；语言识别还没有性能目标
       refs: [{title: lingua-go v1.4.0, url: 'https://github.com/pemistahl/lingua-go/tree/v1.4.0'}, {title: Tatoeba（CC BY 2.0 FR）, url: 'https://tatoeba.org/'}]
@@ -605,6 +612,7 @@ functions:
         - {name: golang.org/x/text unicode/norm, project: 'https://pkg.go.dev/golang.org/x/text/unicode/norm', version: v0.44.0, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: NFD、NFKD 与按段的流式规范化, released: '2026-11-09', commits: 42, license_use: project, deploy: Go 库，进程内，纯 Go，Unicode 17.0.0 的表编进程序, vulns: none}, cases: 8/8, ns: [788, 705], cpu: [1039, 934], alloc: [703, 703], mem: [48384], chosen: true, note: 测的是整个 normalizeText：全角与半角、数字与空白由自己写的做，最后的规范化由它做；用例是请求的形式改变了值的 8 个}
     - part: 日期的写法
       status: 已发布
+      data: [dates]
       note: normalizeDate：一个值是一个写出来的日期，按语言读成 ISO 8601（YYYY-MM-DD，没有日或月时 YYYY-MM、YYYY），读不了的给原因（unrecognized、no-year、invalid-date）。数据包 dates 来自 CLDR 48（cldr-json 48.0.0，Unicode License v3）的 766 个语言区域：公历的月名（缩写与全称）、星期名、纪元（公元）、数字日期的年月日顺序（取 short 格式）、格式里的词与紧跟数字的标记（年 月 日、년 일），写在月名前面的词（希伯来文的 ב），以及数字序数的后缀（RBNF 的 digits-ordinal：4th、1er）。开头是四位年份时各语言都按 ISO 的年月日读；一两位的年份照 ICU 78 在参照日之前 80 年起的一百年里取。月名与星期名去掉重音后在那个语言里仍只对应一个名字时也认（decembre）。只读公历：佛历、日本的年号、伊斯兰历等的年份，时刻，“明天”“下周五”这类相对的说法，都归日历的功能。用例 591 个：手写的 39 个，与 Node.js 24（ICU 78.3、CLDR 48.0）的 Intl.DateTimeFormat 在 45 个语言区域写出的 552 个日期。go-dateparser 是 Python dateparser 的移植，语言多、也读相对日期，用例 557/591；dateparse 只认英文月名
       refs: [{title: Unicode CLDR 48（cldr-json 48.0.0：cldr-dates-full、cldr-rbnf）, url: 'https://github.com/unicode-org/cldr-json/tree/48.0.0'}, {title: 'UTS #35 Part 4: Dates', url: 'https://www.unicode.org/reports/tr35/tr35-dates.html'}, {title: 'ISO 8601-1:2019 日期的写法'}]
       strong: 用例全过（591/591），没有硬性缺陷；每个值约 1.6 µs（两轮 1.64、1.63 µs），比 go-dateparser 快约 105 倍，dateparse 快 2.4 倍但只读英文与数字（141/591）；数据包读入后 0.25 MB；换实现对项目没有实际差别
@@ -620,6 +628,7 @@ functions:
   "按语言排序：Unicode 排序算法与各语言的规则（例如中文的拼音与笔画）":
     - part: Unicode 排序与各语言的规则
       status: 已发布
+      data: [collation]
       note: 自己照 ICU 78 写：数据包 collation 是 CLDR 48 的根排序表 FractionalUCA.txt（DUCET 加 CLDR 的改动，Unicode 17）与 136 个语言的排序规则（Unicode License v3），规则在第一次用到时照 ICU 的 CollationBuilder 建成表；跳过 CLDR 标为 unconfirmed 与 provisional 的规则（dz、wae 与 de 的 eor），ICU 也不收。对照（bench/results/2026-12-05-collation/）：CLDR 48 的 CollationTest（NON_IGNORABLE 206268 行、SHIFTED 227779 行）一行不动；与 Node.js 24 的 ICU 78.3 比，126 种规则各排约 1300 个串（规则里的字、常用字与随机的两两拼接），121 种逐对一致，另 5 种（aa、cu、sgs、ssy、vo）ICU 没有数据；co、kf、kn、大小写一级（kc）与忽略标点（ka-shifted）在 40 个语言上的 1000 个列表都一致，22 对不同来自 ICU 的 compare() 跳过相同前缀时不把裁剪过的语言的非 ASCII 数字算进数（排序键里是算的）。zh 的拼音、笔画、注音用 CLDR 的完整规则，ICU 编进的是 alt=short 的精简版（少了不常用的字），换成精简版比时也一致。kb、kr、kv 在 Intl.Collator 里不能设，由带 [backwards 2] 与 [reorder] 的规则（fr-CA、zh 等）验证。多音字按规则里的一个读音排，按词定读音要拼音词典。golang.org/x/text collate 的数据是 CLDR 23（Unicode 6.2，2013 年），与 CLDR 48 的出入见 bench/results/2026-12-05-cldr/；Go 里没有别的 UCA 实现；ICU 要 cgo，不比。用例里每次约 8 个值的列表，自己写的两轮都比 x/text 快 1.4 倍（3.3 对 4.6 µs、3.2 对 4.4 µs）；常驻内存是整个 own 程序（还有 opencc、pinyin 与规范化）的，比只有排序的 x/text 大
       refs: [{title: 'UTS #10 Unicode Collation Algorithm', url: 'https://www.unicode.org/reports/tr10/'}, {title: 'CLDR 排序规则（UTS #35 第 5 部分）', url: 'https://www.unicode.org/reports/tr35/tr35-collation.html'}, {title: CLDR 48, url: 'https://github.com/unicode-org/cldr/tree/release-48'}, {title: ICU 78 的 collation 实现（照着写）, url: 'https://github.com/unicode-org/icu/tree/release-78.1/icu4c/source/i18n'}, {title: ICU 78.3（Node.js 24 的 Intl.Collator，对照）}]
       strong: 用例全过（42/42），CLDR 48 的 CollationTest 全部通过，126 种规则与 ICU 78.3 逐对一致，没有硬性缺陷；约 8 个值的列表一次约 3.2 µs，比 x/text collate 快约 1.4 倍；数据包读入后 2.9 MB；换实现对项目没有实际差别
@@ -630,6 +639,7 @@ functions:
         - {name: ICU, project: 'https://github.com/unicode-org/icu', version: '78.3', lang: c++, license: Unicode-3.0, roles: [reference, blueprint], fit: {extras: ICU 79.1 已有（CLDR 49）；排序以外的全部国际化功能, released: '2026-10-22', commits: 507, license_use: project, deploy: C/C++ 库（ICU4C）：经 cgo（C++ 工具链）或 Java 的 ICU4J；数据约 30 MB, vulns: OSS-Fuzz 的 OSV-2024-7、OSV-2025-251 在 OSV 里没有标修复版本}, note: 照 ICU 78 的 collation 实现写；Node.js 24 的 Intl.Collator（ICU 78.3）与自己写的逐对对照（bench/results/2026-12-05-collation/）, why: 复查时这一部分已经足够强，不再测；当参照与重写的蓝本}
     - part: 排序 1000 个值
       status: 已发布
+      data: [collation]
       note: 性能目标的用例：1000 个短文本（中文名与词、带变音的拉丁词、带数字的编号）按 zh 排一次，目标 2 ms 以内。自己写的两轮 0.26 ms，在目标之内；x/text 两轮的中位数都快约 7%（0.24 ms），同一轮里各次相差 3%–8%，差别在波动的边上；它的结果是错的（CLDR 23），选自己写的
       strong: 用例全过（1/1）；1000 个值一次约 0.26 ms，在 2 ms 的目标之内；x/text collate 快约 7%（在波动的边上）但结果错（0/1）；换实现对项目没有实际差别
       rewrite: {condition: flawed, why: 同上：x/text collate 结果错（0/1），ICU 要 cgo}
