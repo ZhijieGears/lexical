@@ -213,6 +213,87 @@ func (s *ConvertChineseRequestConversion) UnmarshalText(data []byte) error {
 	}
 }
 
+type ConvertKanaOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ConvertKanaOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ConvertKanaOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ConvertKanaRequest
+type ConvertKanaRequest struct {
+	Values []string             `json:"values"`
+	To     ConvertKanaRequestTo `json:"to"`
+}
+
+// GetValues returns the value of Values.
+func (s *ConvertKanaRequest) GetValues() []string {
+	return s.Values
+}
+
+// GetTo returns the value of To.
+func (s *ConvertKanaRequest) GetTo() ConvertKanaRequestTo {
+	return s.To
+}
+
+// SetValues sets the value of Values.
+func (s *ConvertKanaRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// SetTo sets the value of To.
+func (s *ConvertKanaRequest) SetTo(val ConvertKanaRequestTo) {
+	s.To = val
+}
+
+type ConvertKanaRequestTo string
+
+const (
+	ConvertKanaRequestToHiragana ConvertKanaRequestTo = "hiragana"
+	ConvertKanaRequestToKatakana ConvertKanaRequestTo = "katakana"
+)
+
+// AllValues returns all ConvertKanaRequestTo values.
+func (ConvertKanaRequestTo) AllValues() []ConvertKanaRequestTo {
+	return []ConvertKanaRequestTo{
+		ConvertKanaRequestToHiragana,
+		ConvertKanaRequestToKatakana,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ConvertKanaRequestTo) MarshalText() ([]byte, error) {
+	switch s {
+	case ConvertKanaRequestToHiragana:
+		return []byte(s), nil
+	case ConvertKanaRequestToKatakana:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ConvertKanaRequestTo) UnmarshalText(data []byte) error {
+	switch ConvertKanaRequestTo(data) {
+	case ConvertKanaRequestToHiragana:
+		*s = ConvertKanaRequestToHiragana
+		return nil
+	case ConvertKanaRequestToKatakana:
+		*s = ConvertKanaRequestToKatakana
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/DecodeRequest
 type DecodeRequest struct {
 	Encoding Encoding `json:"encoding"`
@@ -1022,6 +1103,144 @@ func (o OptPinyinRequestStyle) Or(d PinyinRequestStyle) PinyinRequestStyle {
 	return d
 }
 
+// NewOptRomanizeRequestCyrillic returns new OptRomanizeRequestCyrillic with value set to v.
+func NewOptRomanizeRequestCyrillic(v RomanizeRequestCyrillic) OptRomanizeRequestCyrillic {
+	return OptRomanizeRequestCyrillic{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptRomanizeRequestCyrillic is optional RomanizeRequestCyrillic.
+type OptRomanizeRequestCyrillic struct {
+	Value RomanizeRequestCyrillic
+	Set   bool
+}
+
+// IsSet returns true if OptRomanizeRequestCyrillic was set.
+func (o OptRomanizeRequestCyrillic) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptRomanizeRequestCyrillic) Reset() {
+	var v RomanizeRequestCyrillic
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptRomanizeRequestCyrillic) SetTo(v RomanizeRequestCyrillic) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptRomanizeRequestCyrillic) Get() (v RomanizeRequestCyrillic, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptRomanizeRequestCyrillic) Or(d RomanizeRequestCyrillic) RomanizeRequestCyrillic {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptRomanizeRequestJapanese returns new OptRomanizeRequestJapanese with value set to v.
+func NewOptRomanizeRequestJapanese(v RomanizeRequestJapanese) OptRomanizeRequestJapanese {
+	return OptRomanizeRequestJapanese{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptRomanizeRequestJapanese is optional RomanizeRequestJapanese.
+type OptRomanizeRequestJapanese struct {
+	Value RomanizeRequestJapanese
+	Set   bool
+}
+
+// IsSet returns true if OptRomanizeRequestJapanese was set.
+func (o OptRomanizeRequestJapanese) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptRomanizeRequestJapanese) Reset() {
+	var v RomanizeRequestJapanese
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptRomanizeRequestJapanese) SetTo(v RomanizeRequestJapanese) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptRomanizeRequestJapanese) Get() (v RomanizeRequestJapanese, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptRomanizeRequestJapanese) Or(d RomanizeRequestJapanese) RomanizeRequestJapanese {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptRomanizeRequestKorean returns new OptRomanizeRequestKorean with value set to v.
+func NewOptRomanizeRequestKorean(v RomanizeRequestKorean) OptRomanizeRequestKorean {
+	return OptRomanizeRequestKorean{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptRomanizeRequestKorean is optional RomanizeRequestKorean.
+type OptRomanizeRequestKorean struct {
+	Value RomanizeRequestKorean
+	Set   bool
+}
+
+// IsSet returns true if OptRomanizeRequestKorean was set.
+func (o OptRomanizeRequestKorean) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptRomanizeRequestKorean) Reset() {
+	var v RomanizeRequestKorean
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptRomanizeRequestKorean) SetTo(v RomanizeRequestKorean) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptRomanizeRequestKorean) Get() (v RomanizeRequestKorean, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptRomanizeRequestKorean) Or(d RomanizeRequestKorean) RomanizeRequestKorean {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptSortRequestStrength returns new OptSortRequestStrength with value set to v.
 func NewOptSortRequestStrength(v SortRequestStrength) OptSortRequestStrength {
 	return OptSortRequestStrength{
@@ -1453,6 +1672,220 @@ func (s *ProblemStatusCode) SetStatusCode(val int) {
 // SetResponse sets the value of Response.
 func (s *ProblemStatusCode) SetResponse(val Problem) {
 	s.Response = val
+}
+
+type RomanizeOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *RomanizeOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *RomanizeOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/RomanizeRequest
+type RomanizeRequest struct {
+	Values []string `json:"values"`
+	// Hepburn: modified Hepburn as BGN/PCGN apply it (shi, chi, tsu, fu, ji; ん is n, n' before a vowel
+	// or y; long vowels with a macron). kunrei: Kunrei-shiki, table 1 of the Cabinet Notice (si, ti, tu,
+	// hu, zi). nihon: Nihon-shiki, Kunrei-shiki with the spellings of table 2 that keep the kana rows (di,
+	// du, wo).
+	Japanese OptRomanizeRequestJapanese `json:"japanese"`
+	// Revised: the Revised Romanization as pronounced. revised-transliteration: letter by letter for
+	// restoring the hangul (article 8 of chapter 3: ㄱ ㄷ ㅂ ㄹ always g d b l, a silent ㅇ inside a
+	// word as -).
+	Korean OptRomanizeRequestKorean `json:"korean"`
+	// Iso9: ISO 9:1995, one Latin letter for each Cyrillic letter of the Slavic and non-Slavic languages,
+	// which can be reversed. bgn-pcgn: the BGN/PCGN 1947 system for Russian (zh, kh, ts, shch, ye),
+	// without the optional middle dots of its note 3; letters that Russian does not have are written as
+	// ISO 9 writes them.
+	Cyrillic OptRomanizeRequestCyrillic `json:"cyrillic"`
+}
+
+// GetValues returns the value of Values.
+func (s *RomanizeRequest) GetValues() []string {
+	return s.Values
+}
+
+// GetJapanese returns the value of Japanese.
+func (s *RomanizeRequest) GetJapanese() OptRomanizeRequestJapanese {
+	return s.Japanese
+}
+
+// GetKorean returns the value of Korean.
+func (s *RomanizeRequest) GetKorean() OptRomanizeRequestKorean {
+	return s.Korean
+}
+
+// GetCyrillic returns the value of Cyrillic.
+func (s *RomanizeRequest) GetCyrillic() OptRomanizeRequestCyrillic {
+	return s.Cyrillic
+}
+
+// SetValues sets the value of Values.
+func (s *RomanizeRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// SetJapanese sets the value of Japanese.
+func (s *RomanizeRequest) SetJapanese(val OptRomanizeRequestJapanese) {
+	s.Japanese = val
+}
+
+// SetKorean sets the value of Korean.
+func (s *RomanizeRequest) SetKorean(val OptRomanizeRequestKorean) {
+	s.Korean = val
+}
+
+// SetCyrillic sets the value of Cyrillic.
+func (s *RomanizeRequest) SetCyrillic(val OptRomanizeRequestCyrillic) {
+	s.Cyrillic = val
+}
+
+// Iso9: ISO 9:1995, one Latin letter for each Cyrillic letter of the Slavic and non-Slavic languages,
+// which can be reversed. bgn-pcgn: the BGN/PCGN 1947 system for Russian (zh, kh, ts, shch, ye),
+// without the optional middle dots of its note 3; letters that Russian does not have are written as
+// ISO 9 writes them.
+type RomanizeRequestCyrillic string
+
+const (
+	RomanizeRequestCyrillicIso9    RomanizeRequestCyrillic = "iso9"
+	RomanizeRequestCyrillicBgnPcgn RomanizeRequestCyrillic = "bgn-pcgn"
+)
+
+// AllValues returns all RomanizeRequestCyrillic values.
+func (RomanizeRequestCyrillic) AllValues() []RomanizeRequestCyrillic {
+	return []RomanizeRequestCyrillic{
+		RomanizeRequestCyrillicIso9,
+		RomanizeRequestCyrillicBgnPcgn,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s RomanizeRequestCyrillic) MarshalText() ([]byte, error) {
+	switch s {
+	case RomanizeRequestCyrillicIso9:
+		return []byte(s), nil
+	case RomanizeRequestCyrillicBgnPcgn:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *RomanizeRequestCyrillic) UnmarshalText(data []byte) error {
+	switch RomanizeRequestCyrillic(data) {
+	case RomanizeRequestCyrillicIso9:
+		*s = RomanizeRequestCyrillicIso9
+		return nil
+	case RomanizeRequestCyrillicBgnPcgn:
+		*s = RomanizeRequestCyrillicBgnPcgn
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Hepburn: modified Hepburn as BGN/PCGN apply it (shi, chi, tsu, fu, ji; ん is n, n' before a vowel
+// or y; long vowels with a macron). kunrei: Kunrei-shiki, table 1 of the Cabinet Notice (si, ti, tu,
+// hu, zi). nihon: Nihon-shiki, Kunrei-shiki with the spellings of table 2 that keep the kana rows (di,
+// du, wo).
+type RomanizeRequestJapanese string
+
+const (
+	RomanizeRequestJapaneseHepburn RomanizeRequestJapanese = "hepburn"
+	RomanizeRequestJapaneseKunrei  RomanizeRequestJapanese = "kunrei"
+	RomanizeRequestJapaneseNihon   RomanizeRequestJapanese = "nihon"
+)
+
+// AllValues returns all RomanizeRequestJapanese values.
+func (RomanizeRequestJapanese) AllValues() []RomanizeRequestJapanese {
+	return []RomanizeRequestJapanese{
+		RomanizeRequestJapaneseHepburn,
+		RomanizeRequestJapaneseKunrei,
+		RomanizeRequestJapaneseNihon,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s RomanizeRequestJapanese) MarshalText() ([]byte, error) {
+	switch s {
+	case RomanizeRequestJapaneseHepburn:
+		return []byte(s), nil
+	case RomanizeRequestJapaneseKunrei:
+		return []byte(s), nil
+	case RomanizeRequestJapaneseNihon:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *RomanizeRequestJapanese) UnmarshalText(data []byte) error {
+	switch RomanizeRequestJapanese(data) {
+	case RomanizeRequestJapaneseHepburn:
+		*s = RomanizeRequestJapaneseHepburn
+		return nil
+	case RomanizeRequestJapaneseKunrei:
+		*s = RomanizeRequestJapaneseKunrei
+		return nil
+	case RomanizeRequestJapaneseNihon:
+		*s = RomanizeRequestJapaneseNihon
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Revised: the Revised Romanization as pronounced. revised-transliteration: letter by letter for
+// restoring the hangul (article 8 of chapter 3: ㄱ ㄷ ㅂ ㄹ always g d b l, a silent ㅇ inside a
+// word as -).
+type RomanizeRequestKorean string
+
+const (
+	RomanizeRequestKoreanRevised                RomanizeRequestKorean = "revised"
+	RomanizeRequestKoreanRevisedTransliteration RomanizeRequestKorean = "revised-transliteration"
+)
+
+// AllValues returns all RomanizeRequestKorean values.
+func (RomanizeRequestKorean) AllValues() []RomanizeRequestKorean {
+	return []RomanizeRequestKorean{
+		RomanizeRequestKoreanRevised,
+		RomanizeRequestKoreanRevisedTransliteration,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s RomanizeRequestKorean) MarshalText() ([]byte, error) {
+	switch s {
+	case RomanizeRequestKoreanRevised:
+		return []byte(s), nil
+	case RomanizeRequestKoreanRevisedTransliteration:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *RomanizeRequestKorean) UnmarshalText(data []byte) error {
+	switch RomanizeRequestKorean(data) {
+	case RomanizeRequestKoreanRevised:
+		*s = RomanizeRequestKoreanRevised
+		return nil
+	case RomanizeRequestKoreanRevisedTransliteration:
+		*s = RomanizeRequestKoreanRevisedTransliteration
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/SortRequest

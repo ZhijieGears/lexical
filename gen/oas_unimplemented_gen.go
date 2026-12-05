@@ -25,6 +25,17 @@ func (UnimplementedHandler) ConvertChinese(ctx context.Context, req *ConvertChin
 	return r, ht.ErrNotImplemented
 }
 
+// ConvertKana implements convertKana operation.
+//
+// Letter by letter, as Unicode pairs them (ぁ–ゖ with ァ–ヶ, ゝ ゞ with ヽ ヾ). ヷ ヸ
+// ヹ ヺ have no hiragana and stay; the prolonged sound mark ー and halfwidth katakana stay
+// (normalizeText folds the width).
+//
+// POST /text/convert-kana
+func (UnimplementedHandler) ConvertKana(ctx context.Context, req *ConvertKanaRequest) (r *ConvertKanaOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // DecodeText implements decodeText operation.
 //
 // Follows the decoders of the WHATWG Encoding Standard. gb18030 and gbk decode as GB 18030-2022: the
@@ -67,6 +78,32 @@ func (UnimplementedHandler) MapPrivateUse(ctx context.Context, req *PrivateUseRe
 //
 // POST /text/normalize
 func (UnimplementedHandler) NormalizeText(ctx context.Context, req *NormalizeRequest) (r *NormalizeTextOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// Romanize implements romanize operation.
+//
+// Each script by a published system that the request chooses. Kana by the modified Hepburn system as
+// BGN/PCGN romanize Japanese kana (default), or by the Kunrei-shiki or Nihon-shiki of the Japanese
+// Cabinet Notice No. 1 of 1954 (ISO 3602); hangul by the Revised Romanization of Korean (Ministry of
+// Culture and Tourism, 2000); Cyrillic by ISO 9:1995 (default) or, for Russian, by the BGN/PCGN 1947
+// system. Other characters, Chinese characters and kanji among them, are copied as they are: toPinyin
+// writes Chinese in Hanyu Pinyin, and kanji need their reading in kana first. Kana and hangul are
+// written in lowercase; Cyrillic keeps the case of each letter. The result is in Unicode NFC.
+//
+// Kana: a long vowel is written with a macron (Hepburn) or a circumflex (Kunrei-shiki, Nihon-shiki)
+// where two same vowels or o and u follow in one run of kana, or before ー; i and i stay ii, e and i
+// stay ei. Without a dictionary the rules cannot see word boundaries: the particles は and へ are
+// written ha and he, and a long vowel is also written across a boundary.
+//
+// Hangul follows the sound changes of the standard (assimilation, palatalisation, aspiration after
+// ㅎ) inside a run of syllables, with the consonant clusters of the BGN/PCGN table: ㄴ before ㄹ is
+// ll (전라 jeolla), ㄱ, ㄷ, ㅂ before ㅎ keep the h as in nouns (묵호 mukho), and n-g, k-k,
+// t-t and p-p take a hyphen. The sounds that need a dictionary are not written: the inserted ㄴ of
+// compounds (학여울), and nn for ㄴㄹ in the words that take it (신문로).
+//
+// POST /text/romanize
+func (UnimplementedHandler) Romanize(ctx context.Context, req *RomanizeRequest) (r *RomanizeOK, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

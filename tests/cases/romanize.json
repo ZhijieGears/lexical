@@ -1,0 +1,763 @@
+{
+ "operation": "romanize",
+ "note": "Kana, hepburn: BGN/PCGN, Romanization of Japanese Kana (1976 agreement), the tables and the examples of notes 2-5 (lowercase, the generic terms run together); notes 5's ほそお Hoso'o needs a kanji boundary and is left out. kunrei and nihon: the spellings of tables 1 and 2 of the Cabinet Notice No. 1 of 1954 and its そえがき (n', doubled consonants, ^ for long vowels). Hangul: the examples of the Revised Romanization of Korean (Ministry of Culture, Sports and Tourism Notice 2014-42, chapter 3) and of BGN/PCGN, Romanization of Korean for the Republic of Korea (2011 agreement), lowercase; the examples of ㄴ and ㄹ insertion (학여울, 알약), of verbs before ㅎ (잡혀) and of the words that take nn for ㄴㄹ (신문로) need a dictionary and are left out. revised-transliteration: the examples of chapter 3, article 8. Cyrillic, iso9: the ISO 9:1995 table as https://en.wikipedia.org/wiki/ISO_9 lists it. bgn-pcgn: the examples and notes 1 and 2 of BGN/PCGN, Romanization of Russian (checked November 2022); Київ: letters Russian does not have follow ISO 9.",
+ "cases": [
+  {
+   "value": "さんぶまち",
+   "text": "sanbumachi"
+  },
+  {
+   "value": "しんめいさき",
+   "text": "shinmeisaki"
+  },
+  {
+   "value": "みなみけせんぬまえき",
+   "text": "minamikesennumaeki"
+  },
+  {
+   "value": "なんばえき",
+   "text": "nanbaeki"
+  },
+  {
+   "value": "てんぱくく",
+   "text": "tenpakuku"
+  },
+  {
+   "value": "しんおおくぼ",
+   "text": "shin'ōkubo"
+  },
+  {
+   "value": "おおばんや",
+   "text": "ōban'ya"
+  },
+  {
+   "value": "なんようし",
+   "text": "nan'yōshi"
+  },
+  {
+   "value": "かったさき",
+   "text": "kattasaki"
+  },
+  {
+   "value": "はっちょうぼり",
+   "text": "hatchōbori"
+  },
+  {
+   "value": "ほっかいどう",
+   "text": "hokkaidō"
+  },
+  {
+   "value": "さっぽろし",
+   "text": "sapporoshi"
+  },
+  {
+   "value": "ほうらいちょう",
+   "text": "hōraichō"
+  },
+  {
+   "value": "りゅうがさきし",
+   "text": "ryūgasakishi"
+  },
+  {
+   "value": "おおさかし",
+   "text": "ōsakashi"
+  },
+  {
+   "value": "にいがたけん",
+   "text": "niigataken"
+  },
+  {
+   "value": "あきたしょうねんかんべつしょ",
+   "text": "akitashōnenkanbetsusho"
+  },
+  {
+   "value": "こうくうじえいたいまつしま",
+   "text": "kōkūjieitaimatsushima"
+  },
+  {
+   "value": "ぢゃ ぢ づ を",
+   "text": "ja ji zu o"
+  },
+  {
+   "value": "ティー ディー ファー ウェー ジェー ヴァ",
+   "text": "tī dī fā wē jē va"
+  },
+  {
+   "value": "トゥー テュー フュー",
+   "text": "tū tyū fyū"
+  },
+  {
+   "value": "ツァ ツェ ツォ クァ グォ イェ",
+   "text": "tsa tse tso kwa gwo ye"
+  },
+  {
+   "value": "カタカナ",
+   "text": "katakana"
+  },
+  {
+   "value": "東京 とうきょう",
+   "text": "東京 tōkyō"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "しんぶん",
+   "text": "sinbun"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "ちゃわん",
+   "text": "tyawan"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "ふじさん",
+   "text": "huzisan"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "つづく",
+   "text": "tuzuku"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "ちぢむ",
+   "text": "tizimu"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "じゃ ぢゃ を",
+   "text": "zya zya o"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "きんえん",
+   "text": "kin'en"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "がっこう",
+   "text": "gakkô"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "とうきょう",
+   "text": "tôkyô"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "コーヒー",
+   "text": "kôhî"
+  },
+  {
+   "params": {
+    "japanese": "kunrei"
+   },
+   "value": "おおさか",
+   "text": "ôsaka"
+  },
+  {
+   "params": {
+    "japanese": "nihon"
+   },
+   "value": "つづく",
+   "text": "tuduku"
+  },
+  {
+   "params": {
+    "japanese": "nihon"
+   },
+   "value": "ちぢむ",
+   "text": "tidimu"
+  },
+  {
+   "params": {
+    "japanese": "nihon"
+   },
+   "value": "ぢゃ ぢゅ ぢょ",
+   "text": "dya dyu dyo"
+  },
+  {
+   "params": {
+    "japanese": "nihon"
+   },
+   "value": "を ゐ ゑ",
+   "text": "wo wi we"
+  },
+  {
+   "params": {
+    "japanese": "nihon"
+   },
+   "value": "くゎ ぐゎ",
+   "text": "kwa gwa"
+  },
+  {
+   "params": {
+    "japanese": "nihon"
+   },
+   "value": "しゃ",
+   "text": "sya"
+  },
+  {
+   "value": "백마",
+   "text": "baengma"
+  },
+  {
+   "value": "종로",
+   "text": "jongno"
+  },
+  {
+   "value": "왕십리",
+   "text": "wangsimni"
+  },
+  {
+   "value": "별내",
+   "text": "byeollae"
+  },
+  {
+   "value": "신라",
+   "text": "silla"
+  },
+  {
+   "value": "해돋이",
+   "text": "haedoji"
+  },
+  {
+   "value": "같이",
+   "text": "gachi"
+  },
+  {
+   "value": "굳히다",
+   "text": "guchida"
+  },
+  {
+   "value": "좋고",
+   "text": "joko"
+  },
+  {
+   "value": "놓다",
+   "text": "nota"
+  },
+  {
+   "value": "낳지",
+   "text": "nachi"
+  },
+  {
+   "value": "압구정",
+   "text": "apgujeong"
+  },
+  {
+   "value": "낙동강",
+   "text": "nakdonggang"
+  },
+  {
+   "value": "죽변",
+   "text": "jukbyeon"
+  },
+  {
+   "value": "낙성대",
+   "text": "nakseongdae"
+  },
+  {
+   "value": "합정",
+   "text": "hapjeong"
+  },
+  {
+   "value": "팔당",
+   "text": "paldang"
+  },
+  {
+   "value": "샛별",
+   "text": "saetbyeol"
+  },
+  {
+   "value": "울산",
+   "text": "ulsan"
+  },
+  {
+   "value": "구미",
+   "text": "gumi"
+  },
+  {
+   "value": "영동",
+   "text": "yeongdong"
+  },
+  {
+   "value": "백암",
+   "text": "baegam"
+  },
+  {
+   "value": "옥천",
+   "text": "okcheon"
+  },
+  {
+   "value": "합덕",
+   "text": "hapdeok"
+  },
+  {
+   "value": "호법",
+   "text": "hobeop"
+  },
+  {
+   "value": "월곶",
+   "text": "wolgot"
+  },
+  {
+   "value": "벚꽃",
+   "text": "beotkkot"
+  },
+  {
+   "value": "한밭",
+   "text": "hanbat"
+  },
+  {
+   "value": "구리",
+   "text": "guri"
+  },
+  {
+   "value": "설악",
+   "text": "seorak"
+  },
+  {
+   "value": "칠곡",
+   "text": "chilgok"
+  },
+  {
+   "value": "임실",
+   "text": "imsil"
+  },
+  {
+   "value": "울릉",
+   "text": "ulleung"
+  },
+  {
+   "value": "대관령",
+   "text": "daegwallyeong"
+  },
+  {
+   "value": "광희문",
+   "text": "gwanghuimun"
+  },
+  {
+   "value": "묵호",
+   "text": "mukho"
+  },
+  {
+   "value": "집현전",
+   "text": "jiphyeonjeon"
+  },
+  {
+   "value": "독립문",
+   "text": "dongnimmun"
+  },
+  {
+   "value": "불국사",
+   "text": "bulguksa"
+  },
+  {
+   "value": "전라",
+   "text": "jeolla"
+  },
+  {
+   "value": "반구대",
+   "text": "ban-gudae"
+  },
+  {
+   "value": "부산 2024",
+   "text": "busan 2024"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "집",
+   "text": "jib"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "짚",
+   "text": "jip"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "밖",
+   "text": "bakk"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "값",
+   "text": "gabs"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "붓꽃",
+   "text": "buskkoch"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "먹는",
+   "text": "meogneun"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "독립",
+   "text": "doglib"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "문리",
+   "text": "munli"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "물엿",
+   "text": "mul-yeos"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "굳이",
+   "text": "gud-i"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "좋다",
+   "text": "johda"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "가곡",
+   "text": "gagog"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "조랑말",
+   "text": "jolangmal"
+  },
+  {
+   "params": {
+    "korean": "revised-transliteration"
+   },
+   "value": "없었습니다",
+   "text": "eobs-eossseubnida"
+  },
+  {
+   "value": "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+   "text": "abvgdeëžzijklmnoprstufhcčšŝʺyʹèûâ"
+  },
+  {
+   "value": "ЩЮЯ Щука",
+   "text": "ŜÛÂ Ŝuka"
+  },
+  {
+   "value": "ґєії ў",
+   "text": "g̀êìï ŭ"
+  },
+  {
+   "value": "ђѓјљњћќџѕ",
+   "text": "đǵǰl̂n̂ćḱd̂ẑ"
+  },
+  {
+   "value": "әғқңөұүһ",
+   "text": "a̋ġk̦n̦ôu̇ùḥ"
+  },
+  {
+   "value": "ѣѫѳѵ",
+   "text": "ěǎf̀ỳ"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Астрахань",
+   "text": "Astrakhan’"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Балтийск",
+   "text": "Baltiysk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Воронеж",
+   "text": "Voronezh"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Грозный",
+   "text": "Groznyy"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Донское",
+   "text": "Donskoye"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Екатеринбург",
+   "text": "Yekaterinburg"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Ёлкино",
+   "text": "Yëlkino"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Жигули",
+   "text": "Zhiguli"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Зеленоградск",
+   "text": "Zelenogradsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Ижевск",
+   "text": "Izhevsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Майский",
+   "text": "Mayskiy"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Курск",
+   "text": "Kursk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Липецк",
+   "text": "Lipetsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Мурманск",
+   "text": "Murmansk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Новосибирск",
+   "text": "Novosibirsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Омск",
+   "text": "Omsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Петрозаводск",
+   "text": "Petrozavodsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Ростов-на-Дону",
+   "text": "Rostov-na-Donu"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Саратов",
+   "text": "Saratov"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Тула",
+   "text": "Tula"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Ульяновск",
+   "text": "Ul’yanovsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Фрунзе",
+   "text": "Frunze"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Хабаровск",
+   "text": "Khabarovsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Цимлянск",
+   "text": "Tsimlyansk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Черкесск",
+   "text": "Cherkessk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Шумилы",
+   "text": "Shumily"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Щурово",
+   "text": "Shchurovo"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Лукъяновка",
+   "text": "Luk”yanovka"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Кызыл",
+   "text": "Kyzyl"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Рязань",
+   "text": "Ryazan’"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Элиста",
+   "text": "Elista"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Южно-Сахалинск",
+   "text": "Yuzhno-Sakhalinsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Якутск",
+   "text": "Yakutsk"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Змеевка",
+   "text": "Zmeyevka"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "МОСКВА",
+   "text": "MOSKVA"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
+   "value": "Київ",
+   "text": "Kiïv"
+  }
+ ]
+}

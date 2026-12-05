@@ -36,6 +36,14 @@ type Invoker interface {
 	//
 	// POST /text/convert-chinese
 	ConvertChinese(ctx context.Context, request *ConvertChineseRequest) (*ConvertChineseOK, error)
+	// ConvertKana invokes convertKana operation.
+	//
+	// Letter by letter, as Unicode pairs them (ぁ–ゖ with ァ–ヶ, ゝ ゞ with ヽ ヾ). ヷ ヸ
+	// ヹ ヺ have no hiragana and stay; the prolonged sound mark ー and halfwidth katakana stay
+	// (normalizeText folds the width).
+	//
+	// POST /text/convert-kana
+	ConvertKana(ctx context.Context, request *ConvertKanaRequest) (*ConvertKanaOK, error)
 	// DecodeText invokes decodeText operation.
 	//
 	// Follows the decoders of the WHATWG Encoding Standard. gb18030 and gbk decode as GB 18030-2022: the
@@ -69,6 +77,29 @@ type Invoker interface {
 	//
 	// POST /text/normalize
 	NormalizeText(ctx context.Context, request *NormalizeRequest) (*NormalizeTextOK, error)
+	// Romanize invokes romanize operation.
+	//
+	// Each script by a published system that the request chooses. Kana by the modified Hepburn system as
+	// BGN/PCGN romanize Japanese kana (default), or by the Kunrei-shiki or Nihon-shiki of the Japanese
+	// Cabinet Notice No. 1 of 1954 (ISO 3602); hangul by the Revised Romanization of Korean (Ministry of
+	// Culture and Tourism, 2000); Cyrillic by ISO 9:1995 (default) or, for Russian, by the BGN/PCGN 1947
+	// system. Other characters, Chinese characters and kanji among them, are copied as they are: toPinyin
+	// writes Chinese in Hanyu Pinyin, and kanji need their reading in kana first. Kana and hangul are
+	// written in lowercase; Cyrillic keeps the case of each letter. The result is in Unicode NFC.
+	//
+	// Kana: a long vowel is written with a macron (Hepburn) or a circumflex (Kunrei-shiki, Nihon-shiki)
+	// where two same vowels or o and u follow in one run of kana, or before ー; i and i stay ii, e and i
+	// stay ei. Without a dictionary the rules cannot see word boundaries: the particles は and へ are
+	// written ha and he, and a long vowel is also written across a boundary.
+	//
+	// Hangul follows the sound changes of the standard (assimilation, palatalisation, aspiration after
+	// ㅎ) inside a run of syllables, with the consonant clusters of the BGN/PCGN table: ㄴ before ㄹ is
+	// ll (전라 jeolla), ㄱ, ㄷ, ㅂ before ㅎ keep the h as in nouns (묵호 mukho), and n-g, k-k,
+	// t-t and p-p take a hyphen. The sounds that need a dictionary are not written: the inserted ㄴ of
+	// compounds (학여울), and nn for ㄴㄹ in the words that take it (신문로).
+	//
+	// POST /text/romanize
+	Romanize(ctx context.Context, request *RomanizeRequest) (*RomanizeOK, error)
 	// SortTexts invokes sortTexts operation.
 	//
 	// The Unicode Collation Algorithm with the root order and the collation rules of CLDR 48 (Unicode 17)
@@ -209,6 +240,91 @@ func (c *Client) sendConvertChinese(ctx context.Context, request *ConvertChinese
 
 	stage = "DecodeResponse"
 	result, err := decodeConvertChineseResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConvertKana invokes convertKana operation.
+//
+// Letter by letter, as Unicode pairs them (ぁ–ゖ with ァ–ヶ, ゝ ゞ with ヽ ヾ). ヷ ヸ
+// ヹ ヺ have no hiragana and stay; the prolonged sound mark ー and halfwidth katakana stay
+// (normalizeText folds the width).
+//
+// POST /text/convert-kana
+func (c *Client) ConvertKana(ctx context.Context, request *ConvertKanaRequest) (*ConvertKanaOK, error) {
+	res, err := c.sendConvertKana(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendConvertKana(ctx context.Context, request *ConvertKanaRequest) (res *ConvertKanaOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("convertKana"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/convert-kana"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ConvertKanaOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/convert-kana"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeConvertKanaRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeConvertKanaResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -550,6 +666,106 @@ func (c *Client) sendNormalizeText(ctx context.Context, request *NormalizeReques
 
 	stage = "DecodeResponse"
 	result, err := decodeNormalizeTextResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// Romanize invokes romanize operation.
+//
+// Each script by a published system that the request chooses. Kana by the modified Hepburn system as
+// BGN/PCGN romanize Japanese kana (default), or by the Kunrei-shiki or Nihon-shiki of the Japanese
+// Cabinet Notice No. 1 of 1954 (ISO 3602); hangul by the Revised Romanization of Korean (Ministry of
+// Culture and Tourism, 2000); Cyrillic by ISO 9:1995 (default) or, for Russian, by the BGN/PCGN 1947
+// system. Other characters, Chinese characters and kanji among them, are copied as they are: toPinyin
+// writes Chinese in Hanyu Pinyin, and kanji need their reading in kana first. Kana and hangul are
+// written in lowercase; Cyrillic keeps the case of each letter. The result is in Unicode NFC.
+//
+// Kana: a long vowel is written with a macron (Hepburn) or a circumflex (Kunrei-shiki, Nihon-shiki)
+// where two same vowels or o and u follow in one run of kana, or before ー; i and i stay ii, e and i
+// stay ei. Without a dictionary the rules cannot see word boundaries: the particles は and へ are
+// written ha and he, and a long vowel is also written across a boundary.
+//
+// Hangul follows the sound changes of the standard (assimilation, palatalisation, aspiration after
+// ㅎ) inside a run of syllables, with the consonant clusters of the BGN/PCGN table: ㄴ before ㄹ is
+// ll (전라 jeolla), ㄱ, ㄷ, ㅂ before ㅎ keep the h as in nouns (묵호 mukho), and n-g, k-k,
+// t-t and p-p take a hyphen. The sounds that need a dictionary are not written: the inserted ㄴ of
+// compounds (학여울), and nn for ㄴㄹ in the words that take it (신문로).
+//
+// POST /text/romanize
+func (c *Client) Romanize(ctx context.Context, request *RomanizeRequest) (*RomanizeOK, error) {
+	res, err := c.sendRomanize(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendRomanize(ctx context.Context, request *RomanizeRequest) (res *RomanizeOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("romanize"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/romanize"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RomanizeOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/romanize"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeRomanizeRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRomanizeResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

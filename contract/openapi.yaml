@@ -190,6 +190,72 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/PinyinResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /text/romanize:
+    post:
+      operationId: romanize
+      summary: Writes kana, hangul and Cyrillic in Latin letters
+      description: |
+        Each script by a published system that the request chooses. Kana by the modified Hepburn system as BGN/PCGN
+        romanize Japanese kana (default), or by the Kunrei-shiki or Nihon-shiki of the Japanese Cabinet Notice No. 1
+        of 1954 (ISO 3602); hangul by the Revised Romanization of Korean (Ministry of Culture and Tourism, 2000);
+        Cyrillic by ISO 9:1995 (default) or, for Russian, by the BGN/PCGN 1947 system. Other characters, Chinese
+        characters and kanji among them, are copied as they are: toPinyin writes Chinese in Hanyu Pinyin, and kanji
+        need their reading in kana first. Kana and hangul are written in lowercase; Cyrillic keeps the case of each
+        letter. The result is in Unicode NFC.
+
+        Kana: a long vowel is written with a macron (Hepburn) or a circumflex (Kunrei-shiki, Nihon-shiki) where two
+        same vowels or o and u follow in one run of kana, or before ー; i and i stay ii, e and i stay ei. Without a
+        dictionary the rules cannot see word boundaries: the particles は and へ are written ha and he, and a long
+        vowel is also written across a boundary.
+
+        Hangul follows the sound changes of the standard (assimilation, palatalisation, aspiration after ㅎ) inside
+        a run of syllables, with the consonant clusters of the BGN/PCGN table: ㄴ before ㄹ is ll (전라 jeolla), ㄱ, ㄷ,
+        ㅂ before ㅎ keep the h as in nouns (묵호 mukho), and n-g, k-k, t-t and p-p take a hyphen. The sounds that need
+        a dictionary are not written: the inserted ㄴ of compounds (학여울), and nn for ㄴㄹ in the words that take it
+        (신문로).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RomanizeRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /text/convert-kana:
+    post:
+      operationId: convertKana
+      summary: Writes hiragana as katakana or katakana as hiragana
+      description: |
+        Letter by letter, as Unicode pairs them (ぁ–ゖ with ァ–ヶ, ゝ ゞ with ヽ ヾ). ヷ ヸ ヹ ヺ have no hiragana and stay;
+        the prolonged sound mark ー and halfwidth katakana stay (normalizeText folds the width).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConvertKanaRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -311,6 +377,50 @@ components:
           type: array
           description: Every reading of the character, the most common first; more than one for a polyphonic character
           items: {type: string}
+    RomanizeRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 65536}
+        japanese:
+          type: string
+          enum: [hepburn, kunrei, nihon]
+          default: hepburn
+          description: |
+            hepburn: modified Hepburn as BGN/PCGN apply it (shi, chi, tsu, fu, ji; ん is n, n' before a vowel or y;
+            long vowels with a macron). kunrei: Kunrei-shiki, table 1 of the Cabinet Notice (si, ti, tu, hu, zi).
+            nihon: Nihon-shiki, Kunrei-shiki with the spellings of table 2 that keep the kana rows (di, du, wo).
+        korean:
+          type: string
+          enum: [revised, revised-transliteration]
+          default: revised
+          description: |
+            revised: the Revised Romanization as pronounced. revised-transliteration: letter by letter for
+            restoring the hangul (article 8 of chapter 3: ㄱ ㄷ ㅂ ㄹ always g d b l, a silent ㅇ inside a word as -).
+        cyrillic:
+          type: string
+          enum: [iso9, bgn-pcgn]
+          default: iso9
+          description: |
+            iso9: ISO 9:1995, one Latin letter for each Cyrillic letter of the Slavic and non-Slavic languages, which
+            can be reversed. bgn-pcgn: the BGN/PCGN 1947 system for Russian (zh, kh, ts, shch, ye), without the
+            optional middle dots of its note 3; letters that Russian does not have are written as ISO 9 writes them.
+    ConvertKanaRequest:
+      type: object
+      required: [to, values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 65536}
+        to:
+          type: string
+          enum: [hiragana, katakana]
     TextResult:
       type: object
       required: [text]

@@ -24,6 +24,20 @@ func encodeConvertChineseRequest(
 	return nil
 }
 
+func encodeConvertKanaRequest(
+	req *ConvertKanaRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeDecodeTextRequest(
 	req *DecodeRequest,
 	r *http.Request,
@@ -68,6 +82,20 @@ func encodeMapPrivateUseRequest(
 
 func encodeNormalizeTextRequest(
 	req *NormalizeRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeRomanizeRequest(
+	req *RomanizeRequest,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

@@ -43,6 +43,22 @@ func (s *PinyinRequest) setDefaults() {
 }
 
 // setDefaults set default value of fields.
+func (s *RomanizeRequest) setDefaults() {
+	{
+		val := RomanizeRequestJapanese("hepburn")
+		s.Japanese.SetTo(val)
+	}
+	{
+		val := RomanizeRequestKorean("revised")
+		s.Korean.SetTo(val)
+	}
+	{
+		val := RomanizeRequestCyrillic("iso9")
+		s.Cyrillic.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *SortRequest) setDefaults() {
 	{
 		val := bool(false)

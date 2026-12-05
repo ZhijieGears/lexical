@@ -146,6 +146,19 @@ func (g *Gear) ToPinyin(_ context.Context, req *gen.PinyinRequest) (*gen.ToPinyi
 	return &gen.ToPinyinOK{Results: each(req.Values, func(v string) gen.PinyinResult { return g.pinyin.Convert(o, v) })}, nil
 }
 
+func (g *Gear) Romanize(_ context.Context, req *gen.RomanizeRequest) (*gen.RomanizeOK, error) {
+	o := ops.RomanizeOptions{
+		Japanese: req.Japanese.Or(gen.RomanizeRequestJapaneseHepburn),
+		Korean:   req.Korean.Or(gen.RomanizeRequestKoreanRevised),
+		Cyrillic: req.Cyrillic.Or(gen.RomanizeRequestCyrillicIso9),
+	}
+	return &gen.RomanizeOK{Results: each(req.Values, func(v string) gen.TextResult { return ops.Romanize(o, v) })}, nil
+}
+
+func (g *Gear) ConvertKana(_ context.Context, req *gen.ConvertKanaRequest) (*gen.ConvertKanaOK, error) {
+	return &gen.ConvertKanaOK{Results: each(req.Values, func(v string) gen.TextResult { return ops.ConvertKana(req.To, v) })}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

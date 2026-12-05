@@ -11,6 +11,8 @@ operations:
   sortTexts: {call: request}
   convertChinese: {call: request}
   toPinyin: {call: request}
+  romanize: {call: request}
+  convertKana: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

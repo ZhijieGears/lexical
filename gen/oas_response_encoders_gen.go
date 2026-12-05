@@ -25,6 +25,19 @@ func encodeConvertChineseResponse(response *ConvertChineseOK, w http.ResponseWri
 	return nil
 }
 
+func encodeConvertKanaResponse(response *ConvertKanaOK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeDecodeTextResponse(response *DecodeTextOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -65,6 +78,19 @@ func encodeMapPrivateUseResponse(response *MapPrivateUseOK, w http.ResponseWrite
 }
 
 func encodeNormalizeTextResponse(response *NormalizeTextOK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeRomanizeResponse(response *RomanizeOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

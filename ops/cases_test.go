@@ -70,6 +70,18 @@ var run = map[string]func(c map[string]any) marshaler{
 		}, str(c["value"]))
 		return &r
 	},
+	"romanize.json": func(c map[string]any) marshaler {
+		r := Romanize(RomanizeOptions{
+			Japanese: gen.RomanizeRequestJapanese(param(c, "japanese", "hepburn")),
+			Korean:   gen.RomanizeRequestKorean(param(c, "korean", "revised")),
+			Cyrillic: gen.RomanizeRequestCyrillic(param(c, "cyrillic", "iso9")),
+		}, str(c["value"]))
+		return &r
+	},
+	"convert-kana.json": func(c map[string]any) marshaler {
+		r := ConvertKana(gen.ConvertKanaRequestTo(param(c, "to", "")), str(c["value"]))
+		return &r
+	},
 }
 
 var withData = map[string]bool{"convert-chinese.json": true, "to-pinyin.json": true, "sort-texts.json": true}

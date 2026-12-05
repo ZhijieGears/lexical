@@ -7,10 +7,12 @@ type OperationName = string
 
 const (
 	ConvertChineseOperation OperationName = "ConvertChinese"
+	ConvertKanaOperation    OperationName = "ConvertKana"
 	DecodeTextOperation     OperationName = "DecodeText"
 	EncodeTextOperation     OperationName = "EncodeText"
 	MapPrivateUseOperation  OperationName = "MapPrivateUse"
 	NormalizeTextOperation  OperationName = "NormalizeText"
+	RomanizeOperation       OperationName = "Romanize"
 	SortTextsOperation      OperationName = "SortTexts"
 	ToPinyinOperation       OperationName = "ToPinyin"
 )

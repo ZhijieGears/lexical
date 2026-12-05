@@ -211,6 +211,9 @@ func TestRejectedRequests(t *testing.T) {
 		{"no conversion", "/text/convert-chinese", map[string]any{"values": []string{"a"}}},
 		{"unknown pinyin style", "/text/pinyin", map[string]any{"style": "zhuyin", "values": []string{"a"}}},
 		{"long separator", "/text/pinyin", map[string]any{"separator": "123456789", "values": []string{"a"}}},
+		{"unknown japanese system", "/text/romanize", map[string]any{"japanese": "wapuro", "values": []string{"a"}}},
+		{"unknown cyrillic system", "/text/romanize", map[string]any{"cyrillic": "gost", "values": []string{"a"}}},
+		{"no kana target", "/text/convert-kana", map[string]any{"values": []string{"a"}}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
