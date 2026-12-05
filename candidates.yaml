@@ -59,14 +59,14 @@ functions:
       note: "自己照 ICU 78 写：数据包 collation 是 CLDR 48 的根排序表 FractionalUCA.txt（DUCET 加 CLDR 的改动，Unicode 17）与 136 个语言的排序规则（Unicode License v3），规则在第一次用到时照 ICU 的 CollationBuilder 建成表；跳过 CLDR 标为 unconfirmed 与 provisional 的规则（dz、wae 与 de 的 eor），ICU 也不收。对照（bench/results/2026-12-05-collation/）：CLDR 48 的 CollationTest（NON_IGNORABLE 206268 行、SHIFTED 227779 行）一行不动；与 Node.js 24 的 ICU 78.3 比，126 种规则各排约 1300 个串（规则里的字、常用字与随机的两两拼接），121 种逐对一致，另 5 种（aa、cu、sgs、ssy、vo）ICU 没有数据；co、kf、kn、大小写一级（kc）与忽略标点（ka-shifted）在 40 个语言上的 1000 个列表都一致，22 对不同来自 ICU 的 compare() 跳过相同前缀时不把裁剪过的语言的非 ASCII 数字算进数（排序键里是算的）。zh 的拼音、笔画、注音用 CLDR 的完整规则，ICU 编进的是 alt=short 的精简版（少了不常用的字），换成精简版比时也一致。kb、kr、kv 在 Intl.Collator 里不能设，由带 [backwards 2] 与 [reorder] 的规则（fr-CA、zh 等）验证。多音字按规则里的一个读音排，按词定读音要拼音词典。golang.org/x/text collate 的数据是 CLDR 23（Unicode 6.2，2013 年），与 CLDR 48 的出入见 bench/results/2026-12-05-cldr/；Go 里没有别的 UCA 实现；ICU 要 cgo，不比"
       refs: [{title: "UTS #10 Unicode Collation Algorithm", url: https://www.unicode.org/reports/tr10/}, {title: "CLDR 排序规则（UTS #35 第 5 部分）", url: https://www.unicode.org/reports/tr35/tr35-collation.html}, {title: CLDR 48, url: https://github.com/unicode-org/cldr/tree/release-48}, {title: ICU 78 的 collation 实现（照着写）, url: https://github.com/unicode-org/icu/tree/release-78.1/icu4c/source/i18n}, {title: ICU 78.3（Node.js 24 的 Intl.Collator，对照）}]
       candidates:
-        - {own: true, chosen: true, lang: go, uses: [golang.org/x/text unicode/norm v0.44.0, golang.org/x/text language v0.44.0], cases: 42/42}
-        - {name: golang.org/x/text collate, project: https://pkg.go.dev/golang.org/x/text/collate, version: v0.44.0, lang: go, license: BSD-3-Clause, cases: 23/42, why: "数据是 CLDR 23：中文把汉字排在拉丁字母之后，同音字与笔画的先后有出入，没有注音、西班牙语传统排序、丹麦语大写在前、表情排序与 kf、ka 等设置"}
+        - {own: true, cases: 42/42, ns: [3258, 3217], cpu: [4077, 3986], alloc: [2470, 2470], mem: [14982104, 14980976], chosen: true, lang: go, uses: [golang.org/x/text unicode/norm v0.44.0, golang.org/x/text language v0.44.0]}
+        - {name: golang.org/x/text collate, project: https://pkg.go.dev/golang.org/x/text/collate, version: v0.44.0, lang: go, license: BSD-3-Clause, cases: 23/42, ns: [4590, 4386], cpu: [7993, 7597], alloc: [11132, 11132], mem: [1967304, 1969384], why: "数据是 CLDR 23：中文把汉字排在拉丁字母之后，同音字与笔画的先后有出入，没有注音、西班牙语传统排序、丹麦语大写在前、表情排序与 kf、ka 等设置"}
     - part: 排序 1000 个值
       status: 进行中
       note: "性能目标的用例：1000 个短文本（中文名与词、带变音的拉丁词、带数字的编号）按 zh 排一次，目标 2 ms 以内"
       candidates:
-        - {own: true, chosen: true, lang: go, cases: 1/1}
-        - {name: golang.org/x/text collate, project: https://pkg.go.dev/golang.org/x/text/collate, version: v0.44.0, lang: go, license: BSD-3-Clause, cases: 0/1, why: "数据是 CLDR 23，中文把汉字排在拉丁字母之后"}
+        - {own: true, cases: 1/1, ns: [259569, 256560], cpu: [311645, 307891], alloc: [171213, 171243], mem: [14982104, 14980976], chosen: true, lang: go}
+        - {name: golang.org/x/text collate, project: https://pkg.go.dev/golang.org/x/text/collate, version: v0.44.0, lang: go, license: BSD-3-Clause, cases: 0/1, ns: [242549, 240699], cpu: [284778, 280350], alloc: [137888, 137911], mem: [1967304, 1969384], why: "数据是 CLDR 23，中文把汉字排在拉丁字母之后"}
   "字符集转换与私用区码位映射（GB 18030、Big5、Shift_JIS……）":
     - part: GB 18030 与 GBK 的解码
       status: 进行中

@@ -1,0 +1,34 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 30f0aaf; 2026-12-05T00:54:45Z
+# parts: Unicode 排序与各语言的规则, 排序 1000 个值; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                        	    7696	      2470 B/value	        35.07 allocs/value	      3966 cpu-ns/value	      3174 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                        	    8887	      2470 B/value	        35.07 allocs/value	      4005 cpu-ns/value	      3225 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                        	    8046	      2470 B/value	        35.07 allocs/value	      3986 cpu-ns/value	      3217 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                        	    8832	      2470 B/value	        35.07 allocs/value	      3971 cpu-ns/value	      3205 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c0-12                        	    8700	      2470 B/value	        35.07 allocs/value	      4154 cpu-ns/value	      3352 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c1-12                        	    6385	     11132 B/value	        21.10 allocs/value	      7769 cpu-ns/value	      4446 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c1-12                        	    6630	     11132 B/value	        21.10 allocs/value	      7555 cpu-ns/value	      4281 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c1-12                        	    5874	     11132 B/value	        21.10 allocs/value	      7554 cpu-ns/value	      4274 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c1-12                        	    6606	     11132 B/value	        21.10 allocs/value	      7597 cpu-ns/value	      4386 ns/value
+BenchmarkText/Unicode_排序与各语言的规则/c1-12                        	    5778	     11132 B/value	        21.10 allocs/value	      7788 cpu-ns/value	      4543 ns/value
+BenchmarkText/排序_1000_个值/c0-12                               	    4368	    171234 B/value	        60.31 allocs/value	    305756 cpu-ns/value	    254160 ns/value
+BenchmarkText/排序_1000_个值/c0-12                               	    3958	    171270 B/value	        60.34 allocs/value	    318699 cpu-ns/value	    266456 ns/value
+BenchmarkText/排序_1000_个值/c0-12                               	    4597	    171215 B/value	        60.30 allocs/value	    307891 cpu-ns/value	    257088 ns/value
+BenchmarkText/排序_1000_个值/c0-12                               	    4401	    171243 B/value	        60.32 allocs/value	    308573 cpu-ns/value	    256560 ns/value
+BenchmarkText/排序_1000_个值/c0-12                               	    3986	    171261 B/value	        60.34 allocs/value	    305135 cpu-ns/value	    254680 ns/value
+BenchmarkText/排序_1000_个值/c1-12                               	    4953	    137916 B/value	        33.26 allocs/value	    283968 cpu-ns/value	    244052 ns/value
+BenchmarkText/排序_1000_个值/c1-12                               	    4250	    137900 B/value	        33.25 allocs/value	    279795 cpu-ns/value	    239778 ns/value
+BenchmarkText/排序_1000_个值/c1-12                               	    4622	    137891 B/value	        33.24 allocs/value	    280350 cpu-ns/value	    240699 ns/value
+BenchmarkText/排序_1000_个值/c1-12                               	    4852	    137914 B/value	        33.26 allocs/value	    281337 cpu-ns/value	    240878 ns/value
+BenchmarkText/排序_1000_个值/c1-12                               	    4550	    137911 B/value	        33.26 allocs/value	    277144 cpu-ns/value	    237055 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	22.998s
+footprint baseline heap_bytes 552096
+footprint own heap_bytes 15533072
+footprint xtext-collate heap_bytes 2521480
+# other programs used 1.12 cores during the round (limit 12.00)
