@@ -1,0 +1,61 @@
+package ops
+
+import (
+	"strings"
+	"testing"
+)
+
+func model(code, probs string, grams ...string) LanguageModel {
+	return LanguageModel{Code: code, Rows: func(each func(kind, value string) error) error {
+		if err := each("probabilities", probs); err != nil {
+			return err
+		}
+		if len(grams) == 0 {
+			return nil
+		}
+		return each("ngrams", strings.Join(grams, "\n")+"\n")
+	}}
+}
+
+func TestNewLanguageIDRefusesMalformedModels(t *testing.T) {
+	valid := model("en", "0.5\n1\n", "a 0", "abcd 1")
+	if _, err := NewLanguageID([]LanguageModel{valid}); err != nil {
+		t.Fatalf("a well-formed model: %v", err)
+	}
+	for name, models := range map[string][]LanguageModel{
+		"no language":                     nil,
+		"a language lingua-go lacks":      {model("xx", "0.5\n", "a 0")},
+		"a language twice":                {valid, valid},
+		"a probability of 0":              {model("en", "0\n", "a 0")},
+		"a probability over 1":            {model("en", "1.5\n", "a 0")},
+		"a probability that is no number": {model("en", "x\n", "a 0")},
+		"an empty n-gram":                 {model("en", "0.5\n", " 0")},
+		"a five-gram":                     {model("en", "0.5\n", "abcde 0")},
+		"n-grams out of order":            {model("en", "0.5\n", "b 0", "a 0")},
+		"an n-gram twice":                 {model("en", "0.5\n", "a 0", "a 0")},
+		"an index that is no number":      {model("en", "0.5\n", "a x")},
+		"a negative index":                {model("en", "0.5\n", "a -1")},
+		"an index past the probabilities": {model("en", "0.5\n", "a 1")},
+		"no n-grams":                      {model("en", "0.5\n")},
+	} {
+		if _, err := NewLanguageID(models); err == nil {
+			t.Errorf("%s: no error", name)
+		}
+	}
+}
+
+func TestDetectWhateverOrderTheModelsComeIn(t *testing.T) {
+	id, err := NewLanguageID([]LanguageModel{
+		model("en", "0.9\n", "b 0"),
+		model("de", "0.5\n0.1\n", "a 0", "b 1"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for text, want := range map[string]string{"a": "de", "b": "en"} {
+		l, ok := id.Detect(text, id.Installed)
+		if got := LinguaLanguages[l].Code; !ok || got != want {
+			t.Errorf("Detect(%q) = %s, %v; want %s", text, got, ok, want)
+		}
+	}
+}

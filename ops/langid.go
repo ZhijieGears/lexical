@@ -341,9 +341,10 @@ func mergeGrams(models []modelGrams, entry func(m modelGrams, k int), next func(
 	for i := range h {
 		h[i] = i
 	}
+	// The heap is container/heap's of Go 1.27 written out over indexes: a start past n/2-1 only sifts leaves as well,
+	// and models tied on an n-gram need no order, as each has it once and a language's sum takes one entry per n-gram.
 	less := func(a, b int) bool {
-		ga, gb := models[h[a]].grams[pos[h[a]]], models[h[b]].grams[pos[h[b]]]
-		return ga < gb || ga == gb && h[a] < h[b]
+		return models[h[a]].grams[pos[h[a]]] < models[h[b]].grams[pos[h[b]]]
 	}
 	down := func(i int) {
 		for {

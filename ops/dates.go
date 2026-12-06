@@ -203,6 +203,8 @@ func resolveDates(tag language.Tag) []string {
 	for name := strings.Join(parts, "-"); ; {
 		out = append(out, name)
 		k := strings.LastIndexByte(name, '-')
+		// k is never 0, so k <= 0 is the same test: the first subtag, the language, is never empty (RFC 5646 section
+		// 2.1).
 		if k < 0 {
 			break
 		}
