@@ -4,8 +4,8 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：`tests/cases/`。
-- Go：`github.com/ZhijieGears/lexical`；`lexical.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
-- 单独运行：`gear-lexical serve --data DIR --socket PATH` 或 `--port N`；`DIR` 里放数据包 `<名字>.gpk`，缺的包只影响用它的操作（返回 `gear.data_missing`）；`--config FILE` 的 `lazy` 列出第一次用到时才加载的单位（默认都在启动时加载）：每个数据包一个（例如 `dates-lang-*`），代码里建的表是 `normalize`、`charset-gb18030`、`charset-cjk`、`charset-singlebyte`、`romanize`、`langid`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
+- Go：`github.com/ZhijieGears/lexical`；`lexical.New(数据目录, 配置)` 实现生成的 `gen.Handler`，`Open`、`Handler`、`Manifest` 与 `New` 的签名与每个 Gear 一样，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 单独运行：`gear-lexical serve --data DIR --socket PATH` 或 `--port N`；`DIR` 里放数据包 `<名字>.gpk`，缺的包只影响用它的操作（返回 `gear.data_missing`）；`--config FILE` 的 `lazy` 列出第一次用到时才加载的单位（默认都在启动时加载）：`opencc`、`pinyin`、`collation`、`dates`、`jieba-lang-zh`、`ipadic-lang-ja` 各是一个，装上的 `lingua-lang-*` 合成一个 `lingua`，代码里建的表是 `normalize`、`charset-gb18030`、`charset-cjk`、`charset-singlebyte`、`romanize`、`langid`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 功能目录分给这个 Gear 的功能：
 
@@ -23,30 +23,30 @@
 - `normalizeText`：自由文本的规范化，依次做全角与半角、数字、空白，最后是 Unicode 规范形式（默认 NFC）。全角与半角默认只换字母、数字与半角的片假名、谚文、符号，全角标点不动；`width: all` 照 UAX #11 全部折叠。数字把各文字的十进制数字（Nd）换成 ASCII，①、²、汉字数字不动。空白把各种换行统一成 LF、别的空白合成一个空格、去掉行首行尾与多余的空行，并去掉软连字符与零宽空格这几个不可见字符；零宽连接符 U+200D 与零宽不连接符 U+200C 要用来组成表情与波斯文这类文字，不去掉。各步都能关掉。
 - `decodeText`、`encodeText`：在 UTF-8 与旧的字符编码之间转换，照 WHATWG Encoding Standard 的解码器与编码器（与浏览器相同）：GB 18030 与 GBK、Big5（含 HKSCS）、EUC-KR、Shift_JIS、EUC-JP、ISO-2022-JP、UTF-16 与 27 种单字节编码。GB 18030 按 2022 版解码。解不了的字节序列成为 U+FFFD，编不了的字写成 `?`，结果里给出个数。
 - `mapPrivateUse`：把旧的转换程序放进私用区、现在已有标准码位的字换成标准码位；现在有 `gb18030` 一张表（GBK 与 GB 18030-2000、-2005 的 106 个字）。
-- `convertChinese`：繁简转换，照 OpenCC 1.4.2 的 16 种转换（`s2t`、`t2s`、`s2twp` 等），读数据包 `opencc-lang-zh`；`font_safe` 在转成简体时不写出常用字体里没有的字，默认关，与 OpenCC 的默认一样，结果与 OpenCC 一致。
-- `toPinyin`：汉字转汉语拼音，读数据包 `pinyin-lang-zh`；多音字按所在的词定读音，结果同时给出每个字的全部读音。`style` 是声调符号（默认）、数字（轻声写 5）、不带声调或首字母；ü 在各种写法里都写 ü。
+- `convertChinese`：繁简转换，照 OpenCC 1.4.2 的 16 种转换（`s2t`、`t2s`、`s2twp` 等），读数据包 `opencc`；`font_safe` 在转成简体时不写出常用字体里没有的字，默认关，与 OpenCC 的默认一样，结果与 OpenCC 一致。
+- `toPinyin`：汉字转汉语拼音，读数据包 `pinyin`；多音字按所在的词定读音，结果同时给出每个字的全部读音。`style` 是声调符号（默认）、数字（轻声写 5）、不带声调或首字母；ü 在各种写法里都写 ü。
 - `romanize`：把假名、谚文与西里尔字母写成拉丁字母，每种文字照一种公布的标准，由参数选：`japanese` 是修正黑本式（默认，照 BGN/PCGN）、训令式或日本式（1954 年内阁告示第 1 号），`korean` 是韩国的罗马字标记法（默认）或它的逐字母转写，`cyrillic` 是 ISO 9:1995（默认）或俄语的 BGN/PCGN 1947。别的字原样留着：汉语拼音用 `toPinyin`，汉字转假名要分词的读音词典。不查词典的限制：日文分不出词与汉字的边界（助词 は へ 写成 ha he），韩文不写合成词插入的 ㄴ 这类要词典的音变。假名与谚文写成小写，西里尔字母保留大小写。
 - `convertKana`：平假名与片假名互换，按 Unicode 一一对应；ー 与半角片假名不动（半角用 `normalizeText`）。
-- `normalizeDate`：按语言把写出来的日期读成 ISO 8601（`2026年12月4日`、`4 de diciembre de 2026`、`12/4/26` 都成为 `2026-12-04`；只有年月时 `2026-12`），读数据包 `dates-common` 与请求的语言的 `dates-lang-<语言>`（CLDR 48 的月名、星期名、各地区数字日期的年月日顺序与序数后缀）；读不了的给出原因：不是日期、没有年份、日期不存在。月名与星期名不带重音也认（decembre），只要去掉重音后在那个语言里仍只对应一个名字。两位年份按参照日（默认今天）照 ICU 的规则取。只读公历：别的历法的年份、时刻与“明天”这类相对的说法归日历的功能，不在这里。
+- `normalizeDate`：按语言把写出来的日期读成 ISO 8601（`2026年12月4日`、`4 de diciembre de 2026`、`12/4/26` 都成为 `2026-12-04`；只有年月时 `2026-12`），读数据包 `dates`（CLDR 48 的月名、星期名、各地区数字日期的年月日顺序与序数后缀）；读不了的给出原因：不是日期、没有年份、日期不存在。月名与星期名不带重音也认（decembre），只要去掉重音后在那个语言里仍只对应一个名字。两位年份按参照日（默认今天）照 ICU 的规则取。只读公历：别的历法的年份、时刻与“明天”这类相对的说法归日历的功能，不在这里。
 - `segmentWords`：分词，可带词性，读数据包 `jieba-lang-zh`。中文（zh 与 cmn，不分简繁与地区；粤语 yue 不算）照 jieba 0.42.1 切：词典里概率最大的切法，词典外连着的单字由它的隐马尔可夫模型定，结果与 jieba 的 Python 包逐词一致；值里的每个字（含空白与标点）都在一个词里。`part_of_speech` 给出 jieba 的词性标记（n、v、nr、ns、m、eng、x 等），这时照 `jieba.posseg` 切，`%` 与 `-` 不并进字母数字块，有几处与不带词性时不同。日文（ja）照 MeCab 0.996 用 mecab-ipadic 2.7.0-20070801 切（数据包 `ipadic-lang-ja`），结果与 MeCab 逐词一致；词之间的空白不算词（与 MeCab 相同）；词性是 IPAdic 的前四个特征（名詞-固有名詞-地域-一般）。还不切的语言给出原因 `unsupported-language`。
-- `detectLanguage`：判断每个值是哪种语言，给出 ISO 639-1 代码（nb 是书面挪威语，nn 是新挪威语），读数据包 `lingua`。照 lingua-go 1.4.0 的高精度模式在它的 75 种语言里判断：先按文字与少数语言才用的字母定，再比各语言的字母一到四元组的概率；只看字母，数字、标点与符号不算。`languages` 只在给出的语言里判断（至少两种）。没有字母、或两种语言一样可能时给出原因 `undetermined`。一两个词的短值常常判错：Tatoeba 上 20 个字以下的句子约六成判对，更长的约八成，两者都支持的 54 种语言里约九成（`bench/results/2026-12-05-lingua/accuracy.txt`）。
-- `sortTexts`：按一种语言的规则排序，给出排好的下标；读数据包 `collation-common` 与请求的语言的 `collation-lang-<语言>`。照 ICU 78 的做法实现 Unicode 排序算法：根排序是 CLDR 48 的 FractionalUCA.txt（Unicode 17），各语言的规则是 CLDR 48 的排序规则，在一种语言第一次用到时建成表，结果与 ICU 78.3 一致。中文默认按拼音（汉字排在拉丁字母之前），`zh-u-co-stroke` 与繁体按笔画，另有注音、部首（`unihan`）、西班牙语传统、德语电话簿、表情（`und-u-co-emoji`）等排序；`-u-` 里可设 `ka`、`kb`、`kc`、`kf`、`kn`、`kr`、`kv`，强度由请求定。CLDR 标为 unconfirmed 与 provisional 的规则不用（与 ICU 相同）。
+- `detectLanguage`：判断每个值是哪种语言，给出 ISO 639-1 代码（nb 是书面挪威语，nn 是新挪威语），读装上的数据包 `lingua-lang-<语言>`。照 lingua-go 1.4.0 的高精度模式在它的 75 种语言里判断：先按文字与少数语言才用的字母定，再比各语言的字母一到四元组的概率；只看字母，数字、标点与符号不算。`languages` 只在给出的语言里判断（至少两种），不给时在装上的全部语言里判断；给出没装的语言时返回 `gear.data_missing`。没有字母、或两种语言一样可能时给出原因 `undetermined`。一两个词的短值常常判错：Tatoeba 上 20 个字以下的句子约六成判对，更长的约八成，两者都支持的 54 种语言里约九成（`bench/results/2026-12-05-lingua/accuracy.txt`）。
+- `sortTexts`：按一种语言的规则排序，给出排好的下标；读数据包 `collation`。照 ICU 78 的做法实现 Unicode 排序算法：根排序是 CLDR 48 的 FractionalUCA.txt（Unicode 17），各语言的规则是 CLDR 48 的排序规则，在一种语言第一次用到时建成表，结果与 ICU 78.3 一致。中文默认按拼音（汉字排在拉丁字母之前），`zh-u-co-stroke` 与繁体按笔画，另有注音、部首（`unihan`）、西班牙语传统、德语电话簿、表情（`und-u-co-emoji`）等排序；`-u-` 里可设 `ka`、`kb`、`kc`、`kf`、`kn`、`kr`、`kv`，强度由请求定。CLDR 标为 unconfirmed 与 provisional 的规则不用（与 ICU 相同）。
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
 ## 数据包
 
-按语言分的表（launchpad docs/platform/gears.md 第 3.3 节）分成 `<表>-common` 与每个语言一个 `<表>-lang-<语言>`，只装要用的语言：请求的语言有包而没装时返回 `gear.data_missing`，CLDR 没有数据的语言用 `-common` 里的根（root、und）。只有一种语言的表也照这样命名（`jieba-lang-zh`）。各表的包与一个版本的全部包都在 Release `data/<表>/<版本>` 里，`gear.yaml` 的 `data:` 列出每个包。
+照 launchpad docs/platform/gears.md 第 3.3 节：8 MB 以内的表是一个包，按包里的索引就地查——`dates` 按语言区域、`collation` 按规则集，第一次用到时才读出、建好；超过 8 MB 的表按语言拆成 `<表>-lang-<语言>`，只装要用的语言：`jieba-lang-zh`、`ipadic-lang-ja` 与 75 个 `lingua-lang-<语言>`。各表的包都在 Release `data/<表>/<版本>` 里，`gear.yaml` 的 `data:` 列出每个包。
 
 | 表 | 内容 | 许可与署名 | 怎样更新 |
 | --- | --- | --- | --- |
-| `dates` | CLDR 48（cldr-json 48.0.0）766 个语言区域的公历月名、星期名、纪元、日期格式与 RBNF 的数字序数后缀，每个区域一行；`dates-common` 是 und，322 个 `dates-lang-<语言>` 各有那个语言的区域（cldr-json 的区域都已展开，不需要别的语言的） | Unicode License v3；署名同上 | 改 `data/dates.go` 的 `cldrJSONVersion`，再 `fetch`、`build`，同上；语言与 `data/dates_languages.go` 不同时 `build` 报错，照新版改那份清单；照 `tests/cases/normalize-date.json` 的说明用新版 Node.js 重新生成 ICU 写出的那部分用例 |
+| `dates` | CLDR 48（cldr-json 48.0.0）766 个语言区域的公历月名、星期名、纪元、日期格式与 RBNF 的数字序数后缀，每个区域一行，按区域名索引（cldr-json 的区域都已展开，不需要别的区域的）；包 165.7 KB | Unicode License v3；署名同上 | 改 `data/dates.go` 的 `cldrJSONVersion`，再 `fetch`、`build`，同上；用新版 Node.js 跑 `tests/sources/icu/normalize-date.js` 重新写出 ICU 的那部分，再 `go run ./tests/make tests` |
 | `opencc` | OpenCC 的码表与转换配置，加上它的构建生成的五张表 | Apache-2.0；署名写在 `gear.yaml` 的 `data:`、包的元数据与 Release 说明里 | 改 `data/opencc.go` 的 `openccTag`，`go run ./data/build fetch opencc data/opencc/sources`，再 `build`，用 `list` 把版本、大小与 sha256 写进 `gear.yaml`，跑测试 |
 | `pinyin` | pinyin-data 的单字读音与 phrase-pinyin-data 的词的读音 | MIT 与 Unicode License v3（单字读音出自 Unihan）；署名同上 | 改 `data/pinyin.go` 的两个版本标签，再 `fetch`、`build`，同上 |
-| `jieba` | jieba 0.42.1 的词典 dict.txt（34.9 万词，词频与词性）与 finalseg、posseg 的概率表（Python 字面量读成行） | MIT；署名同上 | 改 `data/jieba.go` 的 `jiebaTag`，再 `fetch`、`build`，同上；照 `bench/results/2026-12-05-jieba/` 的脚本用新版 jieba 重新生成对照与 `tests/cases/segment-words.json` |
-| `ipadic` | mecab-ipadic 2.7.0-20070801 的词表（39.2 万词，含读音等全部特征）、连接代价、字类与未知词，从 EUC-JP 按 JIS X 0208 的对应读成 UTF-8 | IPADIC 许可（NAIST 与 ICOT，允许再分发，须附它的 NO WARRANTY 一节：包里带着 COPYING 全文）；署名同上 | 新版的源文件改 `data/mecab.go` 的 `ipadicVersion`，再 `fetch`、`build`，同上；词表的读入顺序 `ipadicFileOrder` 照 `bench/results/2026-12-05-ipadic/fileorder.py` 从参照的 sys.dic 重新读出，再用那里的脚本重新对照与生成用例 |
-| `lingua` | lingua-go v1.4.0 的 75 种语言的字母一到四元组模型（protocol buffer 读成行：概率表，再按字节序排好的 n 元组与各语言的概率编号）；不收五元组 | Apache-2.0（包里带着 LICENSE 全文）；署名同上 | 改 `data/lingua.go` 的 `linguaTag`，再 `fetch`、`build`，同上；用 `bench/results/2026-12-05-lingua/` 的程序与改过的新版 lingua-go 重新对照、生成 `tests/cases/detect-language.json` |
-| `collation` | CLDR 48 的根排序表 FractionalUCA.txt、136 个语言的排序规则与排序的上级语言（supplementalData.xml）；`collation-common` 是根排序表与根的规则，106 个 `collation-lang-<语言>` 各有那个语言的规则，连同它导入、作为上级或截短后用到的别的语言的规则（bs 导入 hr，yue 的上级是 zh_Hant） | Unicode License v3；署名同上 | 改 `data/collation.go` 的 `cldrTag`，按新版 `common/collation/` 改 `cldrCollationLocales`，再 `fetch`、`build`，同上；有排序数据的语言与 `collationLanguages` 不同时 `build` 报错，照新版改那份清单；包建好时把每种规则都建一遍，建不了的不出包。再照 `bench/results/2026-12-05-collation/` 的 `verify_test.go.txt` 与 `compare.js` 对照新版的 CollationTest 与 ICU |
+| `jieba` | jieba 0.42.1 的词典 dict.txt（34.9 万词，词频与词性）与 finalseg、posseg 的概率表（Python 字面量读成行） | MIT；署名同上 | 改 `data/jieba.go` 的 `jiebaTag`，再 `fetch`、`build`，同上；照 `bench/results/2026-12-05-jieba/` 的脚本用新版 jieba 重新对照，用 `tests/sources/jieba-mecab/` 的程序重新写出参照的输出，再 `go run ./tests/make tests` |
+| `ipadic` | mecab-ipadic 2.7.0-20070801 的词表（39.2 万词，含读音等全部特征）、连接代价、字类与未知词，从 EUC-JP 按 JIS X 0208 的对应读成 UTF-8 | IPADIC 许可（NAIST 与 ICOT，允许再分发，须附它的 NO WARRANTY 一节：包里带着 COPYING 全文）；署名同上 | 新版的源文件改 `data/mecab.go` 的 `ipadicVersion`，再 `fetch`、`build`，同上；词表的读入顺序 `ipadicFileOrder` 照 `bench/results/2026-12-05-ipadic/fileorder.py` 从参照的 sys.dic 重新读出，再用那里的脚本重新对照，用 `tests/sources/jieba-mecab/` 的程序重新写出参照的输出，再 `go run ./tests/make tests` |
+| `lingua` | lingua-go v1.4.0 的 75 种语言的字母一到四元组模型，每种语言一个包（protocol buffer 读成行：它的概率表，再按字节序排好的 n 元组与概率的行号）；不收五元组。75 个包共 138.1 MB，装上的语言在加载时合成一个识别器（单位 `lingua`） | Apache-2.0（包里带着 LICENSE 全文）；署名同上 | 改 `data/lingua.go` 的 `linguaTag`，再 `fetch`、`build`，同上；用 `bench/results/2026-12-05-lingua/` 的程序与改过的新版 lingua-go 重新对照，照 `tests/sources/lingua-go/` 重新写出参照的输出，再 `go run ./tests/make tests` |
+| `collation` | CLDR 48 的根排序表 FractionalUCA.txt、136 个语言的排序规则与排序的上级语言（supplementalData.xml）；按规则集索引；包 3.9 MB | Unicode License v3；署名同上 | 改 `data/collation.go` 的 `cldrTag`，按新版 `common/collation/` 改 `cldrCollationLocales`，再 `fetch`、`build`，同上；包建好时把每种规则都建一遍，建不了的不出包。再照 `bench/results/2026-12-05-collation/` 的 `verify_test.go.txt` 与 `compare.js` 对照新版的 CollationTest 与 ICU |
 
 ## 性能目标
 
