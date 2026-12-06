@@ -1,12 +1,8 @@
 package main
 
 import (
-	"github.com/pemistahl/lingua-go"
-
+	"github.com/ZhijieGears/lexical/bench/adapt/linguago"
 	"github.com/ZhijieGears/lexical/bench/footprint/measure"
 )
 
-func main() {
-	d := lingua.NewLanguageDetectorBuilder().FromAllLanguages().WithPreloadedLanguageModels().Build()
-	measure.Run(func(v string) { d.DetectLanguageOf(v) }, nil)
-}
+func main() { measure.Run("语言识别", linguago.Prepare, linguago.Run) }

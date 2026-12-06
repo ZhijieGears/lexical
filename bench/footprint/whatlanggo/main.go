@@ -1,11 +1,8 @@
 package main
 
 import (
-	"github.com/abadojack/whatlanggo"
-
+	"github.com/ZhijieGears/lexical/bench/adapt/whatlanggo"
 	"github.com/ZhijieGears/lexical/bench/footprint/measure"
 )
 
-func main() {
-	measure.Run(func(v string) { whatlanggo.Detect(v) }, nil)
-}
+func main() { measure.Run("语言识别", whatlanggo.Prepare, whatlanggo.Run) }
