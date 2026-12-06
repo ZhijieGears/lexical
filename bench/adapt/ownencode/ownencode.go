@@ -14,7 +14,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().EncodeText(context.Background(), in.(*gen.EncodeRequest))
+	req, _ := in.(*gen.EncodeRequest)
+	out, err := owngear.Gear().EncodeText(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

@@ -14,7 +14,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().DetectLanguage(context.Background(), in.(*gen.DetectLanguageRequest))
+	req, _ := in.(*gen.DetectLanguageRequest)
+	out, err := owngear.Gear().DetectLanguage(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

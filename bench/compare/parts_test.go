@@ -14,8 +14,8 @@ func TestPreparationOutsideTheTimedCalls(t *testing.T) {
 	p := Part{Name: "p", Candidates: []Candidate{{
 		Name:      "c",
 		Footprint: "c",
-		Prepare: func(k map[string]any) any { prepared++; return k["x"] },
-		Run:     func(in any) any { ran = append(ran, in); return nil },
+		Prepare:   func(k map[string]any) any { prepared++; return k["x"] },
+		Run:       func(in any) any { ran = append(ran, in); return nil },
 	}, {
 		Name:      "plain",
 		Footprint: "plain",
@@ -75,8 +75,6 @@ func TestPassesLeavesOutSourceAndEcho(t *testing.T) {
 	}
 }
 
-// A candidate's index in bench/list is its sub-benchmark's index in bench.Part only while the timed candidates come
-// first.
 func TestTimedCandidatesComeFirst(t *testing.T) {
 	for _, p := range Parts {
 		timed := len(p.Timed())

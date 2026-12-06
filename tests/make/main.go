@@ -23,10 +23,8 @@ type m = map[string]any
 type file struct {
 	name, operation, note string
 	vectors               []string
-	// unit marks the first case it picks with a note, the case the lazy tests use for a load unit.
-	units []unit
-	// shape turns a vector into a case, for operations whose cases are whole requests.
-	shape func(c m) m
+	units                 []unit
+	shape                 func(c m) m
 }
 
 type unit struct {
@@ -105,7 +103,6 @@ func main() {
 	}
 }
 
-// vectors reads a vector file: the case list a reference program wrote, alone or as the cases of a case file.
 func vectors(src *os.Root, name string) ([]any, error) {
 	b, err := src.ReadFile(name)
 	if err != nil {

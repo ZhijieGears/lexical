@@ -236,8 +236,6 @@ type hanRange struct {
 	index       int
 }
 
-// Collation is the root collation and the rule sets of every language, each read and built into a tailoring when a
-// request first uses it.
 type Collation struct {
 	*collationRoot
 	ruleKeys  map[string]bool
@@ -263,7 +261,6 @@ type collationRoot struct {
 	variableTop    uint32
 }
 
-// rulesText gives a rule set's rules, read once; c.mu is held.
 func (c *Collation) rulesText(key string) (string, bool) {
 	if r, ok := c.rules[key]; ok {
 		return r, true

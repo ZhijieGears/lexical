@@ -17,7 +17,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().ToPinyin(context.Background(), in.(*gen.PinyinRequest))
+	req, _ := in.(*gen.PinyinRequest)
+	out, err := owngear.Gear().ToPinyin(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

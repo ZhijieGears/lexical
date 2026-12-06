@@ -529,8 +529,6 @@ func sortedKeys(m map[string]string) []string {
 	return ks
 }
 
-// CollationOf reads the root collation, the defaults and the parents when the package loads; the rule sets stay in
-// the mapped package until a request first uses one.
 func CollationOf(p *datapack.Pack) (*ops.Collation, error) {
 	d := ops.CollationData{Digits: map[rune]uint8{}, Defaults: map[string]string{}, Parents: map[string]string{}}
 	if err := readCollation(p, &d); err != nil {

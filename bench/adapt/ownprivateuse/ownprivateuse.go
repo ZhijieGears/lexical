@@ -14,7 +14,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().MapPrivateUse(context.Background(), in.(*gen.PrivateUseRequest))
+	req, _ := in.(*gen.PrivateUseRequest)
+	out, err := owngear.Gear().MapPrivateUse(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

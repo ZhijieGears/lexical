@@ -2,7 +2,6 @@ package owndate
 
 import (
 	"context"
-
 	"time"
 
 	"github.com/ZhijieGears/lexical/gen"
@@ -20,7 +19,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().NormalizeDate(context.Background(), in.(*gen.DateRequest))
+	req, _ := in.(*gen.DateRequest)
+	out, err := owngear.Gear().NormalizeDate(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

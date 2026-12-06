@@ -17,7 +17,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().ConvertChinese(context.Background(), in.(*gen.ConvertChineseRequest))
+	req, _ := in.(*gen.ConvertChineseRequest)
+	out, err := owngear.Gear().ConvertChinese(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

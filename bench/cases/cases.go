@@ -50,7 +50,6 @@ var (
 	cjk = []string{"big5", "euc-kr", "shift_jis", "euc-jp", "iso-2022-jp"}
 )
 
-// Param gives a batch parameter of a case, or its default.
 func Param[T any](c map[string]any, k string, def T) T {
 	p, _ := c["params"].(map[string]any)
 	if v, ok := p[k].(T); ok {
@@ -64,7 +63,6 @@ func Value(c map[string]any) string {
 	return s
 }
 
-// SortValues are the texts of a sortTexts case, whose case is the whole request.
 func SortValues(c map[string]any) []string {
 	r, _ := c["request"].(map[string]any)
 	list, _ := r["values"].([]any)
@@ -142,8 +140,6 @@ func (s Source) Read(part, root string) ([]map[string]any, []string, error) {
 	return out, echo, nil
 }
 
-// Root is the Gear's repository: the nearest directory up from the working directory that holds gear.yaml, so that
-// an adapter reads the Gear's files from the compare tests and the footprint programs alike.
 func Root() string {
 	dir, err := os.Getwd()
 	if err != nil {

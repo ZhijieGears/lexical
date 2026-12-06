@@ -34,8 +34,6 @@ type dateLocale struct {
 	entries map[rune][]dateEntry
 }
 
-// Dates builds a locale's names when a request first names it, from the row that read gives (nil when the table has
-// no such locale), and keeps them.
 type Dates struct {
 	read  func(locale string) (DateLocaleData, bool)
 	mu    sync.Mutex
@@ -100,8 +98,6 @@ func (d *Dates) locale(names []string) *dateLocale {
 			name = n
 			break
 		}
-		// A locale the table lacks is remembered too, so that a tag read again skips it; the names come from
-		// requests, so their number is capped.
 		if len(d.built) < 4096 {
 			d.built[n] = nil
 		}

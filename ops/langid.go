@@ -21,7 +21,6 @@ import (
 // probabilities instead of a list padded with Afrikaans, a tie between scripts keeps every language instead of
 // picking one at random, and a word of Han and kana votes for Japanese only when Japanese is among the languages.
 type LanguageID struct {
-	// Installed are the languages whose models were loaded; a text is told apart among them.
 	Installed Languages
 	trie      *runeTrie
 	start     []uint32
@@ -257,8 +256,8 @@ func LinguaLanguage(code string) (int, bool) {
 
 const maxOrder = 4
 
-// LanguageModel is the package of one language: rows of its probabilities, one per line, and of its n-grams in
-// byte order, "<n-gram> <line of its probability>" per line.
+// LanguageModel is the package of one language, the lingua-go v1.4.0 models: rows of its probabilities, one per line,
+// and of its n-grams in byte order, "<n-gram> <line of its probability>" per line.
 type LanguageModel struct {
 	Code string
 	Rows func(each func(kind, value string) error) error
@@ -270,9 +269,6 @@ type modelGrams struct {
 	probs []int
 }
 
-// NewLanguageID merges the models of the installed languages into one trie of n-grams, each with the languages
-// that have it and their probabilities (deduplicated over all models), so that a text's n-grams are looked up once
-// for every language.
 func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 	id := &LanguageID{}
 	if len(models) == 0 {
@@ -339,8 +335,6 @@ func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 	return id, nil
 }
 
-// mergeGrams walks the sorted n-grams of all models in byte order: next starts each distinct n-gram, then entry is
-// called for every model that has it. A heap of the models' positions makes it one pass over all n-grams.
 func mergeGrams(models []modelGrams, entry func(m modelGrams, k int), next func()) [][]rune {
 	pos := make([]int, len(models))
 	h := make([]int, len(models))
@@ -711,8 +705,6 @@ func (id *LanguageID) prefixes(g []rune) []int32 {
 	return keys[:k]
 }
 
-// Among gives the languages a request names, all installed ones when it names none; false when it names one whose
-// model is not installed.
 func (id *LanguageID) Among(codes []gen.DetectableLanguage) (Languages, bool) {
 	if len(codes) == 0 {
 		return id.Installed, true

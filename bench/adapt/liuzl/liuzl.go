@@ -20,7 +20,6 @@ var (
 	made = map[string]converter{}
 )
 
-// Prepare opens the conversion once per name; one the library lacks has no converter.
 func Prepare(c map[string]any) any {
 	name := cases.Param(c, "conversion", "")
 	mu.Lock()

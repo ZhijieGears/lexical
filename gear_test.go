@@ -246,8 +246,8 @@ var unitCase = map[string]struct{ file, note string }{
 	"ipadic-lang-ja":     {"segment-words.json", "Japanese (ipadic-lang-ja)"},
 }
 
-// caseUnit is the unit whose case covers u: the lingua-lang-* packages load together, as the unit lingua merges every
-// installed language into one detector (data.LanguageIDOf), so the case of lingua is the first use of each of them.
+// caseUnit maps the lingua-lang-* packages to lingua, the unit that loads them together into one detector (load units:
+// launchpad docs/platform/performance.md section 2).
 func caseUnit(u string) string {
 	if strings.HasPrefix(u, datapack.LangPackage("lingua", "")) {
 		return "lingua"
@@ -570,7 +570,7 @@ func TestDetectAmongInstalledLanguages(t *testing.T) {
 		}
 	}
 	s := serverWith(t, dir, gearkit.Config{})
-	// "Bonjour tout le monde" is French; among English and German the n-grams give German.
+	// "Bonjour tout le monde" is French; among English and German the lingua-go v1.4.0 n-gram models give German.
 	code, _, body, err := post(s.URL+"/text/detect-language", map[string]any{"values": []string{"Bonjour tout le monde, comment allez-vous ?", "The weather is nice today."}})
 	var got struct{ Results []map[string]any }
 	if err == nil {

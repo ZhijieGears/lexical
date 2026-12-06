@@ -19,8 +19,6 @@ type input struct {
 	value     string
 }
 
-// Prepare folds the width with the library and leaves the other steps of normalizeText (digits, spaces, form) to the
-// Gear, so that the part compares the width step alone.
 func Prepare(c map[string]any) any {
 	plain := maps.Clone(c)
 	params, _ := c["params"].(map[string]any)

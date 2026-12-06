@@ -2,7 +2,6 @@ package owndecode
 
 import (
 	"context"
-
 	"encoding/base64"
 
 	"github.com/ZhijieGears/lexical/gen"
@@ -20,7 +19,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().DecodeText(context.Background(), in.(*gen.DecodeRequest))
+	req, _ := in.(*gen.DecodeRequest)
+	out, err := owngear.Gear().DecodeText(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

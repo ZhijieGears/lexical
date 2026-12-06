@@ -14,7 +14,7 @@ type input struct {
 	value      string
 }
 
-// Prepare reads month first for American English only, as en-US writes numeric dates.
+// Prepare reads month first for en-US alone, as CLDR 48.0 writes numeric en-US dates.
 func Prepare(c map[string]any) any {
 	base, _, region := language.Make(cases.Param(c, "language", "")).Raw()
 	return input{base.String() == "en" && (region.String() == "US" || region.String() == "ZZ"), cases.Value(c)}

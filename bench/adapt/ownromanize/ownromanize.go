@@ -19,7 +19,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().Romanize(context.Background(), in.(*gen.RomanizeRequest))
+	req, _ := in.(*gen.RomanizeRequest)
+	out, err := owngear.Gear().Romanize(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

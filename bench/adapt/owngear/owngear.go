@@ -11,8 +11,6 @@ import (
 	"github.com/ZhijieGears/lexical"
 )
 
-// Gear is the Gear on the data packages gear.yaml lists, installed where bench/load installs them; lazy, so that a
-// footprint program loads only the units its part uses.
 var Gear = sync.OnceValue(func() *lexical.Gear {
 	cache, err := os.UserCacheDir()
 	if err != nil {

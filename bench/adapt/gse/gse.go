@@ -9,7 +9,6 @@ import (
 	"github.com/ZhijieGears/lexical/bench/cases"
 )
 
-// words is the words field of segmentWords; tags only with part of speech.
 func words(texts, tags []string) map[string]any {
 	out := make([]map[string]string, len(texts))
 	for i, t := range texts {

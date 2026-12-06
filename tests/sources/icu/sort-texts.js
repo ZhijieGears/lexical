@@ -76,7 +76,7 @@ for (const [params, value] of lists) {
   if (tag.includes("-kc")) { tag = tag.replace("-u-kc", ""); o.sensitivity = "case"; }
   if (params.numeric) o.numeric = true;
   const coll = new Intl.Collator(tag, o);
-  // xx-unknown is a language without data, sorted by root.
+  // xx-unknown has no data in ICU 78.3, so Intl.Collator sorts it by root.
   const want = tag.startsWith("xx-") ? "en" : tag.split("-")[0];
   if (coll.resolvedOptions().locale.split("-")[0] !== want) throw new Error("no ICU data for " + tag);
   const order = value.map((_, i) => i).sort((a, b) => coll.compare(value[a], value[b]) || a - b);

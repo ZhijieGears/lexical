@@ -10,7 +10,6 @@ import (
 	"github.com/ZhijieGears/lexical/bench/cases"
 )
 
-// words is the words field of segmentWords; tags only with part of speech.
 func words(texts, tags []string) map[string]any {
 	out := make([]map[string]string, len(texts))
 	for i, t := range texts {
@@ -39,7 +38,7 @@ var segmenter = sync.OnceValue(func() *tokenizer.Tokenizer {
 	return t
 })
 
-// Run leaves out the unknown runs of spaces, as MeCab does not give spaces as words; the tag is the IPAdic features
+// Run leaves out the unknown runs of spaces, which MeCab 0.996 does not give as words; the tag is the IPAdic features
 // before the first *.
 func Run(in any) any {
 	x, _ := in.(input)

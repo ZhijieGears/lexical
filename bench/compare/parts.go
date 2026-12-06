@@ -72,8 +72,8 @@ type Part struct {
 	Name  string
 	Input []string
 	Check func(got any, k map[string]any) bool
-	// Candidates list the timed candidates first, so that a candidate's index in bench/list is its index in the
-	// benchmark.
+	// Candidates list the timed candidates first: devkit/go v0.13.4's bench.Part names a sub-benchmark by its index,
+	// the index bench/list prints.
 	Candidates []Candidate
 }
 
@@ -93,7 +93,8 @@ func Find(names []string) ([]Part, error) {
 }
 
 // Parts are the parts of candidates.yaml with their candidates. Only 语言识别 has two candidates that pass fit (it is
-// a rate part); in the others only the Gear's own implementation does, so their candidates are untimed.
+// a rate part); in the others only one does, so their candidates are untimed (launchpad docs/platform/gears.md
+// section 2.3).
 var Parts = []Part{
 	{Name: "全角与半角", Check: field("text"), Candidates: []Candidate{
 		{Name: Own, Prepare: ownnormalize.Prepare, Run: ownnormalize.Run},
@@ -199,12 +200,10 @@ var Parts = []Part{
 	}},
 }
 
-// Timed are the candidates the benchmark runs.
 func (p Part) Timed() []Candidate {
 	return slices.DeleteFunc(slices.Clone(p.Candidates), func(c Candidate) bool { return c.Footprint == "" })
 }
 
-// OwnIndex is the Gear's own implementation among the timed candidates, -1 when it is not one of them.
 func (p Part) OwnIndex() int {
 	return slices.IndexFunc(p.Timed(), func(c Candidate) bool { return c.Name == Own })
 }
@@ -243,8 +242,6 @@ func (p Part) Passes(c Candidate, in any, k map[string]any, echo []string) (pass
 	return casejson.Matches(c.Run(in), k, p.Input, echo)
 }
 
-// field compares only the result field a part is about: the libraries give that field alone (the text, not the count
-// of replacements decodeText also gives); a field missing on both sides is the same.
 func field(name string) func(got any, k map[string]any) bool {
 	return func(got any, k map[string]any) bool {
 		g, err := asJSON(got)

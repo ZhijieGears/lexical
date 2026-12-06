@@ -11,7 +11,8 @@ import (
 
 func Prepare(c map[string]any) any {
 	r, _ := c["request"].(map[string]any)
-	req := &gen.SortRequest{Language: r["language"].(string), Values: cases.SortValues(c)}
+	lang, _ := r["language"].(string)
+	req := &gen.SortRequest{Language: lang, Values: cases.SortValues(c)}
 	if n, ok := r["numeric"].(bool); ok {
 		req.Numeric = gen.NewOptBool(n)
 	}
@@ -22,7 +23,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().SortTexts(context.Background(), in.(*gen.SortRequest))
+	req, _ := in.(*gen.SortRequest)
+	out, err := owngear.Gear().SortTexts(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

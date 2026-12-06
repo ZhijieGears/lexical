@@ -24,7 +24,6 @@ func Prepare(c map[string]any) any {
 	return input{a, cases.Param(c, "separator", " "), cases.Value(c)}
 }
 
-// Run writes the first reading of each character, separated as toPinyin separates syllables.
 func Run(in any) any {
 	x, _ := in.(input)
 	var b strings.Builder

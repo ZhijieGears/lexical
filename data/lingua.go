@@ -169,8 +169,6 @@ func linguaModel(b []byte, order int) ([]ngramSet, error) {
 	return sets, err
 }
 
-// buildLingua writes one language's models: its probabilities, one per line, and its n-grams in byte order, each
-// with the line of its probability.
 func buildLingua(sources *os.Root, code string) (datapack.Meta, []datapack.Row, error) {
 	fail := func(err error) (datapack.Meta, []datapack.Row, error) { return datapack.Meta{}, nil, err }
 	license, err := sources.ReadFile("LICENSE")

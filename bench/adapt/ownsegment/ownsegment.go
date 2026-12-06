@@ -17,7 +17,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().SegmentWords(context.Background(), in.(*gen.SegmentRequest))
+	req, _ := in.(*gen.SegmentRequest)
+	out, err := owngear.Gear().SegmentWords(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}

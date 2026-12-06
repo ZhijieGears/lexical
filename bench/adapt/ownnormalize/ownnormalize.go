@@ -18,7 +18,8 @@ func Prepare(c map[string]any) any {
 }
 
 func Run(in any) any {
-	out, err := owngear.Gear().NormalizeText(context.Background(), in.(*gen.NormalizeRequest))
+	req, _ := in.(*gen.NormalizeRequest)
+	out, err := owngear.Gear().NormalizeText(context.Background(), req)
 	if err != nil {
 		panic(err)
 	}
