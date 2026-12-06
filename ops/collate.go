@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"fmt"
+	"maps"
 	"slices"
 	"sort"
 	"strings"
@@ -128,7 +129,7 @@ func (c *Collation) collator(o SortOptions) (*collator, error) {
 }
 
 func (c *Collation) Check() error {
-	for name := range c.rules {
+	for _, name := range slices.Sorted(maps.Keys(c.ruleKeys)) {
 		l, typ := splitCollationKey(name)
 		if _, err := c.tailoring(l, typ); err != nil {
 			return err
@@ -144,7 +145,11 @@ func (c *Collation) tailoring(locale, typ string) (*tailoring, error) {
 	if t, ok := c.tailorings[name]; ok {
 		return t, nil
 	}
-	t, err := c.build(c.rules[name])
+	rules, found := c.rulesText(name)
+	if !found {
+		return nil, fmt.Errorf("collation %s: no such rules", name)
+	}
+	t, err := c.build(rules)
 	if err == nil {
 		t.reorder, err = c.reorderRanges(t.settings.reorder)
 	}
@@ -237,7 +242,7 @@ func (c *Collation) resolve(tag language.Tag) (string, string) {
 	}
 	find := func(typ string) (string, bool) {
 		for _, l := range chain {
-			if _, ok := c.rules[collationKeyName(l, typ)]; ok {
+			if c.ruleKeys[collationKeyName(l, typ)] {
 				return l, true
 			}
 		}

@@ -1,4734 +1,5327 @@
 {
- "operation": "normalizeDate",
- "note": "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar; two-digit years are read against the reference 2026-12-05.",
  "cases": [
   {
+   "date": "2026-12-04",
+   "note": "ISO 8601 in en-US (dates)",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "December 4th, 2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "December 4th, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Dec. 4, 2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "Dec. 4, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "4 December 2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "4 December 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "04/12/2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "04/12/2026"
   },
   {
+   "date": "2026-04-12",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "04/12/2026",
-   "date": "2026-04-12"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "04/12/2026"
   },
   {
+   "date": "2026-12-01",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "1er décembre 2026",
-   "date": "2026-12-01"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "1er décembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "4 de diciembre de 2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "4 de diciembre de 2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月",
-   "date": "2026-12"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026年12月"
   },
   {
+   "date": "2026",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026年",
-   "date": "2026"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026年"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "２０２６年１２月４日",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "２０２６年１２月４日"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026/12/4",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026/12/4"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日(金)",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026年12月4日(金)"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026년 12월 4일 금요일",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026년 12월 4일 금요일"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "12/4",
-   "reason": "no-year"
+   "reason": "no-year",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "12/4"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "December 4",
-   "reason": "no-year"
+   "reason": "no-year",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "December 4"
   },
   {
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "31/02/2026",
-   "reason": "invalid-date"
+   "reason": "invalid-date",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "31/02/2026"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "2026-02-29",
-   "reason": "invalid-date"
+   "reason": "invalid-date",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026-02-29"
+  },
+  {
+   "date": "2024-02-29",
+   "params": {
+    "language": "en-US",
+    "reference": "2026-12-05"
+   },
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2024-02-29"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "2024-02-29",
-   "date": "2024-02-29"
+   "reason": "invalid-date",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "13/13/2026"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "13/13/2026",
-   "reason": "invalid-date"
+   "reason": "unrecognized",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "hello"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "hello",
-   "reason": "unrecognized"
+   "reason": "unrecognized",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026-12-04T10:30"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04T10:30",
-   "reason": "unrecognized"
+   "reason": "unrecognized",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "Smarch 4, 2026"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Smarch 4, 2026",
-   "reason": "unrecognized"
+   "reason": "unrecognized",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "1/2/3/2026"
   },
   {
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "1/2/3/2026",
-   "reason": "unrecognized"
+   "reason": "unrecognized",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": ""
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "",
-   "reason": "unrecognized"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "12/4/26"
   },
   {
+   "date": "1946-01-01",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "12/4/26",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "1/1/46"
   },
   {
+   "date": "2045-01-01",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "1/1/46",
-   "date": "1946-01-01"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "1/1/45"
   },
   {
-   "params": {
-    "language": "en-US",
-    "reference": "2026-12-05"
-   },
-   "value": "1/1/45",
-   "date": "2045-01-01"
-  },
-  {
+   "date": "2026-12-04",
    "params": {
     "language": "und",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "xx",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh-TW",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日 星期五",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "2026年12月4日 星期五"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "4 decembre 2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "4 decembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "4 dec. 2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "4 dec. 2026"
   },
   {
+   "date": "2026-03-04",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "4. Marz 2026",
-   "date": "2026-03-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "4. Marz 2026"
   },
   {
+   "date": "2026-12-02",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "miercoles, 2 de diciembre de 2026",
-   "date": "2026-12-02"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "miercoles, 2 de diciembre de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "4 thang 12, 2026",
-   "date": "2026-12-04"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "4 thang 12, 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "sabado, 7 de marco de 2026",
-   "date": "2026-03-07"
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "sabado, 7 de marco de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Friday, December 4, 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Friday, December 4, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "December 4, 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "December 4, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Dec 4, 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Dec 4, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "12/4/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "12/4/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "December 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "December 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Saturday, March 7, 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Saturday, March 7, 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "March 7, 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "March 7, 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Mar 7, 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Mar 7, 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "3/7/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "3/7/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Tuesday, November 30, 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Tuesday, November 30, 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "November 30, 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "November 30, 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "Nov 30, 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Nov 30, 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-US",
     "reference": "2026-12-05"
    },
-   "value": "11/30/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "11/30/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "Friday, 4 December 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Friday, 4 December 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "4 December 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 December 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "4 Dec 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Dec 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "04/12/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "December 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "December 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "Saturday, 7 March 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Saturday, 7 March 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "7 March 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 March 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "7 Mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "07/03/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "Tuesday, 30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Tuesday, 30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "30 Nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-GB",
     "reference": "2026-12-05"
    },
-   "value": "30/11/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "Friday, 4 December 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Friday, 4 December 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "4 December 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 December 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "4 Dec 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Dec 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "04/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "December 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "December 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "Saturday, 7 March 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Saturday, 7 March 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "7 March 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 March 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "7 Mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "07/03/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "Tuesday, 30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Tuesday, 30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "30 Nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "en-IN",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "Freitag, 4. Dezember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Freitag, 4. Dezember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "4. Dezember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. Dezember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "04.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "04.12.26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "Dezember 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "Dezember 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "Samstag, 7. März 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Samstag, 7. März 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "7. März 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. März 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "07.03.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "07.03.26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "Dienstag, 30. November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Dienstag, 30. November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "30. November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "de",
     "reference": "2026-12-05"
    },
-   "value": "30.11.99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "vendredi 4 décembre 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "vendredi 4 décembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "4 décembre 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 décembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "4 déc. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 déc. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "04/12/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "décembre 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "décembre 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "samedi 7 mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "samedi 7 mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "7 mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "07/03/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "mardi 30 novembre 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "mardi 30 novembre 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "30 novembre 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 novembre 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "30 nov. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr",
     "reference": "2026-12-05"
    },
-   "value": "30/11/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "vendredi 4 décembre 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "vendredi 4 décembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "4 décembre 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 décembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "4 déc. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 déc. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "décembre 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "décembre 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "samedi 7 mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "samedi 7 mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "7 mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "2026-03-07",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026-03-07"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "mardi 30 novembre 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "mardi 30 novembre 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "30 novembre 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 novembre 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "30 nov. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fr-CA",
     "reference": "2026-12-05"
    },
-   "value": "1999-11-30",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999-11-30"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "viernes, 4 de diciembre de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "viernes, 4 de diciembre de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "4 de diciembre de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 de diciembre de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "4 dic 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 dic 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "4/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "diciembre de 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "diciembre de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "sábado, 7 de marzo de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sábado, 7 de marzo de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "7 de marzo de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 de marzo de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "7 mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "7/3/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "martes, 30 de noviembre de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "martes, 30 de noviembre de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "30 de noviembre de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 de noviembre de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "30 nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "viernes, 4 de diciembre de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "viernes, 4 de diciembre de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "4 de diciembre de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 de diciembre de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "4 dic 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 dic 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "04/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "diciembre de 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "diciembre de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "sábado, 7 de marzo de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sábado, 7 de marzo de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "7 de marzo de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 de marzo de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "7 mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "07/03/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "martes, 30 de noviembre de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "martes, 30 de noviembre de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "30 de noviembre de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 de noviembre de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "30 nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "es-MX",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "venerdì 4 dicembre 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "venerdì 4 dicembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "4 dicembre 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 dicembre 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "4 dic 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 dic 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "04/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "dicembre 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "dicembre 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "sabato 7 marzo 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sabato 7 marzo 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "7 marzo 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 marzo 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "7 mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "07/03/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "martedì 30 novembre 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "martedì 30 novembre 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "30 novembre 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 novembre 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "30 nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "it",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "sexta-feira, 4 de dezembro de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "sexta-feira, 4 de dezembro de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "4 de dezembro de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 de dezembro de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "4 de dez. de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 de dez. de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "04/12/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "dezembro de 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "dezembro de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "sábado, 7 de março de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sábado, 7 de março de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "7 de março de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 de março de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "7 de mar. de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 de mar. de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "07/03/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "terça-feira, 30 de novembro de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "terça-feira, 30 de novembro de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "30 de novembro de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 de novembro de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "30 de nov. de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 de nov. de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt",
     "reference": "2026-12-05"
    },
-   "value": "30/11/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "sexta-feira, 4 de dezembro de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "sexta-feira, 4 de dezembro de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "4 de dezembro de 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 de dezembro de 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "04/12/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "04/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "dezembro de 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "dezembro de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "sábado, 7 de março de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sábado, 7 de março de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "7 de março de 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 de março de 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "07/03/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "07/03/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "terça-feira, 30 de novembro de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "terça-feira, 30 de novembro de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "30 de novembro de 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 de novembro de 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "30/11/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pt-PT",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "vrijdag 4 december 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "vrijdag 4 december 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "4 december 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 december 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "4 dec 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 dec 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "04-12-2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04-12-2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "december 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "december 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "zaterdag 7 maart 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "zaterdag 7 maart 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "7 maart 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 maart 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "7 mrt 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mrt 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "07-03-2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07-03-2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "dinsdag 30 november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "dinsdag 30 november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "30 november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "30 nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nl",
     "reference": "2026-12-05"
    },
-   "value": "30-11-1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30-11-1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "fredag 4 december 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "fredag 4 december 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "4 december 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 december 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "4 dec. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 dec. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "december 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "december 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "lördag 7 mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "lördag 7 mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "7 mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "2026-03-07",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026-03-07"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "tisdag 30 november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "tisdag 30 november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "30 november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "30 nov. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sv",
     "reference": "2026-12-05"
    },
-   "value": "1999-11-30",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999-11-30"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "fredag den 4. december 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "fredag den 4. december 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "4. december 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. december 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "4. dec. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. dec. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "04.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "december 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "december 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "lørdag den 7. marts 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "lørdag den 7. marts 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "7. marts 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. marts 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "7. mar. 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. mar. 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "07.03.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "tirsdag den 30. november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "tirsdag den 30. november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "30. november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "30. nov. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. nov. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "da",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "fredag 4. desember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "fredag 4. desember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "4. desember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. desember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "4. des. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. des. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "04.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "desember 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "desember 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "lørdag 7. mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "lørdag 7. mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "7. mars 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. mars 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "07.03.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "tirsdag 30. november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "tirsdag 30. november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "30. november 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. november 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "30. nov. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. nov. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "nb",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "perjantai 4. joulukuuta 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "perjantai 4. joulukuuta 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "4. joulukuuta 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. joulukuuta 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "4.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "joulukuu 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "joulukuu 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "lauantai 7. maaliskuuta 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "lauantai 7. maaliskuuta 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "7. maaliskuuta 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. maaliskuuta 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "7.3.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7.3.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "tiistai 30. marraskuuta 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "tiistai 30. marraskuuta 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "30. marraskuuta 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. marraskuuta 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fi",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "piątek, 4 grudnia 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "piątek, 4 grudnia 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "4 grudnia 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 grudnia 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "4 gru 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 gru 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "4.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "grudzień 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "grudzień 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "sobota, 7 marca 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sobota, 7 marca 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "7 marca 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 marca 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "7 mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "7.03.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7.03.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "wtorek, 30 listopada 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "wtorek, 30 listopada 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "30 listopada 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 listopada 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "30 lis 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 lis 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "pl",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "pátek 4. prosince 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "pátek 4. prosince 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "4. prosince 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. prosince 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "4. 12. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. 12. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "04.12.26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "prosinec 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "prosinec 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "sobota 7. března 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sobota 7. března 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "7. března 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. března 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "7. 3. 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. 3. 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "07.03.26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "úterý 30. listopadu 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "úterý 30. listopadu 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "30. listopadu 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. listopadu 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "30. 11. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. 11. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "cs",
     "reference": "2026-12-05"
    },
-   "value": "30.11.99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "пятница, 4 декабря 2026 г.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "пятница, 4 декабря 2026 г."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "4 декабря 2026 г.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 декабря 2026 г."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "4 дек. 2026 г.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 дек. 2026 г."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "04.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "декабрь 2026 г.",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "декабрь 2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "суббота, 7 марта 2026 г.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "суббота, 7 марта 2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "7 марта 2026 г.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 марта 2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "7 мар. 2026 г.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 мар. 2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "07.03.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "вторник, 30 ноября 1999 г.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "вторник, 30 ноября 1999 г."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "30 ноября 1999 г.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 ноября 1999 г."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "30 нояб. 1999 г.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 нояб. 1999 г."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ru",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "пʼятниця, 4 грудня 2026 р.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "пʼятниця, 4 грудня 2026 р."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "4 грудня 2026 р.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 грудня 2026 р."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "4 груд. 2026 р.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 груд. 2026 р."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "04.12.26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "грудень 2026 р.",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "грудень 2026 р."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "субота, 7 березня 2026 р.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "субота, 7 березня 2026 р."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "7 березня 2026 р.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 березня 2026 р."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "7 бер. 2026 р.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 бер. 2026 р."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "07.03.26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "вівторок, 30 листопада 1999 р.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "вівторок, 30 листопада 1999 р."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "30 листопада 1999 р.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 листопада 1999 р."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "30 лист. 1999 р.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 лист. 1999 р."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "uk",
     "reference": "2026-12-05"
    },
-   "value": "30.11.99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "петък, 4 декември 2026 г.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "петък, 4 декември 2026 г."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "4 декември 2026 г.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 декември 2026 г."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "4.12.2026 г.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4.12.2026 г."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "4.12.26 г.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4.12.26 г."
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "декември 2026 г.",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "декември 2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "събота, 7 март 2026 г.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "събота, 7 март 2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "7 март 2026 г.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 март 2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "7.03.2026 г.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7.03.2026 г."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "7.03.26 г.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7.03.26 г."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "вторник, 30 ноември 1999 г.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "вторник, 30 ноември 1999 г."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "30 ноември 1999 г.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 ноември 1999 г."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999 г.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999 г."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bg",
     "reference": "2026-12-05"
    },
-   "value": "30.11.99 г.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.99 г."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "петак, 4. децембар 2026.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "петак, 4. децембар 2026."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "4. децембар 2026.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. децембар 2026."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "4. 12. 2026.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4. 12. 2026."
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "децембар 2026.",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "децембар 2026."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "субота, 7. март 2026.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "субота, 7. март 2026."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "7. март 2026.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. март 2026."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "7. 3. 2026.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7. 3. 2026."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "уторак, 30. новембар 1999.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "уторак, 30. новембар 1999."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "30. новембар 1999.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. новембар 1999."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sr",
     "reference": "2026-12-05"
    },
-   "value": "30. 11. 1999.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30. 11. 1999."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "Παρασκευή 4 Δεκεμβρίου 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Παρασκευή 4 Δεκεμβρίου 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "4 Δεκεμβρίου 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Δεκεμβρίου 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "4 Δεκ 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Δεκ 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "4/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "Δεκέμβριος 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "Δεκέμβριος 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "Σάββατο 7 Μαρτίου 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Σάββατο 7 Μαρτίου 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "7 Μαρτίου 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Μαρτίου 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "7 Μαρ 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Μαρ 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "7/3/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "Τρίτη 30 Νοεμβρίου 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Τρίτη 30 Νοεμβρίου 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "30 Νοεμβρίου 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Νοεμβρίου 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "30 Νοε 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Νοε 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "el",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "4 Aralık 2026 Cuma",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Aralık 2026 Cuma"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "4 Aralık 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Aralık 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "4 Ara 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Ara 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "4.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "Aralık 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "Aralık 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "7 Mart 2026 Cumartesi",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mart 2026 Cumartesi"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "7 Mart 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mart 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "7 Mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "7.03.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7.03.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "30 Kasım 1999 Salı",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Kasım 1999 Salı"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "30 Kasım 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Kasım 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "30 Kas 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Kas 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "tr",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. december 4., péntek",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026. december 4., péntek"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. december 4.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026. december 4."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. dec. 4.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026. dec. 4."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. 12. 04.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026. 12. 04."
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. december",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026. december"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. március 7., szombat",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026. március 7., szombat"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. március 7.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026. március 7."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. márc. 7.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026. márc. 7."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "2026. 03. 07.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026. 03. 07."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "1999. november 30., kedd",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999. november 30., kedd"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "1999. november 30.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999. november 30."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "1999. nov. 30.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999. nov. 30."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hu",
     "reference": "2026-12-05"
    },
-   "value": "1999. 11. 30.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999. 11. 30."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "vineri, 4 decembrie 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "vineri, 4 decembrie 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "4 decembrie 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 decembrie 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "4 dec. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 dec. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "04.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "decembrie 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "decembrie 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "sâmbătă, 7 martie 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "sâmbătă, 7 martie 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "7 martie 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 martie 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "7 mar. 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 mar. 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "07.03.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "marți, 30 noiembrie 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "marți, 30 noiembrie 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "30 noiembrie 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 noiembrie 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "30 nov. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 nov. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ro",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "الجمعة، 4 ديسمبر 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "الجمعة، 4 ديسمبر 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "4 ديسمبر 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 ديسمبر 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "04‏/12‏/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04‏/12‏/2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "4‏/12‏/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4‏/12‏/2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "ديسمبر 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "ديسمبر 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "السبت، 7 مارس 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "السبت، 7 مارس 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "7 مارس 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 مارس 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "07‏/03‏/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07‏/03‏/2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "7‏/3‏/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7‏/3‏/2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "الثلاثاء، 30 نوفمبر 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "الثلاثاء، 30 نوفمبر 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "30 نوفمبر 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 نوفمبر 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ar",
     "reference": "2026-12-05"
    },
-   "value": "30‏/11‏/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30‏/11‏/1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "جمعه ۴ دسامبر ۲۰۲۶",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "جمعه ۴ دسامبر ۲۰۲۶"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "۴ دسامبر ۲۰۲۶",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "۴ دسامبر ۲۰۲۶"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "۲۰۲۶/۱۲/۴",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "۲۰۲۶/۱۲/۴"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "دسامبر ۲۰۲۶",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "دسامبر ۲۰۲۶"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "شنبه ۷ مارس ۲۰۲۶",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "شنبه ۷ مارس ۲۰۲۶"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "۷ مارس ۲۰۲۶",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "۷ مارس ۲۰۲۶"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "۲۰۲۶/۳/۷",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "۲۰۲۶/۳/۷"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "سه‌شنبه ۳۰ نوامبر ۱۹۹۹",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "سه‌شنبه ۳۰ نوامبر ۱۹۹۹"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "۳۰ نوامبر ۱۹۹۹",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "۳۰ نوامبر ۱۹۹۹"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "fa",
     "reference": "2026-12-05"
    },
-   "value": "۱۹۹۹/۱۱/۳۰",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "۱۹۹۹/۱۱/۳۰"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "יום שישי, 4 בדצמבר 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "יום שישי, 4 בדצמבר 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "4 בדצמבר 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 בדצמבר 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "4 בדצמ׳ 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 בדצמ׳ 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "4.12.2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4.12.2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "דצמבר 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "דצמבר 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "יום שבת, 7 במרץ 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "יום שבת, 7 במרץ 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "7 במרץ 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 במרץ 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "7.3.2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7.3.2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "יום שלישי, 30 בנובמבר 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "יום שלישי, 30 בנובמבר 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "30 בנובמבר 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 בנובמבר 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "30 בנוב׳ 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 בנוב׳ 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "he",
     "reference": "2026-12-05"
    },
-   "value": "30.11.1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "शुक्रवार, 4 दिसंबर 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "शुक्रवार, 4 दिसंबर 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "4 दिसंबर 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 दिसंबर 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "4 दिस॰ 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 दिस॰ 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "4/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "दिसंबर 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "दिसंबर 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "शनिवार, 7 मार्च 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "शनिवार, 7 मार्च 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "7 मार्च 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 मार्च 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "7/3/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "मंगलवार, 30 नवंबर 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "मंगलवार, 30 नवंबर 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "30 नवंबर 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 नवंबर 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "30 नव॰ 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 नव॰ 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "hi",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "শুক্রবার, ৪ ডিসেম্বর, ২০২৬",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "শুক্রবার, ৪ ডিসেম্বর, ২০২৬"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৪ ডিসেম্বর, ২০২৬",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "৪ ডিসেম্বর, ২০২৬"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৪ ডিসে, ২০২৬",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "৪ ডিসে, ২০২৬"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৪/১২/২৬",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "৪/১২/২৬"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "ডিসেম্বর ২০২৬",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "ডিসেম্বর ২০২৬"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "শনিবার, ৭ মার্চ, ২০২৬",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "শনিবার, ৭ মার্চ, ২০২৬"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৭ মার্চ, ২০২৬",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "৭ মার্চ, ২০২৬"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৭/৩/২৬",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "৭/৩/২৬"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "মঙ্গলবার, ৩০ নভেম্বর, ১৯৯৯",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "মঙ্গলবার, ৩০ নভেম্বর, ১৯৯৯"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৩০ নভেম্বর, ১৯৯৯",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "৩০ নভেম্বর, ১৯৯৯"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৩০ নভে, ১৯৯৯",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "৩০ নভে, ১৯৯৯"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "bn",
     "reference": "2026-12-05"
    },
-   "value": "৩০/১১/৯৯",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "৩০/১১/৯৯"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "วันศุกร์ที่ 4 ธันวาคม ค.ศ. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "วันศุกร์ที่ 4 ธันวาคม ค.ศ. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "4 ธันวาคม ค.ศ. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 ธันวาคม ค.ศ. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "4 ธ.ค. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 ธ.ค. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "4/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "ธันวาคม 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "ธันวาคม 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "วันเสาร์ที่ 7 มีนาคม ค.ศ. 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "วันเสาร์ที่ 7 มีนาคม ค.ศ. 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "7 มีนาคม ค.ศ. 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 มีนาคม ค.ศ. 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "7 มี.ค. 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 มี.ค. 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "7/3/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "วันอังคารที่ 30 พฤศจิกายน ค.ศ. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "วันอังคารที่ 30 พฤศจิกายน ค.ศ. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "30 พฤศจิกายน ค.ศ. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 พฤศจิกายน ค.ศ. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "30 พ.ย. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 พ.ย. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "th",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "Thứ Sáu, 4 tháng 12, 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Thứ Sáu, 4 tháng 12, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "4 tháng 12, 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 tháng 12, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "4 thg 12, 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 thg 12, 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "4/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "tháng 12 năm 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "tháng 12 năm 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "Thứ Bảy, 7 tháng 3, 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Thứ Bảy, 7 tháng 3, 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "7 tháng 3, 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 tháng 3, 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "7 thg 3, 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 thg 3, 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "7/3/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "Thứ Ba, 30 tháng 11, 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Thứ Ba, 30 tháng 11, 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "30 tháng 11, 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 tháng 11, 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "30 thg 11, 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 thg 11, 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "vi",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "Jumat, 04 Desember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Jumat, 04 Desember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "4 Desember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Desember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "4 Des 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Des 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "04/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "Desember 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "Desember 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "Sabtu, 07 Maret 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Sabtu, 07 Maret 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "7 Maret 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Maret 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "7 Mar 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mar 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "07/03/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "Selasa, 30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Selasa, 30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "30 Nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "id",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "Jumaat, 4 Disember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Jumaat, 4 Disember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "4 Disember 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Disember 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "4 Dis 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Dis 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "4/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "Disember 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "Disember 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "Sabtu, 7 Mac 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Sabtu, 7 Mac 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "7 Mac 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mac 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "7/03/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/03/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "Selasa, 30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Selasa, 30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "30 November 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 November 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "30 Nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ms",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日星期五",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日星期五"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026/12/4",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026/12/4"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026年12月"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日星期六",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日星期六"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "2026/3/7",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026/3/7"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日星期二",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日星期二"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh",
     "reference": "2026-12-05"
    },
-   "value": "1999/11/30",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999/11/30"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日 星期五",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日 星期五"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "2026/12/4",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026/12/4"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026年12月"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日 星期六",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日 星期六"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "2026/3/7",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026/3/7"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日 星期二",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日 星期二"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh-Hant",
     "reference": "2026-12-05"
    },
-   "value": "1999/11/30",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999/11/30"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日星期五",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日星期五"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "4/12/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026年12月"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日星期六",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日星期六"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "7/3/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日星期二",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日星期二"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "zh-HK",
     "reference": "2026-12-05"
    },
-   "value": "30/11/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日金曜日",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日金曜日"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月4日",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026年12月4日"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026/12/04",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026/12/04"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026年12月",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026年12月"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日土曜日",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日土曜日"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026年3月7日",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026年3月7日"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "2026/03/07",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026/03/07"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日火曜日",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日火曜日"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "1999年11月30日",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999年11月30日"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ja",
     "reference": "2026-12-05"
    },
-   "value": "1999/11/30",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999/11/30"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026년 12월 4일 금요일",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026년 12월 4일 금요일"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026년 12월 4일",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026년 12월 4일"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026. 12. 4.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026. 12. 4."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "26. 12. 4.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "26. 12. 4."
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026년 12월",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026년 12월"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026년 3월 7일 토요일",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026년 3월 7일 토요일"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026년 3월 7일",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026년 3월 7일"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "2026. 3. 7.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026. 3. 7."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "26. 3. 7.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "26. 3. 7."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "1999년 11월 30일 화요일",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999년 11월 30일 화요일"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "1999년 11월 30일",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999년 11월 30일"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "1999. 11. 30.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999. 11. 30."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ko",
     "reference": "2026-12-05"
    },
-   "value": "99. 11. 30.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "99. 11. 30."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "Ijumaa, 4 Desemba 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Ijumaa, 4 Desemba 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "4 Desemba 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Desemba 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "4 Des 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Des 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "04/12/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04/12/2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "Desemba 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "Desemba 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "Jumamosi, 7 Machi 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Jumamosi, 7 Machi 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "7 Machi 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Machi 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "7 Mac 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Mac 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "07/03/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07/03/2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "Jumanne, 30 Novemba 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Jumanne, 30 Novemba 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "30 Novemba 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Novemba 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "30 Nov 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Nov 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "sw",
     "reference": "2026-12-05"
    },
-   "value": "30/11/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "Ọjọ́ Ẹtì, 4 Oṣù Ọ̀pẹ̀ 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "Ọjọ́ Ẹtì, 4 Oṣù Ọ̀pẹ̀ 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "4 Oṣù Ọ̀pẹ̀ 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 Oṣù Ọ̀pẹ̀ 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "4 12 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 12 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "4/12/2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/2026"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "Oṣù Ọ̀pẹ̀ 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "Oṣù Ọ̀pẹ̀ 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "Ọjọ́ Àbámẹ́ta, 7 Oṣù Ẹrẹ̀nà 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "Ọjọ́ Àbámẹ́ta, 7 Oṣù Ẹrẹ̀nà 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "7 Oṣù Ẹrẹ̀nà 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 Oṣù Ẹrẹ̀nà 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "7 03 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 03 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "7/3/2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/2026"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "Ọjọ́ Ìsẹ́gun, 30 Oṣù Bélú 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "Ọjọ́ Ìsẹ́gun, 30 Oṣù Bélú 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "30 Oṣù Bélú 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 Oṣù Bélú 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "30 11 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 11 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "yo",
     "reference": "2026-12-05"
    },
-   "value": "30/11/1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/1999"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "divendres, 4 de desembre del 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "divendres, 4 de desembre del 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "4 de desembre del 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 de desembre del 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "4 de des. 2026",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4 de des. 2026"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "4/12/26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "4/12/26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "desembre del 2026",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "desembre del 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "dissabte, 7 de març del 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "dissabte, 7 de març del 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "7 de març del 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 de març del 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "7 de març 2026",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7 de març 2026"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "7/3/26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "7/3/26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "dimarts, 30 de novembre del 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "dimarts, 30 de novembre del 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "30 de novembre del 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 de novembre del 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "30 de nov. 1999",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30 de nov. 1999"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "ca",
     "reference": "2026-12-05"
    },
-   "value": "30/11/99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30/11/99"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "2026 m. gruodžio 4 d., penktadienis",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026 m. gruodžio 4 d., penktadienis"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "2026 m. gruodžio 4 d.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026 m. gruodžio 4 d."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "2026-12-04",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026-12-04"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "2026 m. gruodis",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026 m. gruodis"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "2026 m. kovo 7 d., šeštadienis",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026 m. kovo 7 d., šeštadienis"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "2026 m. kovo 7 d.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026 m. kovo 7 d."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "2026-03-07",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026-03-07"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "1999 m. lapkričio 30 d., antradienis",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999 m. lapkričio 30 d., antradienis"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "1999 m. lapkričio 30 d.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999 m. lapkričio 30 d."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "lt",
     "reference": "2026-12-05"
    },
-   "value": "1999-11-30",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999-11-30"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "2026 ж. 4 желтоқсан, жұма",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026 ж. 4 желтоқсан, жұма"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "2026 ж. 4 желтоқсан",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026 ж. 4 желтоқсан"
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "2026 ж. 04 жел.",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "2026 ж. 04 жел."
   },
   {
+   "date": "2026-12-04",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "04.12.26",
-   "date": "2026-12-04"
+   "source": "reference",
+   "value": "04.12.26"
   },
   {
+   "date": "2026-12",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "2026 ж. желтоқсан",
-   "date": "2026-12"
+   "source": "reference",
+   "value": "2026 ж. желтоқсан"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "2026 ж. 7 наурыз, сенбі",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026 ж. 7 наурыз, сенбі"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "2026 ж. 7 наурыз",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026 ж. 7 наурыз"
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "2026 ж. 07 нау.",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "2026 ж. 07 нау."
   },
   {
+   "date": "2026-03-07",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "07.03.26",
-   "date": "2026-03-07"
+   "source": "reference",
+   "value": "07.03.26"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "1999 ж. 30 қараша, сейсенбі",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999 ж. 30 қараша, сейсенбі"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "1999 ж. 30 қараша",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999 ж. 30 қараша"
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "1999 ж. 30 қар.",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "1999 ж. 30 қар."
   },
   {
+   "date": "1999-11-30",
    "params": {
     "language": "kk",
     "reference": "2026-12-05"
    },
-   "value": "30.11.99",
-   "date": "1999-11-30"
+   "source": "reference",
+   "value": "30.11.99"
   }
- ]
+ ],
+ "echo": [],
+ "note": "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar (tests/sources/icu/normalize-date.js); two-digit years are read against the reference 2026-12-05.",
+ "operation": "normalizeDate"
 }

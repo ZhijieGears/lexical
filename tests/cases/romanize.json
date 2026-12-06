@@ -1,763 +1,904 @@
 {
  "operation": "romanize",
  "note": "Kana, hepburn: BGN/PCGN, Romanization of Japanese Kana (1976 agreement), the tables and the examples of notes 2-5 (lowercase, the generic terms run together); notes 5's ほそお Hoso'o needs a kanji boundary and is left out. kunrei and nihon: the spellings of tables 1 and 2 of the Cabinet Notice No. 1 of 1954 and its そえがき (n', doubled consonants, ^ for long vowels). Hangul: the examples of the Revised Romanization of Korean (Ministry of Culture, Sports and Tourism Notice 2014-42, chapter 3) and of BGN/PCGN, Romanization of Korean for the Republic of Korea (2011 agreement), lowercase; the examples of ㄴ and ㄹ insertion (학여울, 알약), of verbs before ㅎ (잡혀) and of the words that take nn for ㄴㄹ (신문로) need a dictionary and are left out. revised-transliteration: the examples of chapter 3, article 8. Cyrillic, iso9: the ISO 9:1995 table as https://en.wikipedia.org/wiki/ISO_9 lists it. bgn-pcgn: the examples and notes 1 and 2 of BGN/PCGN, Romanization of Russian (checked November 2022); Київ: letters Russian does not have follow ISO 9.",
+ "echo": [],
  "cases": [
   {
    "value": "さんぶまち",
-   "text": "sanbumachi"
+   "text": "sanbumachi",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "しんめいさき",
-   "text": "shinmeisaki"
+   "text": "shinmeisaki",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "みなみけせんぬまえき",
-   "text": "minamikesennumaeki"
+   "text": "minamikesennumaeki",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "なんばえき",
-   "text": "nanbaeki"
+   "text": "nanbaeki",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "てんぱくく",
-   "text": "tenpakuku"
+   "text": "tenpakuku",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "しんおおくぼ",
-   "text": "shin'ōkubo"
+   "text": "shin'ōkubo",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "おおばんや",
-   "text": "ōban'ya"
+   "text": "ōban'ya",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "なんようし",
-   "text": "nan'yōshi"
+   "text": "nan'yōshi",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "かったさき",
-   "text": "kattasaki"
+   "text": "kattasaki",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "はっちょうぼり",
-   "text": "hatchōbori"
+   "text": "hatchōbori",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "ほっかいどう",
-   "text": "hokkaidō"
+   "text": "hokkaidō",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "さっぽろし",
-   "text": "sapporoshi"
+   "text": "sapporoshi",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "ほうらいちょう",
-   "text": "hōraichō"
+   "text": "hōraichō",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "りゅうがさきし",
-   "text": "ryūgasakishi"
+   "text": "ryūgasakishi",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "おおさかし",
-   "text": "ōsakashi"
+   "text": "ōsakashi",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "にいがたけん",
-   "text": "niigataken"
+   "text": "niigataken",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "あきたしょうねんかんべつしょ",
-   "text": "akitashōnenkanbetsusho"
+   "text": "akitashōnenkanbetsusho",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "こうくうじえいたいまつしま",
-   "text": "kōkūjieitaimatsushima"
+   "text": "kōkūjieitaimatsushima",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "ぢゃ ぢ づ を",
-   "text": "ja ji zu o"
+   "text": "ja ji zu o",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "ティー ディー ファー ウェー ジェー ヴァ",
-   "text": "tī dī fā wē jē va"
+   "text": "tī dī fā wē jē va",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "トゥー テュー フュー",
-   "text": "tū tyū fyū"
+   "text": "tū tyū fyū",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "ツァ ツェ ツォ クァ グォ イェ",
-   "text": "tsa tse tso kwa gwo ye"
+   "text": "tsa tse tso kwa gwo ye",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "カタカナ",
-   "text": "katakana"
+   "text": "katakana",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "value": "東京 とうきょう",
-   "text": "東京 tōkyō"
+   "text": "東京 tōkyō",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "しんぶん",
-   "text": "sinbun"
+   "text": "sinbun",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "ちゃわん",
-   "text": "tyawan"
+   "text": "tyawan",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "ふじさん",
-   "text": "huzisan"
+   "text": "huzisan",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "つづく",
-   "text": "tuzuku"
+   "text": "tuzuku",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "ちぢむ",
-   "text": "tizimu"
+   "text": "tizimu",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "じゃ ぢゃ を",
-   "text": "zya zya o"
+   "text": "zya zya o",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "きんえん",
-   "text": "kin'en"
+   "text": "kin'en",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "がっこう",
-   "text": "gakkô"
+   "text": "gakkô",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "とうきょう",
-   "text": "tôkyô"
+   "text": "tôkyô",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "コーヒー",
-   "text": "kôhî"
+   "text": "kôhî",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "kunrei"
    },
    "value": "おおさか",
-   "text": "ôsaka"
+   "text": "ôsaka",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "nihon"
    },
    "value": "つづく",
-   "text": "tuduku"
+   "text": "tuduku",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "nihon"
    },
    "value": "ちぢむ",
-   "text": "tidimu"
+   "text": "tidimu",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "nihon"
    },
    "value": "ぢゃ ぢゅ ぢょ",
-   "text": "dya dyu dyo"
+   "text": "dya dyu dyo",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "nihon"
    },
    "value": "を ゐ ゑ",
-   "text": "wo wi we"
+   "text": "wo wi we",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "nihon"
    },
    "value": "くゎ ぐゎ",
-   "text": "kwa gwa"
+   "text": "kwa gwa",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "params": {
     "japanese": "nihon"
    },
    "value": "しゃ",
-   "text": "sya"
+   "text": "sya",
+   "source": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html"
   },
   {
    "value": "백마",
-   "text": "baengma"
+   "text": "baengma",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "종로",
-   "text": "jongno"
+   "text": "jongno",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "왕십리",
-   "text": "wangsimni"
+   "text": "wangsimni",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "별내",
-   "text": "byeollae"
+   "text": "byeollae",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "신라",
-   "text": "silla"
+   "text": "silla",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "해돋이",
-   "text": "haedoji"
+   "text": "haedoji",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "같이",
-   "text": "gachi"
+   "text": "gachi",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "굳히다",
-   "text": "guchida"
+   "text": "guchida",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "좋고",
-   "text": "joko"
+   "text": "joko",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "놓다",
-   "text": "nota"
+   "text": "nota",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "낳지",
-   "text": "nachi"
+   "text": "nachi",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "압구정",
-   "text": "apgujeong"
+   "text": "apgujeong",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "낙동강",
-   "text": "nakdonggang"
+   "text": "nakdonggang",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "죽변",
-   "text": "jukbyeon"
+   "text": "jukbyeon",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "낙성대",
-   "text": "nakseongdae"
+   "text": "nakseongdae",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "합정",
-   "text": "hapjeong"
+   "text": "hapjeong",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "팔당",
-   "text": "paldang"
+   "text": "paldang",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "샛별",
-   "text": "saetbyeol"
+   "text": "saetbyeol",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "울산",
-   "text": "ulsan"
+   "text": "ulsan",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "구미",
-   "text": "gumi"
+   "text": "gumi",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "영동",
-   "text": "yeongdong"
+   "text": "yeongdong",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "백암",
-   "text": "baegam"
+   "text": "baegam",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "옥천",
-   "text": "okcheon"
+   "text": "okcheon",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "합덕",
-   "text": "hapdeok"
+   "text": "hapdeok",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "호법",
-   "text": "hobeop"
+   "text": "hobeop",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "월곶",
-   "text": "wolgot"
+   "text": "wolgot",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "벚꽃",
-   "text": "beotkkot"
+   "text": "beotkkot",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "한밭",
-   "text": "hanbat"
+   "text": "hanbat",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "구리",
-   "text": "guri"
+   "text": "guri",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "설악",
-   "text": "seorak"
+   "text": "seorak",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "칠곡",
-   "text": "chilgok"
+   "text": "chilgok",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "임실",
-   "text": "imsil"
+   "text": "imsil",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "울릉",
-   "text": "ulleung"
+   "text": "ulleung",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "대관령",
-   "text": "daegwallyeong"
+   "text": "daegwallyeong",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "광희문",
-   "text": "gwanghuimun"
+   "text": "gwanghuimun",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "묵호",
-   "text": "mukho"
+   "text": "mukho",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "집현전",
-   "text": "jiphyeonjeon"
+   "text": "jiphyeonjeon",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "독립문",
-   "text": "dongnimmun"
+   "text": "dongnimmun",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "불국사",
-   "text": "bulguksa"
+   "text": "bulguksa",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "전라",
-   "text": "jeolla"
+   "text": "jeolla",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "반구대",
-   "text": "ban-gudae"
+   "text": "ban-gudae",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "부산 2024",
-   "text": "busan 2024"
+   "text": "busan 2024",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "집",
-   "text": "jib"
+   "text": "jib",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "짚",
-   "text": "jip"
+   "text": "jip",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "밖",
-   "text": "bakk"
+   "text": "bakk",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "값",
-   "text": "gabs"
+   "text": "gabs",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "붓꽃",
-   "text": "buskkoch"
+   "text": "buskkoch",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "먹는",
-   "text": "meogneun"
+   "text": "meogneun",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "독립",
-   "text": "doglib"
+   "text": "doglib",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "문리",
-   "text": "munli"
+   "text": "munli",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "물엿",
-   "text": "mul-yeos"
+   "text": "mul-yeos",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "굳이",
-   "text": "gud-i"
+   "text": "gud-i",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "좋다",
-   "text": "johda"
+   "text": "johda",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "가곡",
-   "text": "gagog"
+   "text": "gagog",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "조랑말",
-   "text": "jolangmal"
+   "text": "jolangmal",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "params": {
     "korean": "revised-transliteration"
    },
    "value": "없었습니다",
-   "text": "eobs-eossseubnida"
+   "text": "eobs-eossseubnida",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
   },
   {
    "value": "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
-   "text": "abvgdeëžzijklmnoprstufhcčšŝʺyʹèûâ"
+   "text": "abvgdeëžzijklmnoprstufhcčšŝʺyʹèûâ",
+   "source": "https://en.wikipedia.org/wiki/ISO_9",
+   "note": "the Russian alphabet in ISO 9 (romanize)"
   },
   {
    "value": "ЩЮЯ Щука",
-   "text": "ŜÛÂ Ŝuka"
+   "text": "ŜÛÂ Ŝuka",
+   "source": "https://en.wikipedia.org/wiki/ISO_9"
   },
   {
    "value": "ґєії ў",
-   "text": "g̀êìï ŭ"
+   "text": "g̀êìï ŭ",
+   "source": "https://en.wikipedia.org/wiki/ISO_9"
   },
   {
    "value": "ђѓјљњћќџѕ",
-   "text": "đǵǰl̂n̂ćḱd̂ẑ"
+   "text": "đǵǰl̂n̂ćḱd̂ẑ",
+   "source": "https://en.wikipedia.org/wiki/ISO_9"
   },
   {
    "value": "әғқңөұүһ",
-   "text": "a̋ġk̦n̦ôu̇ùḥ"
+   "text": "a̋ġk̦n̦ôu̇ùḥ",
+   "source": "https://en.wikipedia.org/wiki/ISO_9"
   },
   {
    "value": "ѣѫѳѵ",
-   "text": "ěǎf̀ỳ"
+   "text": "ěǎf̀ỳ",
+   "source": "https://en.wikipedia.org/wiki/ISO_9"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Астрахань",
-   "text": "Astrakhan’"
+   "text": "Astrakhan’",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Балтийск",
-   "text": "Baltiysk"
+   "text": "Baltiysk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Воронеж",
-   "text": "Voronezh"
+   "text": "Voronezh",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Грозный",
-   "text": "Groznyy"
+   "text": "Groznyy",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Донское",
-   "text": "Donskoye"
+   "text": "Donskoye",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Екатеринбург",
-   "text": "Yekaterinburg"
+   "text": "Yekaterinburg",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Ёлкино",
-   "text": "Yëlkino"
+   "text": "Yëlkino",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Жигули",
-   "text": "Zhiguli"
+   "text": "Zhiguli",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Зеленоградск",
-   "text": "Zelenogradsk"
+   "text": "Zelenogradsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Ижевск",
-   "text": "Izhevsk"
+   "text": "Izhevsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Майский",
-   "text": "Mayskiy"
+   "text": "Mayskiy",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Курск",
-   "text": "Kursk"
+   "text": "Kursk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Липецк",
-   "text": "Lipetsk"
+   "text": "Lipetsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Мурманск",
-   "text": "Murmansk"
+   "text": "Murmansk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Новосибирск",
-   "text": "Novosibirsk"
+   "text": "Novosibirsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Омск",
-   "text": "Omsk"
+   "text": "Omsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Петрозаводск",
-   "text": "Petrozavodsk"
+   "text": "Petrozavodsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Ростов-на-Дону",
-   "text": "Rostov-na-Donu"
+   "text": "Rostov-na-Donu",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Саратов",
-   "text": "Saratov"
+   "text": "Saratov",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Тула",
-   "text": "Tula"
+   "text": "Tula",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Ульяновск",
-   "text": "Ul’yanovsk"
+   "text": "Ul’yanovsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Фрунзе",
-   "text": "Frunze"
+   "text": "Frunze",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Хабаровск",
-   "text": "Khabarovsk"
+   "text": "Khabarovsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Цимлянск",
-   "text": "Tsimlyansk"
+   "text": "Tsimlyansk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Черкесск",
-   "text": "Cherkessk"
+   "text": "Cherkessk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Шумилы",
-   "text": "Shumily"
+   "text": "Shumily",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Щурово",
-   "text": "Shchurovo"
+   "text": "Shchurovo",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Лукъяновка",
-   "text": "Luk”yanovka"
+   "text": "Luk”yanovka",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Кызыл",
-   "text": "Kyzyl"
+   "text": "Kyzyl",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Рязань",
-   "text": "Ryazan’"
+   "text": "Ryazan’",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Элиста",
-   "text": "Elista"
+   "text": "Elista",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Южно-Сахалинск",
-   "text": "Yuzhno-Sakhalinsk"
+   "text": "Yuzhno-Sakhalinsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Якутск",
-   "text": "Yakutsk"
+   "text": "Yakutsk",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Змеевка",
-   "text": "Zmeyevka"
+   "text": "Zmeyevka",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "МОСКВА",
-   "text": "MOSKVA"
+   "text": "MOSKVA",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf"
   },
   {
    "params": {
     "cyrillic": "bgn-pcgn"
    },
    "value": "Київ",
-   "text": "Kiïv"
+   "text": "Kiïv",
+   "source": "https://en.wikipedia.org/wiki/ISO_9"
   }
  ]
 }

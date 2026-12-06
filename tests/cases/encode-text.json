@@ -1,6 +1,7 @@
 {
  "operation": "encodeText",
  "note": "Expected values follow the encoders of the WHATWG Encoding Standard (2024-09-18 indexes): gb18030 encodes the 18 Private Use code points of GB 18030-2005 to their two-byte codes and refuses U+E5E5; Big5 uses the last pointer for U+2550, U+255E, U+2561, U+256A, U+5341 and U+5345 and no HKSCS pointers; Shift_JIS leaves out pointers 8272 to 8835; ISO-2022-JP writes half-width katakana as full-width and switches back to ASCII at the end and before an unmappable character.",
+ "echo": [],
  "cases": [
   {
    "params": {
@@ -8,7 +9,8 @@
    },
    "value": "你好，A",
    "data": "xOO6w6OsQQ==",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -16,7 +18,8 @@
    },
    "value": "€",
    "data": "ouOBMIEw",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -24,7 +27,8 @@
    },
    "value": "︐龴ḿ𠂇􏿿",
    "data": "ptn+Wai8lTKQMeMymjU=",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -32,7 +36,8 @@
    },
    "value": "",
    "data": "ptn+Wf6g/lGqoQ==",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -40,7 +45,8 @@
    },
    "value": "",
    "data": "gTX0N4M2xzk=",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -48,7 +54,8 @@
    },
    "value": "　",
    "data": "oaE/",
-   "unmappable": 1
+   "unmappable": 1,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -56,7 +63,8 @@
    },
    "value": "€你𠂇",
    "data": "gMTjPz8=",
-   "unmappable": 2
+   "unmappable": 2,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -64,7 +72,8 @@
    },
    "value": "中文A═十",
    "data": "pKSk5UH5+aRR",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -72,7 +81,8 @@
    },
    "value": "䏰Ê😀",
    "data": "Pz8/",
-   "unmappable": 3
+   "unmappable": 3,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -80,7 +90,8 @@
    },
    "value": "한글A갂",
    "data": "x9Gx20GBQQ==",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -88,7 +99,8 @@
    },
    "value": "中€",
    "data": "8emi5g==",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -96,7 +108,8 @@
    },
    "value": "日本語ｱ¥‾−",
    "data": "k/qWe4zqsVx+gXyA",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -104,7 +117,8 @@
    },
    "value": "ⅰ①€",
    "data": "+kCHQD8/",
-   "unmappable": 2
+   "unmappable": 2,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -112,7 +126,8 @@
    },
    "value": "日本語ｱ¥−A",
    "data": "xvzL3LjsjrFcod1B",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -120,7 +135,8 @@
    },
    "value": "丂ⅰ€",
    "data": "P/zxPw==",
-   "unmappable": 2
+   "unmappable": 2,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -128,7 +144,8 @@
    },
    "value": "日本A",
    "data": "GyRCRnxLXBsoQkE=",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -136,7 +153,8 @@
    },
    "value": "a¥b‾",
    "data": "YRsoSlxifhsoQg==",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -144,7 +162,8 @@
    },
    "value": "ｱﾞ",
    "data": "GyRCJSIhKxsoQg==",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -152,7 +171,8 @@
    },
    "value": "日€本\u000e",
    "data": "GyRCRnwbKEI/GyRCS1wbKEI/",
-   "unmappable": 2
+   "unmappable": 2,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -160,7 +180,8 @@
    },
    "value": "中😀",
    "data": "5Lit8J+YgA==",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -168,7 +189,8 @@
    },
    "value": "中😀",
    "data": "LU492ADe",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -176,7 +198,8 @@
    },
    "value": "中",
    "data": "Ti0=",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -184,7 +207,8 @@
    },
    "value": "€éŸ中",
    "data": "gIHpnz8=",
-   "unmappable": 1
+   "unmappable": 1,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -192,7 +216,8 @@
    },
    "value": "Ą€",
    "data": "oYA/",
-   "unmappable": 1
+   "unmappable": 1,
+   "source": "https://encoding.spec.whatwg.org/"
   },
   {
    "params": {
@@ -200,7 +225,8 @@
    },
    "value": "аА",
    "data": "weE=",
-   "unmappable": 0
+   "unmappable": 0,
+   "source": "https://encoding.spec.whatwg.org/"
   }
  ]
 }

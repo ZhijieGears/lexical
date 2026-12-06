@@ -3,7 +3,6 @@ package data
 import (
 	"encoding/xml"
 	"fmt"
-	"maps"
 	"os"
 	"slices"
 	"strconv"
@@ -158,10 +157,18 @@ func isScriptCode(s string) bool {
 	return len(s) == 4 && s[0] >= 'A' && s[0] <= 'Z' && strings.ToLower(s[1:]) == s[1:]
 }
 
+// buildCollation builds every rule set once, so that a package whose rules ICU's builder would refuse is not made.
+// The rows of kind rules carry their key also in the column rule, the package's index: a language's rules are found
+// in place when it is first used (launchpad docs/platform/gears.md section 3.3).
 func buildCollation(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
-	d, err := collationData(sources)
+	d, rules, err := collationData(sources)
 	if err != nil {
 		return datapack.Meta{}, nil, err
+	}
+	d.RuleKeys = sortedKeys(rules)
+	d.ReadRules = func(key string) (string, bool) {
+		r, ok := rules[key]
+		return r, ok
 	}
 	c, err := ops.NewCollation(d)
 	if err != nil {
@@ -170,28 +177,30 @@ func buildCollation(sources *os.Root, _ []datapack.Source) (datapack.Meta, []dat
 	if err := c.Check(); err != nil {
 		return datapack.Meta{}, nil, err
 	}
-	return datapack.Meta{Columns: []string{"kind", "key", "value"}, Keys: map[string][]string{}}, collationRows(d), nil
+	return datapack.Meta{Columns: []string{"kind", "key", "value", "rule"}, Keys: map[string][]string{"rule": {"rule"}}},
+		collationRows(d, rules), nil
 }
 
-func collationData(sources *os.Root) (ops.CollationData, error) {
+func collationData(sources *os.Root) (ops.CollationData, map[string]string, error) {
+	rules := map[string]string{}
 	d, err := parseFractionalUCA(sources)
 	if err != nil {
-		return d, fmt.Errorf("FractionalUCA.txt: %w", err)
+		return d, nil, fmt.Errorf("FractionalUCA.txt: %w", err)
 	}
-	d.Rules, d.Defaults, d.Parents = map[string]string{}, map[string]string{}, map[string]string{}
+	d.Defaults, d.Parents = map[string]string{}, map[string]string{}
 	for _, l := range cldrCollationLocales {
-		if err := parseCollationXML(sources, l, &d); err != nil {
-			return d, fmt.Errorf("collation %s: %w", l, err)
+		if err := parseCollationXML(sources, l, &d, rules); err != nil {
+			return d, nil, fmt.Errorf("collation %s: %w", l, err)
 		}
 	}
 	b, err := sources.ReadFile("supplementalData.xml")
 	if err != nil {
-		return d, err
+		return d, nil, err
 	}
 	s := string(b)
 	start := strings.Index(s, `<parentLocales component="collations">`)
 	if start < 0 {
-		return d, fmt.Errorf("supplementalData.xml has no collation parents")
+		return d, nil, fmt.Errorf("supplementalData.xml has no collation parents")
 	}
 	end := strings.Index(s[start:], "</parentLocales>")
 	for _, m := range parentRe.get().FindAllStringSubmatch(s[start:start+end], -1) {
@@ -199,7 +208,7 @@ func collationData(sources *os.Root) (ops.CollationData, error) {
 			d.Parents[l] = m[1]
 		}
 	}
-	return d, nil
+	return d, rules, nil
 }
 
 func parseFractionalUCA(sources *os.Root) (ops.CollationData, error) {
@@ -419,7 +428,7 @@ type ldmlCollations struct {
 	} `xml:"collations"`
 }
 
-func parseCollationXML(sources *os.Root, locale string, d *ops.CollationData) error {
+func parseCollationXML(sources *os.Root, locale string, d *ops.CollationData, rules map[string]string) error {
 	b, err := sources.ReadFile("collation-" + locale + ".xml")
 	if err != nil {
 		return err
@@ -438,10 +447,10 @@ func parseCollationXML(sources *os.Root, locale string, d *ops.CollationData) er
 			continue
 		}
 		k := locale + "/" + c.Type
-		if _, dup := d.Rules[k]; dup {
+		if _, dup := rules[k]; dup {
 			return fmt.Errorf("type %s twice", c.Type)
 		}
-		d.Rules[k] = c.Rules
+		rules[k] = c.Rules
 	}
 	return nil
 }
@@ -454,7 +463,7 @@ func ceHex(ces []uint64) string {
 	return strings.Join(parts, " ")
 }
 
-func collationRows(d ops.CollationData) []datapack.Row {
+func collationRows(d ops.CollationData, rules map[string]string) []datapack.Row {
 	var rows []datapack.Row
 	row := func(kind, key, value string) {
 		rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: map[string]string{
@@ -498,8 +507,9 @@ func collationRows(d ops.CollationData) []datapack.Row {
 	row("fixed", "lastCommonSecondary", fmt.Sprintf("%04X", d.LastCommonSecondary))
 	row("fixed", "secondaryBoundary", fmt.Sprintf("%04X", d.SecondaryBoundary))
 	row("fixed", "tertiaryBoundary", fmt.Sprintf("%04X", d.TertiaryBoundary))
-	for _, k := range sortedKeys(d.Rules) {
-		row("rules", k, d.Rules[k])
+	for _, k := range sortedKeys(rules) {
+		row("rules", k, rules[k])
+		rows[len(rows)-1].Values["rule"] = k
 	}
 	for _, k := range sortedKeys(d.Defaults) {
 		row("default", k, d.Defaults[k])
@@ -519,33 +529,22 @@ func sortedKeys(m map[string]string) []string {
 	return ks
 }
 
-func newCollationData() ops.CollationData {
-	return ops.CollationData{
-		Digits: map[rune]uint8{}, Rules: map[string]string{}, Defaults: map[string]string{}, Parents: map[string]string{},
-	}
-}
-
-func CollationOf(common *datapack.Pack, langs ...*datapack.Pack) (*ops.Collation, error) {
-	d := newCollationData()
-	if err := readCollation(common, &d); err != nil {
+// CollationOf reads the root collation, the defaults and the parents when the package loads; the rule sets stay in
+// the mapped package until a request first uses one.
+func CollationOf(p *datapack.Pack) (*ops.Collation, error) {
+	d := ops.CollationData{Digits: map[rune]uint8{}, Defaults: map[string]string{}, Parents: map[string]string{}}
+	if err := readCollation(p, &d); err != nil {
 		return nil, err
 	}
 	slices.SortFunc(d.Groups, func(a, b ops.CollationGroup) int { return int(int64(a.Start) - int64(b.Start)) })
-	c, err := ops.NewCollation(d)
-	if err != nil || len(langs) == 0 {
-		return c, err
-	}
-	return CollationWith(c, langs...)
-}
-
-func CollationWith(c *ops.Collation, langs ...*datapack.Pack) (*ops.Collation, error) {
-	d := newCollationData()
-	for _, p := range langs {
-		if err := readCollation(p, &d); err != nil {
-			return nil, err
+	d.ReadRules = func(key string) (string, bool) {
+		rows := p.Find("rule", key, nil)
+		if len(rows) != 1 {
+			return "", false
 		}
+		return p.Value(rows[0], "value"), true
 	}
-	return c.With(d), nil
+	return ops.NewCollation(d)
 }
 
 func readCollation(p *datapack.Pack, d *ops.CollationData) error {
@@ -565,7 +564,12 @@ func readCollation(p *datapack.Pack, d *ops.CollationData) error {
 		return uint32(v), err
 	}
 	for r := range p.Rows() {
-		kind, key, value := p.Value(r, "kind"), p.Value(r, "key"), p.Value(r, "value")
+		kind, key := p.Value(r, "kind"), p.Value(r, "key")
+		if kind == "rules" {
+			d.RuleKeys = append(d.RuleKeys, key)
+			continue
+		}
+		value := p.Value(r, "value")
 		var err error
 		switch kind {
 		case "ce":
@@ -617,8 +621,6 @@ func readCollation(p *datapack.Pack, d *ops.CollationData) error {
 			case "tertiaryBoundary":
 				d.TertiaryBoundary = v
 			}
-		case "rules":
-			d.Rules[key] = value
 		case "default":
 			d.Defaults[key] = value
 		case "parent":
@@ -629,93 +631,4 @@ func readCollation(p *datapack.Pack, d *ops.CollationData) error {
 		}
 	}
 	return nil
-}
-
-func collationLanguage(locale string) string {
-	l, _, _ := strings.Cut(locale, "_")
-	return l
-}
-
-// collationLanguages are the languages with collation rows in CLDR 48.0: a locale with rules (collation files
-// without one, such as it, or with only draft ones, such as bal, sort by root), a default type or a collation parent
-// (supplementalData.xml: yue under zh_Hant and zh_Hans). collationSplit fails when the build gives another set.
-var collationLanguages = []string{
-	"aa", "af", "am", "ar", "as", "az", "be", "bg", "blo", "bn", "bo", "br", "bs", "ca", "ceb", "chr", "cs",
-	"cu", "cy", "da", "de", "dsb", "ee", "el", "en", "eo", "es", "et", "fa", "ff", "fi", "fil", "fo", "fr",
-	"fy", "gl", "gu", "ha", "haw", "he", "hi", "hr", "hsb", "hu", "hy", "ig", "is", "ja", "ka", "kk", "kl",
-	"km", "kn", "ko", "kok", "ku", "ky", "lkt", "ln", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "mt", "my",
-	"ne", "no", "nso", "om", "or", "pa", "pl", "ps", "ro", "ru", "se", "sgs", "si", "sk", "sl", "smn", "sq",
-	"sr", "ssy", "sv", "ta", "te", "th", "tk", "tn", "to", "tr", "ug", "uk", "ur", "uz", "vi", "vo", "wo", "yi",
-	"yo", "yue", "zh",
-}
-
-func collationUnits() []string {
-	out := []string{datapack.CommonUnit}
-	for _, l := range collationLanguages {
-		out = append(out, datapack.LangUnit+l)
-	}
-	return out
-}
-
-// collationSplit puts the root collation and root's rules in the common package and the rules, defaults and parents
-// of a language's locales in its package, together with those of the locales they import, name as parent or truncate
-// to, which may be another language's (CLDR 48.0: bs imports hr, fa_AF imports ps).
-func collationSplit(rows []datapack.Row) (map[string][]datapack.Row, error) {
-	out := map[string][]datapack.Row{}
-	byLocale := map[string][]datapack.Row{}
-	needs := map[string][]string{}
-	for _, r := range rows {
-		kind, key, value := r.Values["kind"], r.Values["key"], r.Values["value"]
-		var locale string
-		switch kind {
-		case "rules":
-			locale, _, _ = strings.Cut(key, "/")
-			needs[locale] = append(needs[locale], ops.CollationImports(value)...)
-		case "default":
-			locale = key
-		case "parent":
-			locale = key
-			needs[locale] = append(needs[locale], value)
-		}
-		if locale == "" || locale == "root" {
-			out[datapack.CommonUnit] = append(out[datapack.CommonUnit], r)
-			continue
-		}
-		byLocale[locale] = append(byLocale[locale], r)
-	}
-	var langs []string
-	for l := range byLocale {
-		langs = append(langs, collationLanguage(l))
-	}
-	slices.Sort(langs)
-	if langs = slices.Compact(langs); !slices.Equal(langs, collationLanguages) {
-		return nil, fmt.Errorf("the collation rows have the languages %q, not collationLanguages", langs)
-	}
-	units := collationUnits()
-	for _, unit := range units[1:] {
-		lang := strings.TrimPrefix(unit, datapack.LangUnit)
-		var todo []string
-		for l := range byLocale {
-			if collationLanguage(l) == lang {
-				todo = append(todo, l)
-			}
-		}
-		seen := map[string]bool{}
-		for len(todo) > 0 {
-			l := todo[len(todo)-1]
-			todo = todo[:len(todo)-1]
-			if seen[l] || l == "root" {
-				continue
-			}
-			seen[l] = true
-			todo = append(todo, needs[l]...)
-			if k := strings.LastIndexByte(l, '_'); k >= 0 {
-				todo = append(todo, l[:k])
-			}
-		}
-		for _, l := range slices.Sorted(maps.Keys(seen)) {
-			out[unit] = append(out[unit], byLocale[l]...)
-		}
-	}
-	return out, nil
 }

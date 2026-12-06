@@ -641,7 +641,7 @@ func (p *ruleParser) setting() error {
 			}
 		case "import":
 			locale, typ := importTag(v)
-			rules, found := b.c.rules[collationKeyName(locale, typ)]
+			rules, found := b.c.rulesText(collationKeyName(locale, typ))
 			if !found {
 				return p.fail("[import " + v + "] names no rules")
 			}

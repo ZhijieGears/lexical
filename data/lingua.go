@@ -40,21 +40,41 @@ func linguaFiles(code string) []string {
 	return linguaOrders
 }
 
-var linguaPackage = build.Recipe{
-	License:     "Apache-2.0",
-	Attribution: "lingua-go " + linguaTag + " language models, Copyright Peter M. Stahl, licensed under the Apache License 2.0, whose text is included in the package (https://github.com/pemistahl/lingua-go)",
-	Snapshot:    true,
-	Sources: func(time.Time) map[string]string {
-		base := "https://raw.githubusercontent.com/pemistahl/lingua-go/" + linguaTag + "/"
-		out := map[string]string{"LICENSE": base + "LICENSE"}
-		for _, l := range ops.LinguaLanguages {
-			for _, o := range linguaFiles(l.Code) {
-				out[l.Code+"-"+o+".pb.bin.zip"] = base + "language-models/" + l.Code + "/" + o + ".pb.bin.zip"
+const linguaAttribution = "lingua-go " + linguaTag + " language models, Copyright Peter M. Stahl, licensed under the Apache License 2.0, whose text is included in the package (https://github.com/pemistahl/lingua-go)"
+
+// linguaPackages split the models by language, lingua-lang-<ISO 639-1> (launchpad docs/platform/gears.md section
+// 3.3: language identification models over 8 MB): a project installs the languages it tells apart.
+func linguaPackages() build.Recipe {
+	r := build.Recipe{
+		Snapshot: true,
+		Sources: func(time.Time) map[string]string {
+			base := "https://raw.githubusercontent.com/pemistahl/lingua-go/" + linguaTag + "/"
+			out := map[string]string{"LICENSE": base + "LICENSE"}
+			for _, l := range ops.LinguaLanguages {
+				for _, o := range linguaFiles(l.Code) {
+					out[l.Code+"-"+o+".pb.bin.zip"] = base + "language-models/" + l.Code + "/" + o + ".pb.bin.zip"
+				}
 			}
+			return out
+		},
+	}
+	for _, l := range ops.LinguaLanguages {
+		r.Units = append(r.Units, datapack.LangUnit+l.Code)
+	}
+	r.Unit = func(unit string) build.Package {
+		code := strings.TrimPrefix(unit, datapack.LangUnit)
+		files := []string{"LICENSE"}
+		for _, o := range linguaFiles(code) {
+			files = append(files, code+"-"+o+".pb.bin.zip")
 		}
-		return out
-	},
-	Build: buildLingua,
+		return build.Package{
+			License: "Apache-2.0", Attribution: linguaAttribution, Files: files,
+			Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+				return buildLingua(sources, code)
+			},
+		}
+	}
+	return r
 }
 
 var errProtobuf = errors.New("lingua model: malformed protocol buffer")
@@ -149,46 +169,33 @@ func linguaModel(b []byte, order int) ([]ngramSet, error) {
 	return sets, err
 }
 
-func buildLingua(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+// buildLingua writes one language's models: its probabilities, one per line, and its n-grams in byte order, each
+// with the line of its probability.
+func buildLingua(sources *os.Root, code string) (datapack.Meta, []datapack.Row, error) {
 	fail := func(err error) (datapack.Meta, []datapack.Row, error) { return datapack.Meta{}, nil, err }
 	license, err := sources.ReadFile("LICENSE")
 	if err != nil {
 		return fail(err)
 	}
-	type entry struct {
-		code string
-		p    float64
-	}
-	byNgram := map[string][]entry{}
+	model := map[string]float64{}
 	probabilities := map[float64]int{}
-	codes := make([]string, len(ops.LinguaLanguages))
-	for i, l := range ops.LinguaLanguages {
-		codes[i] = l.Code
-	}
-	slices.Sort(codes)
-	for _, code := range codes {
-		for i, o := range linguaFiles(code) {
-			b, err := sources.ReadFile(code + "-" + o + ".pb.bin.zip")
-			if err != nil {
-				return fail(err)
+	for i, o := range linguaFiles(code) {
+		b, err := sources.ReadFile(code + "-" + o + ".pb.bin.zip")
+		if err != nil {
+			return fail(err)
+		}
+		sets, err := linguaModel(b, i+1)
+		if err != nil {
+			return fail(fmt.Errorf("%s %s: %w", code, o, err))
+		}
+		// lingua-go 1.4.0 loads the sets into one map in file order, so a later set wins for an n-gram.
+		for _, s := range sets {
+			if !(s.p > 0 && s.p <= 1) {
+				return fail(fmt.Errorf("%s %s: %w: probability %v", code, o, errProtobuf, s.p))
 			}
-			sets, err := linguaModel(b, i+1)
-			if err != nil {
-				return fail(fmt.Errorf("%s %s: %w", code, o, err))
-			}
-			// lingua-go 1.4.0 loads the sets into one map in file order, so a later set wins for an n-gram.
-			model := map[string]float64{}
-			for _, s := range sets {
-				if !(s.p > 0 && s.p <= 1) {
-					return fail(fmt.Errorf("%s %s: %w: probability %v", code, o, errProtobuf, s.p))
-				}
-				for _, g := range s.ngrams {
-					model[g] = s.p
-				}
-			}
-			for g, p := range model {
-				byNgram[g] = append(byNgram[g], entry{code, p})
-				probabilities[p] = 0
+			for _, g := range s.ngrams {
+				model[g] = s.p
+				probabilities[s.p] = 0
 			}
 		}
 	}
@@ -200,19 +207,14 @@ func buildLingua(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapa
 		probText.WriteByte('\n')
 	}
 	var ngramText strings.Builder
-	for _, g := range slices.Sorted(maps.Keys(byNgram)) {
-		ngramText.WriteString(g)
-		for _, e := range byNgram[g] {
-			ngramText.WriteString(" " + e.code + ":" + strconv.Itoa(probabilities[e.p]))
-		}
-		ngramText.WriteByte('\n')
+	for _, g := range slices.Sorted(maps.Keys(model)) {
+		ngramText.WriteString(g + " " + strconv.Itoa(probabilities[model[g]]) + "\n")
 	}
 	row := func(kind, value string) datapack.Row {
-		return datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: map[string]string{"kind": kind, "key": "", "value": value}}
+		return datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: map[string]string{"kind": kind, "value": value}}
 	}
 	rows := []datapack.Row{row("license", string(license))}
-	// Rows of about 1 MiB, copied out of the package one at a time when loading: a peak RSS of 509 MB, against 655 MB
-	// with the n-grams in one row (measured on Go 1.27.4).
+	// Rows of about 1 MiB, so that loading copies the package out one piece at a time.
 	for _, part := range []struct{ kind, text string }{{"probabilities", probText.String()}, {"ngrams", ngramText.String()}} {
 		text := part.text
 		for text != "" {
@@ -224,16 +226,22 @@ func buildLingua(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapa
 			text = text[cut:]
 		}
 	}
-	return datapack.Meta{Columns: []string{"kind", "key", "value"}, Keys: map[string][]string{}}, rows, nil
+	return datapack.Meta{Columns: []string{"kind", "value"}, Keys: map[string][]string{}}, rows, nil
 }
 
-func LanguageIDOf(p *datapack.Pack) (*ops.LanguageID, error) {
-	return ops.NewLanguageID(func(each func(kind, key, value string) error) error {
-		for r := range p.Rows() {
-			if err := each(p.Value(r, "kind"), p.Value(r, "key"), p.Value(r, "value")); err != nil {
-				return err
+// LanguageIDOf merges the models of the installed languages, packs by ISO 639-1 code, into one detector.
+func LanguageIDOf(packs map[string]*datapack.Pack) (*ops.LanguageID, error) {
+	var models []ops.LanguageModel
+	for _, code := range slices.Sorted(maps.Keys(packs)) {
+		p := packs[code]
+		models = append(models, ops.LanguageModel{Code: code, Rows: func(each func(kind, value string) error) error {
+			for r := range p.Rows() {
+				if err := each(p.Value(r, "kind"), p.Value(r, "value")); err != nil {
+					return err
+				}
 			}
-		}
-		return nil
-	})
+			return nil
+		}})
+	}
+	return ops.NewLanguageID(models)
 }

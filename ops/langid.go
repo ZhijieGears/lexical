@@ -21,10 +21,12 @@ import (
 // probabilities instead of a list padded with Afrikaans, a tie between scripts keeps every language instead of
 // picking one at random, and a word of Han and kana votes for Japanese only when Japanese is among the languages.
 type LanguageID struct {
-	trie    *runeTrie
-	start   []uint32
-	entries []uint32
-	logs    []float64
+	// Installed are the languages whose models were loaded; a text is told apart among them.
+	Installed Languages
+	trie      *runeTrie
+	start     []uint32
+	entries   []uint32
+	logs      []float64
 }
 
 type Languages [2]uint64
@@ -253,64 +255,140 @@ func LinguaLanguage(code string) (int, bool) {
 	return i, ok
 }
 
-func AllLanguages() Languages {
-	var s Languages
-	for i := range LinguaLanguages {
-		s.Add(i)
-	}
-	return s
-}
-
 const maxOrder = 4
 
-func NewLanguageID(rows func(each func(kind, key, value string) error) error) (*LanguageID, error) {
+// LanguageModel is the package of one language: rows of its probabilities, one per line, and of its n-grams in
+// byte order, "<n-gram> <line of its probability>" per line.
+type LanguageModel struct {
+	Code string
+	Rows func(each func(kind, value string) error) error
+}
+
+type modelGrams struct {
+	lang  int
+	grams []string
+	probs []int
+}
+
+// NewLanguageID merges the models of the installed languages into one trie of n-grams, each with the languages
+// that have it and their probabilities (deduplicated over all models), so that a text's n-grams are looked up once
+// for every language.
+func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 	id := &LanguageID{}
-	var keys [][]rune
-	var seen Languages
-	last := ""
-	err := rows(func(kind, key, value string) error {
-		switch kind {
-		case "probabilities":
-			for line := range strings.Lines(value) {
-				p, err := strconv.ParseFloat(strings.TrimSuffix(line, "\n"), 64)
-				if err != nil || p <= 0 || p > 1 {
-					return fmt.Errorf("%w: probability %q", errLinguaData, line)
-				}
-				id.logs = append(id.logs, math.Log(p))
-			}
-		case "ngrams":
-			for line := range strings.Lines(value) {
-				fields := strings.Fields(line)
-				if len(fields) < 2 || utf8.RuneCountInString(fields[0]) > maxOrder || fields[0] <= last {
-					return fmt.Errorf("%w: %s n-grams: line %q", errLinguaData, key, line)
-				}
-				last = fields[0]
-				keys = append(keys, []rune(fields[0]))
-				id.start = append(id.start, uint32(len(id.entries))) //nolint:gosec // a few million n-grams
-				for _, f := range fields[1:] {
-					code, index, _ := strings.Cut(f, ":")
-					l, ok := linguaTables.get().index[code]
-					i, err := strconv.Atoi(index)
-					if !ok || err != nil || i < 0 || i >= len(id.logs) || i >= 1<<24 {
-						return fmt.Errorf("%w: %s n-grams: %q", errLinguaData, key, f)
-					}
-					seen.Add(l)
-					id.entries = append(id.entries, uint32(l)<<24|uint32(i)) //nolint:gosec // checked above
-				}
-			}
+	if len(models) == 0 {
+		return nil, fmt.Errorf("%w: no language installed", errLinguaData)
+	}
+	logIndex := map[float64]int{}
+	var all []modelGrams
+	for _, m := range models {
+		l, ok := linguaTables.get().index[m.Code]
+		if !ok || id.Installed.Has(l) {
+			return nil, fmt.Errorf("%w: language %q", errLinguaData, m.Code)
 		}
-		return nil
-	})
-	if err != nil {
-		return nil, err
+		id.Installed.Add(l)
+		mg := modelGrams{lang: l}
+		var local []int
+		last := ""
+		err := m.Rows(func(kind, value string) error {
+			switch kind {
+			case "probabilities":
+				for line := range strings.Lines(value) {
+					p, err := strconv.ParseFloat(strings.TrimSuffix(line, "\n"), 64)
+					if err != nil || p <= 0 || p > 1 {
+						return fmt.Errorf("%w: %s probability %q", errLinguaData, m.Code, line)
+					}
+					g, ok := logIndex[p]
+					if !ok {
+						g = len(id.logs)
+						logIndex[p] = g
+						id.logs = append(id.logs, math.Log(p))
+					}
+					local = append(local, g)
+				}
+			case "ngrams":
+				for line := range strings.Lines(value) {
+					gram, index, _ := strings.Cut(strings.TrimSuffix(line, "\n"), " ")
+					i, err := strconv.Atoi(index)
+					if gram == "" || utf8.RuneCountInString(gram) > maxOrder || gram <= last || err != nil || i < 0 || i >= len(local) {
+						return fmt.Errorf("%w: %s n-grams: line %q", errLinguaData, m.Code, line)
+					}
+					last = gram
+					mg.grams = append(mg.grams, gram)
+					mg.probs = append(mg.probs, local[i])
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			return nil, err
+		}
+		if len(mg.grams) == 0 {
+			return nil, fmt.Errorf("%w: %s has no n-grams", errLinguaData, m.Code)
+		}
+		all = append(all, mg)
 	}
-	if seen != AllLanguages() {
-		return nil, fmt.Errorf("%w: languages missing", errLinguaData)
+	if len(id.logs) >= 1<<24 {
+		return nil, fmt.Errorf("%w: %d probabilities", errLinguaData, len(id.logs))
 	}
+	keys := mergeGrams(all, func(m modelGrams, k int) {
+		id.entries = append(id.entries, uint32(m.lang)<<24|uint32(m.probs[k])) //nolint:gosec // under 1<<24, checked above
+	}, func() { id.start = append(id.start, uint32(len(id.entries))) }) //nolint:gosec // a few million n-grams
 	id.start = append(id.start, uint32(len(id.entries))) //nolint:gosec // a few million n-grams
 	id.entries, id.start = slices.Clip(id.entries), slices.Clip(id.start)
 	id.trie = newRuneTrie(keys)
 	return id, nil
+}
+
+// mergeGrams walks the sorted n-grams of all models in byte order: next starts each distinct n-gram, then entry is
+// called for every model that has it. A heap of the models' positions makes it one pass over all n-grams.
+func mergeGrams(models []modelGrams, entry func(m modelGrams, k int), next func()) [][]rune {
+	pos := make([]int, len(models))
+	h := make([]int, len(models))
+	for i := range h {
+		h[i] = i
+	}
+	less := func(a, b int) bool {
+		ga, gb := models[h[a]].grams[pos[h[a]]], models[h[b]].grams[pos[h[b]]]
+		return ga < gb || ga == gb && h[a] < h[b]
+	}
+	down := func(i int) {
+		for {
+			c := 2*i + 1
+			if c >= len(h) {
+				return
+			}
+			if c+1 < len(h) && less(c+1, c) {
+				c++
+			}
+			if !less(c, i) {
+				return
+			}
+			h[i], h[c] = h[c], h[i]
+			i = c
+		}
+	}
+	for i := len(h)/2 - 1; i >= 0; i-- {
+		down(i)
+	}
+	var keys [][]rune
+	last := ""
+	for len(h) > 0 {
+		m := h[0]
+		gram := models[m].grams[pos[m]]
+		if len(keys) == 0 || gram != last {
+			keys = append(keys, []rune(gram))
+			last = gram
+			next()
+		}
+		entry(models[m], pos[m])
+		pos[m]++
+		if pos[m] == len(models[m].grams) {
+			h[0] = h[len(h)-1]
+			h = h[:len(h)-1]
+		}
+		down(0)
+	}
+	return keys
 }
 
 func isScript(s int, word string) bool {
@@ -633,17 +711,21 @@ func (id *LanguageID) prefixes(g []rune) []int32 {
 	return keys[:k]
 }
 
-func LanguagesOf(codes []gen.DetectableLanguage) Languages {
+// Among gives the languages a request names, all installed ones when it names none; false when it names one whose
+// model is not installed.
+func (id *LanguageID) Among(codes []gen.DetectableLanguage) (Languages, bool) {
 	if len(codes) == 0 {
-		return AllLanguages()
+		return id.Installed, true
 	}
 	var s Languages
 	for _, c := range codes {
-		if l, ok := linguaTables.get().index[string(c)]; ok {
-			s.Add(l)
+		l, ok := linguaTables.get().index[string(c)]
+		if !ok || !id.Installed.Has(l) {
+			return s, false
 		}
+		s.Add(l)
 	}
-	return s
+	return s, true
 }
 
 func (id *LanguageID) Result(among Languages, v string) gen.DetectLanguageResult {

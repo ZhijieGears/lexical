@@ -1,7 +1,9 @@
 {
  "cases": [
   {
+   "note": "多音字 by their word (pinyin)",
    "params": {},
+   "source": "reference",
    "syllables": [
     {
      "char": "重",
@@ -72,6 +74,7 @@
   },
   {
    "params": {},
+   "source": "reference",
    "syllables": [
     {
      "char": "长",
@@ -111,6 +114,7 @@
   },
   {
    "params": {},
+   "source": "reference",
    "syllables": [
     {
      "char": "中",
@@ -162,6 +166,7 @@
    "params": {
     "style": "numbers"
    },
+   "source": "reference",
    "syllables": [
     {
      "char": "绿",
@@ -215,6 +220,7 @@
    "params": {
     "style": "numbers"
    },
+   "source": "reference",
    "syllables": [
     {
      "char": "重",
@@ -287,6 +293,7 @@
    "params": {
     "style": "none"
    },
+   "source": "reference",
    "syllables": [
     {
      "char": "绿",
@@ -337,6 +344,7 @@
     "separator": "",
     "style": "initials"
    },
+   "source": "reference",
    "syllables": [
     {
      "char": "中",
@@ -396,6 +404,7 @@
    "params": {
     "separator": "-"
    },
+   "source": "reference",
    "syllables": [
     {
      "char": "银",
@@ -440,12 +449,14 @@
   },
   {
    "params": {},
+   "source": "reference",
    "syllables": [],
    "text": "ABC",
    "value": "ABC"
   },
   {
    "params": {},
+   "source": "reference",
    "syllables": [
     {
      "char": "𠀀",
@@ -468,6 +479,7 @@
   },
   {
    "params": {},
+   "source": "reference",
    "syllables": [
     {
      "char": "了",
@@ -493,6 +505,7 @@
   },
   {
    "params": {},
+   "source": "reference",
    "syllables": [],
    "text": "",
    "value": ""
@@ -501,6 +514,7 @@
    "params": {
     "style": "numbers"
    },
+   "source": "reference",
    "syllables": [
     {
      "char": "嗯",
@@ -536,6 +550,7 @@
    "value": "嗯，好吧"
   }
  ],
- "note": "Chosen syllables agree with pypinyin 0.55.0 (lazy_pinyin); readings are those of pinyin-data v0.16.1.",
+ "echo": [],
+ "note": "Chosen syllables agree with pypinyin 0.55.0 (lazy_pinyin, tests/sources/pypinyin/py.py); readings are those of pinyin-data v0.16.1.",
  "operation": "toPinyin"
 }

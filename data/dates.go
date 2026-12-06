@@ -383,7 +383,7 @@ func buildDates(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapac
 	if len(rows) == 0 {
 		return fail(errors.New("no ca-gregorian.json in cldr-dates-full.tgz"))
 	}
-	return datapack.Meta{Columns: []string{"locale", "order", "months", "labels", "ignore"}, Keys: map[string][]string{}}, rows, nil
+	return datapack.Meta{Columns: []string{"locale", "order", "months", "labels", "ignore"}, Keys: map[string][]string{"locale": {"locale"}}}, rows, nil
 }
 
 func joinMap[V any](m map[string]V, f func(V) string) string {
@@ -409,45 +409,23 @@ func splitMap(s string, each func(k, v string)) {
 	}
 }
 
-func DatesOf(packs ...*datapack.Pack) *ops.Dates {
-	locales := map[string]func() ops.DateLocaleData{}
-	for _, p := range packs {
-		for r := range p.Rows() {
-			locales[p.Value(r, "locale")] = func() ops.DateLocaleData {
-				d := ops.DateLocaleData{
-					Order: p.Value(r, "order"), Months: map[string]int{}, Labels: map[string]byte{}, Ignore: map[string]bool{},
-				}
-				splitMap(p.Value(r, "months"), func(k, v string) { d.Months[k], _ = strconv.Atoi(v) })
-				splitMap(p.Value(r, "labels"), func(k, v string) { d.Labels[k] = v[0] })
-				splitMap(p.Value(r, "ignore"), func(k, _ string) { d.Ignore[k] = true })
-				return d
-			}
+// DatesOf reads a locale's row when a request first names it, found in the mapped package by its key (launchpad
+// docs/platform/gears.md section 3.3: a whole table builds nothing for every locale when it loads). Every tag falls
+// back to root (und), so the package must have it.
+func DatesOf(p *datapack.Pack) (*ops.Dates, error) {
+	if len(p.Find("locale", "und", nil)) != 1 {
+		return nil, errors.New("the dates package has no row for und")
+	}
+	return ops.NewDates(func(locale string) (ops.DateLocaleData, bool) {
+		rows := p.Find("locale", locale, nil)
+		if len(rows) != 1 {
+			return ops.DateLocaleData{}, false
 		}
-	}
-	return ops.NewDates(locales)
-}
-
-func datesUnits() []string {
-	out := []string{datapack.CommonUnit}
-	for _, l := range datesLanguages {
-		out = append(out, datapack.LangUnit+l)
-	}
-	return out
-}
-
-// datesSplit puts each locale in the package of its language and root (und), where every locale ends, in the common
-// package; cldr-json 48.0.0 gives every locale resolved, so a language's package needs no other language's locales.
-func datesSplit(rows []datapack.Row) (map[string][]datapack.Row, error) {
-	out := map[string][]datapack.Row{}
-	for _, r := range rows {
-		unit := datapack.CommonUnit
-		if l, _, _ := strings.Cut(r.Values["locale"], "-"); l != "und" {
-			if !slices.Contains(datesLanguages, l) {
-				return nil, fmt.Errorf("locale %s: its language is not in datesLanguages", r.Values["locale"])
-			}
-			unit = datapack.LangUnit + l
-		}
-		out[unit] = append(out[unit], r)
-	}
-	return out, nil
+		r := rows[0]
+		d := ops.DateLocaleData{Order: p.Value(r, "order"), Months: map[string]int{}, Labels: map[string]byte{}, Ignore: map[string]bool{}}
+		splitMap(p.Value(r, "months"), func(k, v string) { d.Months[k], _ = strconv.Atoi(v) })
+		splitMap(p.Value(r, "labels"), func(k, v string) { d.Labels[k] = v[0] })
+		splitMap(p.Value(r, "ignore"), func(k, _ string) { d.Ignore[k] = true })
+		return d, true
+	}), nil
 }

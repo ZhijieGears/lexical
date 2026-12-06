@@ -1,0 +1,541 @@
+{
+ "cases": [
+  {
+   "params": {},
+   "syllables": [
+    {
+     "char": "重",
+     "pinyin": "chóng",
+     "readings": [
+      "zhòng",
+      "chóng",
+      "tóng"
+     ]
+    },
+    {
+     "char": "庆",
+     "pinyin": "qìng",
+     "readings": [
+      "qìng"
+     ]
+    },
+    {
+     "char": "的",
+     "pinyin": "de",
+     "readings": [
+      "de",
+      "dī",
+      "dí",
+      "dì"
+     ]
+    },
+    {
+     "char": "银",
+     "pinyin": "yín",
+     "readings": [
+      "yín"
+     ]
+    },
+    {
+     "char": "行",
+     "pinyin": "háng",
+     "readings": [
+      "xíng",
+      "háng",
+      "héng",
+      "xìng",
+      "hàng"
+     ]
+    },
+    {
+     "char": "行",
+     "pinyin": "háng",
+     "readings": [
+      "xíng",
+      "háng",
+      "héng",
+      "xìng",
+      "hàng"
+     ]
+    },
+    {
+     "char": "长",
+     "pinyin": "zhǎng",
+     "readings": [
+      "zhǎng",
+      "cháng"
+     ]
+    }
+   ],
+   "text": "chóng qìng de yín háng háng zhǎng",
+   "value": "重庆的银行行长"
+  },
+  {
+   "params": {},
+   "syllables": [
+    {
+     "char": "长",
+     "pinyin": "zhǎng",
+     "readings": [
+      "zhǎng",
+      "cháng"
+     ]
+    },
+    {
+     "char": "得",
+     "pinyin": "dé",
+     "readings": [
+      "dé",
+      "de",
+      "děi"
+     ]
+    },
+    {
+     "char": "很",
+     "pinyin": "hěn",
+     "readings": [
+      "hěn"
+     ]
+    },
+    {
+     "char": "高",
+     "pinyin": "gāo",
+     "readings": [
+      "gāo",
+      "gào"
+     ]
+    }
+   ],
+   "text": "zhǎng dé hěn gāo",
+   "value": "长得很高"
+  },
+  {
+   "params": {},
+   "syllables": [
+    {
+     "char": "中",
+     "pinyin": "zhōng",
+     "readings": [
+      "zhōng",
+      "zhòng"
+     ]
+    },
+    {
+     "char": "国",
+     "pinyin": "guó",
+     "readings": [
+      "guó"
+     ]
+    },
+    {
+     "char": "中",
+     "pinyin": "zhōng",
+     "readings": [
+      "zhōng",
+      "zhòng"
+     ]
+    },
+    {
+     "char": "国",
+     "pinyin": "guó",
+     "readings": [
+      "guó"
+     ]
+    },
+    {
+     "char": "嗯",
+     "pinyin": "ń",
+     "readings": [
+      "ń",
+      "ńg",
+      "ňg",
+      "ǹg",
+      "ň",
+      "ǹ"
+     ]
+    }
+   ],
+   "text": "zhōng guó abc zhōng guó ， ń",
+   "value": "中国abc 中 国，嗯"
+  },
+  {
+   "params": {
+    "style": "numbers"
+   },
+   "syllables": [
+    {
+     "char": "绿",
+     "pinyin": "lü4",
+     "readings": [
+      "lü4",
+      "lu4"
+     ]
+    },
+    {
+     "char": "色",
+     "pinyin": "se4",
+     "readings": [
+      "se4",
+      "shai3"
+     ]
+    },
+    {
+     "char": "的",
+     "pinyin": "de5",
+     "readings": [
+      "de5",
+      "di1",
+      "di2",
+      "di4"
+     ]
+    },
+    {
+     "char": "女",
+     "pinyin": "nü3",
+     "readings": [
+      "nü3",
+      "nü4",
+      "ru3"
+     ]
+    },
+    {
+     "char": "儿",
+     "pinyin": "er2",
+     "readings": [
+      "er2",
+      "er5",
+      "ren2"
+     ]
+    }
+   ],
+   "text": "lü4 se4 de5 nü3 er2",
+   "value": "绿色的女儿"
+  },
+  {
+   "params": {
+    "style": "numbers"
+   },
+   "syllables": [
+    {
+     "char": "重",
+     "pinyin": "chong2",
+     "readings": [
+      "zhong4",
+      "chong2",
+      "tong2"
+     ]
+    },
+    {
+     "char": "庆",
+     "pinyin": "qing4",
+     "readings": [
+      "qing4"
+     ]
+    },
+    {
+     "char": "的",
+     "pinyin": "de5",
+     "readings": [
+      "de5",
+      "di1",
+      "di2",
+      "di4"
+     ]
+    },
+    {
+     "char": "银",
+     "pinyin": "yin2",
+     "readings": [
+      "yin2"
+     ]
+    },
+    {
+     "char": "行",
+     "pinyin": "hang2",
+     "readings": [
+      "xing2",
+      "hang2",
+      "heng2",
+      "xing4",
+      "hang4"
+     ]
+    },
+    {
+     "char": "行",
+     "pinyin": "hang2",
+     "readings": [
+      "xing2",
+      "hang2",
+      "heng2",
+      "xing4",
+      "hang4"
+     ]
+    },
+    {
+     "char": "长",
+     "pinyin": "zhang3",
+     "readings": [
+      "zhang3",
+      "chang2"
+     ]
+    }
+   ],
+   "text": "chong2 qing4 de5 yin2 hang2 hang2 zhang3",
+   "value": "重庆的银行行长"
+  },
+  {
+   "params": {
+    "style": "none"
+   },
+   "syllables": [
+    {
+     "char": "绿",
+     "pinyin": "lü",
+     "readings": [
+      "lü",
+      "lu"
+     ]
+    },
+    {
+     "char": "色",
+     "pinyin": "se",
+     "readings": [
+      "se",
+      "shai"
+     ]
+    },
+    {
+     "char": "的",
+     "pinyin": "de",
+     "readings": [
+      "de",
+      "di"
+     ]
+    },
+    {
+     "char": "女",
+     "pinyin": "nü",
+     "readings": [
+      "nü",
+      "ru"
+     ]
+    },
+    {
+     "char": "儿",
+     "pinyin": "er",
+     "readings": [
+      "er",
+      "ren"
+     ]
+    }
+   ],
+   "text": "lü se de nü er",
+   "value": "绿色的女儿"
+  },
+  {
+   "params": {
+    "separator": "",
+    "style": "initials"
+   },
+   "syllables": [
+    {
+     "char": "中",
+     "pinyin": "z",
+     "readings": [
+      "z"
+     ]
+    },
+    {
+     "char": "华",
+     "pinyin": "h",
+     "readings": [
+      "h"
+     ]
+    },
+    {
+     "char": "人",
+     "pinyin": "r",
+     "readings": [
+      "r"
+     ]
+    },
+    {
+     "char": "民",
+     "pinyin": "m",
+     "readings": [
+      "m"
+     ]
+    },
+    {
+     "char": "共",
+     "pinyin": "g",
+     "readings": [
+      "g",
+      "h"
+     ]
+    },
+    {
+     "char": "和",
+     "pinyin": "h",
+     "readings": [
+      "h"
+     ]
+    },
+    {
+     "char": "国",
+     "pinyin": "g",
+     "readings": [
+      "g"
+     ]
+    }
+   ],
+   "text": "zhrmghg",
+   "value": "中华人民共和国"
+  },
+  {
+   "params": {
+    "separator": "-"
+   },
+   "syllables": [
+    {
+     "char": "银",
+     "pinyin": "yín",
+     "readings": [
+      "yín"
+     ]
+    },
+    {
+     "char": "行",
+     "pinyin": "háng",
+     "readings": [
+      "xíng",
+      "háng",
+      "héng",
+      "xìng",
+      "hàng"
+     ]
+    },
+    {
+     "char": "行",
+     "pinyin": "háng",
+     "readings": [
+      "xíng",
+      "háng",
+      "héng",
+      "xìng",
+      "hàng"
+     ]
+    },
+    {
+     "char": "长",
+     "pinyin": "zhǎng",
+     "readings": [
+      "zhǎng",
+      "cháng"
+     ]
+    }
+   ],
+   "text": "yín-háng-ABC-háng-zhǎng",
+   "value": "银行ABC行长"
+  },
+  {
+   "params": {},
+   "syllables": [],
+   "text": "ABC",
+   "value": "ABC"
+  },
+  {
+   "params": {},
+   "syllables": [
+    {
+     "char": "𠀀",
+     "pinyin": "hē",
+     "readings": [
+      "hē"
+     ]
+    },
+    {
+     "char": "中",
+     "pinyin": "zhōng",
+     "readings": [
+      "zhōng",
+      "zhòng"
+     ]
+    }
+   ],
+   "text": "hē zhōng",
+   "value": "𠀀中"
+  },
+  {
+   "params": {},
+   "syllables": [
+    {
+     "char": "了",
+     "pinyin": "liǎo",
+     "readings": [
+      "le",
+      "liǎo",
+      "liào"
+     ]
+    },
+    {
+     "char": "解",
+     "pinyin": "jiě",
+     "readings": [
+      "jiě",
+      "jiè",
+      "xiè"
+     ]
+    }
+   ],
+   "text": "liǎo jiě",
+   "value": "了解"
+  },
+  {
+   "params": {},
+   "syllables": [],
+   "text": "",
+   "value": ""
+  },
+  {
+   "params": {
+    "style": "numbers"
+   },
+   "syllables": [
+    {
+     "char": "嗯",
+     "pinyin": "n2",
+     "readings": [
+      "n2",
+      "ng2",
+      "ng3",
+      "ng4",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "char": "好",
+     "pinyin": "hao3",
+     "readings": [
+      "hao3",
+      "hao4"
+     ]
+    },
+    {
+     "char": "吧",
+     "pinyin": "ba5",
+     "readings": [
+      "ba5",
+      "ba1",
+      "pa1"
+     ]
+    }
+   ],
+   "text": "n2 ， hao3 ba5",
+   "value": "嗯，好吧"
+  }
+ ],
+ "note": "Chosen syllables agree with pypinyin 0.55.0 (lazy_pinyin); readings are those of pinyin-data v0.16.1.",
+ "operation": "toPinyin"
+}

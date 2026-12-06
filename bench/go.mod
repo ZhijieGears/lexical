@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/ZhijieGears/lexical => ../
 
 require (
-	github.com/ZhijieGears/devkit/go v0.13.0
+	github.com/ZhijieGears/devkit/go v0.13.4
 	github.com/ZhijieGears/gearkit/go v0.4.5
 	github.com/ZhijieGears/lexical v0.0.0
 	github.com/abadojack/whatlanggo v1.0.1

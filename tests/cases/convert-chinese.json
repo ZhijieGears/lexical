@@ -1,295 +1,338 @@
 {
- "operation": "convertChinese",
- "note": "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe.",
  "cases": [
   {
+   "note": "s2t (opencc)",
    "params": {
     "conversion": "s2t"
    },
-   "value": "鼠标里面的硅是计算机的内存，头发发展。",
-   "text": "鼠標裏面的硅是計算機的內存，頭髮發展。"
+   "source": "reference",
+   "text": "鼠標裏面的硅是計算機的內存，頭髮發展。",
+   "value": "鼠标里面的硅是计算机的内存，头发发展。"
   },
   {
    "params": {
     "conversion": "s2t"
    },
-   "value": "干燥的天干地支，乾坤",
-   "text": "乾燥的天干地支，乾坤"
+   "source": "reference",
+   "text": "乾燥的天干地支，乾坤",
+   "value": "干燥的天干地支，乾坤"
   },
   {
    "params": {
     "conversion": "s2t"
    },
-   "value": "后来的皇后",
-   "text": "後來的皇后"
+   "source": "reference",
+   "text": "後來的皇后",
+   "value": "后来的皇后"
   },
   {
    "params": {
     "conversion": "s2t"
    },
-   "value": "一只手表",
-   "text": "一隻手錶"
+   "source": "reference",
+   "text": "一隻手錶",
+   "value": "一只手表"
   },
   {
    "params": {
     "conversion": "s2t"
    },
-   "value": "汉字⿰氵青与𠀀",
-   "text": "漢字⿰氵青與𠀀"
+   "source": "reference",
+   "text": "漢字⿰氵青與𠀀",
+   "value": "汉字⿰氵青与𠀀"
   },
   {
    "params": {
     "conversion": "s2t"
    },
-   "value": "⿰金门与门",
-   "text": "⿰金门與門"
+   "source": "reference",
+   "text": "⿰金门與門",
+   "value": "⿰金门与门"
   },
   {
    "params": {
     "conversion": "t2s"
    },
-   "value": "鼠標裡面的矽是計算機的記憶體。",
-   "text": "鼠标里面的矽是计算机的记忆体。"
+   "source": "reference",
+   "text": "鼠标里面的矽是计算机的记忆体。",
+   "value": "鼠標裡面的矽是計算機的記憶體。"
   },
   {
    "params": {
     "conversion": "t2s"
    },
-   "value": "乾坤 著作 嵼",
-   "text": "乾坤 著作 𡶴"
+   "source": "reference",
+   "text": "乾坤 著作 𡶴",
+   "value": "乾坤 著作 嵼"
   },
   {
    "params": {
     "conversion": "t2s"
    },
-   "value": "Hello, 世界！",
-   "text": "Hello, 世界！"
+   "source": "reference",
+   "text": "Hello, 世界！",
+   "value": "Hello, 世界！"
   },
   {
    "params": {
     "conversion": "s2tw"
    },
-   "value": "着重于台湾的户口",
-   "text": "著重於臺灣的戶口"
+   "source": "reference",
+   "text": "著重於臺灣的戶口",
+   "value": "着重于台湾的户口"
   },
   {
    "params": {
     "conversion": "s2tw"
    },
-   "value": "里程碑",
-   "text": "里程碑"
+   "source": "reference",
+   "text": "里程碑",
+   "value": "里程碑"
   },
   {
    "params": {
     "conversion": "tw2s"
    },
-   "value": "著重於臺灣的戶口",
-   "text": "着重于台湾的户口"
+   "source": "reference",
+   "text": "着重于台湾的户口",
+   "value": "著重於臺灣的戶口"
   },
   {
    "params": {
     "conversion": "tw2s"
    },
-   "value": "裏程碑",
-   "text": "里程碑"
+   "source": "reference",
+   "text": "里程碑",
+   "value": "裏程碑"
   },
   {
    "params": {
     "conversion": "s2twp"
    },
-   "value": "鼠标和打印机连上了网络",
-   "text": "滑鼠和印表機連上了網路"
+   "source": "reference",
+   "text": "滑鼠和印表機連上了網路",
+   "value": "鼠标和打印机连上了网络"
   },
   {
    "params": {
     "conversion": "s2twp"
    },
-   "value": "软件与硬件",
-   "text": "軟體與硬體"
+   "source": "reference",
+   "text": "軟體與硬體",
+   "value": "软件与硬件"
   },
   {
    "params": {
     "conversion": "s2twp"
    },
-   "value": "出租车",
-   "text": "計程車"
+   "source": "reference",
+   "text": "計程車",
+   "value": "出租车"
   },
   {
    "params": {
     "conversion": "tw2sp"
    },
-   "value": "滑鼠和印表機連上了網路",
-   "text": "鼠标和打印机连上了网络"
+   "source": "reference",
+   "text": "鼠标和打印机连上了网络",
+   "value": "滑鼠和印表機連上了網路"
   },
   {
    "params": {
     "conversion": "tw2sp"
    },
-   "value": "軟體與硬體",
-   "text": "软件与硬件"
+   "source": "reference",
+   "text": "软件与硬件",
+   "value": "軟體與硬體"
   },
   {
    "params": {
     "conversion": "tw2sp"
    },
-   "value": "計程車",
-   "text": "出租车"
+   "source": "reference",
+   "text": "出租车",
+   "value": "計程車"
   },
   {
    "params": {
     "conversion": "s2hk"
    },
-   "value": "着重于台湾的户口",
-   "text": "着重於台灣的户口"
+   "source": "reference",
+   "text": "着重於台灣的户口",
+   "value": "着重于台湾的户口"
   },
   {
    "params": {
     "conversion": "s2hk"
    },
-   "value": "群众路线",
-   "text": "羣眾路線"
+   "source": "reference",
+   "text": "羣眾路線",
+   "value": "群众路线"
   },
   {
    "params": {
     "conversion": "hk2s"
    },
-   "value": "著重於台灣的戶口",
-   "text": "著重于台湾的户口"
+   "source": "reference",
+   "text": "著重于台湾的户口",
+   "value": "著重於台灣的戶口"
   },
   {
    "params": {
     "conversion": "hk2s"
    },
-   "value": "羣衆路線",
-   "text": "群众路线"
+   "source": "reference",
+   "text": "群众路线",
+   "value": "羣衆路線"
   },
   {
    "params": {
     "conversion": "s2hkp"
    },
-   "value": "鼠标和打印机",
-   "text": "滑鼠和打印機"
+   "source": "reference",
+   "text": "滑鼠和打印機",
+   "value": "鼠标和打印机"
   },
   {
    "params": {
     "conversion": "s2hkp"
    },
-   "value": "出租车与公交车",
-   "text": "出租車與公交車"
+   "source": "reference",
+   "text": "出租車與公交車",
+   "value": "出租车与公交车"
   },
   {
    "params": {
     "conversion": "hk2sp"
    },
-   "value": "滑鼠和打印機",
-   "text": "鼠标和打印机"
+   "source": "reference",
+   "text": "鼠标和打印机",
+   "value": "滑鼠和打印機"
   },
   {
    "params": {
     "conversion": "hk2sp"
    },
-   "value": "的士",
-   "text": "的士"
+   "source": "reference",
+   "text": "的士",
+   "value": "的士"
   },
   {
    "params": {
     "conversion": "t2tw"
    },
-   "value": "裏面的僞造",
-   "text": "裡面的偽造"
+   "source": "reference",
+   "text": "裡面的偽造",
+   "value": "裏面的僞造"
   },
   {
    "params": {
     "conversion": "t2tw"
    },
-   "value": "着重",
-   "text": "著重"
+   "source": "reference",
+   "text": "著重",
+   "value": "着重"
   },
   {
    "params": {
     "conversion": "tw2t"
    },
-   "value": "裡面的偽造",
-   "text": "裏面的僞造"
+   "source": "reference",
+   "text": "裏面的僞造",
+   "value": "裡面的偽造"
   },
   {
    "params": {
     "conversion": "tw2t"
    },
-   "value": "著重",
-   "text": "着重"
+   "source": "reference",
+   "text": "着重",
+   "value": "著重"
   },
   {
    "params": {
     "conversion": "t2hk"
    },
-   "value": "裏面的僞造",
-   "text": "裏面的偽造"
+   "source": "reference",
+   "text": "裏面的偽造",
+   "value": "裏面的僞造"
   },
   {
    "params": {
     "conversion": "t2hk"
    },
-   "value": "羣衆",
-   "text": "羣眾"
+   "source": "reference",
+   "text": "羣眾",
+   "value": "羣衆"
   },
   {
    "params": {
     "conversion": "hk2t"
    },
-   "value": "裏面的偽造",
-   "text": "裏面的僞造"
+   "source": "reference",
+   "text": "裏面的僞造",
+   "value": "裏面的偽造"
   },
   {
    "params": {
     "conversion": "hk2t"
    },
-   "value": "群眾",
-   "text": "群衆"
+   "source": "reference",
+   "text": "群衆",
+   "value": "群眾"
   },
   {
    "params": {
     "conversion": "t2jp"
    },
-   "value": "舊字體的藝術與傳說",
-   "text": "旧字体的芸術与伝説"
+   "source": "reference",
+   "text": "旧字体的芸術与伝説",
+   "value": "舊字體的藝術與傳說"
   },
   {
    "params": {
     "conversion": "t2jp"
    },
-   "value": "國語辭典",
-   "text": "国語辞典"
+   "source": "reference",
+   "text": "国語辞典",
+   "value": "國語辭典"
   },
   {
    "params": {
     "conversion": "jp2t"
    },
-   "value": "旧字体の芸術と伝説",
-   "text": "舊字體の藝術と傳說"
+   "source": "reference",
+   "text": "舊字體の藝術と傳說",
+   "value": "旧字体の芸術と伝説"
   },
   {
    "params": {
     "conversion": "jp2t"
    },
-   "value": "国語辞典",
-   "text": "國語辭典"
+   "source": "reference",
+   "text": "國語辭典",
+   "value": "国語辞典"
   },
   {
    "params": {
     "conversion": "t2s",
     "font_safe": true
    },
-   "value": "乾坤 著作 嵼",
-   "text": "乾坤 著作 嵼"
+   "source": "reference",
+   "text": "乾坤 著作 嵼",
+   "value": "乾坤 著作 嵼"
   },
   {
    "params": {
     "conversion": "t2s",
     "font_safe": true
    },
-   "value": "韛與䀹",
-   "text": "韛与䀹"
+   "source": "reference",
+   "text": "韛与䀹",
+   "value": "韛與䀹"
   }
- ]
+ ],
+ "echo": [],
+ "note": "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe (tests/sources/opencc/convert-chinese.py).",
+ "operation": "convertChinese"
 }

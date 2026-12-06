@@ -1,5 +1,5 @@
 verify.tsv: 1500 random Tatoeba sentences per language (seed 29), 113613 lines; eval.tsv: 25695; edge.tsv: 22 hand strings.
-Reference: lingua-go v1.4.0 patched (lingua-go.patch), LGX_ORDERS=1234 LGX_FIX=1, all languages, preloaded.
+Reference: lingua-go v1.4.0 patched (tests/sources/lingua-go/lingua-go.patch), LGX_ORDERS=1234 LGX_FIX=1, all languages, preloaded.
 == verify
 lines 113613 differences 0
 == eval

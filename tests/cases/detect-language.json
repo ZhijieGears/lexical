@@ -1,992 +1,1236 @@
 {
  "cases": [
   {
-   "value": "",
-   "reason": "undetermined"
+   "reason": "undetermined",
+   "source": "reference",
+   "value": ""
   },
   {
-   "value": "12345",
-   "reason": "undetermined"
+   "reason": "undetermined",
+   "source": "reference",
+   "value": "12345"
   },
   {
-   "value": "!!! ???",
-   "reason": "undetermined"
+   "reason": "undetermined",
+   "source": "reference",
+   "value": "!!! ???"
   },
   {
-   "value": "a",
-   "language": "so"
+   "language": "so",
+   "source": "reference",
+   "value": "a"
   },
   {
-   "value": "OK",
-   "language": "zu"
+   "language": "zu",
+   "source": "reference",
+   "value": "OK"
   },
   {
-   "value": "東京",
-   "language": "zh"
+   "language": "zh",
+   "source": "reference",
+   "value": "東京"
   },
   {
-   "value": "東京へ行く",
-   "language": "ja"
+   "language": "ja",
+   "source": "reference",
+   "value": "東京へ行く"
   },
   {
-   "value": "한국어",
-   "language": "ko"
+   "language": "ko",
+   "source": "reference",
+   "value": "한국어"
   },
   {
-   "value": "Straße",
-   "language": "de"
+   "language": "de",
+   "source": "reference",
+   "value": "Straße"
   },
   {
-   "value": "¿Qué?",
-   "language": "fr"
+   "language": "fr",
+   "source": "reference",
+   "value": "¿Qué?"
   },
   {
-   "value": "Ελληνικά",
-   "language": "el"
+   "language": "el",
+   "source": "reference",
+   "value": "Ελληνικά"
   },
   {
-   "value": "ŁÓDŹ",
-   "language": "pl"
+   "language": "pl",
+   "source": "reference",
+   "value": "ŁÓDŹ"
   },
   {
-   "value": "Привет, мир!",
-   "language": "ru"
+   "language": "ru",
+   "source": "reference",
+   "value": "Привет, мир!"
   },
   {
-   "value": "abc 東京 привет",
-   "language": "ja"
+   "language": "ja",
+   "source": "reference",
+   "value": "abc 東京 привет"
   },
   {
-   "value": "mixed 日本 語 text",
-   "language": "zh"
+   "language": "zh",
+   "source": "reference",
+   "value": "mixed 日本 語 text"
   },
   {
-   "value": "ab αβ",
-   "language": "lg"
+   "language": "lg",
+   "source": "reference",
+   "value": "ab αβ"
   },
   {
-   "value": "ﾊﾝｶｸｶﾅ",
-   "language": "ja"
+   "language": "ja",
+   "source": "reference",
+   "value": "ﾊﾝｶｸｶﾅ"
   },
   {
-   "value": "Tom was goed met mense.",
-   "language": "af"
+   "language": "af",
+   "source": "reference",
+   "value": "Tom was goed met mense."
   },
   {
-   "value": "Tom het terug na sy kar gegaan en 'n flitslig gaan haal.",
-   "language": "af"
+   "language": "af",
+   "source": "reference",
+   "value": "Tom het terug na sy kar gegaan en 'n flitslig gaan haal."
   },
   {
-   "value": "Wat is die ware rede waarom jy dit nie wil doen nie?",
-   "language": "af"
+   "language": "af",
+   "source": "reference",
+   "value": "Wat is die ware rede waarom jy dit nie wil doen nie?"
   },
   {
-   "value": "بقيت سكورة في الماء.",
-   "language": "ar"
+   "language": "ar",
+   "source": "reference",
+   "value": "بقيت سكورة في الماء."
   },
   {
-   "value": "لم أكن مريضاً.",
-   "language": "ar"
+   "language": "ar",
+   "source": "reference",
+   "value": "لم أكن مريضاً."
   },
   {
-   "value": "لقد أنقذوه.",
-   "language": "ar"
+   "language": "ar",
+   "source": "reference",
+   "value": "لقد أنقذوه."
   },
   {
-   "value": "Balina su heyvanıdır.",
-   "language": "az"
+   "language": "az",
+   "source": "reference",
+   "value": "Balina su heyvanıdır."
   },
   {
-   "value": "Deyilənə görə, bir kralın altı oğlu varmış.",
-   "language": "az"
+   "language": "az",
+   "source": "reference",
+   "value": "Deyilənə görə, bir kralın altı oğlu varmış."
   },
   {
-   "value": "Ziri ruha görə polislərə zəng vurdu.",
-   "language": "az"
+   "language": "az",
+   "source": "reference",
+   "value": "Ziri ruha görə polislərə zəng vurdu."
   },
   {
-   "value": "Лейла жыла ў Каіры.",
-   "language": "be"
+   "language": "be",
+   "source": "reference",
+   "value": "Лейла жыла ў Каіры."
   },
   {
-   "value": "Я табе нешта зрабіла.",
-   "language": "be"
+   "language": "be",
+   "source": "reference",
+   "value": "Я табе нешта зрабіла."
   },
   {
-   "value": "Хто гэты чалавек?",
-   "language": "be"
+   "language": "be",
+   "source": "reference",
+   "value": "Хто гэты чалавек?"
   },
   {
-   "value": "Разчитаме на теб.",
-   "language": "bg"
+   "language": "bg",
+   "source": "reference",
+   "value": "Разчитаме на теб."
   },
   {
-   "value": "Ударението винаги е върху предпоследната сричка.",
-   "language": "bg"
+   "language": "bg",
+   "source": "reference",
+   "value": "Ударението винаги е върху предпоследната сричка."
   },
   {
-   "value": "Как е Кристиян?",
-   "language": "bg"
+   "language": "bg",
+   "source": "reference",
+   "value": "Как е Кристиян?"
   },
   {
-   "value": "আমি আয়রন ম্যানের ভক্ত।",
-   "language": "bn"
+   "language": "bn",
+   "source": "reference",
+   "value": "আমি আয়রন ম্যানের ভক্ত।"
   },
   {
-   "value": "আম পাকে বৈশাখে।",
-   "language": "bn"
+   "language": "bn",
+   "source": "reference",
+   "value": "আম পাকে বৈশাখে।"
   },
   {
-   "value": "তুমি কি ফরাসি ভাষা বলতে পারো?",
-   "language": "bn"
+   "language": "bn",
+   "source": "reference",
+   "value": "তুমি কি ফরাসি ভাষা বলতে পারো?"
   },
   {
-   "value": "On je u svom uredu.",
-   "language": "bs"
+   "language": "bs",
+   "source": "reference",
+   "value": "On je u svom uredu."
   },
   {
-   "value": "Zapalio je svoju vlastitu kuću.",
-   "language": "bs"
+   "language": "bs",
+   "source": "reference",
+   "value": "Zapalio je svoju vlastitu kuću."
   },
   {
-   "value": "Gdje god pođem tebi idem.",
-   "language": "bs"
+   "language": "bs",
+   "source": "reference",
+   "value": "Gdje god pođem tebi idem."
   },
   {
-   "value": "Va marxar ahir.",
-   "language": "ca"
+   "language": "ca",
+   "source": "reference",
+   "value": "Va marxar ahir."
   },
   {
-   "value": "No et permetria mai fer això.",
-   "language": "ca"
+   "language": "ca",
+   "source": "reference",
+   "value": "No et permetria mai fer això."
   },
   {
-   "value": "No sé la seva adreça.",
-   "language": "ca"
+   "language": "ca",
+   "source": "reference",
+   "value": "No sé la seva adreça."
   },
   {
-   "value": "Koupil si nové rukavice.",
-   "language": "cs"
+   "language": "cs",
+   "source": "reference",
+   "value": "Koupil si nové rukavice."
   },
   {
-   "value": "Při nehodě utrpěl zranění.",
-   "language": "cs"
+   "language": "cs",
+   "source": "reference",
+   "value": "Při nehodě utrpěl zranění."
   },
   {
-   "value": "Tento film není založen na skutečných událostech.",
-   "language": "cs"
+   "language": "cs",
+   "source": "reference",
+   "value": "Tento film není založen na skutečných událostech."
   },
   {
-   "value": "Mae hi'n rhy hwyr.",
-   "language": "cy"
+   "language": "cy",
+   "source": "reference",
+   "value": "Mae hi'n rhy hwyr."
   },
   {
-   "value": "Sut dych chi, Tom?",
-   "language": "cy"
+   "language": "cy",
+   "source": "reference",
+   "value": "Sut dych chi, Tom?"
   },
   {
-   "value": "Athrawes dych chi?",
-   "language": "cy"
+   "language": "cy",
+   "source": "reference",
+   "value": "Athrawes dych chi?"
   },
   {
-   "value": "Jeg er enig med ham.",
-   "language": "da"
+   "language": "da",
+   "source": "reference",
+   "value": "Jeg er enig med ham."
   },
   {
-   "value": "Er du sikker på at Tom og Mary er klar?",
-   "language": "da"
+   "language": "da",
+   "source": "reference",
+   "value": "Er du sikker på at Tom og Mary er klar?"
   },
   {
-   "value": "Er nogen kommet til skade?",
-   "language": "da"
+   "language": "da",
+   "source": "reference",
+   "value": "Er nogen kommet til skade?"
   },
   {
-   "value": "Wo ist der Unterschied?",
-   "language": "de"
+   "language": "de",
+   "source": "reference",
+   "value": "Wo ist der Unterschied?"
   },
   {
-   "value": "In der lateinischen Sprache stehen Adverbien vor Verben.",
-   "language": "de"
+   "language": "de",
+   "source": "reference",
+   "value": "In der lateinischen Sprache stehen Adverbien vor Verben."
   },
   {
-   "value": "Hilft es, wenn ich mit Gehörlosen lauter spreche?",
-   "language": "de"
+   "language": "de",
+   "source": "reference",
+   "value": "Hilft es, wenn ich mit Gehörlosen lauter spreche?"
   },
   {
-   "value": "Καλώς ορíσατε.",
-   "language": "el"
+   "language": "el",
+   "source": "reference",
+   "value": "Καλώς ορíσατε."
   },
   {
-   "value": "Δεν μπορείς να πας εκεί.",
-   "language": "el"
+   "language": "el",
+   "source": "reference",
+   "value": "Δεν μπορείς να πας εκεί."
   },
   {
-   "value": "Πείτε του ότι είμαι απασχολημένος.",
-   "language": "el"
+   "language": "el",
+   "source": "reference",
+   "value": "Πείτε του ότι είμαι απασχολημένος."
   },
   {
-   "value": "I'm doing this for Tom.",
-   "language": "en"
+   "language": "en",
+   "note": "a Latin-script sentence (lingua, langid)",
+   "source": "reference",
+   "value": "I'm doing this for Tom."
   },
   {
-   "value": "I'm happy with everything.",
-   "language": "en"
+   "language": "en",
+   "source": "reference",
+   "value": "I'm happy with everything."
   },
   {
-   "value": "I'd rather not say.",
-   "language": "en"
+   "language": "en",
+   "source": "reference",
+   "value": "I'd rather not say."
   },
   {
-   "value": "Ni ĉiuj suferis.",
-   "language": "eo"
+   "language": "eo",
+   "source": "reference",
+   "value": "Ni ĉiuj suferis."
   },
   {
-   "value": "Ŝi aperigis ĝin facila.",
-   "language": "eo"
+   "language": "eo",
+   "source": "reference",
+   "value": "Ŝi aperigis ĝin facila."
   },
   {
-   "value": "Li atingis la konkludon, ke tiu regiono mortos pro manko de arboj.",
-   "language": "eo"
+   "language": "eo",
+   "source": "reference",
+   "value": "Li atingis la konkludon, ke tiu regiono mortos pro manko de arboj."
   },
   {
-   "value": "¿Cómo puedo verte?",
-   "language": "es"
+   "language": "es",
+   "source": "reference",
+   "value": "¿Cómo puedo verte?"
   },
   {
-   "value": "Levanten las piernas.",
-   "language": "es"
+   "language": "es",
+   "source": "reference",
+   "value": "Levanten las piernas."
   },
   {
-   "value": "Ella planchó su camisa.",
-   "language": "es"
+   "language": "es",
+   "source": "reference",
+   "value": "Ella planchó su camisa."
   },
   {
-   "value": "Kõik on korras.",
-   "language": "et"
+   "language": "et",
+   "source": "reference",
+   "value": "Kõik on korras."
   },
   {
-   "value": "Ma arvan, et sa ei saanud küsimusest aru.",
-   "language": "et"
+   "language": "et",
+   "source": "reference",
+   "value": "Ma arvan, et sa ei saanud küsimusest aru."
   },
   {
-   "value": "Sa räägid liiga palju.",
-   "language": "et"
+   "language": "et",
+   "source": "reference",
+   "value": "Sa räägid liiga palju."
   },
   {
-   "value": "Eman hori .",
-   "language": "eu"
+   "language": "eu",
+   "source": "reference",
+   "value": "Eman hori ."
   },
   {
-   "value": "Figaro deitzen didate egunero piku asko jaten ditudalako.",
-   "language": "eu"
+   "language": "eu",
+   "source": "reference",
+   "value": "Figaro deitzen didate egunero piku asko jaten ditudalako."
   },
   {
-   "value": "Polizia hemen dago.",
-   "language": "eu"
+   "language": "eu",
+   "source": "reference",
+   "value": "Polizia hemen dago."
   },
   {
-   "value": "او خودش را لوس کرده بود.",
-   "language": "fa"
+   "language": "fa",
+   "source": "reference",
+   "value": "او خودش را لوس کرده بود."
   },
   {
-   "value": "تام از پنهان کردن حقیقت خودداری کرد.",
-   "language": "fa"
+   "language": "fa",
+   "source": "reference",
+   "value": "تام از پنهان کردن حقیقت خودداری کرد."
   },
   {
-   "value": "خوش آمدید. دلمون براتون تنگ شده بود!",
-   "language": "fa"
+   "language": "fa",
+   "source": "reference",
+   "value": "خوش آمدید. دلمون براتون تنگ شده بود!"
   },
   {
-   "value": "Hän kiisti huhut.",
-   "language": "fi"
+   "language": "fi",
+   "source": "reference",
+   "value": "Hän kiisti huhut."
   },
   {
-   "value": "Hän veti kaulapannastani.",
-   "language": "fi"
+   "language": "fi",
+   "source": "reference",
+   "value": "Hän veti kaulapannastani."
   },
   {
-   "value": "Mikä Tomia vaivaa?",
-   "language": "fi"
+   "language": "fi",
+   "source": "reference",
+   "value": "Mikä Tomia vaivaa?"
   },
   {
-   "value": "Au revoir, Anna !",
-   "language": "fr"
+   "language": "fr",
+   "source": "reference",
+   "value": "Au revoir, Anna !"
   },
   {
-   "value": "Tu peux t'asseoir entre Meg et moi.",
-   "language": "fr"
+   "language": "fr",
+   "source": "reference",
+   "value": "Tu peux t'asseoir entre Meg et moi."
   },
   {
-   "value": "Mon grand-père aime marcher.",
-   "language": "fr"
+   "language": "fr",
+   "source": "reference",
+   "value": "Mon grand-père aime marcher."
   },
   {
-   "value": "Tá an bláth dearg.",
-   "language": "ga"
+   "language": "ga",
+   "source": "reference",
+   "value": "Tá an bláth dearg."
   },
   {
-   "value": "Má insím an fhírinne, marófar mé.",
-   "language": "ga"
+   "language": "ga",
+   "source": "reference",
+   "value": "Má insím an fhírinne, marófar mé."
   },
   {
-   "value": "Is amhránaí maith Maja Keuc.",
-   "language": "ga"
+   "language": "ga",
+   "source": "reference",
+   "value": "Is amhránaí maith Maja Keuc."
   },
   {
-   "value": "માલિક ને મસકા મારે છે.",
-   "language": "gu"
+   "language": "gu",
+   "source": "reference",
+   "value": "માલિક ને મસકા મારે છે."
   },
   {
-   "value": "તે એટલું સરળ ન હતું",
-   "language": "gu"
+   "language": "gu",
+   "source": "reference",
+   "value": "તે એટલું સરળ ન હતું"
   },
   {
-   "value": "હાઈડ્રોજન અને ઓક્સિજન સંયોજીત કરવાથી પાણી બને છે",
-   "language": "gu"
+   "language": "gu",
+   "source": "reference",
+   "value": "હાઈડ્રોજન અને ઓક્સિજન સંયોજીત કરવાથી પાણી બને છે"
   },
   {
-   "value": "בוא אחריי לחדר.",
-   "language": "he"
+   "language": "he",
+   "source": "reference",
+   "value": "בוא אחריי לחדר."
   },
   {
-   "value": "תום הוא המועמד הכי פחות סביר לבוא למסיבה שלך.",
-   "language": "he"
+   "language": "he",
+   "source": "reference",
+   "value": "תום הוא המועמד הכי פחות סביר לבוא למסיבה שלך."
   },
   {
-   "value": "אל תדברו שטויות!",
-   "language": "he"
+   "language": "he",
+   "source": "reference",
+   "value": "אל תדברו שטויות!"
   },
   {
-   "value": "मेरा वहीं मतलब है।",
-   "language": "hi"
+   "language": "hi",
+   "source": "reference",
+   "value": "मेरा वहीं मतलब है।"
   },
   {
-   "value": "ज़िरी ने फ़िल्म डाउनलोड कर ली।",
-   "language": "hi"
+   "language": "hi",
+   "source": "reference",
+   "value": "ज़िरी ने फ़िल्म डाउनलोड कर ली।"
   },
   {
-   "value": "हमने उसे हाल ही में देखा नहीं हैं।",
-   "language": "hi"
+   "language": "hi",
+   "source": "reference",
+   "value": "हमने उसे हाल ही में देखा नहीं हैं।"
   },
   {
-   "value": "Kuća je crna.",
-   "language": "hr"
+   "language": "hr",
+   "source": "reference",
+   "value": "Kuća je crna."
   },
   {
-   "value": "Dodaj tjesteninu u kipuću vodu.",
-   "language": "hr"
+   "language": "hr",
+   "source": "reference",
+   "value": "Dodaj tjesteninu u kipuću vodu."
   },
   {
-   "value": "Novo odjelo ti jako lijepo stoji.",
-   "language": "hr"
+   "language": "hr",
+   "source": "reference",
+   "value": "Novo odjelo ti jako lijepo stoji."
   },
   {
-   "value": "Ők fizetnek.",
-   "language": "hu"
+   "language": "hu",
+   "source": "reference",
+   "value": "Ők fizetnek."
   },
   {
-   "value": "Tom titokzatos módon eltűnt.",
-   "language": "hu"
+   "language": "hu",
+   "source": "reference",
+   "value": "Tom titokzatos módon eltűnt."
   },
   {
-   "value": "Én ezt teljesen máshogy csinálnám.",
-   "language": "hu"
+   "language": "hu",
+   "source": "reference",
+   "value": "Én ezt teljesen máshogy csinálnám."
   },
   {
-   "value": "Հիշեցրեք ինձ վաղը։",
-   "language": "hy"
+   "language": "hy",
+   "source": "reference",
+   "value": "Հիշեցրեք ինձ վաղը։"
   },
   {
-   "value": "Թոմը բացեց գրասենյակի դուռը։",
-   "language": "hy"
+   "language": "hy",
+   "source": "reference",
+   "value": "Թոմը բացեց գրասենյակի դուռը։"
   },
   {
-   "value": "Նա ինձ ստիպեց սպասել կես ժամ։",
-   "language": "hy"
+   "language": "hy",
+   "source": "reference",
+   "value": "Նա ինձ ստիպեց սպասել կես ժամ։"
   },
   {
-   "value": "Kami tau siapa kamu.",
-   "language": "id"
+   "language": "id",
+   "source": "reference",
+   "value": "Kami tau siapa kamu."
   },
   {
-   "value": "Dia selalu telat ke kelas.",
-   "language": "id"
+   "language": "id",
+   "source": "reference",
+   "value": "Dia selalu telat ke kelas."
   },
   {
-   "value": "Rambutnya seperti sutra.",
-   "language": "id"
+   "language": "id",
+   "source": "reference",
+   "value": "Rambutnya seperti sutra."
   },
   {
-   "value": "Afsakið, ertu með eld?",
-   "language": "is"
+   "language": "is",
+   "source": "reference",
+   "value": "Afsakið, ertu með eld?"
   },
   {
-   "value": "Ég fer að sofa klukkan ellefu.",
-   "language": "is"
+   "language": "is",
+   "source": "reference",
+   "value": "Ég fer að sofa klukkan ellefu."
   },
   {
-   "value": "Syngjandi söngva klifruðum við upp á topp.",
-   "language": "is"
+   "language": "is",
+   "source": "reference",
+   "value": "Syngjandi söngva klifruðum við upp á topp."
   },
   {
-   "value": "Benvenuto in Cina!",
-   "language": "it"
+   "language": "it",
+   "source": "reference",
+   "value": "Benvenuto in Cina!"
   },
   {
-   "value": "Quante palle da tennis avete?",
-   "language": "it"
+   "language": "it",
+   "source": "reference",
+   "value": "Quante palle da tennis avete?"
   },
   {
-   "value": "Il suo obiettivo era chiaro.",
-   "language": "it"
+   "language": "it",
+   "source": "reference",
+   "value": "Il suo obiettivo era chiaro."
   },
   {
-   "value": "男の子達はどの子もその競争に参加したがっていた。",
-   "language": "ja"
+   "language": "ja",
+   "source": "reference",
+   "value": "男の子達はどの子もその競争に参加したがっていた。"
   },
   {
-   "value": "こちらアヤ、こちらアヤ、応答お願いします。",
-   "language": "ja"
+   "language": "ja",
+   "source": "reference",
+   "value": "こちらアヤ、こちらアヤ、応答お願いします。"
   },
   {
-   "value": "君は私に真実を言うべきだったのに。",
-   "language": "ja"
+   "language": "ja",
+   "source": "reference",
+   "value": "君は私に真実を言うべきだったのに。"
   },
   {
-   "value": "ის არ ჭამს საჭმელს.",
-   "language": "ka"
+   "language": "ka",
+   "source": "reference",
+   "value": "ის არ ჭამს საჭმელს."
   },
   {
-   "value": "ველოსიპედი მყავს, მაგრამ არ მყავს მანქანა.",
-   "language": "ka"
+   "language": "ka",
+   "source": "reference",
+   "value": "ველოსიპედი მყავს, მაგრამ არ მყავს მანქანა."
   },
   {
-   "value": "გთხოვ მომეცი ნამცხვარი.",
-   "language": "ka"
+   "language": "ka",
+   "source": "reference",
+   "value": "გთხოვ მომეცი ნამცხვარი."
   },
   {
-   "value": "Мен мемлекетпін.",
-   "language": "kk"
+   "language": "kk",
+   "source": "reference",
+   "value": "Мен мемлекетпін."
   },
   {
-   "value": "Ол өзенде батып кетті.",
-   "language": "kk"
+   "language": "kk",
+   "source": "reference",
+   "value": "Ол өзенде батып кетті."
   },
   {
-   "value": "Маған тілашар қажет.",
-   "language": "kk"
+   "language": "kk",
+   "source": "reference",
+   "value": "Маған тілашар қажет."
   },
   {
-   "value": "선생님도 중국어를 할 줄 아십니까?",
-   "language": "ko"
+   "language": "ko",
+   "source": "reference",
+   "value": "선생님도 중국어를 할 줄 아십니까?"
   },
   {
-   "value": "도쿄에는 각양 각색의 사람들이 살고 있다.",
-   "language": "ko"
+   "language": "ko",
+   "source": "reference",
+   "value": "도쿄에는 각양 각색의 사람들이 살고 있다."
   },
   {
-   "value": "토마스한테 전화해요.",
-   "language": "ko"
+   "language": "ko",
+   "source": "reference",
+   "value": "토마스한테 전화해요."
   },
   {
-   "value": "Ita, sunt.",
-   "language": "la"
+   "language": "la",
+   "source": "reference",
+   "value": "Ita, sunt."
   },
   {
-   "value": "Tramen ex oculis evanuit.",
-   "language": "la"
+   "language": "la",
+   "source": "reference",
+   "value": "Tramen ex oculis evanuit."
   },
   {
-   "value": "Foris expectavimus.",
-   "language": "la"
+   "language": "la",
+   "source": "reference",
+   "value": "Foris expectavimus."
   },
   {
-   "value": "Sikikkiriza.",
-   "language": "lg"
+   "language": "lg",
+   "source": "reference",
+   "value": "Sikikkiriza."
   },
   {
-   "value": "Sirina baana.",
-   "language": "lg"
+   "language": "lg",
+   "source": "reference",
+   "value": "Sirina baana."
   },
   {
-   "value": "Ani anaatereeza ensi?",
-   "language": "lg"
+   "language": "lg",
+   "source": "reference",
+   "value": "Ani anaatereeza ensi?"
   },
   {
-   "value": "Jūs viską atsimenate?",
-   "language": "lt"
+   "language": "lt",
+   "source": "reference",
+   "value": "Jūs viską atsimenate?"
   },
   {
-   "value": "Mes esame pilnamečiai.",
-   "language": "lt"
+   "language": "lt",
+   "source": "reference",
+   "value": "Mes esame pilnamečiai."
   },
   {
-   "value": "Man tėvas padarė lentyną.",
-   "language": "lt"
+   "language": "lt",
+   "source": "reference",
+   "value": "Man tėvas padarė lentyną."
   },
   {
-   "value": "Marija ir grāmatu tārps.",
-   "language": "lv"
+   "language": "lv",
+   "source": "reference",
+   "value": "Marija ir grāmatu tārps."
   },
   {
-   "value": "Tas ir šaurs.",
-   "language": "lv"
+   "language": "lv",
+   "source": "reference",
+   "value": "Tas ir šaurs."
   },
   {
-   "value": "Tomam bija grūtības aizmigt.",
-   "language": "lv"
+   "language": "lv",
+   "source": "reference",
+   "value": "Tomam bija grūtības aizmigt."
   },
   {
-   "value": "Kei runga noa atu rātou.",
-   "language": "mi"
+   "language": "mi",
+   "source": "reference",
+   "value": "Kei runga noa atu rātou."
   },
   {
-   "value": "He kaitunu tino pai a Tom.",
-   "language": "mi"
+   "language": "mi",
+   "source": "reference",
+   "value": "He kaitunu tino pai a Tom."
   },
   {
-   "value": "Ka hangaia tētahi whāriki i te mākete matua ki ngā rau maroke.",
-   "language": "mi"
+   "language": "mi",
+   "source": "reference",
+   "value": "Ka hangaia tētahi whāriki i te mākete matua ki ngā rau maroke."
   },
   {
-   "value": "Том тргна за Бостон.",
-   "language": "mk"
+   "language": "mk",
+   "source": "reference",
+   "value": "Том тргна за Бостон."
   },
   {
-   "value": "Сме виделе вонземјани.",
-   "language": "mk"
+   "language": "mk",
+   "source": "reference",
+   "value": "Сме виделе вонземјани."
   },
   {
-   "value": "Сигурен сум дека Луци ќе се омажи за поп-пејачот.",
-   "language": "mk"
+   "language": "mk",
+   "source": "reference",
+   "value": "Сигурен сум дека Луци ќе се омажи за поп-пејачот."
   },
   {
-   "value": "तुझा ईमेल पत्ता काय आहे?",
-   "language": "mr"
+   "language": "mr",
+   "source": "reference",
+   "value": "तुझा ईमेल पत्ता काय आहे?"
   },
   {
-   "value": "टॉम इंटरनेटवर मेरी या नावाने ओळखला जातो.",
-   "language": "mr"
+   "language": "mr",
+   "source": "reference",
+   "value": "टॉम इंटरनेटवर मेरी या नावाने ओळखला जातो."
   },
   {
-   "value": "टॉमने एक टेबल विकत घेतलं.",
-   "language": "mr"
+   "language": "mr",
+   "source": "reference",
+   "value": "टॉमने एक टेबल विकत घेतलं."
   },
   {
-   "value": "Beliau seorang pendosa.",
-   "language": "ms"
+   "language": "ms",
+   "source": "reference",
+   "value": "Beliau seorang pendosa."
   },
   {
-   "value": "Saya selalu melancong.",
-   "language": "ms"
+   "language": "ms",
+   "source": "reference",
+   "value": "Saya selalu melancong."
   },
   {
-   "value": "Saya rasa saya tidak perlu menurunkan berat badan.",
-   "language": "ms"
+   "language": "ms",
+   "source": "reference",
+   "value": "Saya rasa saya tidak perlu menurunkan berat badan."
   },
   {
-   "value": "Han spiller sjakk.",
-   "language": "nb"
+   "language": "nb",
+   "source": "reference",
+   "value": "Han spiller sjakk."
   },
   {
-   "value": "Vi ventet lenge, men han dukket ikke opp.",
-   "language": "nb"
+   "language": "nb",
+   "source": "reference",
+   "value": "Vi ventet lenge, men han dukket ikke opp."
   },
   {
-   "value": "Hva er den beste, den mest effektive og den mest lønnsomme metoden å lære seg et språk?",
-   "language": "nb"
+   "language": "nb",
+   "source": "reference",
+   "value": "Hva er den beste, den mest effektive og den mest lønnsomme metoden å lære seg et språk?"
   },
   {
-   "value": "Hij moet wel boos zijn.",
-   "language": "nl"
+   "language": "nl",
+   "source": "reference",
+   "value": "Hij moet wel boos zijn."
   },
   {
-   "value": "Kijk naar deze foto van Tom.",
-   "language": "nl"
+   "language": "nl",
+   "source": "reference",
+   "value": "Kijk naar deze foto van Tom."
   },
   {
-   "value": "Mijn auto is vies.",
-   "language": "nl"
+   "language": "nl",
+   "source": "reference",
+   "value": "Mijn auto is vies."
   },
   {
-   "value": "Eg såg ei geit.",
-   "language": "nn"
+   "language": "nn",
+   "source": "reference",
+   "value": "Eg såg ei geit."
   },
   {
-   "value": "Velkomen til slottet mitt.",
-   "language": "nn"
+   "language": "nn",
+   "source": "reference",
+   "value": "Velkomen til slottet mitt."
   },
   {
-   "value": "Amerikanarar er høge.",
-   "language": "nn"
+   "language": "nn",
+   "source": "reference",
+   "value": "Amerikanarar er høge."
   },
   {
-   "value": "ਇਹ ਬਕਸਾ ਭਾਰਾ ਹੈ।",
-   "language": "pa"
+   "language": "pa",
+   "source": "reference",
+   "value": "ਇਹ ਬਕਸਾ ਭਾਰਾ ਹੈ।"
   },
   {
-   "value": "ਕੋੲੀ ਵੀ ਫ਼ੋਨ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ ਹੈ।",
-   "language": "pa"
+   "language": "pa",
+   "source": "reference",
+   "value": "ਕੋੲੀ ਵੀ ਫ਼ੋਨ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ ਹੈ।"
   },
   {
-   "value": "ਮਿਲਦੇ ਰਿਹਣਾ!",
-   "language": "pa"
+   "language": "pa",
+   "source": "reference",
+   "value": "ਮਿਲਦੇ ਰਿਹਣਾ!"
   },
   {
-   "value": "Tom nie może czekać.",
-   "language": "pl"
+   "language": "pl",
+   "source": "reference",
+   "value": "Tom nie może czekać."
   },
   {
-   "value": "Yanni znajdzie Skurze mieszkanie.",
-   "language": "pl"
+   "language": "pl",
+   "source": "reference",
+   "value": "Yanni znajdzie Skurze mieszkanie."
   },
   {
-   "value": "Raz za razem zamyślam się nad tym.",
-   "language": "pl"
+   "language": "pl",
+   "source": "reference",
+   "value": "Raz za razem zamyślam się nad tym."
   },
   {
-   "value": "Você é muito ingênuo.",
-   "language": "pt"
+   "language": "pt",
+   "source": "reference",
+   "value": "Você é muito ingênuo."
   },
   {
-   "value": "Eu não tenho razão.",
-   "language": "pt"
+   "language": "pt",
+   "source": "reference",
+   "value": "Eu não tenho razão."
   },
   {
-   "value": "Queres sair?",
-   "language": "pt"
+   "language": "pt",
+   "source": "reference",
+   "value": "Queres sair?"
   },
   {
-   "value": "Mă refer la ei.",
-   "language": "ro"
+   "language": "ro",
+   "source": "reference",
+   "value": "Mă refer la ei."
   },
   {
-   "value": "Produsul acela mai există?",
-   "language": "ro"
+   "language": "ro",
+   "source": "reference",
+   "value": "Produsul acela mai există?"
   },
   {
-   "value": "Tom cântărește 33 de livre.",
-   "language": "ro"
+   "language": "ro",
+   "source": "reference",
+   "value": "Tom cântărește 33 de livre."
   },
   {
-   "value": "Нам давно пора спать.",
-   "language": "ru"
+   "language": "ru",
+   "source": "reference",
+   "value": "Нам давно пора спать."
   },
   {
-   "value": "Я не здешний.",
-   "language": "ru"
+   "language": "ru",
+   "source": "reference",
+   "value": "Я не здешний."
   },
   {
-   "value": "Да как-то... руки всё не доходят.",
-   "language": "ru"
+   "language": "ru",
+   "source": "reference",
+   "value": "Да как-то... руки всё не доходят."
   },
   {
-   "value": "Akú máš adresu?",
-   "language": "sk"
+   "language": "sk",
+   "source": "reference",
+   "value": "Akú máš adresu?"
   },
   {
-   "value": "Tu by ste nemali hovoriť.",
-   "language": "sk"
+   "language": "sk",
+   "source": "reference",
+   "value": "Tu by ste nemali hovoriť."
   },
   {
-   "value": "Kiežby som vedela plávať.",
-   "language": "sk"
+   "language": "sk",
+   "source": "reference",
+   "value": "Kiežby som vedela plávať."
   },
   {
-   "value": "Vreme je sončno.",
-   "language": "sl"
+   "language": "sl",
+   "source": "reference",
+   "value": "Vreme je sončno."
   },
   {
-   "value": "Ne vem kaj bo iz tebe.",
-   "language": "sl"
+   "language": "sl",
+   "source": "reference",
+   "value": "Ne vem kaj bo iz tebe."
   },
   {
-   "value": "Vsak evro šteje!",
-   "language": "sl"
+   "language": "sl",
+   "source": "reference",
+   "value": "Vsak evro šteje!"
   },
   {
-   "value": "Tinotema miti ngedemo.",
-   "language": "sn"
+   "language": "sn",
+   "source": "reference",
+   "value": "Tinotema miti ngedemo."
   },
   {
-   "value": "Tichavasandira.",
-   "language": "sn"
+   "language": "sn",
+   "source": "reference",
+   "value": "Tichavasandira."
   },
   {
-   "value": "Hanzvadzi yangu inoda kutamba.",
-   "language": "sn"
+   "language": "sn",
+   "source": "reference",
+   "value": "Hanzvadzi yangu inoda kutamba."
   },
   {
-   "value": "Maxaad ka shaqeysaa?",
-   "language": "so"
+   "language": "so",
+   "source": "reference",
+   "value": "Maxaad ka shaqeysaa?"
   },
   {
-   "value": "Macalimo ee yihiin",
-   "language": "so"
+   "language": "so",
+   "source": "reference",
+   "value": "Macalimo ee yihiin"
   },
   {
-   "value": "Lacag ma lihi.",
-   "language": "so"
+   "language": "so",
+   "source": "reference",
+   "value": "Lacag ma lihi."
   },
   {
-   "value": "Akoma besoj në dashuri.",
-   "language": "sq"
+   "language": "sq",
+   "source": "reference",
+   "value": "Akoma besoj në dashuri."
   },
   {
-   "value": "Unë të dua.",
-   "language": "sq"
+   "language": "sq",
+   "source": "reference",
+   "value": "Unë të dua."
   },
   {
-   "value": "Do të doja të isha i zgjuar si ju.",
-   "language": "sq"
+   "language": "sq",
+   "source": "reference",
+   "value": "Do të doja të isha i zgjuar si ju."
   },
   {
-   "value": "Ко је причао?",
-   "language": "sr"
+   "language": "sr",
+   "source": "reference",
+   "value": "Ко је причао?"
   },
   {
-   "value": "Токио је веома велики град.",
-   "language": "sr"
+   "language": "sr",
+   "source": "reference",
+   "value": "Токио је веома велики град."
   },
   {
-   "value": "Она је купила речник матерњег језика. Њен матерњи језик је, необична случајност, есперанто.",
-   "language": "sr"
+   "language": "sr",
+   "source": "reference",
+   "value": "Она је купила речник матерњег језика. Њен матерњи језик је, необична случајност, есперанто."
   },
   {
-   "value": "Ke hloka thuso ya hao.",
-   "language": "st"
+   "language": "st",
+   "source": "reference",
+   "value": "Ke hloka thuso ya hao."
   },
   {
-   "value": "Burj Khalifa e sa le ona feela mohaho o motelele ka ho fetisisa lefatséng.",
-   "language": "st"
+   "language": "st",
+   "source": "reference",
+   "value": "Burj Khalifa e sa le ona feela mohaho o motelele ka ho fetisisa lefatséng."
   },
   {
-   "value": "Ha ke utlwisise.",
-   "language": "st"
+   "language": "st",
+   "source": "reference",
+   "value": "Ha ke utlwisise."
   },
   {
-   "value": "Försöket misslyckades.",
-   "language": "sv"
+   "language": "sv",
+   "source": "reference",
+   "value": "Försöket misslyckades."
   },
   {
-   "value": "Tom äter mycket skräpmat.",
-   "language": "sv"
+   "language": "sv",
+   "source": "reference",
+   "value": "Tom äter mycket skräpmat."
   },
   {
-   "value": "Jag är trettio år gammal.",
-   "language": "sv"
+   "language": "sv",
+   "source": "reference",
+   "value": "Jag är trettio år gammal."
   },
   {
-   "value": "Tuonane kesho usiku.",
-   "language": "sw"
+   "language": "sw",
+   "source": "reference",
+   "value": "Tuonane kesho usiku."
   },
   {
-   "value": "Roosevelt alijitahidi kuboresha uhusiano wa Amerika na Japan.",
-   "language": "sw"
+   "language": "sw",
+   "source": "reference",
+   "value": "Roosevelt alijitahidi kuboresha uhusiano wa Amerika na Japan."
   },
   {
-   "value": "Unaamuaje?",
-   "language": "sw"
+   "language": "sw",
+   "source": "reference",
+   "value": "Unaamuaje?"
   },
   {
-   "value": "நீ எங்கே இருக்கிறாய்?",
-   "language": "ta"
+   "language": "ta",
+   "source": "reference",
+   "value": "நீ எங்கே இருக்கிறாய்?"
   },
   {
-   "value": "அனைவரும் வெளியே ஓடினர்.",
-   "language": "ta"
+   "language": "ta",
+   "source": "reference",
+   "value": "அனைவரும் வெளியே ஓடினர்."
   },
   {
-   "value": "நீ பாஸ்போர்ட்டைஎங்கே வைத்திருக்கிறாய்?",
-   "language": "ta"
+   "language": "ta",
+   "source": "reference",
+   "value": "நீ பாஸ்போர்ட்டைஎங்கே வைத்திருக்கிறாய்?"
   },
   {
-   "value": "అ! ఆశ్సర్యం!",
-   "language": "te"
+   "language": "te",
+   "source": "reference",
+   "value": "అ! ఆశ్సర్యం!"
   },
   {
-   "value": "మనం నమ్మదగిన వాళ్ళనే పనిలోకి తీసుకోవాలి",
-   "language": "te"
+   "language": "te",
+   "source": "reference",
+   "value": "మనం నమ్మదగిన వాళ్ళనే పనిలోకి తీసుకోవాలి"
   },
   {
-   "value": "దయచేసి ఇంకొంచం కాఫీ ఇవ్వరా.",
-   "language": "te"
+   "language": "te",
+   "source": "reference",
+   "value": "దయచేసి ఇంకొంచం కాఫీ ఇవ్వరా."
   },
   {
-   "value": "ทอมเป็นลูกบุญธรรม",
-   "language": "th"
+   "language": "th",
+   "source": "reference",
+   "value": "ทอมเป็นลูกบุญธรรม"
   },
   {
-   "value": "ทอม ชีวิตคุณกำลังตกอยู่ในอันตราย",
-   "language": "th"
+   "language": "th",
+   "source": "reference",
+   "value": "ทอม ชีวิตคุณกำลังตกอยู่ในอันตราย"
   },
   {
-   "value": "ผมไม่รู้ว่าเขาอยู่ที่ไหน",
-   "language": "th"
+   "language": "th",
+   "source": "reference",
+   "value": "ผมไม่รู้ว่าเขาอยู่ที่ไหน"
   },
   {
-   "value": "Nangyari nga ito.",
-   "language": "tl"
+   "language": "tl",
+   "source": "reference",
+   "value": "Nangyari nga ito."
   },
   {
-   "value": "Palagi mo bang binabati ang mga tao nang ganito?",
-   "language": "tl"
+   "language": "tl",
+   "source": "reference",
+   "value": "Palagi mo bang binabati ang mga tao nang ganito?"
   },
   {
-   "value": "Nagugutom ang mga baka.",
-   "language": "tl"
+   "language": "tl",
+   "source": "reference",
+   "value": "Nagugutom ang mga baka."
   },
   {
-   "value": "Ke kopa thuso ya gago.",
-   "language": "tn"
+   "language": "tn",
+   "source": "reference",
+   "value": "Ke kopa thuso ya gago."
   },
   {
-   "value": "Bana ga ba lebege ba utlwa seramê jaaka bagolo ba se utlwa.",
-   "language": "tn"
+   "language": "tn",
+   "source": "reference",
+   "value": "Bana ga ba lebege ba utlwa seramê jaaka bagolo ba se utlwa."
   },
   {
-   "value": "O ya tirong leng?",
-   "language": "tn"
+   "language": "tn",
+   "source": "reference",
+   "value": "O ya tirong leng?"
   },
   {
-   "value": "\"Uyruğu ne?\" \"Fas.\"",
-   "language": "tr"
+   "language": "tr",
+   "source": "reference",
+   "value": "\"Uyruğu ne?\" \"Fas.\""
   },
   {
-   "value": "Sami arabayla camiye gitti.",
-   "language": "tr"
+   "language": "tr",
+   "source": "reference",
+   "value": "Sami arabayla camiye gitti."
   },
   {
-   "value": "Ara sıra maç yapmayı severim.",
-   "language": "tr"
+   "language": "tr",
+   "source": "reference",
+   "value": "Ara sıra maç yapmayı severim."
   },
   {
-   "value": "Hi mina Tom.",
-   "language": "ts"
+   "language": "ts",
+   "source": "reference",
+   "value": "Hi mina Tom."
   },
   {
-   "value": "Xitimela xi fike exitichini hi nkarhi.",
-   "language": "ts"
+   "language": "ts",
+   "source": "reference",
+   "value": "Xitimela xi fike exitichini hi nkarhi."
   },
   {
-   "value": "Vito ra wena u mani?",
-   "language": "ts"
+   "language": "ts",
+   "source": "reference",
+   "value": "Vito ra wena u mani?"
   },
   {
-   "value": "Я боюся впасти.",
-   "language": "uk"
+   "language": "uk",
+   "source": "reference",
+   "value": "Я боюся впасти."
   },
   {
-   "value": "Мері - донька тесляра.",
-   "language": "uk"
+   "language": "uk",
+   "source": "reference",
+   "value": "Мері - донька тесляра."
   },
   {
-   "value": "У Тома було достатньо грошей, щоб купити все, що йому потрібно.",
-   "language": "uk"
+   "language": "uk",
+   "source": "reference",
+   "value": "У Тома було достатньо грошей, щоб купити все, що йому потрібно."
   },
   {
-   "value": "لنکلن الیکشن جیت گیا۔",
-   "language": "ur"
+   "language": "ur",
+   "source": "reference",
+   "value": "لنکلن الیکشن جیت گیا۔"
   },
   {
-   "value": "مجھے اس سے مدد کی ضرورت ہے۔",
-   "language": "ur"
+   "language": "ur",
+   "source": "reference",
+   "value": "مجھے اس سے مدد کی ضرورت ہے۔"
   },
   {
-   "value": "اس بچے کا جسم مظبوط اور تندرست ہے۔",
-   "language": "ur"
+   "language": "ur",
+   "source": "reference",
+   "value": "اس بچے کا جسم مظبوط اور تندرست ہے۔"
   },
   {
-   "value": "Tôi nhớ đêm đó.",
-   "language": "vi"
+   "language": "vi",
+   "source": "reference",
+   "value": "Tôi nhớ đêm đó."
   },
   {
-   "value": "Tôi thích bưởi hơn cam.",
-   "language": "vi"
+   "language": "vi",
+   "source": "reference",
+   "value": "Tôi thích bưởi hơn cam."
   },
   {
-   "value": "Bạn đã ăn gì nữa?",
-   "language": "vi"
+   "language": "vi",
+   "source": "reference",
+   "value": "Bạn đã ăn gì nữa?"
   },
   {
-   "value": "Ndifuna ukuhamba.",
-   "language": "xh"
+   "language": "xh",
+   "source": "reference",
+   "value": "Ndifuna ukuhamba."
   },
   {
-   "value": "Sohlelwe yintlungu enzulu.",
-   "language": "xh"
+   "language": "xh",
+   "source": "reference",
+   "value": "Sohlelwe yintlungu enzulu."
   },
   {
-   "value": "Ndiyayaz uzothi hayi.",
-   "language": "xh"
+   "language": "xh",
+   "source": "reference",
+   "value": "Ndiyayaz uzothi hayi."
   },
   {
-   "value": "N kò fẹ́ ọ̀gẹ̀dẹ̀.",
-   "language": "yo"
+   "language": "yo",
+   "source": "reference",
+   "value": "N kò fẹ́ ọ̀gẹ̀dẹ̀."
   },
   {
-   "value": "Ẹ̀gbẹ́ táa máa fi sùn lálẹ́, kò yẹ ká fi gbọgbẹ́ lọ́ọ̀sán.",
-   "language": "yo"
+   "language": "yo",
+   "source": "reference",
+   "value": "Ẹ̀gbẹ́ táa máa fi sùn lálẹ́, kò yẹ ká fi gbọgbẹ́ lọ́ọ̀sán."
   },
   {
-   "value": "Mo ńṣe iṣẹ́ àṣetiléwá mi.",
-   "language": "yo"
+   "language": "yo",
+   "source": "reference",
+   "value": "Mo ńṣe iṣẹ́ àṣetiléwá mi."
   },
   {
-   "value": "我還以為事情進展得很順利呢。",
-   "language": "zh"
+   "language": "zh",
+   "source": "reference",
+   "value": "我還以為事情進展得很順利呢。"
   },
   {
-   "value": "知情者说，“她从来不会评判自己的成就，但是她成功地做好了她第一年决心做的事。”",
-   "language": "zh"
+   "language": "zh",
+   "source": "reference",
+   "value": "知情者说，“她从来不会评判自己的成就，但是她成功地做好了她第一年决心做的事。”"
   },
   {
-   "value": "其他人不可以被打擾。",
-   "language": "zh"
+   "language": "zh",
+   "source": "reference",
+   "value": "其他人不可以被打擾。"
   },
   {
-   "value": "Likuphi ikepisi lami?",
-   "language": "zu"
+   "language": "zu",
+   "source": "reference",
+   "value": "Likuphi ikepisi lami?"
   },
   {
-   "value": "Ushilo uMaria kuthi kungani ebefuna ukuyeka umsebenzi?",
-   "language": "zu"
+   "language": "zu",
+   "source": "reference",
+   "value": "Ushilo uMaria kuthi kungani ebefuna ukuyeka umsebenzi?"
   },
   {
-   "value": "Bengiphethe amakhadi amathathu kuwolethi.",
-   "language": "zu"
+   "language": "zu",
+   "source": "reference",
+   "value": "Bengiphethe amakhadi amathathu kuwolethi."
   },
   {
+   "language": "hr",
    "params": {
     "languages": [
      "hr",
      "sr"
     ]
    },
-   "value": "Supruzi i supruge bi trebali pomagati jedno drugome dokle god žive.",
-   "language": "hr"
+   "source": "reference",
+   "value": "Supruzi i supruge bi trebali pomagati jedno drugome dokle god žive."
   },
   {
+   "language": "hr",
    "params": {
     "languages": [
      "hr",
      "sr"
     ]
    },
-   "value": "Žuri mi se.",
-   "language": "hr"
+   "source": "reference",
+   "value": "Žuri mi se."
   },
   {
+   "language": "hr",
    "params": {
     "languages": [
      "hr",
      "sr"
     ]
    },
-   "value": "Kuća je crna.",
-   "language": "hr"
+   "source": "reference",
+   "value": "Kuća je crna."
   },
   {
+   "language": "nb",
    "params": {
     "languages": [
      "nb",
@@ -994,10 +1238,11 @@
      "da"
     ]
    },
-   "value": "I dag er det juni den 18. og det er Muiriels bursdag.",
-   "language": "nb"
+   "source": "reference",
+   "value": "I dag er det juni den 18. og det er Muiriels bursdag."
   },
   {
+   "language": "nb",
    "params": {
     "languages": [
      "nb",
@@ -1005,10 +1250,11 @@
      "da"
     ]
    },
-   "value": "Han spiller sjakk.",
-   "language": "nb"
+   "source": "reference",
+   "value": "Han spiller sjakk."
   },
   {
+   "language": "nb",
    "params": {
     "languages": [
      "nb",
@@ -1016,40 +1262,44 @@
      "da"
     ]
    },
-   "value": "Vi ventet lenge, men han dukket ikke opp.",
-   "language": "nb"
+   "source": "reference",
+   "value": "Vi ventet lenge, men han dukket ikke opp."
   },
   {
+   "language": "id",
    "params": {
     "languages": [
      "ms",
      "id"
     ]
    },
-   "value": "Layla sedang nyenyak tidur.",
-   "language": "id"
+   "source": "reference",
+   "value": "Layla sedang nyenyak tidur."
   },
   {
+   "language": "ms",
    "params": {
     "languages": [
      "ms",
      "id"
     ]
    },
-   "value": "Saya pernah melawat ke Hokkaido sebelum ini.",
-   "language": "ms"
+   "source": "reference",
+   "value": "Saya pernah melawat ke Hokkaido sebelum ini."
   },
   {
+   "language": "ms",
    "params": {
     "languages": [
      "ms",
      "id"
     ]
    },
-   "value": "Beliau seorang pendosa.",
-   "language": "ms"
+   "source": "reference",
+   "value": "Beliau seorang pendosa."
   },
   {
+   "language": "es",
    "params": {
     "languages": [
      "es",
@@ -1057,10 +1307,11 @@
      "ca"
     ]
    },
-   "value": "Les ha salido extraordinariamente bien.",
-   "language": "es"
+   "source": "reference",
+   "value": "Les ha salido extraordinariamente bien."
   },
   {
+   "language": "es",
    "params": {
     "languages": [
      "es",
@@ -1068,10 +1319,11 @@
      "ca"
     ]
    },
-   "value": "¿Cómo puedo verte?",
-   "language": "es"
+   "source": "reference",
+   "value": "¿Cómo puedo verte?"
   },
   {
+   "language": "es",
    "params": {
     "languages": [
      "es",
@@ -1079,8 +1331,8 @@
      "ca"
     ]
    },
-   "value": "Levanten las piernas.",
-   "language": "es"
+   "source": "reference",
+   "value": "Levanten las piernas."
   },
   {
    "params": {
@@ -1089,30 +1341,34 @@
      "de"
     ]
    },
-   "value": "Привет, мир!",
-   "reason": "undetermined"
+   "reason": "undetermined",
+   "source": "reference",
+   "value": "Привет, мир!"
   },
   {
+   "language": "ru",
    "params": {
     "languages": [
      "en",
      "ru"
     ]
    },
-   "value": "Привет, мир!",
-   "language": "ru"
+   "source": "reference",
+   "value": "Привет, мир!"
   },
   {
+   "language": "zh",
    "params": {
     "languages": [
      "zh",
      "ko"
     ]
    },
-   "value": "東京",
-   "language": "zh"
+   "source": "reference",
+   "value": "東京"
   }
  ],
- "note": "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does. Hand cases, and sentences from Tatoeba (https://tatoeba.org) that it identifies correctly, licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
+ "echo": [],
+ "note": "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does (tests/sources/lingua-go). Hand cases, and Tatoeba sentences it identifies correctly. Sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
  "operation": "detectLanguage"
 }

@@ -112,5 +112,5 @@ its figures here are, if anything, too high.
 
 Run: python3 -I sample.py tat eval.tsv; zzeval eval.tsv <detector> > res-<detector>.txt (zzeval_main.go.txt);
 fastText: fteval.py with fasttext-predict 0.9.2.4 on Python 3.12, then zzeval eval.tsv pred ft-pred.tsv;
-lingua-go variants: zzeval against a copy of lingua-go v1.4.0 patched as in lingua-go.patch, with
+lingua-go variants: zzeval against a copy of lingua-go v1.4.0 patched as in tests/sources/lingua-go/lingua-go.patch, with
 LGX_ORDERS=1234 / 123 and LGX_FIX=1.

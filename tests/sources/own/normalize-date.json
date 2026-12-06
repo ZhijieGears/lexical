@@ -1,0 +1,353 @@
+[
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "2026-12-04",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-GB",
+   "reference": "2026-12-05"
+  },
+  "value": "2026-12-04",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "de",
+   "reference": "2026-12-05"
+  },
+  "value": "2026-12-04",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "December 4th, 2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "Dec. 4, 2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "4 December 2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-GB",
+   "reference": "2026-12-05"
+  },
+  "value": "04/12/2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "04/12/2026",
+  "date": "2026-04-12",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "fr",
+   "reference": "2026-12-05"
+  },
+  "value": "1er décembre 2026",
+  "date": "2026-12-01",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "es",
+   "reference": "2026-12-05"
+  },
+  "value": "4 de diciembre de 2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "zh",
+   "reference": "2026-12-05"
+  },
+  "value": "2026年12月",
+  "date": "2026-12",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "zh",
+   "reference": "2026-12-05"
+  },
+  "value": "2026年",
+  "date": "2026",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "zh",
+   "reference": "2026-12-05"
+  },
+  "value": "２０２６年１２月４日",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "zh",
+   "reference": "2026-12-05"
+  },
+  "value": "2026/12/4",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "ja",
+   "reference": "2026-12-05"
+  },
+  "value": "2026年12月4日(金)",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "ko",
+   "reference": "2026-12-05"
+  },
+  "value": "2026년 12월 4일 금요일",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "12/4",
+  "reason": "no-year",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "December 4",
+  "reason": "no-year",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-GB",
+   "reference": "2026-12-05"
+  },
+  "value": "31/02/2026",
+  "reason": "invalid-date",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "2026-02-29",
+  "reason": "invalid-date",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "2024-02-29",
+  "date": "2024-02-29",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "13/13/2026",
+  "reason": "invalid-date",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "hello",
+  "reason": "unrecognized",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "2026-12-04T10:30",
+  "reason": "unrecognized",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "Smarch 4, 2026",
+  "reason": "unrecognized",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "1/2/3/2026",
+  "reason": "unrecognized",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "",
+  "reason": "unrecognized",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "12/4/26",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "1/1/46",
+  "date": "1946-01-01",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "1/1/45",
+  "date": "2045-01-01",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "und",
+   "reference": "2026-12-05"
+  },
+  "value": "2026-12-04",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "xx",
+   "reference": "2026-12-05"
+  },
+  "value": "2026-12-04",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "zh-TW",
+   "reference": "2026-12-05"
+  },
+  "value": "2026年12月4日 星期五",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "fr",
+   "reference": "2026-12-05"
+  },
+  "value": "4 decembre 2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "fr",
+   "reference": "2026-12-05"
+  },
+  "value": "4 dec. 2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "de",
+   "reference": "2026-12-05"
+  },
+  "value": "4. Marz 2026",
+  "date": "2026-03-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "es",
+   "reference": "2026-12-05"
+  },
+  "value": "miercoles, 2 de diciembre de 2026",
+  "date": "2026-12-02",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "vi",
+   "reference": "2026-12-05"
+  },
+  "value": "4 thang 12, 2026",
+  "date": "2026-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "pt",
+   "reference": "2026-12-05"
+  },
+  "value": "sabado, 7 de marco de 2026",
+  "date": "2026-03-07",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ }
+]

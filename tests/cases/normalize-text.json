@@ -1,54 +1,65 @@
 {
  "operation": "normalizeText",
  "note": "Width: the <wide> and <narrow> decompositions of UnicodeData.txt (UAX #11, UAX #44); standard keeps full-width punctuation. Digits: general category Nd. NFC and NFKC: UAX #15, expected values checked with the String.prototype.normalize of Node.js 24 (ICU 78.3).",
+ "echo": [],
  "cases": [
   {
    "value": "ＡＢＣ　１２３，ａｂｃ！",
-   "text": "ABC 123，abc！"
+   "text": "ABC 123，abc！",
+   "source": "https://www.unicode.org/reports/tr11/",
+   "note": "full-width letters, digits and space (normalize)"
   },
   {
    "value": "ｶﾞｷﾞｸﾞ ﾊﾟﾋﾟﾌﾟ ｱｲｳ｡｢ﾃｽﾄ｣､･",
-   "text": "ガギグ パピプ アイウ。「テスト」、・"
+   "text": "ガギグ パピプ アイウ。「テスト」、・",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
     "form": "none"
    },
    "value": "ﾍﾞﾙﾘﾝ",
-   "text": "ベルリン"
+   "text": "ベルリン",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
     "form": "none"
    },
    "value": "ﾞｱ",
-   "text": "゙ア"
+   "text": "゙ア",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "value": "ﾡﾢﾣ",
-   "text": "ㄱㄲㄳ"
+   "text": "ㄱㄲㄳ",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "value": "￨￩￪￫￬￭￮",
-   "text": "│←↑→↓■○"
+   "text": "│←↑→↓■○",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "value": "￥１００，￠",
-   "text": "￥100，￠"
+   "text": "￥100，￠",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
     "width": "all"
    },
    "value": "ＡＢＣ　１２３，ａｂｃ！（）～￥｟｠",
-   "text": "ABC 123,abc!()~¥⦅⦆"
+   "text": "ABC 123,abc!()~¥⦅⦆",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
     "width": "none"
    },
    "value": "ＡＢＣ　１２３",
-   "text": "ＡＢＣ 123"
+   "text": "ＡＢＣ 123",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
@@ -56,14 +67,16 @@
     "whitespace": false
    },
    "value": "ＡＢＣ　１２３",
-   "text": "ＡＢＣ　123"
+   "text": "ＡＢＣ　123",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
     "whitespace": false
    },
    "value": "ＡＢＣ　１２３",
-   "text": "ABC　123"
+   "text": "ABC　123",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
@@ -71,129 +84,156 @@
     "whitespace": false
    },
    "value": "ＡＢＣ　１２３",
-   "text": "ABC 123"
+   "text": "ABC 123",
+   "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "value": "٢٠٢٦/١٢/٠٤",
-   "text": "2026/12/04"
+   "text": "2026/12/04",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "۱۴۰۵",
-   "text": "1405"
+   "text": "1405",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "२०२६ ৫ ๓ ໔ ᠕",
-   "text": "2026 5 3 4 5"
+   "text": "2026 5 3 4 5",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "𝟏𝟐𝟑 𝟘",
-   "text": "123 0"
+   "text": "123 0",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "①²½ 一二三",
-   "text": "①²½ 一二三"
+   "text": "①²½ 一二三",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "params": {
     "digits": false
    },
    "value": "٢٠٢٦",
-   "text": "٢٠٢٦"
+   "text": "٢٠٢٦",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "params": {
     "form": "NFKC"
    },
    "value": "①²ﬁ㈱",
-   "text": "12fi(株)"
+   "text": "12fi(株)",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "value": "ậ ậ",
-   "text": "ậ ậ"
+   "text": "ậ ậ",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "value": "Å Ω",
-   "text": "Å Ω"
+   "text": "Å Ω",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "value": "がピ",
-   "text": "がピ"
+   "text": "がピ",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "value": "क़",
-   "text": "क़"
+   "text": "क़",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "params": {
     "form": "NFKC"
    },
    "value": "ⅳ ㎏ ﬁ",
-   "text": "iv kg fi"
+   "text": "iv kg fi",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "value": "  a\t\tb   c  ",
-   "text": "a b c"
+   "text": "a b c",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "a\r\nb\rc d ef",
-   "text": "a\nb\nc\nd\ne\nf"
+   "text": "a\nb\nc\nd\ne\nf",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "\n\n  first  \n \n\n\n  second \n\n",
-   "text": "first\n\nsecond"
+   "text": "first\n\nsecond",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "a​b⁠c﻿d­e",
-   "text": "abcde"
+   "text": "abcde",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "a‍b‌c",
-   "text": "a‍b‌c"
+   "text": "a‍b‌c",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "a　  b",
-   "text": "a b"
+   "text": "a b",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "params": {
     "whitespace": false
    },
    "value": "  a\r\n\r\n b  ",
-   "text": "  a\r\n\r\n b  "
+   "text": "  a\r\n\r\n b  ",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "params": {
     "whitespace": false
    },
    "value": "a​b",
-   "text": "a​b"
+   "text": "a​b",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "",
-   "text": ""
+   "text": "",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": " \n\t ",
-   "text": ""
+   "text": "",
+   "source": "https://www.unicode.org/reports/tr44/"
   },
   {
    "value": "Café José ñ",
-   "text": "Café José ñ"
+   "text": "Café José ñ",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "params": {
     "form": "none"
    },
    "value": "Café",
-   "text": "Café"
+   "text": "Café",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "value": "각",
-   "text": "각"
+   "text": "각",
+   "source": "https://www.unicode.org/reports/tr15/"
   },
   {
    "value": "Ａ̊",
-   "text": "Å"
+   "text": "Å",
+   "source": "https://www.unicode.org/reports/tr15/"
   }
  ]
 }

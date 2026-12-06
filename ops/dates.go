@@ -34,14 +34,16 @@ type dateLocale struct {
 	entries map[rune][]dateEntry
 }
 
+// Dates builds a locale's names when a request first names it, from the row that read gives (nil when the table has
+// no such locale), and keeps them.
 type Dates struct {
-	raw   map[string]func() DateLocaleData
+	read  func(locale string) (DateLocaleData, bool)
 	mu    sync.Mutex
 	built map[string]*dateLocale
 }
 
-func NewDates(locales map[string]func() DateLocaleData) *Dates {
-	return &Dates{raw: locales, built: map[string]*dateLocale{}}
+func NewDates(read func(locale string) (DateLocaleData, bool)) *Dates {
+	return &Dates{read: read, built: map[string]*dateLocale{}}
 }
 
 func CanonicalDateText(s string) string {
@@ -79,13 +81,34 @@ func CanonicalDateText(s string) string {
 	return b.String()
 }
 
-func (d *Dates) locale(name string) *dateLocale {
+// locale gives the names of the first of a tag's locales the table has, as resolve lists them; root (und) is always
+// in the table (cldr-json 48.0.0).
+func (d *Dates) locale(names []string) *dateLocale {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	if l, ok := d.built[name]; ok {
-		return l
+	var data DateLocaleData
+	name := ""
+	for _, n := range names {
+		if l, ok := d.built[n]; ok {
+			if l != nil {
+				return l
+			}
+			continue
+		}
+		var found bool
+		if data, found = d.read(n); found {
+			name = n
+			break
+		}
+		// A locale the table lacks is remembered too, so that a tag read again skips it; the names come from
+		// requests, so their number is capped.
+		if len(d.built) < 4096 {
+			d.built[n] = nil
+		}
 	}
-	data := d.raw[name]()
+	if name == "" {
+		return nil
+	}
 	l := &dateLocale{order: data.Order, entries: map[rune][]dateEntry{}}
 	add := func(e dateEntry) {
 		r, _ := utf8.DecodeRuneInString(e.text)
@@ -165,9 +188,9 @@ func stripDiacritics(s string) string {
 	return norm.NFC.String(out)
 }
 
-// resolve finds the locale for a tag: language, the script when it is not the language's likely script, and the
-// region, falling back by truncation to the language and then to the root (UTS #35 part 1, section 4.1.3).
-func (d *Dates) resolve(tag language.Tag) string {
+// resolve lists the locales to look up for a tag: language, the script when it is not the language's likely script,
+// and the region, falling back by truncation to the language and then to the root (UTS #35 part 1, section 4.1.3).
+func resolveDates(tag language.Tag) []string {
 	base, script, region := tag.Raw()
 	lang := base.String()
 	parts := []string{lang}
@@ -180,17 +203,16 @@ func (d *Dates) resolve(tag language.Tag) string {
 	if region.String() != "ZZ" {
 		parts = append(parts, region.String())
 	}
-	for name := strings.Join(parts, "-"); name != ""; {
-		if _, ok := d.raw[name]; ok {
-			return name
-		}
+	var out []string
+	for name := strings.Join(parts, "-"); ; {
+		out = append(out, name)
 		k := strings.LastIndexByte(name, '-')
 		if k < 0 {
 			break
 		}
 		name = name[:k]
 	}
-	return "und"
+	return append(out, "und")
 }
 
 type DateOptions struct {
@@ -207,7 +229,7 @@ type dateNumber struct {
 // day or no month.
 func (d *Dates) Normalize(o DateOptions, s string) gen.DateResult {
 	tag, _ := language.Parse(o.Language)
-	l := d.locale(d.resolve(tag))
+	l := d.locale(resolveDates(tag))
 	fail := func(r gen.DateResultReason) gen.DateResult {
 		return gen.DateResult{Reason: gen.NewOptDateResultReason(r)}
 	}

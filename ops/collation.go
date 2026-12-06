@@ -2,7 +2,6 @@ package ops
 
 import (
 	"fmt"
-	"maps"
 	"slices"
 	"sort"
 	"strings"
@@ -52,7 +51,12 @@ type CollationData struct {
 	// The three boundaries below are the weights that FractionalUCA.txt of CLDR 48.0 lists as fixed bytes.
 	LastCommonSecondary, SecondaryBoundary, TertiaryBoundary uint32
 	// Parents are the collation parents that are not the truncation (supplementalData.xml of CLDR 48.0).
-	Rules, Defaults, Parents map[string]string
+	Defaults, Parents map[string]string
+	// RuleKeys name every rule set, "<locale>/<type>"; ReadRules gives a set's rules when a language is first used, so
+	// that loading reads none of them (launchpad docs/platform/gears.md section 3.3: a whole table is searched in
+	// place).
+	RuleKeys  []string
+	ReadRules func(key string) (string, bool)
 }
 
 type ceContext struct {
@@ -232,16 +236,18 @@ type hanRange struct {
 	index       int
 }
 
-// Collation is the root collation with the rules of the languages loaded; With adds a language's rules and shares
-// the root, so that each language's package loads on its own (launchpad docs/platform/gears.md section 3.3).
+// Collation is the root collation and the rule sets of every language, each read and built into a tailoring when a
+// request first uses it.
 type Collation struct {
 	*collationRoot
-	rules    map[string]string
-	defaults map[string]string
-	parents  map[string]string
-	locales  map[string]bool
+	ruleKeys  map[string]bool
+	readRules func(key string) (string, bool)
+	defaults  map[string]string
+	parents   map[string]string
+	locales   map[string]bool
 
 	mu         sync.Mutex
+	rules      map[string]string
 	tailorings map[string]*tailoring
 }
 
@@ -257,30 +263,32 @@ type collationRoot struct {
 	variableTop    uint32
 }
 
-func withRules(root *collationRoot, rules, defaults, parents map[string]string) *Collation {
-	c := &Collation{
-		collationRoot: root, rules: rules, defaults: defaults, parents: parents, locales: map[string]bool{},
-		tailorings: map[string]*tailoring{},
+// rulesText gives a rule set's rules, read once; c.mu is held.
+func (c *Collation) rulesText(key string) (string, bool) {
+	if r, ok := c.rules[key]; ok {
+		return r, true
 	}
-	for k := range rules {
-		l, _ := splitCollationKey(k)
-		c.locales[l] = true
+	if !c.ruleKeys[key] {
+		return "", false
 	}
-	return c
-}
-
-func (c *Collation) With(d CollationData) *Collation {
-	merged := func(a, b map[string]string) map[string]string {
-		m := maps.Clone(a)
-		maps.Copy(m, b)
-		return m
+	r, ok := c.readRules(key)
+	if ok {
+		c.rules[key] = r
 	}
-	return withRules(c.collationRoot, merged(c.rules, d.Rules), merged(c.defaults, d.Defaults), merged(c.parents, d.Parents))
+	return r, ok
 }
 
 func NewCollation(d CollationData) (*Collation, error) {
-	c := withRules(&collationRoot{root: newCETable(nil), digits: d.Digits, groups: d.Groups, numericPrimary: d.NumericPrimary},
-		d.Rules, d.Defaults, d.Parents)
+	c := &Collation{
+		collationRoot: &collationRoot{root: newCETable(nil), digits: d.Digits, groups: d.Groups, numericPrimary: d.NumericPrimary},
+		ruleKeys:      map[string]bool{}, readRules: d.ReadRules, defaults: d.Defaults, parents: d.Parents,
+		locales: map[string]bool{}, rules: map[string]string{}, tailorings: map[string]*tailoring{},
+	}
+	for _, k := range d.RuleKeys {
+		c.ruleKeys[k] = true
+		l, _ := splitCollationKey(k)
+		c.locales[l] = true
+	}
 	for _, r := range d.Han {
 		if r[1] < r[0] {
 			return nil, fmt.Errorf("han range %X..%X", r[0], r[1])

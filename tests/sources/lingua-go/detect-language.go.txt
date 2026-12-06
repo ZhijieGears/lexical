@@ -1,4 +1,4 @@
-// mkcases writes tests/cases/detect-language.json: argv[1] holds lines "lingua-code<TAB>Tatoeba sentence"; the
+// mkcases writes the vectors tests/sources/lingua-go/detect-language.json: argv[1] holds lines "lingua-code<TAB>Tatoeba sentence"; the
 // expected results are what lingua-go 1.4.0 gives, built with LGX_ORDERS=1234 LGX_FIX=1 (4-grams at most, unigram
 // counts without the Afrikaans padding).
 package main

@@ -1,34 +1,39 @@
 {
  "operation": "convertKana",
  "note": "The hiragana and katakana blocks of The Unicode Standard (U+3040-U+309F, U+30A0-U+30FF): each katakana is its hiragana plus 0x60.",
+ "echo": [],
  "cases": [
   {
    "params": {
     "to": "katakana"
    },
    "value": "ひらがな ゝゞ ゕゖ ゔ",
-   "text": "ヒラガナ ヽヾ ヵヶ ヴ"
+   "text": "ヒラガナ ヽヾ ヵヶ ヴ",
+   "source": "https://www.unicode.org/charts/PDF/U3040.pdf"
   },
   {
    "params": {
     "to": "hiragana"
    },
    "value": "カタカナ ヽヾ ヵヶ ヴ",
-   "text": "かたかな ゝゞ ゕゖ ゔ"
+   "text": "かたかな ゝゞ ゕゖ ゔ",
+   "source": "https://www.unicode.org/charts/PDF/U3040.pdf"
   },
   {
    "params": {
     "to": "hiragana"
    },
    "value": "ヷヸヹヺ コーヒー ｶﾀｶﾅ",
-   "text": "ヷヸヹヺ こーひー ｶﾀｶﾅ"
+   "text": "ヷヸヹヺ こーひー ｶﾀｶﾅ",
+   "source": "https://www.unicode.org/charts/PDF/U3040.pdf"
   },
   {
    "params": {
     "to": "katakana"
    },
    "value": "漢字かな ABC",
-   "text": "漢字カナ ABC"
+   "text": "漢字カナ ABC",
+   "source": "https://www.unicode.org/charts/PDF/U3040.pdf"
   }
  ]
 }

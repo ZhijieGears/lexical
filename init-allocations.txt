@@ -1,5 +1,0 @@
-# What this Gear's own dependencies allocate at init, beyond devkit gearcheck's list: package, the most it may
-# allocate, reason. golang.org/x/text v0.44.0 language reads the BCP 47 tags of sortTexts, normalizeDate and
-# segmentWords and gives their likely scripts; measured with GODEBUG=inittrace=1, Go 1.27.4.
-golang.org/x/text/internal/language 6KiB tag parsing and likely subtag tables of x/text language; 4112 B
-golang.org/x/text/internal/language/compact 1KiB the compact tag index of x/text language; 560 B
