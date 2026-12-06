@@ -2,6 +2,8 @@ package lexical
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -29,20 +31,30 @@ import (
 
 var installed string
 
-// The packages, about 270 MB, are installed once per test process from the cache gearkit's datapack.Fetch keeps
-// (launchpad docs/platform/gears.md section 3.3), not once per test.
+// The packages, about 270 MB, are installed once per manifest into the user cache, beside the cache gearkit's
+// datapack.Fetch keeps (launchpad docs/platform/gears.md section 3.3): a test process, a mutant's included, reads them
+// where they are and leaves nothing behind; a new manifest replaces the directory of the old one.
 func TestMain(m *testing.M) {
-	os.Exit(func() int {
-		var err error
-		if installed, err = os.MkdirTemp("", "lexical-data"); err != nil {
-			panic(err)
+	cache, err := os.UserCacheDir()
+	if err != nil {
+		panic(err)
+	}
+	sum := sha256.Sum256(Manifest)
+	parent := filepath.Join(cache, "gears", "test", "lexical")
+	installed = filepath.Join(parent, hex.EncodeToString(sum[:8]))
+	old, _ := os.ReadDir(parent)
+	for _, e := range old {
+		if e.Name() != filepath.Base(installed) {
+			_ = os.RemoveAll(filepath.Join(parent, e.Name()))
 		}
-		defer func() { _ = os.RemoveAll(installed) }()
-		if err := datapack.Install(installed, Manifest); err != nil {
-			panic(err)
-		}
-		return m.Run()
-	}())
+	}
+	if err := os.MkdirAll(installed, 0o750); err != nil {
+		panic(err)
+	}
+	if err := datapack.Install(installed, Manifest); err != nil {
+		panic(err)
+	}
+	os.Exit(m.Run())
 }
 
 func dataDir(t *testing.T) string {
