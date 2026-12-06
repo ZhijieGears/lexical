@@ -45,7 +45,7 @@ var files = []file{
 	},
 	{
 		name: "detect-language.json", operation: "detectLanguage",
-		note: "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does (tests/sources/lingua-go). Hand cases, and Tatoeba sentences it identifies correctly. " + tatoeba,
+		note:    "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does (tests/sources/lingua-go). Hand cases, and Tatoeba sentences it identifies correctly. " + tatoeba,
 		vectors: []string{"lingua-go/detect-language.json"},
 		units:   []unit{{"a Latin-script sentence (lingua, langid)", func(c m) bool { return c["language"] == "en" }}},
 	},
@@ -57,7 +57,7 @@ var files = []file{
 	},
 	{
 		name: "segment-words.json", operation: "segmentWords",
-		note: "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). tests/sources/jieba-mecab holds the programs. Hand cases, and Chinese and Japanese Tatoeba sentences. " + tatoeba,
+		note:    "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). tests/sources/jieba-mecab holds the programs. Hand cases, and Chinese and Japanese Tatoeba sentences. " + tatoeba,
 		vectors: []string{"jieba-mecab/segment-words.json"},
 		units: []unit{
 			{"Chinese (jieba-lang-zh)", func(c m) bool { return param(c, "language") == "zh" }},

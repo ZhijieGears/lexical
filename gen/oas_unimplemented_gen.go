@@ -15,10 +15,10 @@ var _ Handler = UnimplementedHandler{}
 
 // ConvertChinese implements convertChinese operation.
 //
-// Runs an OpenCC conversion with the dictionaries of the opencc-lang-zh data package: the longest
-// dictionary phrase at each position wins, so a simplified character with several traditional forms
-// takes the one its phrase needs. Text that no dictionary covers stays as it is. Without the
-// opencc-lang-zh data package the operation answers gear.data_missing.
+// Runs an OpenCC conversion with the dictionaries of the opencc data package: the longest dictionary
+// phrase at each position wins, so a simplified character with several traditional forms takes the one
+// its phrase needs. Text that no dictionary covers stays as it is. Without the opencc data package the
+// operation answers gear.data_missing.
 //
 // POST /text/convert-chinese
 func (UnimplementedHandler) ConvertChinese(ctx context.Context, req *ConvertChineseRequest) (r *ConvertChineseOK, _ error) {
@@ -50,17 +50,18 @@ func (UnimplementedHandler) DecodeText(ctx context.Context, req *DecodeRequest) 
 
 // DetectLanguage implements detectLanguage operation.
 //
-// Detects as lingua-go 1.4.0 does in its high accuracy mode, among its 75 languages: rules on the
-// script and on characters only a few languages use, then the sum of the log probabilities of the
-// value's letter n-grams (1 to 4 letters; trigrams alone from 120 letters on) under each language's
-// model. The value is lowercased and only its letters count: digits, punctuation and symbols are
-// ignored. Three changes from lingua-go: no 5-gram models (they hold most of its size and add little
-// accuracy), the unigram counts do not favour Afrikaans, and words split evenly between two scripts
-// keep the languages of every script.
+// Detects as lingua-go 1.4.0 does in its high accuracy mode, among the languages whose data package
+// lingua-lang- is installed (lingua-go has 75): rules on the script and on characters only a few
+// languages use, then the sum of the log probabilities of the value's letter n-grams (1 to 4 letters;
+// trigrams alone from 120 letters on) under each language's model. The value is lowercased and only
+// its letters count: digits, punctuation and symbols are ignored. Three changes from lingua-go: no
+// 5-gram models (they hold most of its size and add little accuracy), the unigram counts do not favour
+// Afrikaans, and words split evenly between two scripts keep the languages of every script.
 //
-// languages limits the languages considered. A value without letters, or one two languages explain
-// equally well, gets the reason undetermined. Short values are often wrong: one or two words can
-// belong to many languages.
+// languages limits the languages considered; naming one whose package is not installed, or no package
+// installed, answers gear.data_missing. A value without letters, or one two languages explain equally
+// well, gets the reason undetermined. Short values are often wrong: one or two words can belong to
+// many languages.
 //
 // POST /text/detect-language
 func (UnimplementedHandler) DetectLanguage(ctx context.Context, req *DetectLanguageRequest) (r *DetectLanguageOK, _ error) {
@@ -109,7 +110,7 @@ func (UnimplementedHandler) MapPrivateUse(ctx context.Context, req *PrivateUseRe
 // The result is YYYY-MM-DD, or YYYY-MM and YYYY when the value has no day or no month (December 2026).
 // A value that is not a date gets a reason instead: unrecognized (words that are not part of a date in
 // that language, a time of day, more numbers than fields), no-year (12/4, 4 December), invalid-date
-// (31/02/2026).
+// (31/02/2026). Needs the data package dates; without it the operation answers gear.data_missing.
 //
 // POST /text/normalize-date
 func (UnimplementedHandler) NormalizeDate(ctx context.Context, req *DateRequest) (r *NormalizeDateOK, _ error) {
@@ -181,8 +182,8 @@ func (UnimplementedHandler) SegmentWords(ctx context.Context, req *SegmentReques
 // sorts by the root order. The -u- extension may set co (collation type), ka (shifted ignores spaces
 // and punctuation), kb (accents backwards), kc (case level), kf (upper or lower case first), kn
 // (numeric), kr (script order) and kv (what shifted ignores); strength is set by the request. Equal
-// texts keep their order. Needs the data package collation-common and, for a language with rules of
-// its own, collation-lang-; without them the operation answers gear.data_missing.
+// texts keep their order. Needs the data package collation; without it the operation answers
+// gear.data_missing.
 //
 // POST /text/sort
 func (UnimplementedHandler) SortTexts(ctx context.Context, req *SortRequest) (r *SortResult, _ error) {
@@ -192,9 +193,8 @@ func (UnimplementedHandler) SortTexts(ctx context.Context, req *SortRequest) (r 
 // ToPinyin implements toPinyin operation.
 //
 // Each character takes the reading its phrase gives (the longest dictionary phrase at each position),
-// otherwise its most common reading, from the pinyin-lang-zh data package. Characters without a
-// reading are copied as they are. Without the pinyin-lang-zh data package the operation answers
-// gear.data_missing.
+// otherwise its most common reading, from the pinyin data package. Characters without a reading are
+// copied as they are. Without the pinyin data package the operation answers gear.data_missing.
 //
 // POST /text/pinyin
 func (UnimplementedHandler) ToPinyin(ctx context.Context, req *PinyinRequest) (r *ToPinyinOK, _ error) {

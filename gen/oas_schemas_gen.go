@@ -494,7 +494,7 @@ func (s *DetectLanguageOK) SetResults(val []DetectLanguageResult) {
 
 // Ref: #/components/schemas/DetectLanguageRequest
 type DetectLanguageRequest struct {
-	// Consider only these languages; all of them when absent.
+	// Consider only these languages; all installed ones when absent.
 	Languages []DetectableLanguage `json:"languages"`
 	Values    []string             `json:"values"`
 }
