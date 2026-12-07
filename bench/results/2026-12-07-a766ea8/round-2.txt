@@ -1,0 +1,31 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit a766ea8; 2026-12-07T06:15:15Z
+# parts: 语言识别; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/lexical/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/语言识别/c0-12              	     109	     10056 B/value	       140.9 allocs/value	     49093 cpu-ns/value	     46095 ns/value
+BenchmarkParts/语言识别/c0-12              	     100	     10056 B/value	       140.9 allocs/value	     45615 cpu-ns/value	     44614 ns/value
+BenchmarkParts/语言识别/c0-12              	      96	     10056 B/value	       140.9 allocs/value	     46886 cpu-ns/value	     46138 ns/value
+BenchmarkParts/语言识别/c0-12              	      99	     10056 B/value	       140.9 allocs/value	     45848 cpu-ns/value	     45073 ns/value
+BenchmarkParts/语言识别/c0-12              	     100	     10056 B/value	       140.9 allocs/value	     46713 cpu-ns/value	     46011 ns/value
+BenchmarkParts/语言识别/c1-12              	      43	      9852 B/value	        88.70 allocs/value	    109781 cpu-ns/value	    107717 ns/value
+BenchmarkParts/语言识别/c1-12              	      45	      9852 B/value	        88.70 allocs/value	    108054 cpu-ns/value	    107694 ns/value
+BenchmarkParts/语言识别/c1-12              	      49	      9852 B/value	        88.70 allocs/value	    106752 cpu-ns/value	    106380 ns/value
+BenchmarkParts/语言识别/c1-12              	      44	      9852 B/value	        88.70 allocs/value	    108342 cpu-ns/value	    108028 ns/value
+BenchmarkParts/语言识别/c1-12              	      44	      9852 B/value	        88.70 allocs/value	    109169 cpu-ns/value	    108874 ns/value
+BenchmarkParts/语言识别/c2-12              	      25	     33947 B/value	       849.7 allocs/value	    456261 cpu-ns/value	    198304 ns/value
+BenchmarkParts/语言识别/c2-12              	      25	     33914 B/value	       849.7 allocs/value	    460038 cpu-ns/value	    197525 ns/value
+BenchmarkParts/语言识别/c2-12              	      24	     33912 B/value	       849.6 allocs/value	    447350 cpu-ns/value	    192935 ns/value
+BenchmarkParts/语言识别/c2-12              	      24	     33958 B/value	       849.8 allocs/value	    446311 cpu-ns/value	    193480 ns/value
+BenchmarkParts/语言识别/c2-12              	      24	     33913 B/value	       849.7 allocs/value	    442891 cpu-ns/value	    189891 ns/value
+BenchmarkParts/语言识别/c3-12              	      45	     22672 B/value	       646.0 allocs/value	    111123 cpu-ns/value	    105706 ns/value
+BenchmarkParts/语言识别/c3-12              	      48	     22673 B/value	       646.0 allocs/value	    110961 cpu-ns/value	    104979 ns/value
+BenchmarkParts/语言识别/c3-12              	      44	     22668 B/value	       646.0 allocs/value	    112246 cpu-ns/value	    106000 ns/value
+BenchmarkParts/语言识别/c3-12              	      44	     22669 B/value	       646.0 allocs/value	    111275 cpu-ns/value	    105263 ns/value
+BenchmarkParts/语言识别/c3-12              	      40	     22672 B/value	       646.0 allocs/value	    114525 cpu-ns/value	    108298 ns/value
+PASS
+ok  	github.com/ZhijieGears/lexical/bench/compare	28.920s
+# other programs used 0.80 cores during the round
