@@ -390,6 +390,26 @@
   },
   {
    "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "jqGO36Ghof78/o+n/o+poY/t4w==",
+   "text": "｡ﾟ　◇＂џÆ龥",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "0x8E with 0xA1 and 0xDF, index-jis0208 at its first and last bytes, index-jis0212 behind 0x8F at trail bytes 0xFE and 0xA1"
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "j/6h",
+   "text": "�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "0x8F 0xFE 0xA1 is in range but has no code point: one error"
+  },
+  {
+   "params": {
     "encoding": "iso-2022-jp"
    },
    "value": "GyRCRnxLXBsoQkE=",
