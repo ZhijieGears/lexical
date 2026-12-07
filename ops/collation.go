@@ -543,7 +543,7 @@ func (c *Collation) appendNumericSegment(dst []uint64, ds []uint8) []uint64 {
 }
 
 func nfdRunes(s string, dst []rune) []rune {
-	if norm.NFD.QuickSpanString(s) < len(s) {
+	if norm.NFD.QuickSpanString(s) < len(s) { // equivalent mutant: CONDITIONALS_BOUNDARY: NFD of NFD text is the text
 		s = norm.NFD.String(s)
 	}
 	for _, r := range s {

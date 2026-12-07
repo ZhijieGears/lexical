@@ -24,43 +24,34 @@ func newRootElements(all [][]uint64, hanFirst, hanLast uint32, d CollationData) 
 		lastCommonSecondary: d.LastCommonSecondary, secondaryBoundary: d.SecondaryBoundary,
 		tertiaryBoundary: d.TertiaryBoundary,
 	}
-	seenP := map[uint32]bool{}
-	seenST := map[uint64]bool{}
 	for _, ces := range all {
 		for _, ce := range ces {
 			p := uint32(ce >> 32)
 			st := uint32(ce&0xffff0000) | uint32(ce&onlyTertiaryMask)
 			switch {
 			case p != 0:
-				if p != mergeSeparatorP && !seenP[p] {
-					seenP[p] = true
+				if p != mergeSeparatorP {
 					e.primaries = append(e.primaries, p)
 				}
-				if st != commonSecAndTer && !seenST[uint64(p)<<32|uint64(st)] {
-					seenST[uint64(p)<<32|uint64(st)] = true
+				if st != commonSecAndTer {
 					e.secTers[p] = append(e.secTers[p], st)
 				}
 			case st>>16 != 0:
-				if !seenST[uint64(st)] {
-					seenST[uint64(st)] = true
-					e.secondaryCEs = append(e.secondaryCEs, st)
-				}
+				e.secondaryCEs = append(e.secondaryCEs, st)
 			case st != 0:
-				if !seenST[uint64(st)] {
-					seenST[uint64(st)] = true
-					e.tertiaryCEs = append(e.tertiaryCEs, st)
-				}
+				e.tertiaryCEs = append(e.tertiaryCEs, st)
 			}
 		}
 	}
-	slices.Sort(e.primaries)
-	for p, l := range e.secTers {
-		l = append(l, commonSecAndTer)
+	sorted := func(l []uint32) []uint32 {
 		slices.Sort(l)
-		e.secTers[p] = l
+		return slices.Compact(l)
 	}
-	slices.Sort(e.secondaryCEs)
-	slices.Sort(e.tertiaryCEs)
+	e.primaries = sorted(e.primaries)
+	for p, l := range e.secTers {
+		e.secTers[p] = sorted(append(l, commonSecAndTer))
+	}
+	e.secondaryCEs, e.tertiaryCEs = sorted(e.secondaryCEs), sorted(e.tertiaryCEs)
 	return e
 }
 
@@ -76,7 +67,7 @@ func (e *rootElements) secTersOf(p uint32) []uint32 {
 func (e *rootElements) firstPrimary() uint32 { return e.primaries[0] }
 
 func (e *rootElements) hanAfter(p uint32) uint32 {
-	if p >= e.hanLast {
+	if p >= e.hanLast { // equivalent mutant: CONDITIONALS_BOUNDARY: after the last ideograph either bound leaves the same gap
 		return 0
 	}
 	if p < e.hanFirst {
