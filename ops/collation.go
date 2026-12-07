@@ -491,7 +491,7 @@ func (e *ceEntry) match(before []rune) *ceContext {
 func (c *Collation) appendNumeric(dst []uint64, ds []uint8) []uint64 {
 	pos := 0
 	for {
-		for pos < len(ds)-1 && ds[pos] == 0 {
+		for pos < len(ds)-1 && ds[pos] == 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no digits left read as the value 0 too
 			pos++
 		}
 		n := min(len(ds)-pos, 254)
