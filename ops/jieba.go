@@ -582,7 +582,7 @@ func (j *Jieba) posViterbi(obs []rune, emit func([]rune, string)) {
 	}
 	prevV, curV := make([]float64, ns), make([]float64, ns)
 	back := make([]int32, n*ns)
-	var prevStates, curStates, from []int
+	var prevStates, curStates []int
 	e0 := m.emit[obs[0]]
 	for _, y := range statesOf(obs[0]) {
 		prevV[y] = m.start[y] + e0.of(y)
@@ -591,15 +591,11 @@ func (j *Jieba) posViterbi(obs []rune, emit func([]rune, string)) {
 	expect := make([]bool, ns)
 	for t := 1; t < n; t++ {
 		clear(expect)
-		from = from[:0]
 		anyExpect := false
 		for _, y0 := range prevStates {
-			if len(m.trans[y0]) > 0 {
-				from = append(from, y0)
-				for _, tr := range m.trans[y0] {
-					expect[tr.to] = true
-					anyExpect = true
-				}
+			for _, tr := range m.trans[y0] {
+				expect[tr.to] = true
+				anyExpect = true
 			}
 		}
 		curStates = curStates[:0]
@@ -619,25 +615,22 @@ func (j *Jieba) posViterbi(obs []rune, emit func([]rune, string)) {
 				curStates = append(curStates, m.all...)
 			}
 		}
-		next := curStates[:0:0]
 		et := m.emit[obs[t]]
 		for _, y := range curStates {
 			e := et.of(y)
+			// As viterbi.py, every previous state competes, one without a transition to y at -Inf.
 			best, bestY := 0.0, -1
-			for _, y0 := range from {
+			for _, y0 := range prevStates {
 				p := prevV[y0] + m.transP[y0*ns+y] + e
 				if bestY < 0 || p > best || p == best && m.rank[y0] > m.rank[bestY] {
 					best, bestY = p, y0
 				}
 			}
-			if bestY >= 0 {
-				curV[y] = best
-				back[t*ns+y] = int32(bestY)
-				next = append(next, y)
-			}
+			curV[y] = best
+			back[t*ns+y] = int32(bestY)
 		}
 		prevV, curV = curV, prevV
-		prevStates, curStates = next, prevStates
+		prevStates, curStates = curStates, prevStates
 	}
 	state := -1
 	for _, y := range prevStates {

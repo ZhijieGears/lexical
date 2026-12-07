@@ -5578,6 +5578,60 @@
     "language": "zh",
     "part_of_speech": true
    },
+   "value": "我爱龘龘龘龘",
+   "words": [
+    {
+     "text": "我",
+     "tag": "r"
+    },
+    {
+     "text": "爱",
+     "tag": "v"
+    },
+    {
+     "text": "龘",
+     "tag": "x"
+    },
+    {
+     "text": "龘",
+     "tag": "zg"
+    },
+    {
+     "text": "龘",
+     "tag": "x"
+    },
+    {
+     "text": "龘",
+     "tag": "zg"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh",
+    "part_of_speech": true
+   },
+   "value": "龘龘龘",
+   "words": [
+    {
+     "text": "龘",
+     "tag": "y"
+    },
+    {
+     "text": "龘",
+     "tag": "x"
+    },
+    {
+     "text": "龘",
+     "tag": "zg"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh",
+    "part_of_speech": true
+   },
    "value": "他来到了网易杭研大厦",
    "words": [
     {
