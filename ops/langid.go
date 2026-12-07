@@ -365,8 +365,8 @@ func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 // n-gram.
 func mergeGrams(readers []*gramReader, entry func(r *gramReader, first bool)) error {
 	h := readers
-	// The heap is container/heap's of Go 1.27 written out: a start past n/2-1 only sifts leaves as well, and models
-	// tied on an n-gram need no order, as each has it once and a language's sum takes one entry per n-gram.
+	// The heap is container/heap's of Go 1.27 written out; a start past n/2-1 only sifts leaves as well.
+	// equivalent mutant: CONDITIONALS_BOUNDARY: models tied on an n-gram need no order, each has it once
 	less := func(a, b int) bool { return h[a].gram < h[b].gram }
 	down := func(i int) {
 		for {
