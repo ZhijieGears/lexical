@@ -932,6 +932,15 @@
    "params": {
     "cyrillic": "bgn-pcgn"
    },
+   "value": "ЖУК Ж ЖЖ аЖ",
+   "text": "ZHUK Zh ZHZH aZh",
+   "source": "https://assets.publishing.service.gov.uk/media/636cd2828fa8f5357a0c652c/ROMANIZATION_OF_RUSSIAN_2022_final.pdf",
+   "note": "a letter written with two keeps its case: all capitals next to capitals, else only the first"
+  },
+  {
+   "params": {
+    "cyrillic": "bgn-pcgn"
+   },
    "value": "Київ",
    "text": "Kiïv",
    "source": "https://en.wikipedia.org/wiki/ISO_9"
@@ -941,6 +950,12 @@
    "text": "zàmok",
    "source": "https://en.wikipedia.org/wiki/ISO_9",
    "note": "а with a grave accent has no ISO 9 letter: the accent is copied (the result is in NFC)"
+  },
+  {
+   "value": "абвг",
+   "text": "abvg",
+   "source": "https://en.wikipedia.org/wiki/ISO_9",
+   "note": "a run that ends the text"
   }
  ]
 }

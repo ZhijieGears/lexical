@@ -51,6 +51,110 @@
   },
   {
    "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "後⿰氵后後",
+   "value": "后⿰氵后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿲后后后後",
+   "value": "⿲后后后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿾后後",
+   "value": "⿾后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿿后後",
+   "value": "⿿后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿽后后後",
+   "value": "⿽后后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿰后后後",
+   "value": "⿰后后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿱后后後",
+   "value": "⿱后后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "後⿰後",
+   "value": "后⿰后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "後⿰",
+   "value": "后⿰"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰后后后后后后后后后后后后后后后后後後",
+   "value": "⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰后后后后后后后后后后后后后后后后后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰后后后后后后后后后后后后后后后后後後後",
+   "value": "⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰⿰后后后后后后后后后后后后后后后后后后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿾⿰⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后後",
+   "value": "⿾⿰⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后后"
+  },
+  {
+   "params": {
+    "conversion": "s2t"
+   },
+   "source": "reference",
+   "text": "⿰⿾⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿾⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后後",
+   "value": "⿰⿾⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿾⿰⿰⿰⿰后后⿰后后⿰⿰后后⿰后后⿰⿰⿰后后⿰后后⿰⿰后后⿰后后后"
+  },
+  {
+   "params": {
     "conversion": "t2s"
    },
    "source": "reference",

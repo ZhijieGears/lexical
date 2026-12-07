@@ -75,7 +75,7 @@ func decodeUTF8(b []byte) string {
 
 func encodeUTF16(s string, bigEndian bool) []byte {
 	units := utf16.Encode([]rune(s))
-	out := make([]byte, 0, 2*len(units))
+	out := make([]byte, 0, 2*len(units)) // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	for _, u := range units {
 		if bigEndian {
 			out = append(out, byte(u>>8), byte(u&0xFF))
