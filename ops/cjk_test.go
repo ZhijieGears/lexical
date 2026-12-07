@@ -1,6 +1,11 @@
 package ops
 
-import "testing"
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"strings"
+	"testing"
+)
 
 // The indexes built from golang.org/x/text are the WHATWG indexes of 2024-09-18
 // (https://encoding.spec.whatwg.org/index-big5.txt and the others): the SHA-256 of their lines "<pointer> <code point
@@ -24,6 +29,33 @@ func TestIndexesAreWHATWGs(t *testing.T) {
 		})
 		if got != c.sum {
 			t.Errorf("index-%s: sha256 %s, want %s", name, got, c.sum)
+		}
+	}
+}
+
+// The encoders give, for every code point but the surrogates, the bytes of the WHATWG encoders of 2024-09-18 (sections
+// 11.1.2, 12.3.2 and 13.1.2, the index pointers of index-big5, index-euc-kr and index-jis0208 as they read), and ? for
+// one they cannot encode: the SHA-256 of the whole output.
+func TestEncodersAreWHATWGs(t *testing.T) {
+	var b strings.Builder
+	for r := rune(0); r <= 0x10FFFF; r++ {
+		if r < 0xD800 || r > 0xDFFF {
+			b.WriteRune(r)
+		}
+	}
+	all := b.String()
+	for name, c := range map[string]struct {
+		encode func(string) ([]byte, int)
+		sum    string
+	}{
+		"big5":      {encodeBig5, "9a901d614297d136e15463901006e390159e86b330f8cd798691001e6ac36ee4"},
+		"euc-kr":    {encodeEUCKR, "f34d46722a11a65c209815bf37993a4221bd990f7c7bda8adf48f13c5264d3c3"},
+		"shift_jis": {encodeShiftJIS, "da77a1e30c53e5634a65ee1ce1596803d23e86d01b2c7f6987b0690d3082d576"},
+	} {
+		out, _ := c.encode(all)
+		sum := sha256.Sum256(out)
+		if got := hex.EncodeToString(sum[:]); got != c.sum {
+			t.Errorf("%s: sha256 %s, want %s", name, got, c.sum)
 		}
 	}
 }
