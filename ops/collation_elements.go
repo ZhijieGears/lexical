@@ -98,7 +98,7 @@ func hanIndexOfPrimary(p uint32) int {
 func (e *rootElements) primaryAfter(p uint32) uint32 {
 	i := sort.Search(len(e.primaries), func(i int) bool { return e.primaries[i] > p })
 	next := uint32(0xffffffff)
-	if i < len(e.primaries) {
+	if i < len(e.primaries) { // equivalent mutant: CONDITIONALS_BOUNDARY: no reset comes after the last listed primary
 		next = e.primaries[i]
 	}
 	if h := e.hanAfter(p); h != 0 && h < next { // equivalent mutant: CONDITIONALS_BOUNDARY: no listed primary is a Han one
@@ -110,7 +110,7 @@ func (e *rootElements) primaryAfter(p uint32) uint32 {
 func (e *rootElements) primaryBefore(p uint32) uint32 {
 	i := sort.Search(len(e.primaries), func(i int) bool { return e.primaries[i] >= p })
 	var prev uint32
-	if i > 0 {
+	if i > 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no reset comes before the first primary (ICU refuses one)
 		prev = e.primaries[i-1]
 	}
 	if h := e.hanBefore(p); h > prev { // equivalent mutant: CONDITIONALS_BOUNDARY: no listed primary is a Han one
