@@ -437,7 +437,7 @@ func words(text string) []string {
 			i += n
 		case unicode.IsLetter(r):
 			j := i + n
-			for j < len(text) {
+			for j < len(text) { // equivalent mutant: CONDITIONALS_BOUNDARY: past the end the rune is RuneError, no letter
 				r, m := utf8.DecodeRuneInString(text[j:])
 				if !unicode.IsLetter(r) {
 					break
@@ -456,13 +456,14 @@ func words(text string) []string {
 // unknown is no language and no script: past every index of both.
 const unknown = math.MaxInt
 
+// mostCounted gives the key with the highest count, unknown when none or a tie; every count is 1 or more.
 func mostCounted(counts map[int]int) int {
-	best, bestN, second := unknown, -1, -1
+	best, bestN, second := unknown, 0, 0
 	for k, n := range counts {
 		switch {
-		case n > bestN:
+		case n > bestN: // equivalent mutant: CONDITIONALS_BOUNDARY: a tie for the most leaves bestN == second either way
 			best, second, bestN = k, bestN, n
-		case n > second:
+		case n > second: // equivalent mutant: CONDITIONALS_BOUNDARY: second only tells whether bestN is tied
 			second = n
 		}
 	}
