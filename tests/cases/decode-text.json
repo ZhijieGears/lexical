@@ -420,6 +420,36 @@
   },
   {
    "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "j6Gh",
+   "text": "�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "0x8F 0xA1 0xA1 is in range but has no code point: one error"
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "j6eAoYA=",
+   "text": "��",
+   "replacements": 2,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "a byte 0x80 after a lead is taken into the error, not read again"
+  },
+  {
+   "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "QY+n",
+   "text": "A�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "0x8F and one byte at the end are one error"
+  },
+  {
+   "params": {
     "encoding": "iso-2022-jp"
    },
    "value": "GyRCRnxLXBsoQkE=",
