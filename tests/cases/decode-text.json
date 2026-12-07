@@ -233,6 +233,16 @@
   },
   {
    "params": {
+    "encoding": "big5"
+   },
+   "value": "oX4=",
+   "text": "﹚",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "trail byte 0x7E (index-big5 pointer 5086)"
+  },
+  {
+   "params": {
     "encoding": "euc-kr"
    },
    "value": "x9Gx20E=",
@@ -266,6 +276,26 @@
    "text": "���",
    "replacements": 3,
    "source": "https://encoding.spec.whatwg.org/"
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "yP4=",
+   "text": "힝",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "trail byte 0xFE (index-euc-kr pointer 13679)"
+  },
+  {
+   "params": {
+    "encoding": "euc-kr"
+   },
+   "value": "/qE=",
+   "text": "�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "lead byte 0xFE has no code points; with its trail byte it is one error"
   },
   {
    "params": {

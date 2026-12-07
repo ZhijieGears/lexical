@@ -147,7 +147,7 @@ func decodeBig5(b []byte) string {
 				d.put(0x30C)
 				return true
 			}
-			if r := t[p]; r >= 0 {
+			if r := t[p]; r >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no index maps a pointer to U+0000
 				d.put(r)
 				return true
 			}
@@ -164,7 +164,7 @@ func decodeEUCKR(b []byte) string {
 			if c < 0x41 || c > 0xFE {
 				return false
 			}
-			if r := t[(int(lead)-0x81)*190+int(c)-0x41]; r >= 0 {
+			if r := t[(int(lead)-0x81)*190+int(c)-0x41]; r >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no index maps a pointer to U+0000
 				d.put(r)
 				return true
 			}
@@ -201,7 +201,7 @@ func decodeShiftJIS(b []byte) string {
 				d.put(0xE000 - 8836 + rune(p))
 				return true
 			}
-			if r := t[p]; r >= 0 {
+			if r := t[p]; r >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no index maps a pointer to U+0000
 				d.put(r)
 				return true
 			}
@@ -238,7 +238,7 @@ func decodeEUCJP(b []byte) string {
 			}
 			i++
 			if c3 := b[i]; c3 >= 0xA1 && c3 <= 0xFE {
-				if r := t0212[(int(c2)-0xA1)*94+int(c3)-0xA1]; r >= 0 {
+				if r := t0212[(int(c2)-0xA1)*94+int(c3)-0xA1]; r >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no index maps a pointer to U+0000
 					d.put(r)
 					continue
 				}
@@ -250,7 +250,7 @@ func decodeEUCJP(b []byte) string {
 			continue
 		}
 		if lead >= 0xA1 && c2 >= 0xA1 && c2 <= 0xFE {
-			if r := t0208[(int(lead)-0xA1)*94+int(c2)-0xA1]; r >= 0 {
+			if r := t0208[(int(lead)-0xA1)*94+int(c2)-0xA1]; r >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no index maps a pointer to U+0000
 				d.put(r)
 				continue
 			}
@@ -323,7 +323,7 @@ func decodeISO2022JP(b []byte) string {
 				d.bad()
 			case c >= 0x21 && c <= 0x7E:
 				state = isoLead
-				if r := t[(int(lead)-0x21)*94+int(c)-0x21]; r >= 0 {
+				if r := t[(int(lead)-0x21)*94+int(c)-0x21]; r >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: no index maps a pointer to U+0000
 					d.put(r)
 				} else {
 					d.bad()
