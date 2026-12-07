@@ -268,7 +268,8 @@ func (m *MeCab) lookup(s []rune, pos int, nodes *[]mecabNode, out []int32) []int
 	}
 	node := 0
 	for i := begin2; i < len(s); i++ {
-		if node = m.trie.child(node, s[i]); node < 0 {
+		var ok bool
+		if node, ok = m.trie.child(node, s[i]); !ok {
 			break
 		}
 		if v := m.trie.value[node]; v >= 0 {

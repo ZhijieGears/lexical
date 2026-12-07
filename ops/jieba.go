@@ -331,7 +331,8 @@ func (j *Jieba) cutDAG(s []rune, tags bool, emit func([]rune, string)) {
 		starts[k] = len(ends)
 		node := 0
 		for i := k; i < n; i++ {
-			if node = j.trie.child(node, s[i]); node < 0 {
+			var ok bool
+			if node, ok = j.trie.child(node, s[i]); !ok {
 				break
 			}
 			if v := j.trie.value[node]; v >= 0 && j.freq[v] > 0 {

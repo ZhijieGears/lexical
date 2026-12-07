@@ -711,8 +711,8 @@ func (id *LanguageID) prefixes(g []rune) []int32 {
 	k := 0
 	node := 0
 	for _, r := range g {
-		// equivalent mutant: CONDITIONALS_BOUNDARY: child returns -1 or a child's index, never 0, the root's
-		if node = id.trie.child(node, r); node < 0 {
+		var ok bool
+		if node, ok = id.trie.child(node, r); !ok {
 			break
 		}
 		if v := id.trie.value[node]; v >= 0 {

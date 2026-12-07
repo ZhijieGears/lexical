@@ -77,7 +77,8 @@ func newRuneTrie(keys []string) *runeTrie {
 	return b.done()
 }
 
-func (t *runeTrie) child(node int, r rune) int {
+// child gives the child of node for r, if it has one.
+func (t *runeTrie) child(node int, r rune) (int, bool) {
 	lo, hi := int(t.first[node]), int(t.first[node])+int(t.count[node])
 	for lo < hi {
 		m := (lo + hi) / 2
@@ -87,16 +88,17 @@ func (t *runeTrie) child(node int, r rune) int {
 		case t.runes[m] > r:
 			hi = m
 		default:
-			return m
+			return m, true
 		}
 	}
-	return -1
+	return 0, false
 }
 
 func (t *runeTrie) lookup(key []rune) int32 {
 	node := 0
 	for _, r := range key {
-		if node = t.child(node, r); node < 0 {
+		var ok bool
+		if node, ok = t.child(node, r); !ok {
 			return -1
 		}
 	}
