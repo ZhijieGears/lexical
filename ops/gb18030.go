@@ -544,7 +544,7 @@ func encodeGB18030(s string, gbk bool) ([]byte, int) {
 }
 
 func gbSwapped(r rune) (uint16, bool) {
-	if r < 0xE78D || r > 0xE864 {
+	if r < 0xE78D || r > 0xE864 { // equivalent mutant: INVERT_LOGICAL: the range only skips a search that finds nothing outside it
 		return 0, false
 	}
 	for _, e := range gbPrivateUse {

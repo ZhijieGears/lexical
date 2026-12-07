@@ -10,6 +10,12 @@
    "note": "full-width letters, digits and space (normalize)"
   },
   {
+   "value": "／０９：＠ＡＺ［｀ａｚ｛",
+   "text": "／09：＠AZ［｀az｛",
+   "source": "https://www.unicode.org/reports/tr11/",
+   "note": "the bounds of the full-width digits and letters, which alone are folded by default"
+  },
+  {
    "value": "ｶﾞｷﾞｸﾞ ﾊﾟﾋﾟﾌﾟ ｱｲｳ｡｢ﾃｽﾄ｣､･",
    "text": "ガギグ パピプ アイウ。「テスト」、・",
    "source": "https://www.unicode.org/reports/tr11/"
