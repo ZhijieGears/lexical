@@ -240,6 +240,12 @@
    "value": "Ａ̊",
    "text": "Å",
    "source": "https://www.unicode.org/reports/tr15/"
+  },
+  {
+   "value": "𐒠𐒩 ٠٩",
+   "text": "09 09",
+   "source": "https://www.unicode.org/charts/PDF/U10480.pdf",
+   "note": "decimal digits outside the BMP (Osmanya zero and nine) and in it (Arabic-Indic), each run from zero"
   }
  ]
 }
