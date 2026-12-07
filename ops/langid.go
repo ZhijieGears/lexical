@@ -696,17 +696,19 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 	best := unknown
 	var bestScore, secondScore float64
 	for l := range n {
+		// A language found has a negative sum, so a score below 0.
+		if !found[l] {
+			continue
+		}
 		score := sums[l]
+		// equivalent mutant: CONDITIONALS_BOUNDARY: a model with an n-gram has its letters, so a language found has a unigram hit
 		if unigramCounts != nil && unigramCounts[l] > 0 {
 			score /= float64(unigramCounts[l])
-		}
-		if !found[l] || score == 0 {
-			continue
 		}
 		switch {
 		case best == unknown || score > bestScore:
 			best, bestScore, secondScore = l, score, bestScore
-		case score > secondScore:
+		case score > secondScore: // equivalent mutant: CONDITIONALS_BOUNDARY: an equal score leaves secondScore as it is
 			secondScore = score
 		}
 	}
