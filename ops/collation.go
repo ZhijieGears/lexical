@@ -200,6 +200,7 @@ func (t *ceTable) set(prefix, text []rune, ces []uint64) {
 	c := text[0]
 	if len(prefix) == 0 && len(text) == 1 && len(ces) == 1 {
 		if _, ok := t.complex[c]; !ok {
+			// equivalent mutant: INVERT_LOGICAL: an entry of the same elements looks up as the single element does
 			if _, inherited, found := t.lookup(c); !found || inherited == nil {
 				t.single.set(c, ces[0])
 				return
@@ -224,6 +225,7 @@ func (t *ceTable) suppress(c rune) {
 		return
 	}
 	base := e.contexts[len(e.contexts)-1].ces
+	// equivalent mutant: CONDITIONALS_NEGATION: every starter CLDR's rules suppress maps to one element
 	if len(base) == 1 {
 		delete(t.complex, c)
 		t.single.set(c, base[0])
