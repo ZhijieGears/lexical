@@ -1,0 +1,42 @@
+// Peak RSS of a process that loads every unit of lexical eagerly from the installed packages, or from the
+// directory given (run under
+// /usr/bin/time -f %M); not a timed reading.
+package main
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"time"
+
+	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
+	"github.com/ZhijieGears/lexical"
+)
+
+func main() {
+	cache, err := os.UserCacheDir()
+	if err != nil {
+		panic(err)
+	}
+	dir := filepath.Join(cache, "gears", "load", "lexical")
+	if err := datapack.Install(dir, lexical.Manifest); err != nil {
+		panic(err)
+	}
+	if len(os.Args) > 1 { // a directory holding only some of the installed packages
+		dir = os.Args[1]
+	}
+	start := time.Now()
+	h, _, err := lexical.New(dir, gearkit.LoadModes()["eager"])
+	if err != nil {
+		panic(err)
+	}
+	took := time.Since(start)
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	fmt.Printf("eager load %v heap %d\n", took, m.HeapAlloc)
+	runtime.KeepAlive(h)
+}

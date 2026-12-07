@@ -1,0 +1,38 @@
+Heap (runtime.MemStats.HeapAlloc after two GCs) of the collation and dates tables opened from the mapped whole packages, not timed readings; commit 1602b80, test copied into data/ as zz_mem_test.go (memory_test.go.txt), PACKS = the built packages listed in gear.yaml.
+0f2e77c8b13db8af248f275c1003d912514ad8ff6812b70dce81952e9227fa6b  collation.gpk
+6837df672419c4050f1f78fb9c0ad2b152c98945dadf034a648de80fad8bac3f  dates.gpk
+collation.gpk 3921685 bytes
+dates.gpk 165663 bytes
+go version go1.27.4 linux/amd64
+=== RUN   TestZZMemCollation
+collation loaded 1884360
+collation small tailorings 3328808
+collation zh 4375704
+collation zh-Hant 5678216
+collation zh-u-co-zhuyin 6527528
+collation zh-u-co-unihan 6565608
+collation all 9129280
+--- PASS: TestZZMemCollation (0.16s)
+=== RUN   TestZZMemDates
+dates loaded 3592
+dates common 46528
+dates all 2639096
+--- PASS: TestZZMemDates (0.02s)
+PASS
+ok  	github.com/ZhijieGears/lexical/data	0.184s
+
+== peak RSS of start-up (peak_main.go.txt built into a temporary bench/zzpeak, run under /usr/bin/time -f "peak rss %M KB"; power mode performance, not a timed reading)
+-- every unit eager, all installed packages (four runs)
+eager load 2.388917258s heap 129671968
+peak rss 1029376 KB
+eager load 2.386862312s heap 129622280
+peak rss 1061072 KB
+eager load 2.526680574s heap 129618152
+peak rss 1082608 KB
+eager load 2.486586636s heap 129709464
+peak rss 1035244 KB
+-- a directory holding only the 75 lingua-lang-* packages (the unit lingua and the tables built from code)
+eager load 1.823242639s heap 82583240
+peak rss 894496 KB
+eager load 1.822581912s heap 82583912
+peak rss 881872 KB

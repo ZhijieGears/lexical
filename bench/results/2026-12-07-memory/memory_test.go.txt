@@ -1,0 +1,81 @@
+package data
+
+import (
+	"fmt"
+	"os"
+	"runtime"
+	"testing"
+	"time"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+func heap() uint64 {
+	runtime.GC()
+	runtime.GC()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	return m.HeapAlloc
+}
+
+// TestZZMemCollation gives the heap the collation takes: opened from the package in PACKS (mapped), then with the
+// tailorings that requests build as they need them, then with every tailoring built.
+func TestZZMemCollation(t *testing.T) {
+	if os.Getenv("PACKS") == "" {
+		t.Skip()
+	}
+	base := heap()
+	p, err := datapack.Open(os.Getenv("PACKS"), "collation.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := CollationOf(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fmt.Println("collation loaded", heap()-base)
+	for _, l := range []string{"en", "de", "sv", "ja", "ko", "es", "fi", "fr", "tr", "cs", "und"} {
+		c.Sort(ops.SortOptions{Language: l}, []string{"a"})
+	}
+	fmt.Println("collation small tailorings", heap()-base)
+	for _, l := range []string{"zh", "zh-Hant", "zh-u-co-zhuyin", "zh-u-co-unihan"} {
+		c.Sort(ops.SortOptions{Language: l}, []string{"a"})
+		fmt.Println("collation", l, heap()-base)
+	}
+	if err := c.Check(); err != nil {
+		t.Fatal(err)
+	}
+	fmt.Println("collation all", heap()-base)
+	runtime.KeepAlive(c)
+	runtime.KeepAlive(p)
+}
+
+// TestZZMemDates gives the heap the dates take: opened from the package in PACKS (mapped), then with the locales of
+// 11 common languages built, then with all locales built.
+func TestZZMemDates(t *testing.T) {
+	if os.Getenv("PACKS") == "" {
+		t.Skip()
+	}
+	base := heap()
+	p, err := datapack.Open(os.Getenv("PACKS"), "dates.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, err := DatesOf(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fmt.Println("dates loaded", heap()-base)
+	ref := time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
+	for _, l := range []string{"en", "zh", "de", "ja", "es", "fr", "ru", "ko", "pt", "it", "ar"} {
+		d.Normalize(ops.DateOptions{Language: l, Reference: ref}, "4 December 2026")
+	}
+	fmt.Println("dates common", heap()-base)
+	for r := range p.Rows() {
+		d.Normalize(ops.DateOptions{Language: p.Value(r, "locale"), Reference: ref}, "4 December 2026")
+	}
+	fmt.Println("dates all", heap()-base)
+	runtime.KeepAlive(d)
+	runtime.KeepAlive(p)
+}
