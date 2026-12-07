@@ -396,6 +396,7 @@ func (k *collator) key(ces []uint64, dst []byte) []byte {
 	secs, cases, ters := k.secs[:0], k.cases[:0], k.ters[:0]
 	defer func() { k.secs, k.cases, k.ters = secs, cases, ters }()
 	var segStart int
+	// equivalent mutant: CONDITIONALS_BOUNDARY: the variable top, one below a group's start, is no character's primary
 	variable := func(p uint32) bool { return s.shifted && p != 0 && p <= s.variableTop && p > mergeSeparatorP }
 	for i := 0; i < len(ces); i++ {
 		ce := ces[i]
@@ -425,7 +426,7 @@ func (k *collator) key(ces []uint64, dst []byte) []byte {
 			}
 		}
 		if s.caseLevel {
-			skip := lower32 <= 0xffff
+			skip := lower32 <= 0xffff // equivalent mutant: CONDITIONALS_BOUNDARY: no tertiary weight is 0xFFFF
 			if s.strength == strPrimary {
 				skip = p == 0
 			}
