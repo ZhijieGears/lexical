@@ -34,8 +34,8 @@ func TestIndexesAreWHATWGs(t *testing.T) {
 }
 
 // The encoders give, for every code point but the surrogates, the bytes of the WHATWG encoders of 2024-09-18 (sections
-// 11.1.2, 12.3.2 and 13.1.2, the index pointers of index-big5, index-euc-kr and index-jis0208 as they read), and ? for
-// one they cannot encode: the SHA-256 of the whole output.
+// 11 to 13, the index pointers of index-big5, index-euc-kr, index-jis0208 and index-iso-2022-jp-katakana as they read
+// them), and ? for one they cannot encode: the SHA-256 of the whole output.
 func TestEncodersAreWHATWGs(t *testing.T) {
 	var b strings.Builder
 	for r := rune(0); r <= 0x10FFFF; r++ {
@@ -51,6 +51,9 @@ func TestEncodersAreWHATWGs(t *testing.T) {
 		"big5":      {encodeBig5, "9a901d614297d136e15463901006e390159e86b330f8cd798691001e6ac36ee4"},
 		"euc-kr":    {encodeEUCKR, "f34d46722a11a65c209815bf37993a4221bd990f7c7bda8adf48f13c5264d3c3"},
 		"shift_jis": {encodeShiftJIS, "da77a1e30c53e5634a65ee1ce1596803d23e86d01b2c7f6987b0690d3082d576"},
+		"euc-jp":    {encodeEUCJP, "352d8cdaefd5fcc106f0844b2dfb1ca7a1f3c397eae45485ce6dae3c78903ab1"},
+		// One string: the encoder switches between ASCII, Roman and JIS X 0208 as the code points need.
+		"iso-2022-jp": {encodeISO2022JP, "2c3ad01a57252def8e1748dd48318b67d35e3c23129aa798dce57414c300a0c2"},
 	} {
 		out, _ := c.encode(all)
 		sum := sha256.Sum256(out)
