@@ -66,8 +66,8 @@ var files = []file{
 	},
 	{
 		name: "sort-texts.json", operation: "sortTexts",
-		note:    "Expected orders come from Intl.Collator of Node.js 24 (ICU 78.3, CLDR 48) with sensitivity base for primary and accent for secondary, equal texts kept in their order (tests/sources/icu/sort-texts.json). The last list, 1000 texts, is for the performance target.",
-		vectors: []string{"icu/sort-texts.json"},
+		note:    "Expected orders come from Intl.Collator of Node.js 24 (ICU 78.3, CLDR 48) with sensitivity base for primary and accent for secondary, equal texts kept in their order (tests/sources/icu/sort-texts.json, and for every tailoring the strings its rules name, tests/sources/icu/sort-tailorings.json). The list of 1000 texts is for the performance target.",
+		vectors: []string{"icu/sort-texts.json", "icu/sort-tailorings.json"},
 		units:   []unit{{"Chinese by pinyin (collation)", first}},
 		shape: func(c m) m {
 			req := m{"values": c["value"]}
