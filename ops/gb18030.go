@@ -406,10 +406,9 @@ func buildGB() *gbTable {
 		}
 		t.decode[p] = r
 	}
+	// index-gb18030 has BMP code points only.
 	for p := len(t.decode) - 1; p >= 0; p-- {
-		if r := t.decode[p]; r < 0x10000 {
-			t.encode[r] = uint16(p + 1)
-		}
+		t.encode[t.decode[p]] = uint16(p + 1)
 	}
 	return t
 }
@@ -442,7 +441,7 @@ func gbRangesPointer(r rune) uint32 {
 // The gb18030 decoder of the WHATWG Encoding Standard, section 10.2.1, including where a failed sequence resumes.
 func decodeGB18030(b []byte) string {
 	t := gbTables.get()
-	out := make([]byte, 0, len(b)*3/2)
+	out := make([]byte, 0, len(b)*3/2) // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	for i := 0; i < len(b); {
 		c := b[i]
 		switch {
