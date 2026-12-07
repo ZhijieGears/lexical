@@ -475,7 +475,7 @@ func decodeGB18030(b []byte) string {
 			}
 			p := ((uint32(c-0x81)*10+uint32(c2-0x30))*126+uint32(b[i+2]-0x81))*10 + uint32(b[i+3]-0x30)
 			r := gbRangesCode(p)
-			if r < 0 {
+			if r < 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: a range starts at U+0080, never U+0000
 				r = utf8.RuneError
 			}
 			out = utf8.AppendRune(out, r)
@@ -488,7 +488,7 @@ func decodeGB18030(b []byte) string {
 			continue
 		}
 		out = utf8.AppendRune(out, utf8.RuneError)
-		if c2 < 0x80 {
+		if c2 < 0x80 { // equivalent mutant: CONDITIONALS_BOUNDARY: 0x80 is a trail byte, taken above
 			i++
 		} else {
 			i += 2
