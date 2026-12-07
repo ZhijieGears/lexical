@@ -344,6 +344,16 @@
   },
   {
    "params": {
+    "encoding": "shift_jis"
+   },
+   "value": "od+BQJ/84ED8S4l+iYA=",
+   "text": "｡ﾟ　滌漾黑円園",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "single bytes 0xA1 and 0xDF, lead bytes 0x81, 0x9F, 0xE0 and 0xFC, trail bytes 0x7E and 0x80 (index-jis0208 pointers 0, 5827, 5828, 11103, 1566, 1567)"
+  },
+  {
+   "params": {
     "encoding": "euc-jp"
    },
    "value": "xvzL3LjsjrFB",

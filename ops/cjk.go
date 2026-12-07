@@ -187,10 +187,10 @@ func decodeShiftJIS(b []byte) string {
 		func(c byte) bool { return c >= 0x81 && c <= 0x9F || c >= 0xE0 && c <= 0xFC },
 		func(lead, c byte, d *decodeBuf) bool {
 			offset, leadOffset := 0x40, 0x81
-			if c >= 0x7F {
+			if c >= 0x7F { // equivalent mutant: CONDITIONALS_BOUNDARY: 0x7F is no trail byte, refused below
 				offset = 0x41
 			}
-			if lead >= 0xA0 {
+			if lead >= 0xA0 { // equivalent mutant: CONDITIONALS_BOUNDARY: 0xA0 is no lead byte
 				leadOffset = 0xC1
 			}
 			if (c < 0x40 || c > 0x7E) && (c < 0x80 || c > 0xFC) {
