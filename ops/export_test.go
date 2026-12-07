@@ -18,3 +18,6 @@ func (c *Collation) AddRules(key, rules string) {
 	c.ruleKeys[key] = true
 	c.rules[key] = rules
 }
+
+// TertiaryBefore is the tertiary weight the root has just below p, s, t (ICU's CollationRootElements::getTertiaryBefore).
+func (c *Collation) TertiaryBefore(p, s, t uint32) uint32 { return c.elements.tertiaryBefore(p, s, t) }

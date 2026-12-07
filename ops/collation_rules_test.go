@@ -110,3 +110,15 @@ func TestTailoringLeavesTheRootAsItWas(t *testing.T) {
 		t.Errorf("root order %v after the tailoring, %v before", after, before)
 	}
 }
+
+// The tertiary before a secondary-ignorable element is the next lower one of its secondary in the root, as ICU's
+// CollationRootElements::getTertiaryBefore gives it: below the caron [, 90, 20] of ǆ (FractionalUCA.txt) the caron
+// [, 90, 05]; below the one tertiary-ignorable element [, , 3D 02] nothing.
+func TestTertiaryBeforeIgnorables(t *testing.T) {
+	c := released(t)
+	for _, k := range []struct{ s, t, want uint32 }{{0x9000, 0x2000, 0x0500}, {0, 0x3d02, 0}} {
+		if got := c.TertiaryBefore(0, k.s, k.t); got != k.want {
+			t.Errorf("TertiaryBefore(0, %04x, %04x) = %04x, want %04x", k.s, k.t, got, k.want)
+		}
+	}
+}
