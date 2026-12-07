@@ -560,6 +560,26 @@
   },
   {
    "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyRAISEbKEI=",
+   "text": "　",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "ESC $ @ selects JIS X 0208 as ESC $ B does"
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "QRs=",
+   "text": "A�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "an escape at the end is an error"
+  },
+  {
+   "params": {
     "encoding": "utf-8"
    },
    "value": "77u/5Lit",

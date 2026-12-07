@@ -86,6 +86,16 @@
   },
   {
    "params": {
+    "encoding": "big5"
+   },
+   "value": "A𐀀",
+   "data": "QT8=",
+   "unmappable": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "U+10000, the first code point past the BMP, is in no index"
+  },
+  {
+   "params": {
     "encoding": "euc-kr"
    },
    "value": "한글A갂",

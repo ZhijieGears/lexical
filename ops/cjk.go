@@ -378,7 +378,7 @@ type pointerOf struct {
 }
 
 func (m *pointerOf) set(r rune, p int) {
-	if r < 0x10000 {
+	if r < 0x10000 { // equivalent mutant: CONDITIONALS_BOUNDARY: no index has U+10000
 		m.bmp[r] = uint16((p + 1) & 0xFFFF)
 	} else {
 		m.other[r] = p
@@ -397,7 +397,7 @@ func (m *pointerOf) get(r rune) (int, bool) {
 func reverse(t []rune, from int, skip func(p int) bool) *pointerOf {
 	m := &pointerOf{other: map[rune]int{}}
 	for p := len(t) - 1; p >= from; p-- {
-		if t[p] >= 0 && (skip == nil || !skip(p)) {
+		if t[p] >= 0 && (skip == nil || !skip(p)) { // equivalent mutant: CONDITIONALS_BOUNDARY: no index has U+0000
 			m.set(t[p], p)
 		}
 	}
@@ -410,7 +410,7 @@ var big5Encode = lazy[*pointerOf]{build: func() *pointerOf {
 	t := big5Index.get()
 	m := reverse(t, (0xA1-0x81)*157, nil)
 	for _, r := range []rune{0x2550, 0x255E, 0x2561, 0x256A, 0x5341, 0x5345} {
-		for p := len(t) - 1; p >= 0; p-- {
+		for p := len(t) - 1; p >= 0; p-- { // equivalent mutant: CONDITIONALS_BOUNDARY: index-big5 has nothing at 0
 			if t[p] == r {
 				m.set(r, p)
 				break
