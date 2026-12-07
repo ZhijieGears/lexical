@@ -3,9 +3,11 @@ package ops_test
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -119,6 +121,27 @@ func TestTertiaryBeforeIgnorables(t *testing.T) {
 	for _, k := range []struct{ s, t, want uint32 }{{0x9000, 0x2000, 0x0500}, {0, 0x3d02, 0}} {
 		if got := c.TertiaryBefore(0, k.s, k.t); got != k.want {
 			t.Errorf("TertiaryBefore(0, %04x, %04x) = %04x, want %04x", k.s, k.t, got, k.want)
+		}
+	}
+}
+
+// Rules and their imports nest at most eight deep (zz3 through zz9 under the rules built here); any number may follow one another, and an import
+// cycle is refused instead of looping.
+func TestRuleImportsNestBounded(t *testing.T) {
+	c := released(t)
+	for i := 1; i <= 8; i++ {
+		c.AddRules(fmt.Sprintf("zz%d/standard", i), fmt.Sprintf("[import zz%d]&a<x%d", i+1, i))
+	}
+	c.AddRules("zz9/standard", "&a<y")
+	c.AddRules("zy/standard", "[import zy]")
+	for rules, ok := range map[string]bool{
+		"[import zz3]":                   true,
+		"[import zz2]":                   false,
+		strings.Repeat("[import de]", 9): true,
+		"[import zy]":                    false,
+	} {
+		if _, err := c.SortWithRules(rules, []string{"a", "b"}); (err == nil) != ok {
+			t.Errorf("%s: error %v", rules, err)
 		}
 	}
 }
