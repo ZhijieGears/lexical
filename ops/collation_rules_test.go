@@ -86,3 +86,27 @@ func TestRulesOrderAsICU(t *testing.T) {
 		}
 	}
 }
+
+// A tailoring that changes a root contraction builds on copies of the root's entries: the root order stays as it was.
+func TestTailoringLeavesTheRootAsItWas(t *testing.T) {
+	c := released(t)
+	list := []string{"й", "b", "и", "a", "й"}
+	root := func() []int {
+		r, err := c.Sort(ops.SortOptions{Language: "und"}, list)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return r.Order
+	}
+	before := root()
+	order, err := c.SortWithRules("&a<й", list)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if order[1] != 0 && order[1] != 4 {
+		t.Fatalf("&a<й did not move й after a: %v", order)
+	}
+	if after := root(); !slices.Equal(before, after) {
+		t.Errorf("root order %v after the tailoring, %v before", after, before)
+	}
+}
