@@ -19,11 +19,12 @@ type trieBuilder struct {
 }
 
 func newTrieBuilder() *trieBuilder {
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: the root's value is never read, every walk takes a rune first
 	return &trieBuilder{runes: [][]rune{{0}}, count: [][]uint16{{0}}, value: [][]int32{{-1}}}
 }
 
-// add adds the next key, which sorts after every key added before, and gives its value, the number of keys before it.
-func (b *trieBuilder) add(key string) int32 {
+// add adds the next key, which sorts after every key added before; its value is the number of keys before it.
+func (b *trieBuilder) add(key string) {
 	depth, common := 0, true
 	for _, r := range key {
 		if common && depth < len(b.path) && b.path[depth] == r {
@@ -47,7 +48,6 @@ func (b *trieBuilder) add(key string) int32 {
 	b.path = b.path[:depth]
 	b.value[depth][len(b.value[depth])-1] = b.keys
 	b.keys++
-	return b.keys - 1
 }
 
 func (b *trieBuilder) done() *runeTrie {

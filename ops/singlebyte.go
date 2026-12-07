@@ -180,9 +180,8 @@ func decodeUTF16(b []byte, bigEndian bool) string {
 			}
 			out = utf8.AppendRune(out, utf8.RuneError)
 			return string(out)
-		case u >= 0xDC00 && u <= 0xDFFF:
-			out = utf8.AppendRune(out, utf8.RuneError)
 		default:
+			// A trail surrogate without its lead is an error: AppendRune writes U+FFFD for any surrogate.
 			out = utf8.AppendRune(out, u)
 		}
 	}
