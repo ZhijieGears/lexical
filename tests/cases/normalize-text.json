@@ -173,6 +173,12 @@
    "source": "https://www.unicode.org/reports/tr44/"
   },
   {
+   "value": "a\r\rb\r",
+   "text": "a\n\nb",
+   "source": "https://www.unicode.org/reports/tr44/",
+   "note": "two CRs are two line breaks; a CR at the end is a line break"
+  },
+  {
    "value": "\n\n  first  \n \n\n\n  second \n\n",
    "text": "first\n\nsecond",
    "source": "https://www.unicode.org/reports/tr44/"
