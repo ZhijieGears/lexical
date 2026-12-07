@@ -394,7 +394,7 @@ func buildGB() *gbTable {
 			r = 0x3000
 		case lead >= 0xA1 && lead <= 0xA7 && trail <= 0xA0:
 			r = 0xE4C6 + rune(lead-0xA1)*96 + rune(trail-0x40)
-			if trail > 0x7F {
+			if trail > 0x7F { // equivalent mutant: CONDITIONALS_BOUNDARY: no pointer has trail byte 0x7F
 				r--
 			}
 		case isSpecial || r == utf8.RuneError:
