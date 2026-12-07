@@ -65,3 +65,12 @@ func TestDateNamesTakeOneKindEach(t *testing.T) {
 		t.Errorf("names\n got %v\nwant %v", got, want)
 	}
 }
+
+// stripDiacritics removes exactly the block U+0300–U+036F.
+func TestStripDiacriticsTakesTheWholeBlockOnly(t *testing.T) {
+	for in, want := range map[string]string{"è": "e", "aͯ": "a", "aͰ": "aͰ", "a˿": "a˿", "ő": "o"} {
+		if got := stripDiacritics(in); got != want {
+			t.Errorf("stripDiacritics(%+q) = %+q, want %+q", in, got, want)
+		}
+	}
+}
