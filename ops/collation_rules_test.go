@@ -1,0 +1,88 @@
+package ops_test
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
+	"github.com/ZhijieGears/lexical"
+	"github.com/ZhijieGears/lexical/data"
+	"github.com/ZhijieGears/lexical/internal/casejson"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+// released is the collation of the released package, installed where gear_test.go's TestMain installs the packages.
+func released(t *testing.T) *ops.Collation {
+	t.Helper()
+	cache, err := os.UserCacheDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(lexical.Manifest)
+	dir := filepath.Join(cache, "gears", "test", "lexical", hex.EncodeToString(sum[:8]))
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := datapack.Install(dir, lexical.Manifest); err != nil {
+		t.Fatal(err)
+	}
+	p, err := datapack.Open(dir, "collation.gpk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := data.CollationOf(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return c
+}
+
+// Check, run when the package is built, builds every collation type the package holds and refuses rules ICU refuses.
+func TestCheckBuildsEveryType(t *testing.T) {
+	c := released(t)
+	if err := c.Check(); err != nil {
+		t.Fatal(err)
+	}
+	c.AddRules("zz/standard", "&[last implicit]<x")
+	if err := c.Check(); err == nil {
+		t.Error("rules resetting to [last implicit], which ICU refuses, pass the check")
+	}
+}
+
+// TestRulesOrderAsICU builds collations from rule strings over the root of the released collation package, covering
+// the rule syntax and reset positions the CLDR tailorings do not use, and compares them with ICU4J 78.3
+// (tests/sources/icu/collation-rules.json): the same order, or an error where ICU refuses the rules.
+func TestRulesOrderAsICU(t *testing.T) {
+	c := released(t)
+	b, err := os.ReadFile(filepath.Join("..", "tests", "sources", "icu", "collation-rules.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct {
+		Cases []struct {
+			Rules string   `json:"rules"`
+			Value []string `json:"value"`
+			Order []int    `json:"order"`
+			Error string   `json:"error"`
+		} `json:"cases"`
+	}
+	if err := casejson.Decode(b, &f); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range f.Cases {
+		order, err := c.SortWithRules(k.Rules, k.Value)
+		switch {
+		case k.Error != "" && err == nil:
+			t.Errorf("%q: no error, ICU: %s", k.Rules, k.Error)
+		case k.Error == "" && err != nil:
+			t.Errorf("%q: %v", k.Rules, err)
+		case k.Error == "" && !slices.Equal(order, k.Order):
+			t.Errorf("%q: order %v, ICU %v", k.Rules, order, k.Order)
+		}
+	}
+}

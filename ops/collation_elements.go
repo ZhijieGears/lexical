@@ -127,21 +127,13 @@ func (e *rootElements) primaryBefore(p uint32) uint32 {
 	return prev
 }
 
-func (e *rootElements) isPrimary(p uint32) bool {
-	if _, ok := slices.BinarySearch(e.primaries, p); ok {
-		return true
-	}
-	if p >= e.hanFirst && p <= e.hanLast {
-		return hanPrimary(hanIndexOfPrimary(p)) == p
-	}
-	return false
-}
-
+// firstCEWithPrimaryAtLeast is called with the start of a script group, a primary of the root list or one between them,
+// never one of the implicit Han primaries.
 func (e *rootElements) firstCEWithPrimaryAtLeast(p uint32) uint64 {
 	if p == 0 {
 		return 0
 	}
-	if !e.isPrimary(p) {
+	if _, ok := slices.BinarySearch(e.primaries, p); !ok {
 		p = e.primaryAfter(p)
 	}
 	return uint64(p)<<32 | commonSecAndTer

@@ -641,7 +641,7 @@ func (p *ruleParser) setting() error {
 			}
 		case "import":
 			locale, typ := importTag(v)
-			rules, found := b.c.rulesText(collationKeyName(locale, typ))
+			rules, found := b.c.importRules(locale, typ)
 			if !found {
 				return p.fail("[import " + v + "] names no rules")
 			}
@@ -731,6 +731,26 @@ func parseCharSet(set []rune) ([]rune, error) {
 		out = append(out, c)
 	}
 	return out, nil
+}
+
+// importRules finds the rules an [import] names as ICU 78.1's CollationLoader does: the locale falls back by its CLDR
+// parent or by truncation to root, and the first locale on the way with rules of the type gives them.
+func (c *Collation) importRules(locale, typ string) (string, bool) {
+	for name := locale; ; {
+		if rules, ok := c.rulesText(collationKeyName(name, typ)); ok {
+			return rules, true
+		}
+		if name == "root" {
+			return "", false
+		}
+		if p, ok := c.parents[name]; ok {
+			name = p
+		} else if k := strings.LastIndexByte(name, '_'); k >= 0 {
+			name = name[:k]
+		} else {
+			name = "root"
+		}
+	}
 }
 
 func importTag(tag string) (string, string) {
@@ -1420,23 +1440,4 @@ func (b *builder) makeTailoredCEs() error {
 		b.nodes[i].weight, b.nodes[i].prev, b.nodes[i].next = f.p, int32(f.s&0xffff), int32(f.t&0xffff)
 	}
 	return nil
-}
-
-// CollationImports gives the locales whose rules the rules import ([import …], UTS #35 part 5, section 3.12).
-func CollationImports(rules string) []string {
-	var out []string
-	for rest := rules; ; {
-		i := strings.Index(rest, "[import ")
-		if i < 0 {
-			return out
-		}
-		rest = rest[i+len("[import "):]
-		j := strings.IndexByte(rest, ']')
-		if j < 0 {
-			return out
-		}
-		locale, _ := importTag(strings.TrimSpace(rest[:j]))
-		out = append(out, locale)
-		rest = rest[j:]
-	}
 }

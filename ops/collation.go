@@ -466,6 +466,8 @@ func (c *Collation) appendCEs(dst []uint64, t *ceTable, cps []rune, numeric bool
 	return dst
 }
 
+// match gives the context with the longest prefix that before ends with; the contexts run from the longest prefix to
+// the empty one, which every entry has.
 func (e *ceEntry) match(before []rune) *ceContext {
 	for i := range e.contexts {
 		p := e.contexts[i].prefix
@@ -473,7 +475,7 @@ func (e *ceEntry) match(before []rune) *ceContext {
 			return &e.contexts[i]
 		}
 	}
-	return &e.contexts[len(e.contexts)-1]
+	panic("a collation entry without its context of no prefix")
 }
 
 // appendNumeric follows ICU 78.1 CollationIterator::appendNumericCEs and appendNumericSegmentCEs

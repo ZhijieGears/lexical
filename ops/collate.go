@@ -47,6 +47,11 @@ func (c *Collation) Sort(o SortOptions, values []string) (gen.SortResult, error)
 	if err != nil {
 		return gen.SortResult{}, err
 	}
+	return gen.SortResult{Order: k.sort(values)}, nil
+}
+
+func (k *collator) sort(values []string) []int {
+	c := k.c
 	var buf []byte
 	ends := make([]int, len(values))
 	var cps []rune
@@ -68,7 +73,7 @@ func (c *Collation) Sort(o SortOptions, values []string) (gen.SortResult, error)
 		order[i] = i
 	}
 	slices.SortStableFunc(order, func(a, b int) int { return bytes.Compare(keys[a], keys[b]) })
-	return gen.SortResult{Order: order}, nil
+	return order
 }
 
 func (c *Collation) collator(o SortOptions) (*collator, error) {

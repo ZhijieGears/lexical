@@ -1,0 +1,123 @@
+// Writes, for every collation type of every locale in the collation package, the strings its rules name with a sample
+// and random pairs of them, and lexical's order of them. Build it as a main package outside the repository with a
+// replace of github.com/ZhijieGears/lexical to it; usage: sort-tailorings <data dir with collation.gpk> > jobs.json; then
+// node sort-tailorings.js jobs.json icu.json; python3 sort-tailorings.py jobs.json icu.json (rewrites the cases of sort-tailorings.json).
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"math/rand"
+	"os"
+	"slices"
+	"strings"
+
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
+	"github.com/ZhijieGears/lexical/data"
+	"github.com/ZhijieGears/lexical/ops"
+)
+
+type job struct {
+	Tag     string   `json:"tag"`
+	Strings []string `json:"strings"`
+	Order   []int    `json:"order"`
+}
+
+var bcpCollationType = map[string]string{"phonebook": "phonebk", "traditional": "trad", "dictionary": "dict", "gb2312han": "gb2312"}
+
+func ruleStrings(rules string) []string {
+	var out []string
+	for _, line := range strings.Split(rules, "\n") {
+		if i := strings.IndexByte(line, '#'); i >= 0 {
+			line = line[:i]
+		}
+		if strings.Contains(line, "[") {
+			continue
+		}
+		f := strings.FieldsFunc(line, func(r rune) bool { return strings.ContainsRune("&<=*,;|/' \t\r", r) })
+		for _, s := range f {
+			if strings.HasPrefix(s, `\u`) || strings.ContainsRune(s, '-') {
+				continue
+			}
+			rs := []rune(s)
+			if len(rs) <= 4 {
+				out = append(out, s)
+			}
+			for _, r := range rs {
+				out = append(out, string(r))
+			}
+		}
+	}
+	return out
+}
+
+func main() {
+	p, err := datapack.Open(os.Args[1], "collation.gpk")
+	if err != nil {
+		panic(err)
+	}
+	c, err := data.CollationOf(p)
+	if err != nil {
+		panic(err)
+	}
+	limit := 160
+	sample := strings.Fields("a b c d e h i l n o r s t u y z A C H L O Z 0 1 9 10 ä ö ü å æ ø é è ñ ç ß ł č š ž ı İ ğ ş ā ǎ - , . ' ( @ & + / € 中 一 阿 张 日 ア あ カ が ー 가 각 α Α а б ё я ა א ع ก")
+	rules := map[string]string{}
+	for r := range p.Rows() {
+		if p.Value(r, "kind") == "rules" {
+			k := p.Value(r, "key")
+			rows := p.Find("rule", k, nil)
+			rules[k] = p.Value(rows[0], "value")
+		}
+	}
+	keys := slices.Sorted(func(yield func(string) bool) {
+		for k := range rules {
+			if !yield(k) {
+				return
+			}
+		}
+	})
+	rng := rand.New(rand.NewSource(1))
+	var jobs []job
+	for _, k := range keys {
+		loc, typ, _ := strings.Cut(k, "/")
+		if strings.HasPrefix(typ, "private") || strings.HasPrefix(typ, "search") {
+			continue
+		}
+		tag := strings.ReplaceAll(loc, "_", "-")
+		if tag == "root" {
+			tag = "und"
+		}
+		if typ != "standard" {
+			b := typ
+			if v, ok := bcpCollationType[typ]; ok {
+				b = v
+			}
+			tag += "-u-co-" + b
+		}
+		rs := ruleStrings(rules[k])
+		slices.Sort(rs)
+		rs = slices.Compact(rs)
+		rng.Shuffle(len(rs), func(i, j int) { rs[i], rs[j] = rs[j], rs[i] })
+		if len(rs) > limit {
+			rs = rs[:limit]
+		}
+		strs := append(rs, sample...)
+		n := len(strs)
+		for i := 0; i < 40; i++ {
+			strs = append(strs, strs[rng.Intn(n)]+strs[rng.Intn(n)])
+		}
+		slices.Sort(strs)
+		strs = slices.Compact(strs)
+		rng.Shuffle(len(strs), func(i, j int) { strs[i], strs[j] = strs[j], strs[i] })
+		r, err := c.Sort(ops.SortOptions{Language: tag}, strs)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, k, err)
+			continue
+		}
+		jobs = append(jobs, job{Tag: tag, Strings: strs, Order: r.Order})
+	}
+	b, _ := json.Marshal(jobs)
+	os.Stdout.Write(b)
+}
