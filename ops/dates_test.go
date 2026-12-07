@@ -74,3 +74,18 @@ func TestStripDiacriticsTakesTheWholeBlockOnly(t *testing.T) {
 		}
 	}
 }
+
+// A name matches where a space or the end follows it, or where it and the next character are both of scripts written
+// without spaces.
+func TestDateNameMatchNeedsABoundary(t *testing.T) {
+	l := entriesLocale(DateLocaleData{Labels: map[string]byte{"年": 'y', "ab": 'd'}})
+	for text, want := range map[string]bool{"年": true, "年 ab": true, "年月": true, "年ab": false, "abc": false, "ab年": false} {
+		if _, ok := l.match(text, 0); ok != want {
+			t.Errorf("match(%q) = %v, want %v", text, ok, want)
+		}
+	}
+}
+
+func entriesLocale(data DateLocaleData) *dateLocale {
+	return NewDates(func(string) (DateLocaleData, bool) { return data, true }).locale([]string{"xx"})
+}

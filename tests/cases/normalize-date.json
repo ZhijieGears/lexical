@@ -362,6 +362,60 @@
    "value": "2026年年12月4日"
   },
   {
+   "params": {
+    "language": "ja",
+    "reference": "2026-12-05"
+   },
+   "reason": "unrecognized",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "26年12月4日"
+  },
+  {
+   "date": "0999-12-04",
+   "params": {
+    "language": "en-US",
+    "reference": "2026-12-05"
+   },
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "12/4/999"
+  },
+  {
+   "params": {
+    "language": "ja",
+    "reference": "2026-12-05"
+   },
+   "reason": "no-year",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "4日"
+  },
+  {
+   "date": "0001-01-01",
+   "params": {
+    "language": "en-US",
+    "reference": "2026-12-05"
+   },
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "0001-01-01"
+  },
+  {
+   "date": "9999-12-31",
+   "params": {
+    "language": "en-US",
+    "reference": "2026-12-05"
+   },
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "9999-12-31"
+  },
+  {
+   "params": {
+    "language": "en-US",
+    "reference": "2026-12-05"
+   },
+   "reason": "invalid-date",
+   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html",
+   "value": "0000-01-01"
+  },
+  {
    "date": "2026-12-04",
    "params": {
     "language": "en-US",
@@ -5328,9 +5382,126 @@
    },
    "source": "reference",
    "value": "30.11.99"
+  },
+  {
+   "date": "2026-12-04",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "གཟའ་སྤེན་པ་, སྤྱི་ལོ་༢༠༢༦ ཟླ་བཅུ་གཉིས་པ་ ཚེས་༠༤"
+  },
+  {
+   "date": "2026-12-04",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "སྤྱི་ལོ་༢༠༢༦ ཟླ་བཅུ་གཉིས་པ་ ཚེས་ ༠༤"
+  },
+  {
+   "date": "2026-12-04",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "སྤྱི་ལོ་༢༠༢༦ ཟླ་12 ཚེས་༠༤"
+  },
+  {
+   "date": "2026-12-04",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "༢༠༢༦-༡༢-༠༤"
+  },
+  {
+   "date": "2026-12",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "༢༠༢༦ ཟླ་བཅུ་གཉིས་པ་"
+  },
+  {
+   "date": "2026-03-07",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "གཟའ་ཉི་མ་, སྤྱི་ལོ་༢༠༢༦ ཟླ་གསུམ་པ་ ཚེས་༠༧"
+  },
+  {
+   "date": "2026-03-07",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "སྤྱི་ལོ་༢༠༢༦ ཟླ་གསུམ་པ་ ཚེས་ ༠༧"
+  },
+  {
+   "date": "2026-03-07",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "སྤྱི་ལོ་༢༠༢༦ ཟླ་༣ ཚེས་༠༧"
+  },
+  {
+   "date": "2026-03-07",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "༢༠༢༦-༠༣-༠༧"
+  },
+  {
+   "date": "1999-11-30",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "གཟའ་ལྷག་པ་, སྤྱི་ལོ་༡༩༩༩ ཟླ་བཅུ་གཅིག་པ་ ཚེས་༣༠"
+  },
+  {
+   "date": "1999-11-30",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "སྤྱི་ལོ་༡༩༩༩ ཟླ་བཅུ་གཅིག་པ་ ཚེས་ ༣༠"
+  },
+  {
+   "date": "1999-11-30",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "སྤྱི་ལོ་༡༩༩༩ ཟླ་༡༡ ཚེས་༣༠"
+  },
+  {
+   "date": "1999-11-30",
+   "params": {
+    "language": "dz",
+    "reference": "2026-12-05"
+   },
+   "source": "reference",
+   "value": "༡༩༩༩-༡༡-༣༠"
   }
  ],
  "echo": [],
- "note": "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar (tests/sources/icu/normalize-date.json); two-digit years are read against the reference 2026-12-05.",
+ "note": "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 46 locales with the Gregorian calendar (tests/sources/icu/normalize-date.json); two-digit years are read against the reference 2026-12-05.",
  "operation": "normalizeDate"
 }

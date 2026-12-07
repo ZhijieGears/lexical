@@ -51,7 +51,7 @@ var files = []file{
 	},
 	{
 		name: "normalize-date.json", operation: "normalizeDate",
-		note:    "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar (tests/sources/icu/normalize-date.json); two-digit years are read against the reference 2026-12-05.",
+		note:    "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 46 locales with the Gregorian calendar (tests/sources/icu/normalize-date.json); two-digit years are read against the reference 2026-12-05.",
 		vectors: []string{"own/normalize-date.json", "icu/normalize-date.json"},
 		units:   []unit{{"ISO 8601 in en-US (dates)", first}},
 	},

@@ -358,5 +358,59 @@
   "value": "2026年年12月4日",
   "reason": "unrecognized",
   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "ja",
+   "reference": "2026-12-05"
+  },
+  "value": "26年12月4日",
+  "reason": "unrecognized",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "12/4/999",
+  "date": "0999-12-04",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "ja",
+   "reference": "2026-12-05"
+  },
+  "value": "4日",
+  "reason": "no-year",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "0001-01-01",
+  "date": "0001-01-01",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "9999-12-31",
+  "date": "9999-12-31",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "en-US",
+   "reference": "2026-12-05"
+  },
+  "value": "0000-01-01",
+  "reason": "invalid-date",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
  }
 ]
