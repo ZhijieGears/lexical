@@ -121,12 +121,12 @@ func singleByteTable(name gen.Encoding) *singleByte {
 }
 
 func (t *singleByte) decodeBytes(b []byte) string {
-	out := make([]byte, 0, len(b)*2)
+	out := make([]byte, 0, len(b)*2) // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	for _, c := range b {
 		if c < 0x80 {
 			out = append(out, c)
 		} else {
-			out = utf8.AppendRune(out, t.decode[c-0x80])
+			out = utf8.AppendRune(out, t.decode[c-0x80]) // equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: c+0x80 is the same byte
 		}
 	}
 	return string(out)

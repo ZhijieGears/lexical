@@ -85,6 +85,7 @@ func (p *Pinyin) syllable(s string) uint16 {
 	return i
 }
 
+// NewPinyin takes the readings of each character and the reading of each phrase, a word of two or more characters.
 func NewPinyin(chars map[rune][]string, phrases map[string]string) *Pinyin {
 	p := &Pinyin{index: map[string]uint16{}, chars: make(map[rune]uint32, len(chars))}
 	for r, rs := range chars {
@@ -147,7 +148,7 @@ func (p *Pinyin) Convert(o PinyinOptions, s string) gen.PinyinResult {
 		out.Syllables = append(out.Syllables, gen.PinyinSyllable{Char: char, Pinyin: styled, Readings: rs})
 	}
 	for i := 0; i < len(s); {
-		if n, v, ok := p.phrases.match(s[i:]); ok && utf8.RuneCountInString(s[i:i+n]) > 1 {
+		if n, v, ok := p.phrases.match(s[i:]); ok {
 			k := 0
 			for _, c := range s[i : i+n] {
 				rs, _ := p.readingsOf(c)
