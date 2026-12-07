@@ -370,7 +370,7 @@ func (c *Collation) reorderRanges(codes []string) ([]reorderRange, error) {
 		ranges = append(ranges, reorderRange{start: start, limit: limit, offset: next - int64(start)})
 		next += int64(limit - start)
 	}
-	sort.Slice(ranges, func(a, b int) bool { return ranges[a].start < ranges[b].start })
+	sort.Slice(ranges, func(a, b int) bool { return ranges[a].start < ranges[b].start }) // equivalent mutant: CONDITIONALS_BOUNDARY: starts differ
 	return ranges, nil
 }
 
@@ -383,6 +383,7 @@ func (k *collator) reorderPrimary(p uint32) uint32 {
 	if len(r) == 0 || p < r[0].start || p >= r[len(r)-1].limit {
 		return p
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: a group's first primary is only its U+FDD1 marker's, not a character's
 	i := sort.Search(len(r), func(i int) bool { return r[i].limit > p })
 	return uint32(int64(p) + r[i].offset) //nolint:gosec // a group moves to where another group was
 }
