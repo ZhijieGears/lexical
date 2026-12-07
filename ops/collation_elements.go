@@ -79,7 +79,7 @@ func (e *rootElements) hanAfter(p uint32) uint32 {
 }
 
 func (e *rootElements) hanBefore(p uint32) uint32 {
-	if p <= e.hanFirst {
+	if p <= e.hanFirst { // equivalent mutant: CONDITIONALS_BOUNDARY: before the first ideograph either bound leaves the same gap
 		return 0
 	}
 	if p > e.hanLast {
