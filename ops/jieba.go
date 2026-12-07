@@ -632,14 +632,17 @@ func (j *Jieba) posViterbi(obs []rune, emit func([]rune, string)) {
 		prevV, curV = curV, prevV
 		prevStates, curStates = curStates, prevStates
 	}
-	state := -1
-	for _, y := range prevStates {
-		if state < 0 || prevV[y] > prevV[state] || prevV[y] == prevV[state] && m.rank[y] > m.rank[state] {
+	// Every character has a state, so prevStates is never empty.
+	state := prevStates[0]
+	for _, y := range prevStates[1:] {
+		higher := prevV[y] > prevV[state]
+		// equivalent mutant: CONDITIONALS_BOUNDARY: ranks differ between states
+		if higher || prevV[y] == prevV[state] && m.rank[y] > m.rank[state] {
 			state = y
 		}
 	}
 	path := make([]int, n)
-	for t := n - 1; t >= 0 && state >= 0; t-- {
+	for t := n - 1; t >= 0; t-- {
 		path[t] = state
 		state = int(back[t*ns+state])
 	}
