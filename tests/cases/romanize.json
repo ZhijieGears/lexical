@@ -937,10 +937,10 @@
    "source": "https://en.wikipedia.org/wiki/ISO_9"
   },
   {
-   "value": "за́мок",
-   "text": "zámok",
+   "value": "за̀мок",
+   "text": "zàmok",
    "source": "https://en.wikipedia.org/wiki/ISO_9",
-   "note": "the stress mark has no ISO 9 letter and is copied (the result is in NFC)"
+   "note": "а with a grave accent has no ISO 9 letter: the accent is copied (the result is in NFC)"
   }
  ]
 }
