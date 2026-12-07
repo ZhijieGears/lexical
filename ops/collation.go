@@ -349,13 +349,13 @@ func hanPrimary(i int) uint32 {
 }
 
 func (c *Collation) hanPrimaries() (first, last uint32) {
-	return hanPrimary(0), hanPrimary(c.hanCount - 1)
+	return hanPrimary(0), hanPrimary(c.hanCount - 1) // equivalent mutant: ARITHMETIC_BASE: past the last ideograph no character has a primary
 }
 
 // unassignedPrimary follows ICU 78.1 Collation::unassignedPrimaryFromCodePoint (collation.cpp), with the lead byte of
 // the unassigned range of FractionalUCA.txt of CLDR 48.0.
 func unassignedPrimary(r rune) uint32 {
-	n := uint32(r&0x1fffff) + 1
+	n := uint32(r&0x1fffff) + 1 // equivalent mutant: ARITHMETIC_BASE: shifting every unassigned code point keeps their order
 	p := 2 + n%18*14
 	n /= 18
 	p |= (2 + n%254) << 8
