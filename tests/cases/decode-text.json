@@ -150,6 +150,16 @@
   },
   {
    "params": {
+    "encoding": "gb18030"
+   },
+   "value": "QYEw/g==",
+   "text": "A�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "three bytes of a four-byte sequence at the end, the third 0xFE, are one error"
+  },
+  {
+   "params": {
     "encoding": "gbk"
    },
    "value": "xOOAouM=",
