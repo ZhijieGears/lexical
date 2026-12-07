@@ -550,6 +550,16 @@
   },
   {
    "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyRCCn4hIQobKEI=",
+   "text": "���",
+   "replacements": 3,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "in the lead byte state 0x0A is an error, 0x7E 0x21 has no code point, and 0x0A as a trail byte is an error"
+  },
+  {
+   "params": {
     "encoding": "utf-8"
    },
    "value": "77u/5Lit",
