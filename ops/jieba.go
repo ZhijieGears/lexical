@@ -468,7 +468,7 @@ func possegSkip(s []rune) int {
 // re.split with a capturing pattern, without the empty pieces (https://docs.python.org/3/library/re.html#re.split).
 func splitPieces(s []rune, match func([]rune) int, each func([]rune)) {
 	from := 0
-	for i := 0; i < len(s); {
+	for i := 0; i < len(s); { // equivalent mutant: CONDITIONALS_BOUNDARY: nothing matches the empty rest
 		if n := match(s[i:]); n > 0 {
 			if i > from {
 				each(s[from:i])
