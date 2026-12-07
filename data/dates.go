@@ -29,6 +29,8 @@ const cldrJSONVersion = "48.0.0"
 
 var datesPackage = build.Recipe{
 	License: "Unicode-3.0",
+	// CLDR releases twice a year (https://cldr.unicode.org/index/process).
+	Updates: "P6M",
 	Attribution: "Unicode CLDR " + cldrJSONVersion + " (cldr-json), Copyright Unicode, Inc., licensed under the " +
 		"Unicode License v3 (https://www.unicode.org/license.txt)",
 	Snapshot: true,

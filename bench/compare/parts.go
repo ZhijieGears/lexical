@@ -58,7 +58,6 @@ type Candidate struct {
 	Footprint string
 	Prepare   func(c map[string]any) any
 	Run       func(in any) any
-	Same      bool
 }
 
 func (c Candidate) Input(k map[string]any) any {
@@ -69,12 +68,10 @@ func (c Candidate) Input(k map[string]any) any {
 }
 
 type Part struct {
-	Name  string
-	Input []string
-	Check func(got any, k map[string]any) bool
-	// Candidates list the timed candidates first: devkit/go v0.13.4's bench.Part names a sub-benchmark by its index,
-	// the index bench/list prints.
+	Name       string
+	Input      []string
 	Candidates []Candidate
+	Check      func(got any, k map[string]any) bool
 }
 
 func Find(names []string) ([]Part, error) {
@@ -200,14 +197,6 @@ var Parts = []Part{
 	}},
 }
 
-func (p Part) Timed() []Candidate {
-	return slices.DeleteFunc(slices.Clone(p.Candidates), func(c Candidate) bool { return c.Footprint == "" })
-}
-
-func (p Part) OwnIndex() int {
-	return slices.IndexFunc(p.Timed(), func(c Candidate) bool { return c.Name == Own })
-}
-
 func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	src, err := cases.Of(p.Name)
 	if err != nil {
@@ -216,16 +205,18 @@ func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	return src.Read(p.Name, root)
 }
 
-func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
-	timed := p.Timed()
-	out := make([]bench.Candidate, len(timed))
-	for i, c := range timed {
-		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+	var out []bench.Candidate
+	for i, c := range p.Candidates {
+		if c.Footprint == "" {
+			continue
+		}
+		b := bench.Candidate{Index: i, Calls: make([]func(), len(cs))}
 		for j, k := range cs {
 			in := c.Input(k)
-			out[i].Calls[j] = func() { c.Run(in) }
-			out[i].Pass[j] = p.Passes(c, in, k, echo)
+			b.Calls[j] = func() { c.Run(in) }
 		}
+		out = append(out, b)
 	}
 	return out
 }

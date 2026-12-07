@@ -22,20 +22,22 @@ models: []
 data:
   - name: collation
     format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/lexical/releases/download/data/collation/2026.12.05/collation.gpk
-    size: 3921685
-    sha256: 0f2e77c8b13db8af248f275c1003d912514ad8ff6812b70dce81952e9227fa6b
+    version: "2026.12.05.2"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/collation/2026.12.05.2/collation.gpk
+    size: 3921705
+    sha256: 3c195cd2e45566e0e90d3d64621de464fdceb84d0bf4e2cc55b9a8a2b958b029
     license: Unicode-3.0
     attribution: "Unicode CLDR 48 root collation (FractionalUCA.txt) and collation tailorings, Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+    updates: P6M
   - name: dates
     format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/lexical/releases/download/data/dates/2026.12.05/dates.gpk
-    size: 165663
-    sha256: 6837df672419c4050f1f78fb9c0ad2b152c98945dadf034a648de80fad8bac3f
+    version: "2026.12.05.2"
+    release: https://github.com/ZhijieGears/lexical/releases/download/data/dates/2026.12.05.2/dates.gpk
+    size: 165683
+    sha256: c56e0718ccf84bf6be8420f7cc4e2aab977c26ca31388b13c47bc2dd8be8ddef
     license: Unicode-3.0
     attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+    updates: P6M
   - name: ipadic-lang-ja
     format: 1
     version: "2026.12.05"

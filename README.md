@@ -48,6 +48,15 @@
 | `lingua` | lingua-go v1.4.0 的 75 种语言的字母一到四元组模型，每种语言一个包（protocol buffer 读成行：它的概率表，再按字节序排好的 n 元组与概率的行号）；不收五元组。75 个包共 138.1 MB，装上的语言在加载时合成一个识别器（单位 `lingua`） | Apache-2.0（包里带着 LICENSE 全文）；署名同上 | 改 `data/lingua.go` 的 `linguaTag`，再 `fetch`、`build`，同上；用 `bench/results/2026-12-05-lingua/` 的程序与改过的新版 lingua-go 重新对照，照 `tests/sources/lingua-go/` 重新写出参照的输出，再 `go run ./tests/make tests` |
 | `collation` | CLDR 48 的根排序表 FractionalUCA.txt、136 个语言的排序规则与排序的上级语言（supplementalData.xml）；按规则集索引；包 3.9 MB | Unicode License v3；署名同上 | 改 `data/collation.go` 的 `cldrTag`，按新版 `common/collation/` 改 `cldrCollationLocales`，再 `fetch`、`build`，同上；包建好时把每种规则都建一遍，建不了的不出包。再照 `bench/results/2026-12-05-collation/` 的 `verify_test.go.txt` 与 `compare.js` 对照新版的 CollationTest 与 ICU |
 
+## 跟随的上游
+
+自己写的部分照下面的上游写；查到新版本时照上表的“怎样更新”换版本，重跑对照与用例。
+
+- 排序与日期：CLDR 每年发布两次（https://cldr.unicode.org/index/process），collation 与 dates 的包带 `updates: P6M`，版本日期过了半年，健康检查就把它们列为可能过期；每次 CLDR 发布后对照一次，同时换用对照的 ICU 与 Node.js。
+- 规范化与全角半角：Unicode 每年 9 月发布一版，UAX #11 与 NormalizationTest 随它变；随 golang.org/x/text 升到新的 Unicode 版本时一起对照。
+- 字符集转换：WHATWG Encoding Standard 是活标准，GB 18030 按国家标准的修订；每年查一次 Encoding Standard 的变更记录。
+- 繁简转换（OpenCC）、拼音（pinyin-data、phrase-pinyin-data）、分词（jieba、MeCab 与 mecab-ipadic）、语言识别（lingua-go）、转写的标准（修正黑本式、韩国罗马字标记法、ISO 9、BGN/PCGN）：都没有固定的发布周期，每年查一次有没有新版本。
+
 ## 性能目标
 
 服务的需求：launchpad 在同一进程里调，用在表单与导入的文本、检索前的处理上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
