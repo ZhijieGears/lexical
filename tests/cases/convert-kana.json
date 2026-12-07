@@ -34,6 +34,24 @@
    "value": "漢字かな ABC",
    "text": "漢字カナ ABC",
    "source": "https://www.unicode.org/charts/PDF/U3040.pdf"
+  },
+  {
+   "params": {
+    "to": "katakana"
+   },
+   "value": "ぁゖ",
+   "text": "ァヶ",
+   "source": "https://www.unicode.org/charts/PDF/U3040.pdf",
+   "note": "the first and last hiragana letters U+3041 and U+3096"
+  },
+  {
+   "params": {
+    "to": "hiragana"
+   },
+   "value": "ァヶ",
+   "text": "ぁゖ",
+   "source": "https://www.unicode.org/charts/PDF/U3040.pdf",
+   "note": "the first and last katakana with a hiragana, U+30A1 and U+30F6"
   }
  ]
 }

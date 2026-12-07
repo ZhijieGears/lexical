@@ -136,6 +136,12 @@
    "note": "ヷ ヸ ヹ ヺ are ヴァ ヴィ ヴェ ヴォ (https://www.unicode.org/charts/PDF/U30A0.pdf)"
   },
   {
+   "value": "ふぁ ゖ",
+   "text": "fa ke",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
+   "note": "ファ fa in hiragana (U+3041 ぁ); the small ゖ (U+3096) is written as ケ ke"
+  },
+  {
    "params": {
     "japanese": "kunrei"
    },
