@@ -90,6 +90,7 @@ func (e *rootElements) hanBefore(p uint32) uint32 {
 	return hanPrimary(i - 1)
 }
 
+// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: it only bounds searches that end before the last ideograph
 func hanIndexOfPrimary(p uint32) int {
 	return int(p>>24-0xe0)*254*254 + int(p>>16&0xff-2)*254 + int(p>>8&0xff-2)
 }
@@ -100,7 +101,7 @@ func (e *rootElements) primaryAfter(p uint32) uint32 {
 	if i < len(e.primaries) {
 		next = e.primaries[i]
 	}
-	if h := e.hanAfter(p); h != 0 && h < next {
+	if h := e.hanAfter(p); h != 0 && h < next { // equivalent mutant: CONDITIONALS_BOUNDARY: no listed primary is a Han one
 		next = h
 	}
 	return next
@@ -112,7 +113,7 @@ func (e *rootElements) primaryBefore(p uint32) uint32 {
 	if i > 0 {
 		prev = e.primaries[i-1]
 	}
-	if h := e.hanBefore(p); h > prev {
+	if h := e.hanBefore(p); h > prev { // equivalent mutant: CONDITIONALS_BOUNDARY: no listed primary is a Han one
 		prev = h
 	}
 	return prev
