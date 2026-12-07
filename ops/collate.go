@@ -452,9 +452,9 @@ func (k *collator) key(ces []uint64, dst []byte) []byte {
 				switch {
 				case t == commonWeight16:
 					t = 0x8500
-				case lower32 > 0xffff:
+				case lower32 > 0xffff: // equivalent mutant: CONDITIONALS_BOUNDARY: no lower 32 bits are 0xFFFF
 					t ^= 0xc000
-					if t < 0xc500 {
+					if t < 0xc500 { // equivalent mutant: CONDITIONALS_BOUNDARY: 0xC500 comes only from the common weight, taken above
 						t -= 0x4000
 					}
 				default:

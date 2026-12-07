@@ -42419,6 +42419,78 @@
   },
   {
    "order": [
+    6,
+    7,
+    8,
+    3,
+    0,
+    4,
+    1,
+    5,
+    2
+   ],
+   "request": {
+    "language": "en-u-kc",
+    "values": [
+     "ǆ",
+     "ǅ",
+     "Ǆ",
+     "dž",
+     "Dž",
+     "DŽ",
+     "dz",
+     "Dz",
+     "DZ"
+    ]
+   },
+   "source": "reference"
+  },
+  {
+   "order": [
+    5,
+    2,
+    4,
+    1,
+    3,
+    0
+   ],
+   "request": {
+    "language": "en-u-kc-kf-upper",
+    "values": [
+     "ǆ",
+     "ǅ",
+     "Ǆ",
+     "dž",
+     "Dž",
+     "DŽ"
+    ]
+   },
+   "source": "reference"
+  },
+  {
+   "order": [
+    5,
+    4,
+    2,
+    1,
+    3,
+    0
+   ],
+   "request": {
+    "language": "en-u-kf-upper",
+    "values": [
+     "ǆ",
+     "ǅ",
+     "Ǆ",
+     "dž",
+     "Dž",
+     "DŽ"
+    ]
+   },
+   "source": "reference"
+  },
+  {
+   "order": [
     0,
     1,
     5,

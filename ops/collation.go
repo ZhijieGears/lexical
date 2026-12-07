@@ -102,6 +102,7 @@ func (m *ceMap) get(c rune) (uint64, bool) {
 func (m *ceMap) set(c rune, ce uint64) {
 	i := int(c >> 8)
 	if i >= len(m.pages) {
+		// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: more pages are only more nil pages
 		m.pages = append(m.pages, make([]*[256]uint64, i+1-len(m.pages))...)
 	}
 	if m.pages[i] == nil {

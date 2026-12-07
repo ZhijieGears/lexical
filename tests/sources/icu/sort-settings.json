@@ -2879,6 +2879,75 @@
   },
   {
    "params": {
+    "language": "en-u-kc"
+   },
+   "value": [
+    "ǆ",
+    "ǅ",
+    "Ǆ",
+    "dž",
+    "Dž",
+    "DŽ",
+    "dz",
+    "Dz",
+    "DZ"
+   ],
+   "order": [
+    6,
+    7,
+    8,
+    3,
+    0,
+    4,
+    1,
+    5,
+    2
+   ]
+  },
+  {
+   "params": {
+    "language": "en-u-kc-kf-upper"
+   },
+   "value": [
+    "ǆ",
+    "ǅ",
+    "Ǆ",
+    "dž",
+    "Dž",
+    "DŽ"
+   ],
+   "order": [
+    5,
+    2,
+    4,
+    1,
+    3,
+    0
+   ]
+  },
+  {
+   "params": {
+    "language": "en-u-kf-upper"
+   },
+   "value": [
+    "ǆ",
+    "ǅ",
+    "Ǆ",
+    "dž",
+    "Dž",
+    "DŽ"
+   ],
+   "order": [
+    5,
+    4,
+    2,
+    1,
+    3,
+    0
+   ]
+  },
+  {
+   "params": {
     "language": "en-u-kc",
     "strength": "primary"
    },
