@@ -57,7 +57,7 @@ func CanonicalDateText(s string) string {
 	for _, r := range s {
 		kind := none
 		switch {
-		case r >= '0' && r <= '9':
+		case r >= '0' && r <= '9': // equivalent mutant: CONDITIONALS_BOUNDARY: '0' and '9' are Nd, read as the same digit below
 			kind = digit
 		case unicode.Is(unicode.Nd, r):
 			v, _ := digitValue(r)

@@ -29,3 +29,39 @@ func TestDatesRememberAbsentLocalesUpToABound(t *testing.T) {
 		t.Errorf("past 4096 remembered names, yy was read %d times, want every time (2)", reads["yy"])
 	}
 }
+
+// entriesOf lists the names a locale's data gives, each as its kinds: m<month>, l, or i.
+func entriesOf(t *testing.T, data DateLocaleData) map[string][]string {
+	t.Helper()
+	d := NewDates(func(string) (DateLocaleData, bool) { return data, true })
+	l := d.locale([]string{"xx"})
+	out := map[string][]string{}
+	for _, es := range l.entries {
+		for _, e := range es {
+			k := string(e.kind)
+			if e.kind == 'm' {
+				k += fmt.Sprint(e.month)
+			}
+			out[e.text] = append(out[e.text], k)
+		}
+	}
+	return out
+}
+
+// A word is one kind of name: a month before a label before an ignored word; a month or ignored word without its
+// diacritics is added only when it stands for one month, clashes with no stripped ignored word and is no name already.
+func TestDateNamesTakeOneKindEach(t *testing.T) {
+	got := entriesOf(t, DateLocaleData{
+		Months: map[string]int{"mai": 5, "março": 3, "márz": 3, "jún": 6, "jûn": 7, "dé": 12, "fé": 2, "gé": 1, "séc": 9, "sec": 10},
+		Labels: map[string]byte{"mai": 'y', "marco": 'd'},
+		Ignore: map[string]bool{"mai": true, "le": true, "dé": true, "fe": true, "gè": true, "hé": true, "ün": true},
+	})
+	want := map[string][]string{
+		"mai": {"m5"}, "março": {"m3"}, "márz": {"m3"}, "marz": {"m3"}, "jún": {"m6"}, "jûn": {"m7"},
+		"dé": {"m12"}, "fé": {"m2"}, "gé": {"m1"}, "marco": {"l"}, "le": {"i"}, "fe": {"i"}, "gè": {"i"},
+		"hé": {"i"}, "he": {"i"}, "ün": {"i"}, "un": {"i"}, "séc": {"m9"}, "sec": {"m10"},
+	}
+	if fmt.Sprint(got) != fmt.Sprint(want) {
+		t.Errorf("names\n got %v\nwant %v", got, want)
+	}
+}
