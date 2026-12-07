@@ -410,6 +410,16 @@
   },
   {
    "params": {
+    "encoding": "euc-jp"
+   },
+   "value": "/qE=",
+   "text": "�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "lead byte 0xFE has no code points; with its trail byte it is one error"
+  },
+  {
+   "params": {
     "encoding": "iso-2022-jp"
    },
    "value": "GyRCRnxLXBsoQkE=",

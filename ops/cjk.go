@@ -211,7 +211,7 @@ func decodeShiftJIS(b []byte) string {
 
 func decodeEUCJP(b []byte) string {
 	t0208, t0212 := jis0208Index.get(), jis0212Index.get()
-	d := decodeBuf{out: make([]byte, 0, len(b)*2)}
+	d := decodeBuf{out: make([]byte, 0, len(b)*2)} // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	for i := 0; i < len(b); i++ {
 		c := b[i]
 		switch {
@@ -277,7 +277,7 @@ const (
 
 func decodeISO2022JP(b []byte) string {
 	t := jis0208Index.get()
-	d := decodeBuf{out: make([]byte, 0, len(b)*2)}
+	d := decodeBuf{out: make([]byte, 0, len(b)*2)} // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	state, outState := isoASCII, isoASCII
 	var lead byte
 	output := false
