@@ -484,6 +484,46 @@
    "params": {
     "language": "zh"
    },
+   "value": "今年增长50%左右",
+   "words": [
+    {
+     "text": "今年"
+    },
+    {
+     "text": "增长"
+    },
+    {
+     "text": "50%"
+    },
+    {
+     "text": "左右"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
+   "value": "利率是3.25%了",
+   "words": [
+    {
+     "text": "利率"
+    },
+    {
+     "text": "是"
+    },
+    {
+     "text": "3.25%"
+    },
+    {
+     "text": "了"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
    "value": "𠀀𠀁中文𪚥",
    "words": [
     {
