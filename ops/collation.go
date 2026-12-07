@@ -215,7 +215,7 @@ func (t *ceTable) set(prefix, text []rune, ces []uint64) {
 		x.suffixes = map[string][]uint64{}
 	}
 	x.suffixes[string(text[1:])] = slices.Clone(ces)
-	x.longest = max(x.longest, len(text)-1)
+	x.longest = max(x.longest, len(text)-1) // equivalent mutant: ARITHMETIC_BASE: longest only bounds the suffix search
 }
 
 func (t *ceTable) suppress(c rune) {
@@ -294,9 +294,14 @@ func NewCollation(d CollationData) (*Collation, error) {
 		c.han = append(c.han, hanRange{first: r[0], last: r[1], index: c.hanCount})
 		c.hanCount += int(r[1]-r[0]) + 1
 	}
-	sort.Slice(c.han, func(i, j int) bool { return c.han[i].first < c.han[j].first })
-	if len(c.groups) < 2 || !sort.SliceIsSorted(c.groups, func(i, j int) bool { return c.groups[i].Start < c.groups[j].Start }) {
-		return nil, fmt.Errorf("collation groups missing or out of order")
+	sort.Slice(c.han, func(i, j int) bool { return c.han[i].first < c.han[j].first }) // equivalent mutant: CONDITIONALS_BOUNDARY: firsts differ
+	if len(c.groups) < 2 {
+		return nil, fmt.Errorf("collation groups missing")
+	}
+	for i := 1; i < len(c.groups); i++ {
+		if c.groups[i].Start <= c.groups[i-1].Start {
+			return nil, fmt.Errorf("collation groups out of order")
+		}
 	}
 	var all [][]uint64
 	for _, m := range d.Mappings {
@@ -318,7 +323,7 @@ func NewCollation(d CollationData) (*Collation, error) {
 			c.hanGroupStart = g.Start
 		}
 		if slices.Contains(g.Codes, "symbol") {
-			c.variableTop = g.Start - 1
+			c.variableTop = g.Start - 1 // equivalent mutant: ARITHMETIC_BASE: no character's primary is within one of a group's start
 		}
 	}
 	if c.hanGroupStart == 0 || c.variableTop == 0 {
