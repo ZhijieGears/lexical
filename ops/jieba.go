@@ -336,6 +336,7 @@ func (j *Jieba) cutDAG(s []rune, tags bool, emit func([]rune, string)) {
 			if node, ok = j.trie.child(node, s[i]); !ok {
 				break
 			}
+			// equivalent mutant: CONDITIONALS_BOUNDARY: the jieba-lang-zh dictionary has no word of frequency 0
 			if v := j.trie.value[node]; v >= 0 && j.freq[v] > 0 {
 				ends = append(ends, i)
 				freqs = append(freqs, j.freq[v])
@@ -351,11 +352,13 @@ func (j *Jieba) cutDAG(s []rune, tags bool, emit func([]rune, string)) {
 	score := make([]float64, n+1)
 	next := make([]int, n+1)
 	for idx := n - 1; idx >= 0; idx-- {
-		best, bestX := math.Inf(-1), -1
+		// Every position has an edge, so bestX is always set; edges come by ascending end.
+		best, bestX := math.Inf(-1), 0
 		for e := starts[idx]; e < starts[idx+1]; e++ {
 			f := max(freqs[e], 1)
 			v := math.Log(float64(f)) - j.logTotal + score[ends[e]+1]
-			if bestX < 0 || v > best || v == best && ends[e] > bestX {
+			// equivalent mutant: CONDITIONALS_BOUNDARY: ends differ, and a later edge has the larger end a tie takes anyway
+			if v > best || v == best && ends[e] > bestX {
 				best, bestX = v, ends[e]
 			}
 		}

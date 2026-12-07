@@ -597,6 +597,30 @@
     "language": "zh"
    },
    "source": "reference",
+   "value": "我在1号店买东西",
+   "words": [
+    {
+     "text": "我"
+    },
+    {
+     "text": "在"
+    },
+    {
+     "text": "1号店"
+    },
+    {
+     "text": "买"
+    },
+    {
+     "text": "东西"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
+   "source": "reference",
    "value": "𠀀𠀁中文𪚥",
    "words": [
     {
