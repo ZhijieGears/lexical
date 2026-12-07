@@ -136,10 +136,28 @@
    "note": "ヷ ヸ ヹ ヺ are ヴァ ヴィ ヴェ ヴォ (https://www.unicode.org/charts/PDF/U30A0.pdf)"
   },
   {
-   "value": "ふぁ ゖ",
-   "text": "fa ke",
+   "value": "ふぁ ゖ ヶ",
+   "text": "fa ke ke",
    "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
-   "note": "ファ fa in hiragana (U+3041 ぁ); the small ゖ (U+3096) is written as ケ ke"
+   "note": "ファ fa in hiragana (U+3041 ぁ); the small ゖ ヶ (U+3096, U+30F6) are written as ケ ke"
+  },
+  {
+   "value": "カーー んー",
+   "text": "kāー nー",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
+   "note": "ー lengthens a vowel once; after n and after a long vowel it is copied"
+  },
+  {
+   "value": "あった あっ きっあ",
+   "text": "atta a kia",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
+   "note": "note 4: っ doubles the consonant that follows; before a vowel or at the end it is not written"
+  },
+  {
+   "value": "ぜんあく んだ",
+   "text": "zen'aku nda",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
+   "note": "note 3: n' before a vowel"
   },
   {
    "params": {
@@ -486,6 +504,12 @@
    "value": "부산 2024",
    "text": "busan 2024",
    "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
+  },
+  {
+   "value": "가́",
+   "text": "gá",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+   "note": "a combining mark after hangul is copied (the result is in NFC)"
   },
   {
    "value": "놓는 쌓네",
@@ -974,6 +998,12 @@
    "text": "abvg",
    "source": "https://en.wikipedia.org/wiki/ISO_9",
    "note": "a run that ends the text"
+  },
+  {
+   "value": "к̨ лʼ",
+   "text": "k̀ ĺ",
+   "source": "https://en.wikipedia.org/wiki/ISO_9",
+   "note": "letters written with a combining mark or the modifier apostrophe"
   }
  ]
 }

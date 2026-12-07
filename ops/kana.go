@@ -175,20 +175,20 @@ func romanizeKana(sys kanaSystem, run []rune) string {
 		i++
 	}
 	circumflex := sys != hepburn
-	out := make([]byte, 0, len(units)*3)
+	out := make([]byte, 0, len(units)*3) // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	lastVowel := func() byte {
 		if len(out) > 0 && strings.IndexByte("aiueo", out[len(out)-1]) >= 0 {
 			return out[len(out)-1]
 		}
 		return 0
 	}
-	long := false
+	// A lengthened vowel is written with a macron or circumflex, which is not a vowel lastVowel reads, so a long vowel
+	// is never lengthened again.
 	for i, u := range units {
 		switch u.kana {
 		case [2]rune{prolongedSound}:
-			if v := lastVowel(); v != 0 && !long {
+			if v := lastVowel(); v != 0 {
 				out = append(out[:len(out)-1], longVowel(v, circumflex)...)
-				long = true
 			} else {
 				out = utf8.AppendRune(out, prolongedSound)
 			}
@@ -202,17 +202,15 @@ func romanizeKana(sys kanaSystem, run []rune) string {
 					out = append(out, next[0])
 				}
 			}
-			long = false
 			continue
 		case [2]rune{'ん'}:
 			out = append(out, 'n')
 			if i+1 < len(units) && units[i+1].latin != "" && strings.IndexByte("aiueoy", units[i+1].latin[0]) >= 0 {
 				out = append(out, '\'')
 			}
-			long = false
 			continue
 		}
-		if v := lastVowel(); v != 0 && !long && u.kana[1] == 0 {
+		if v := lastVowel(); v != 0 && u.kana[1] == 0 {
 			lengthen := false
 			switch u.kana[0] {
 			case 'あ':
@@ -226,12 +224,10 @@ func romanizeKana(sys kanaSystem, run []rune) string {
 			}
 			if lengthen {
 				out = append(out[:len(out)-1], longVowel(v, circumflex)...)
-				long = true
 				continue
 			}
 		}
 		out = append(out, u.latin...)
-		long = false
 	}
 	return string(out)
 }
