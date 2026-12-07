@@ -692,9 +692,9 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 			}
 		}
 	}
-	// bestScore and secondScore are set when the first language is taken.
-	best := unknown
-	var bestScore, secondScore float64
+	// secondScore is set from bestScore when the first language is taken.
+	best, bestScore := unknown, math.Inf(-1)
+	var secondScore float64
 	for l := range n {
 		// A language found has a negative sum, so a score below 0.
 		if !found[l] {

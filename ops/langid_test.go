@@ -67,3 +67,17 @@ func TestNewLanguageIDRefusesMoreProbabilitiesThanFit(t *testing.T) {
 		t.Error("one probability more than fit: no error")
 	}
 }
+
+// Two languages equally likely leave the text undetermined, as one model alone or a likelier one does not.
+func TestDetectLeavesATieUndetermined(t *testing.T) {
+	id, err := NewLanguageID([]LanguageModel{model("en", "0.5\n", "a 0"), model("de", "0.5\n0.25\n", "a 0", "b 1")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if l, ok := id.Detect("a", id.Installed); ok {
+		t.Errorf("Detect(a), equally likely in en and de, = %s", LinguaLanguages[l].Code)
+	}
+	if l, ok := id.Detect("b", id.Installed); !ok || LinguaLanguages[l].Code != "de" {
+		t.Errorf("Detect(b), only in de, = %v, %v", l, ok)
+	}
+}
