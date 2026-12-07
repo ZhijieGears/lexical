@@ -504,40 +504,16 @@ func (c *Collation) appendNumeric(dst []uint64, ds []uint8) []uint64 {
 	}
 }
 
+// appendNumericSegment writes a value in ICU's long form, a lead byte of its digit-pair count and then its pairs. ICU
+// writes values below 10^7 in shorter forms that sort the same way; only the order is seen here, so every value takes
+// the long form.
 func (c *Collation) appendNumericSegment(dst []uint64, ds []uint8) []uint64 {
 	np := c.numericPrimary
 	ce := func(p uint32) uint64 { return uint64(p)<<32 | commonSecAndTer }
-	if len(ds) <= 7 {
-		var value uint32
-		for _, d := range ds {
-			value = value*10 + uint32(d)
-		}
-		first, count := uint32(2), uint32(74)
-		if value < count {
-			return append(dst, ce(np|(first+value)<<16))
-		}
-		value -= count
-		first += count
-		count = 40
-		if value < count*254 {
-			return append(dst, ce(np|(first+value/254)<<16|(2+value%254)<<8))
-		}
-		value -= count * 254
-		first += count
-		count = 16
-		if value < count*254*254 {
-			p := np | (2 + value%254)
-			value /= 254
-			p |= (2 + value%254) << 8
-			value /= 254
-			p |= uint32(first+value%254) << 16
-			return append(dst, ce(p))
-		}
-	}
 	length := len(ds)
 	pairs := (length + 1) / 2
 	p := np | uint32(132-4+pairs)<<16 //nolint:gosec // at most 254 digits, so pairs <= 127
-	for ds[length-1] == 0 && ds[length-2] == 0 {
+	for length > 1 && ds[length-1] == 0 && ds[length-2] == 0 {
 		length -= 2
 	}
 	var pair uint32
