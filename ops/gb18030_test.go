@@ -34,3 +34,51 @@ func TestGB18030TablesAreWHATWGs(t *testing.T) {
 		t.Errorf("index-gb18030-ranges: sha256 %s", got)
 	}
 }
+
+// The gb18030 and GBK encoders give, for every code point but the surrogates, the bytes of the WHATWG gb18030 encoder of
+// 2024-09-18 (section 10.2.2, with its table of 18 code points and both indexes), and ? for one they cannot encode:
+// the SHA-256 of the whole output.
+func TestGB18030EncoderIsWHATWGs(t *testing.T) {
+	var b strings.Builder
+	for r := rune(0); r <= 0x10FFFF; r++ {
+		if r < 0xD800 || r > 0xDFFF {
+			b.WriteRune(r)
+		}
+	}
+	for gbk, want := range map[bool]string{
+		false: "43985ab9d7f03980817f227123baaf130f22858b34afb9d60eac2628e2ecf3b4",
+		true:  "fbc100e5fe0540093a6c7ee6f3e324e515537d0c42372ba1162c15293f8cb101",
+	} {
+		out, _ := encodeGB18030(b.String(), gbk)
+		sum := sha256.Sum256(out)
+		if got := hex.EncodeToString(sum[:]); got != want {
+			t.Errorf("GBK %v: sha256 %s, want %s", gbk, got, want)
+		}
+	}
+}
+
+// The gb18030 decoder reads every two- and four-byte sequence as the WHATWG decoder of 2024-09-18 does (section
+// 10.2.1, both indexes): the SHA-256 of the decoded text of all of them in a row.
+func TestGB18030DecoderIsWHATWGs(t *testing.T) {
+	var in []byte
+	for lead := 0x81; lead <= 0xFE; lead++ {
+		for trail := 0x40; trail <= 0xFE; trail++ {
+			if trail != 0x7F {
+				in = append(in, byte(lead), byte(trail))
+			}
+		}
+	}
+	for b1 := 0x81; b1 <= 0xFE; b1++ {
+		for b2 := 0x30; b2 <= 0x39; b2++ {
+			for b3 := 0x81; b3 <= 0xFE; b3++ {
+				for b4 := 0x30; b4 <= 0x39; b4++ {
+					in = append(in, byte(b1), byte(b2), byte(b3), byte(b4))
+				}
+			}
+		}
+	}
+	sum := sha256.Sum256([]byte(decodeGB18030(in)))
+	if got := hex.EncodeToString(sum[:]); got != "37c6a8e7fe7cb79b88ae931de7a108a0edf6436a36a64498e237215fb65621e8" {
+		t.Errorf("sha256 %s", got)
+	}
+}
