@@ -349,5 +349,14 @@
   "value": "sabado, 7 de marco de 2026",
   "date": "2026-03-07",
   "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
+ },
+ {
+  "params": {
+   "language": "ja",
+   "reference": "2026-12-05"
+  },
+  "value": "2026年年12月4日",
+  "reason": "unrecognized",
+  "source": "https://www.unicode.org/reports/tr35/tr35-dates.html"
  }
 ]
