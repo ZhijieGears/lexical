@@ -333,6 +333,6 @@
   }
  ],
  "echo": [],
- "note": "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe (tests/sources/opencc/convert-chinese.py).",
+ "note": "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe (tests/sources/opencc/convert-chinese.json).",
  "operation": "convertChinese"
 }

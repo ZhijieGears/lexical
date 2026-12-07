@@ -1,6 +1,10 @@
 {
- "operation": "convertChinese",
- "note": "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe.",
+ "reference": {
+  "name": "OpenCC",
+  "version": "1.4.2",
+  "runtime": "CPython 3.14.4, the opencc 1.4.2 Python package",
+  "settings": "opencc.OpenCC(conversion + '.json').convert(value); font_safe as include_tofu_risk_dictionaries=False on t2s.json"
+ },
  "cases": [
   {
    "params": {

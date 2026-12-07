@@ -9098,14 +9098,6 @@
   },
   {
    "params": {
-    "language": "zh-yue"
-   },
-   "reason": "unsupported-language",
-   "source": "reference",
-   "value": "佢哋聽日去香港"
-  },
-  {
-   "params": {
     "language": "cmn-Hans-CN"
    },
    "source": "reference",
@@ -9124,38 +9116,6 @@
      "text": "天安门"
     }
    ]
-  },
-  {
-   "params": {
-    "language": "en"
-   },
-   "reason": "unsupported-language",
-   "source": "reference",
-   "value": "Hello, world"
-  },
-  {
-   "params": {
-    "language": "fr"
-   },
-   "reason": "unsupported-language",
-   "source": "reference",
-   "value": "Hello, world"
-  },
-  {
-   "params": {
-    "language": "und"
-   },
-   "reason": "unsupported-language",
-   "source": "reference",
-   "value": "Hello, world"
-  },
-  {
-   "params": {
-    "language": "x-invalid-"
-   },
-   "reason": "unsupported-language",
-   "source": "reference",
-   "value": "Hello, world"
   },
   {
    "note": "Japanese (ipadic-lang-ja)",
@@ -20306,9 +20266,49 @@
      "text": "文"
     }
    ]
+  },
+  {
+   "params": {
+    "language": "zh-yue"
+   },
+   "reason": "unsupported-language",
+   "source": "reference",
+   "value": "佢哋聽日去香港"
+  },
+  {
+   "params": {
+    "language": "en"
+   },
+   "reason": "unsupported-language",
+   "source": "reference",
+   "value": "Hello, world"
+  },
+  {
+   "params": {
+    "language": "fr"
+   },
+   "reason": "unsupported-language",
+   "source": "reference",
+   "value": "Hello, world"
+  },
+  {
+   "params": {
+    "language": "und"
+   },
+   "reason": "unsupported-language",
+   "source": "reference",
+   "value": "Hello, world"
+  },
+  {
+   "params": {
+    "language": "x-invalid-"
+   },
+   "reason": "unsupported-language",
+   "source": "reference",
+   "value": "Hello, world"
   }
  ],
  "echo": [],
- "note": "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). tests/sources/jieba-mecab holds the programs. Hand cases, and Chinese and Japanese Tatoeba sentences. Sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
+ "note": "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). Hand cases (and languages the contract does not segment), and Chinese and Japanese Tatoeba sentences. Sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
  "operation": "segmentWords"
 }

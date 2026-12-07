@@ -1,0 +1,37 @@
+[
+ {
+  "params": {
+   "language": "zh-yue"
+  },
+  "value": "佢哋聽日去香港",
+  "reason": "unsupported-language"
+ },
+ {
+  "params": {
+   "language": "en"
+  },
+  "value": "Hello, world",
+  "reason": "unsupported-language"
+ },
+ {
+  "params": {
+   "language": "fr"
+  },
+  "value": "Hello, world",
+  "reason": "unsupported-language"
+ },
+ {
+  "params": {
+   "language": "und"
+  },
+  "value": "Hello, world",
+  "reason": "unsupported-language"
+ },
+ {
+  "params": {
+   "language": "x-invalid-"
+  },
+  "value": "Hello, world",
+  "reason": "unsupported-language"
+ }
+]

@@ -2993,6 +2993,6 @@
   }
  ],
  "echo": [],
- "note": "Expected orders come from Intl.Collator of Node.js 24 (ICU 78.3, CLDR 48) with sensitivity base for primary and accent for secondary, equal texts kept in their order (tests/sources/icu/sort-texts.js). The last list, 1000 texts, is for the performance target.",
+ "note": "Expected orders come from Intl.Collator of Node.js 24 (ICU 78.3, CLDR 48) with sensitivity base for primary and accent for secondary, equal texts kept in their order (tests/sources/icu/sort-texts.json). The last list, 1000 texts, is for the performance target.",
  "operation": "sortTexts"
 }

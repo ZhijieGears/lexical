@@ -2,10 +2,12 @@
 // <dir> writes cases/<file> under dir (go run ./tests/make tests from the repository root to update them).
 //
 // A reference in another runtime is kept as its output under tests/sources (launchpad docs/platform/gears.md section
-// 2.4), next to the program that wrote it: ICU 78.3 through Node.js 24.21 (icu/), the opencc 1.4.2 Python package
-// (opencc/), jieba 0.42.1 and MeCab 0.996 with mecab-ipadic 2.7.0-20070801 (jieba-mecab/), lingua-go 1.4.0 as
-// lingua-go.patch changes it (lingua-go/) and pypinyin 0.55.0 (pypinyin/); their cases have the source reference.
-// The hand cases of normalizeDate (own/) name UTS #35 as theirs. No operation echoes a field.
+// 2.4), each file headed by the reference's name, version, runtime and settings: ICU 78.3 through Node.js 24.21
+// (icu/), the opencc 1.4.2 Python package (opencc/), jieba 0.42.1 (jieba/), MeCab 0.996 with mecab-ipadic
+// 2.7.0-20070801 (mecab/), lingua-go 1.4.0 as lingua-go.patch changes it (lingua-go/) and pypinyin 0.55.0
+// (pypinyin/); their cases have the source reference. The hand cases of normalizeDate (own/) name UTS #35 as theirs;
+// those of segmentWords (own/), the contract's unsupported languages, are source reference. No operation echoes a
+// field.
 package main
 
 import (
@@ -37,7 +39,7 @@ const tatoeba = "Sentences from Tatoeba (https://tatoeba.org), licensed under CC
 var files = []file{
 	{
 		name: "convert-chinese.json", operation: "convertChinese",
-		note:    "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe (tests/sources/opencc/convert-chinese.py).",
+		note:    "Expected texts come from the opencc 1.4.2 Python package (OpenCC 1.4.2), with include_tofu_risk_dictionaries=False for font_safe (tests/sources/opencc/convert-chinese.json).",
 		vectors: []string{"opencc/convert-chinese.json"},
 		units:   []unit{{"s2t (opencc)", first}},
 	},
@@ -49,14 +51,14 @@ var files = []file{
 	},
 	{
 		name: "normalize-date.json", operation: "normalizeDate",
-		note:    "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar (tests/sources/icu/normalize-date.js); two-digit years are read against the reference 2026-12-05.",
+		note:    "Hand cases (month and weekday names also without their diacritics), and the full, long, medium and short dates (and year with month) that Intl.DateTimeFormat of Node.js 24 (ICU 78.3, CLDR 48.0) writes for 2026-12-04, 2026-03-07 and 1999-11-30 in 45 locales with the Gregorian calendar (tests/sources/icu/normalize-date.json); two-digit years are read against the reference 2026-12-05.",
 		vectors: []string{"own/normalize-date.json", "icu/normalize-date.json"},
 		units:   []unit{{"ISO 8601 in en-US (dates)", first}},
 	},
 	{
 		name: "segment-words.json", operation: "segmentWords",
-		note:    "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). tests/sources/jieba-mecab holds the programs. Hand cases, and Chinese and Japanese Tatoeba sentences. " + tatoeba,
-		vectors: []string{"jieba-mecab/segment-words.json"},
+		note:    "Chinese: expected words are what jieba 0.42.1 (jieba.cut, and jieba.posseg.cut with part_of_speech) gives. Japanese: what MeCab 0.996 (fugashi 1.5.2) gives with mecab-ipadic 2.7.0-20070801 (the ipadic 1.0.0 Python package, whose unk.def tags unknown symbols 記号-一般 where the published source has 名詞-サ変接続; the cases follow the source). Hand cases (and languages the contract does not segment), and Chinese and Japanese Tatoeba sentences. " + tatoeba,
+		vectors: []string{"jieba/segment-words.json", "mecab/segment-words.json", "own/segment-words.json"},
 		units: []unit{
 			{"Chinese (jieba-lang-zh)", func(c m) bool { return param(c, "language") == "zh" }},
 			{"Japanese (ipadic-lang-ja)", func(c m) bool { return param(c, "language") == "ja" }},
@@ -64,7 +66,7 @@ var files = []file{
 	},
 	{
 		name: "sort-texts.json", operation: "sortTexts",
-		note:    "Expected orders come from Intl.Collator of Node.js 24 (ICU 78.3, CLDR 48) with sensitivity base for primary and accent for secondary, equal texts kept in their order (tests/sources/icu/sort-texts.js). The last list, 1000 texts, is for the performance target.",
+		note:    "Expected orders come from Intl.Collator of Node.js 24 (ICU 78.3, CLDR 48) with sensitivity base for primary and accent for secondary, equal texts kept in their order (tests/sources/icu/sort-texts.json). The last list, 1000 texts, is for the performance target.",
 		vectors: []string{"icu/sort-texts.json"},
 		units:   []unit{{"Chinese by pinyin (collation)", first}},
 		shape: func(c m) m {

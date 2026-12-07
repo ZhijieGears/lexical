@@ -4,6 +4,14 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：`tests/cases/`。
+- 用例的期望值从 `tests/sources/` 来，`tests/make`（`go run ./tests/make tests`）把其中每一条原样写成用例（`TestGeneratedCasesAreCurrent` 核对），用例测试逐条与实现比，参照的每个输出都要与实现一致。别的运行时的参照只存输出，文件顶层的 `reference` 写明参照、版本、运行时与调用方式；导出 ICU、OpenCC、jieba 与 MeCab 输出的脚本不提交，见提交 2c43a8a 的 `tests/sources/`（同样的版本下重现，CPython 3.14.4 与 Node.js 24.21.0）：
+  - `icu/normalize-date.json`：ICU 78.3（Node.js 24.21.0，CLDR 48.0）的 Intl.DateTimeFormat 在 45 个语言区域写出的日期。
+  - `icu/sort-texts.json`：ICU 78.3（Node.js 24.21.0）的 Intl.Collator 给出的顺序。
+  - `opencc/convert-chinese.json`：OpenCC 1.4.2（Python 包，CPython 3.14.4）16 种转换与 font_safe 的结果。
+  - `jieba/segment-words.json`：jieba 0.42.1（CPython 3.14.4）的 jieba.cut 与 jieba.posseg.cut。
+  - `mecab/segment-words.json`：MeCab 0.996（fugashi 1.5.2，mecab-ipadic 2.7.0-20070801）的分词与词性；未知的符号照源文件的 unk.def 标 名詞-サ変接続。
+  - `lingua-go/detect-language.json`、`pypinyin/to-pinyin.json`：lingua-go 1.4.0（照 `lingua-go.patch` 改过）与 pypinyin 0.55.0 对照过的结果。
+  - `own/`：照标准与契约手写的用例（日期的 ISO 写法，分词不支持的语言）。
 - Go：`github.com/ZhijieGears/lexical`；`lexical.New(数据目录, 配置)` 实现生成的 `gen.Handler`，`Open`、`Handler`、`Manifest` 与 `New` 的签名与每个 Gear 一样，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-lexical serve --data DIR --socket PATH` 或 `--port N`；`DIR` 里放数据包 `<名字>.gpk`，缺的包只影响用它的操作（返回 `gear.data_missing`）；`--config FILE` 的 `lazy` 列出第一次用到时才加载的单位（默认都在启动时加载）：`opencc`、`pinyin`、`collation`、`dates`、`jieba-lang-zh`、`ipadic-lang-ja` 各是一个，装上的 `lingua-lang-*` 合成一个 `lingua`，代码里建的表是 `normalize`、`charset-gb18030`、`charset-cjk`、`charset-singlebyte`、`romanize`、`langid`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
@@ -40,11 +48,11 @@
 
 | 表 | 内容 | 许可与署名 | 怎样更新 |
 | --- | --- | --- | --- |
-| `dates` | CLDR 48（cldr-json 48.0.0）766 个语言区域的公历月名、星期名、纪元、日期格式与 RBNF 的数字序数后缀，每个区域一行，按区域名索引（cldr-json 的区域都已展开，不需要别的区域的）；包 165.7 KB | Unicode License v3；署名同上 | 改 `data/dates.go` 的 `cldrJSONVersion`，再 `fetch`、`build`，同上；用新版 Node.js 跑 `tests/sources/icu/normalize-date.js` 重新写出 ICU 的那部分，再 `go run ./tests/make tests` |
+| `dates` | CLDR 48（cldr-json 48.0.0）766 个语言区域的公历月名、星期名、纪元、日期格式与 RBNF 的数字序数后缀，每个区域一行，按区域名索引（cldr-json 的区域都已展开，不需要别的区域的）；包 165.7 KB | Unicode License v3；署名同上 | 改 `data/dates.go` 的 `cldrJSONVersion`，再 `fetch`、`build`，同上；用新版 Node.js 跑提交 2c43a8a 的 `tests/sources/icu/normalize-date.js` 重新写出 ICU 的那部分（`tests/sources/icu/normalize-date.json`，头部 `reference` 跟着改），再 `go run ./tests/make tests` |
 | `opencc` | OpenCC 的码表与转换配置，加上它的构建生成的五张表 | Apache-2.0；署名写在 `gear.yaml` 的 `data:`、包的元数据与 Release 说明里 | 改 `data/opencc.go` 的 `openccTag`，`go run ./data/build fetch opencc data/opencc/sources`，再 `build`，用 `list` 把版本、大小与 sha256 写进 `gear.yaml`，跑测试 |
 | `pinyin` | pinyin-data 的单字读音与 phrase-pinyin-data 的词的读音 | MIT 与 Unicode License v3（单字读音出自 Unihan）；署名同上 | 改 `data/pinyin.go` 的两个版本标签，再 `fetch`、`build`，同上 |
-| `jieba` | jieba 0.42.1 的词典 dict.txt（34.9 万词，词频与词性）与 finalseg、posseg 的概率表（Python 字面量读成行） | MIT；署名同上 | 改 `data/jieba.go` 的 `jiebaTag`，再 `fetch`、`build`，同上；照 `bench/results/2026-12-05-jieba/` 的脚本用新版 jieba 重新对照，用 `tests/sources/jieba-mecab/` 的程序重新写出参照的输出，再 `go run ./tests/make tests` |
-| `ipadic` | mecab-ipadic 2.7.0-20070801 的词表（39.2 万词，含读音等全部特征）、连接代价、字类与未知词，从 EUC-JP 按 JIS X 0208 的对应读成 UTF-8 | IPADIC 许可（NAIST 与 ICOT，允许再分发，须附它的 NO WARRANTY 一节：包里带着 COPYING 全文）；署名同上 | 新版的源文件改 `data/mecab.go` 的 `ipadicVersion`，再 `fetch`、`build`，同上；词表的读入顺序 `ipadicFileOrder` 照 `bench/results/2026-12-05-ipadic/fileorder.py` 从参照的 sys.dic 重新读出，再用那里的脚本重新对照，用 `tests/sources/jieba-mecab/` 的程序重新写出参照的输出，再 `go run ./tests/make tests` |
+| `jieba` | jieba 0.42.1 的词典 dict.txt（34.9 万词，词频与词性）与 finalseg、posseg 的概率表（Python 字面量读成行） | MIT；署名同上 | 改 `data/jieba.go` 的 `jiebaTag`，再 `fetch`、`build`，同上；照 `bench/results/2026-12-05-jieba/` 的脚本用新版 jieba 重新对照，用提交 2c43a8a 的 `tests/sources/jieba-mecab/` 的程序重新写出参照的输出（存进 `tests/sources/jieba/`，头部 `reference` 跟着改），再 `go run ./tests/make tests` |
+| `ipadic` | mecab-ipadic 2.7.0-20070801 的词表（39.2 万词，含读音等全部特征）、连接代价、字类与未知词，从 EUC-JP 按 JIS X 0208 的对应读成 UTF-8 | IPADIC 许可（NAIST 与 ICOT，允许再分发，须附它的 NO WARRANTY 一节：包里带着 COPYING 全文）；署名同上 | 新版的源文件改 `data/mecab.go` 的 `ipadicVersion`，再 `fetch`、`build`，同上；词表的读入顺序 `ipadicFileOrder` 照 `bench/results/2026-12-05-ipadic/fileorder.py` 从参照的 sys.dic 重新读出，再用那里的脚本重新对照，用提交 2c43a8a 的 `tests/sources/jieba-mecab/` 的程序重新写出参照的输出（存进 `tests/sources/mecab/`，头部 `reference` 跟着改），再 `go run ./tests/make tests` |
 | `lingua` | lingua-go v1.4.0 的 75 种语言的字母一到四元组模型，每种语言一个包（protocol buffer 读成行：它的概率表，再按字节序排好的 n 元组与概率的行号）；不收五元组。75 个包共 138.1 MB，装上的语言在加载时合成一个识别器（单位 `lingua`） | Apache-2.0（包里带着 LICENSE 全文）；署名同上 | 改 `data/lingua.go` 的 `linguaTag`，再 `fetch`、`build`，同上；用 `bench/results/2026-12-05-lingua/` 的程序与改过的新版 lingua-go 重新对照，照 `tests/sources/lingua-go/` 重新写出参照的输出，再 `go run ./tests/make tests` |
 | `collation` | CLDR 48 的根排序表 FractionalUCA.txt、136 个语言的排序规则与排序的上级语言（supplementalData.xml）；按规则集索引；包 3.9 MB | Unicode License v3；署名同上 | 改 `data/collation.go` 的 `cldrTag`，按新版 `common/collation/` 改 `cldrCollationLocales`，再 `fetch`、`build`，同上；包建好时把每种规则都建一遍，建不了的不出包。再照 `bench/results/2026-12-05-collation/` 的 `verify_test.go.txt` 与 `compare.js` 对照新版的 CollationTest 与 ICU |
 
