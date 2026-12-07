@@ -49,6 +49,7 @@ func foldWidth(r rune, all bool) rune {
 
 // Unicode assigns the decimal digits (Nd) in contiguous runs of ten, from zero up (Unicode Standard, section 4.6).
 func digitValue(r rune) (rune, bool) {
+	// equivalent mutant: CONDITIONALS_BOUNDARY, INVERT_LOGICAL: an ASCII digit would map to itself
 	if r < 0x80 || !unicode.Is(unicode.Nd, r) {
 		return 0, false
 	}

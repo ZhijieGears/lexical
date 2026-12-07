@@ -47,16 +47,16 @@
    "source": "https://www.unicode.org/reports/tr11/"
   },
   {
-   "value": "￥１００，￠",
-   "text": "￥100，￠",
+   "value": "￥１００，￠￦",
+   "text": "￥100，￠￦",
    "source": "https://www.unicode.org/reports/tr11/"
   },
   {
    "params": {
     "width": "all"
    },
-   "value": "ＡＢＣ　１２３，ａｂｃ！（）～￥｟｠",
-   "text": "ABC 123,abc!()~¥⦅⦆",
+   "value": "ＡＢＣ　１２３，ａｂｃ！（）～￥｟｠￦",
+   "text": "ABC 123,abc!()~¥⦅⦆₩",
    "source": "https://www.unicode.org/reports/tr11/"
   },
   {
