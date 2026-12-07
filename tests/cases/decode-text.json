@@ -540,6 +540,16 @@
   },
   {
    "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "fxsoSlx+fxsoSSFfGyRCISF8fhsoQkE=",
+   "text": "¥‾｡ﾟ　＂A",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "the bounds of each state: 0x7F in ASCII and Roman, 0x5C and 0x7E in Roman, 0x21 and 0x5F in katakana, the first and last index-jis0208 pointers of the 94 by 94 rows"
+  },
+  {
+   "params": {
     "encoding": "utf-8"
    },
    "value": "77u/5Lit",
