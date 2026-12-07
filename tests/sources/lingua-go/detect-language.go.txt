@@ -34,7 +34,9 @@ func main() {
 	var cases []kase
 	for _, s := range []string{"", "12345", "!!! ???", "a", "OK", "東京", "東京へ行く", "한국어", "Straße", "¿Qué?",
 		"Ελληνικά", "ŁÓDŹ", "Привет, мир!", "abc 東京 привет", "mixed 日本 語 text", "ab αβ", "ﾊﾝｶｸｶﾅ",
-		"αß", "αßß", "ααß", "ßő", "ßőő", "東 한", "東京 한국"} {
+		"αß", "αßß", "ααß", "ßő", "ßőő", "東 한", "東京 한국",
+		// exactly 120 letters, where only trigrams count
+		"Er du sikker på at Tom og Mary er klar? אל תדברו שטויות! 토마스한테 전화해요. Wo ist der Unterschied? Velkomen til slottet mitt. Mae hi'n rhy hwyr. Você é muito ingên"} {
 		cases = append(cases, detect(all, s))
 	}
 	f, _ := os.Open(os.Args[1])

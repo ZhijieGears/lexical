@@ -674,7 +674,7 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 		}
 		someFound := false
 		for l := range n {
-			if orderSum[l] < 0 {
+			if orderSum[l] < 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: a sum of 0 has no unigram hit (none has probability 1) and scores 0, skipped
 				sums[l] += orderSum[l]
 				found[l] = true
 				someFound = true
@@ -684,6 +684,7 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 			unigramCounts = make([]int, n)
 			for _, hit := range unigramHits {
 				for l := range n {
+					// equivalent mutant: CONDITIONALS_BOUNDARY: no unigram has probability 1, so a hit makes the sum negative
 					if hit[l] && (!someFound || orderSum[l] < 0) {
 						unigramCounts[l]++
 					}
@@ -691,7 +692,9 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 			}
 		}
 	}
-	best, bestScore, secondScore := unknown, math.Inf(-1), math.Inf(-1)
+	// bestScore and secondScore are set when the first language is taken.
+	best := unknown
+	var bestScore, secondScore float64
 	for l := range n {
 		score := sums[l]
 		if unigramCounts != nil && unigramCounts[l] > 0 {
