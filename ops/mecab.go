@@ -149,15 +149,13 @@ func NewMeCab(rows func(each func(kind, key, value string) error) error) (*MeCab
 		surfaces = append(surfaces, k)
 	}
 	slices.Sort(surfaces)
-	keys := make([][]rune, len(surfaces))
 	m.tokens = make([][]mecabToken, len(surfaces))
 	for i, k := range surfaces {
-		keys[i] = []rune(k)
 		if m.tokens[i], err = parse(words[k]); err != nil {
 			return nil, err
 		}
 	}
-	m.trie = newRuneTrie(keys)
+	m.trie = newRuneTrie(surfaces)
 	// char.def as CharProperty::compile of MeCab 0.996 reads it: every code starts in DEFAULT, later ranges win, and a character
 	// in several categories takes its unknown words from the first.
 	if _, ok := categories["DEFAULT"]; !ok {

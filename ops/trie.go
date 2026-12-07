@@ -1,7 +1,6 @@
 package ops
 
-import "slices"
-
+// runeTrie is laid out breadth first: the children of a node are consecutive, in rune order, from first[node].
 type runeTrie struct {
 	runes []rune
 	first []uint32
@@ -9,37 +8,73 @@ type runeTrie struct {
 	value []int32
 }
 
-func newRuneTrie(keys [][]rune) *runeTrie {
-	t := &runeTrie{runes: []rune{0}, first: []uint32{0}, count: []uint16{0}, value: []int32{-1}}
-	type span struct{ node, lo, hi, depth int }
-	queue := []span{{0, 0, len(keys), 0}}
-	for len(queue) > 0 {
-		s := queue[0]
-		queue = queue[1:]
-		lo := s.lo
-		if lo < s.hi && len(keys[lo]) == s.depth {
-			t.value[s.node] = int32(lo) //nolint:gosec // a few million keys at most
-			lo++
+// trieBuilder builds a runeTrie from keys added in ascending order, each once, without holding them: the nodes of
+// each depth are appended in key order, which is their breadth-first order, and done lays the depths end to end.
+type trieBuilder struct {
+	runes [][]rune
+	count [][]uint16
+	value [][]int32
+	path  []rune
+	keys  int32
+}
+
+func newTrieBuilder() *trieBuilder {
+	return &trieBuilder{runes: [][]rune{{0}}, count: [][]uint16{{0}}, value: [][]int32{{-1}}}
+}
+
+// add adds the next key, which sorts after every key added before, and gives its value, the number of keys before it.
+func (b *trieBuilder) add(key string) int32 {
+	depth, common := 0, true
+	for _, r := range key {
+		if common && depth < len(b.path) && b.path[depth] == r {
+			depth++
+			continue
 		}
-		t.first[s.node] = uint32(len(t.runes)) //nolint:gosec // under a few million nodes
-		for lo < s.hi {
-			r := keys[lo][s.depth]
-			hi := lo + 1
-			for hi < s.hi && keys[hi][s.depth] == r {
-				hi++
-			}
-			child := len(t.runes)
-			t.runes = append(t.runes, r)
-			t.first = append(t.first, 0)
-			t.count = append(t.count, 0)
-			t.value = append(t.value, -1)
-			t.count[s.node]++
-			queue = append(queue, span{child, lo, hi, s.depth + 1})
-			lo = hi
+		if common {
+			common = false
+			b.path = b.path[:depth]
 		}
+		if depth+1 == len(b.runes) {
+			b.runes, b.count, b.value = append(b.runes, nil), append(b.count, nil), append(b.value, nil)
+		}
+		b.count[depth][len(b.count[depth])-1]++
+		b.runes[depth+1] = append(b.runes[depth+1], r)
+		b.count[depth+1] = append(b.count[depth+1], 0)
+		b.value[depth+1] = append(b.value[depth+1], -1)
+		b.path = append(b.path, r)
+		depth++
 	}
-	t.runes, t.first, t.count, t.value = slices.Clip(t.runes), slices.Clip(t.first), slices.Clip(t.count), slices.Clip(t.value)
+	b.path = b.path[:depth]
+	b.value[depth][len(b.value[depth])-1] = b.keys
+	b.keys++
+	return b.keys - 1
+}
+
+func (b *trieBuilder) done() *runeTrie {
+	n := 0
+	for _, c := range b.count {
+		n += len(c)
+	}
+	t := &runeTrie{runes: make([]rune, 0, n), first: make([]uint32, 0, n), count: make([]uint16, 0, n), value: make([]int32, 0, n)}
+	for d := range b.count {
+		next := uint32(len(t.runes) + len(b.count[d])) //nolint:gosec // a few million nodes
+		for _, c := range b.count[d] {
+			t.first = append(t.first, next)
+			next += uint32(c)
+		}
+		t.runes, t.count, t.value = append(t.runes, b.runes[d]...), append(t.count, b.count[d]...), append(t.value, b.value[d]...)
+		b.runes[d], b.count[d], b.value[d] = nil, nil, nil
+	}
 	return t
+}
+
+// newRuneTrie builds the trie of keys in ascending order, each once; a key's value is its index in keys.
+func newRuneTrie(keys []string) *runeTrie {
+	b := newTrieBuilder()
+	for _, k := range keys {
+		b.add(k)
+	}
+	return b.done()
 }
 
 func (t *runeTrie) child(node int, r rune) int {

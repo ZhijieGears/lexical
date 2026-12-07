@@ -232,13 +232,8 @@ func LanguageIDOf(packs map[string]*datapack.Pack) (*ops.LanguageID, error) {
 	var models []ops.LanguageModel
 	for _, code := range slices.Sorted(maps.Keys(packs)) {
 		p := packs[code]
-		models = append(models, ops.LanguageModel{Code: code, Rows: func(each func(kind, value string) error) error {
-			for r := range p.Rows() {
-				if err := each(p.Value(r, "kind"), p.Value(r, "value")); err != nil {
-					return err
-				}
-			}
-			return nil
+		models = append(models, ops.LanguageModel{Code: code, Rows: p.Rows(), Row: func(row int) (kind, value string) {
+			return p.Value(row, "kind"), p.Value(row, "value")
 		}})
 	}
 	return ops.NewLanguageID(models)

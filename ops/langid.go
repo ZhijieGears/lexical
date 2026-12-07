@@ -257,16 +257,44 @@ func LinguaLanguage(code string) (int, bool) {
 const maxOrder = 4
 
 // LanguageModel is the package of one language, the lingua-go v1.4.0 models: rows of its probabilities, one per line,
-// and of its n-grams in byte order, "<n-gram> <line of its probability>" per line.
+// and of its n-grams in byte order, "<n-gram> <line of its probability>" per line. Row gives the kind and the text of
+// one of its Rows rows.
 type LanguageModel struct {
 	Code string
-	Rows func(each func(kind, value string) error) error
+	Rows int
+	Row  func(row int) (kind, value string)
 }
 
-type modelGrams struct {
+// gramReader reads the n-grams of one model in order, one row at a time, so that merging the models holds one row of
+// each instead of all of them.
+type gramReader struct {
+	model LanguageModel
 	lang  int
-	grams []string
-	probs []int
+	probs []uint32
+	rows  []int
+	text  string
+	gram  string
+	prob  uint32
+}
+
+// next reads the following n-gram into gram and prob; false at the end of the model.
+func (r *gramReader) next() (bool, error) {
+	for r.text == "" {
+		if len(r.rows) == 0 {
+			return false, nil
+		}
+		_, r.text = r.model.Row(r.rows[0])
+		r.rows = r.rows[1:]
+	}
+	line, rest, _ := strings.Cut(r.text, "\n")
+	r.text = rest
+	gram, index, _ := strings.Cut(line, " ")
+	i, err := strconv.Atoi(index)
+	if gram == "" || utf8.RuneCountInString(gram) > maxOrder || gram <= r.gram || err != nil || i < 0 || i >= len(r.probs) {
+		return false, fmt.Errorf("%w: %s n-grams: line %q", errLinguaData, r.model.Code, line)
+	}
+	r.gram, r.prob = gram, r.probs[i]
+	return true, nil
 }
 
 func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
@@ -274,78 +302,72 @@ func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 	if len(models) == 0 {
 		return nil, fmt.Errorf("%w: no language installed", errLinguaData)
 	}
-	logIndex := map[float64]int{}
-	var all []modelGrams
+	logIndex := map[float64]uint32{}
+	readers := make([]*gramReader, 0, len(models))
 	for _, m := range models {
 		l, ok := linguaTables.get().index[m.Code]
 		if !ok || id.Installed.Has(l) {
 			return nil, fmt.Errorf("%w: language %q", errLinguaData, m.Code)
 		}
 		id.Installed.Add(l)
-		mg := modelGrams{lang: l}
-		var local []int
-		last := ""
-		err := m.Rows(func(kind, value string) error {
+		r := &gramReader{model: m, lang: l}
+		for row := range m.Rows {
+			kind, value := m.Row(row)
 			switch kind {
 			case "probabilities":
 				for line := range strings.Lines(value) {
 					p, err := strconv.ParseFloat(strings.TrimSuffix(line, "\n"), 64)
 					if err != nil || p <= 0 || p > 1 {
-						return fmt.Errorf("%w: %s probability %q", errLinguaData, m.Code, line)
+						return nil, fmt.Errorf("%w: %s probability %q", errLinguaData, m.Code, line)
 					}
 					g, ok := logIndex[p]
 					if !ok {
-						g = len(id.logs)
+						g = uint32(len(id.logs)) //nolint:gosec // under 1<<24, checked below
 						logIndex[p] = g
 						id.logs = append(id.logs, math.Log(p))
 					}
-					local = append(local, g)
+					r.probs = append(r.probs, g)
 				}
 			case "ngrams":
-				for line := range strings.Lines(value) {
-					gram, index, _ := strings.Cut(strings.TrimSuffix(line, "\n"), " ")
-					i, err := strconv.Atoi(index)
-					if gram == "" || utf8.RuneCountInString(gram) > maxOrder || gram <= last || err != nil || i < 0 || i >= len(local) {
-						return fmt.Errorf("%w: %s n-grams: line %q", errLinguaData, m.Code, line)
-					}
-					last = gram
-					mg.grams = append(mg.grams, gram)
-					mg.probs = append(mg.probs, local[i])
-				}
+				r.rows = append(r.rows, row)
 			}
-			return nil
-		})
+		}
+		if len(id.logs) >= 1<<24 {
+			return nil, fmt.Errorf("%w: %d probabilities", errLinguaData, len(id.logs))
+		}
+		ok, err := r.next()
 		if err != nil {
 			return nil, err
 		}
-		if len(mg.grams) == 0 {
+		if !ok {
 			return nil, fmt.Errorf("%w: %s has no n-grams", errLinguaData, m.Code)
 		}
-		all = append(all, mg)
+		readers = append(readers, r)
 	}
-	if len(id.logs) >= 1<<24 {
-		return nil, fmt.Errorf("%w: %d probabilities", errLinguaData, len(id.logs))
+	trie := newTrieBuilder()
+	err := mergeGrams(readers, func(r *gramReader, first bool) {
+		if first {
+			trie.add(r.gram)
+			id.start = append(id.start, uint32(len(id.entries))) //nolint:gosec // a few million n-grams
+		}
+		id.entries = append(id.entries, uint32(r.lang)<<24|r.prob) //nolint:gosec // a language index, under 1<<8
+	})
+	if err != nil {
+		return nil, err
 	}
-	keys := mergeGrams(all, func(m modelGrams, k int) {
-		id.entries = append(id.entries, uint32(m.lang)<<24|uint32(m.probs[k])) //nolint:gosec // under 1<<24, checked above
-	}, func() { id.start = append(id.start, uint32(len(id.entries))) }) //nolint:gosec // a few million n-grams
 	id.start = append(id.start, uint32(len(id.entries))) //nolint:gosec // a few million n-grams
 	id.entries, id.start = slices.Clip(id.entries), slices.Clip(id.start)
-	id.trie = newRuneTrie(keys)
+	id.trie = trie.done()
 	return id, nil
 }
 
-func mergeGrams(models []modelGrams, entry func(m modelGrams, k int), next func()) [][]rune {
-	pos := make([]int, len(models))
-	h := make([]int, len(models))
-	for i := range h {
-		h[i] = i
-	}
-	// The heap is container/heap's of Go 1.27 written out over indexes: a start past n/2-1 only sifts leaves as well,
-	// and models tied on an n-gram need no order, as each has it once and a language's sum takes one entry per n-gram.
-	less := func(a, b int) bool {
-		return models[h[a]].grams[pos[h[a]]] < models[h[b]].grams[pos[h[b]]]
-	}
+// mergeGrams calls entry for the n-grams of all readers in byte order, first true for the first reader that has the
+// n-gram.
+func mergeGrams(readers []*gramReader, entry func(r *gramReader, first bool)) error {
+	h := readers
+	// The heap is container/heap's of Go 1.27 written out: a start past n/2-1 only sifts leaves as well, and models
+	// tied on an n-gram need no order, as each has it once and a language's sum takes one entry per n-gram.
+	less := func(a, b int) bool { return h[a].gram < h[b].gram }
 	down := func(i int) {
 		for {
 			c := 2*i + 1
@@ -365,25 +387,22 @@ func mergeGrams(models []modelGrams, entry func(m modelGrams, k int), next func(
 	for i := len(h)/2 - 1; i >= 0; i-- {
 		down(i)
 	}
-	var keys [][]rune
 	last := ""
-	for len(h) > 0 {
-		m := h[0]
-		gram := models[m].grams[pos[m]]
-		if len(keys) == 0 || gram != last {
-			keys = append(keys, []rune(gram))
-			last = gram
-			next()
+	for n := 0; len(h) > 0; n++ {
+		r := h[0]
+		entry(r, n == 0 || r.gram != last)
+		last = r.gram
+		more, err := r.next()
+		if err != nil {
+			return err
 		}
-		entry(models[m], pos[m])
-		pos[m]++
-		if pos[m] == len(models[m].grams) {
+		if !more {
 			h[0] = h[len(h)-1]
 			h = h[:len(h)-1]
 		}
 		down(0)
 	}
-	return keys
+	return nil
 }
 
 func isScript(s int, word string) bool {

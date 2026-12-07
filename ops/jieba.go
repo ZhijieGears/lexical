@@ -252,10 +252,10 @@ func NewJieba(rows func(each func(kind, key, value string) error) error) (*Jieba
 func (j *Jieba) buildTrie(words []dictWord) {
 	slices.SortFunc(words, func(a, b dictWord) int { return strings.Compare(a.text, b.text) })
 	words = slices.CompactFunc(words, func(a, b dictWord) bool { return a.text == b.text })
-	keys := make([][]rune, len(words))
+	keys := make([]string, len(words))
 	j.freq, j.tag = make([]uint32, len(words)), make([]uint16, len(words))
 	for i, w := range words {
-		keys[i], j.freq[i], j.tag[i] = []rune(w.text), w.freq, w.tag
+		keys[i], j.freq[i], j.tag[i] = w.text, w.freq, w.tag
 	}
 	j.trie = newRuneTrie(keys)
 }

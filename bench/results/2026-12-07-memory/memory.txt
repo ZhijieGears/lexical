@@ -21,18 +21,14 @@ dates all 2639096
 PASS
 ok  	github.com/ZhijieGears/lexical/data	0.184s
 
-== peak RSS of start-up (peak_main.go.txt built into a temporary bench/zzpeak, run under /usr/bin/time -f "peak rss %M KB"; power mode performance, not a timed reading)
--- every unit eager, all installed packages (four runs)
-eager load 2.388917258s heap 129671968
-peak rss 1029376 KB
-eager load 2.386862312s heap 129622280
-peak rss 1061072 KB
-eager load 2.526680574s heap 129618152
-peak rss 1082608 KB
-eager load 2.486586636s heap 129709464
-peak rss 1035244 KB
--- a directory holding only the 75 lingua-lang-* packages (the unit lingua and the tables built from code)
-eager load 1.823242639s heap 82583240
-peak rss 894496 KB
-eager load 1.822581912s heap 82583912
-peak rss 881872 KB
+== peak RSS of start-up, the code of the commit that holds these lines (peak_main.go.txt built outside the repository against this worktree, run under /usr/bin/time -f "peak rss %M KB" in heavy.slice; peak memory is not power-sensitive, not a timed reading; the load times printed are not readings)
+-- every unit eager, all installed packages (two runs)
+eager load 2.334323057s heap 124559184
+peak rss 581272 KB
+eager load 2.368176466s heap 124564024
+peak rss 584000 KB
+-- a directory holding only the 75 lingua-lang-* packages (hard links; the unit lingua and the tables built from code)
+eager load 1.683406463s heap 79713560
+peak rss 425736 KB
+eager load 1.626453636s heap 79708416
+peak rss 418312 KB

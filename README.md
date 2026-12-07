@@ -80,9 +80,9 @@
   - dates：包 166 KB，读入后 0.01 MB；各语言区域在第一次用到时才建：用过 11 个常用语言后 0.05 MB，766 个区域全部建过 2.6 MB（16 倍）。
   - jieba-lang-zh：包 16.8 MB，读入后 14.9 MB（0.89 倍，词典是按字排的前缀树），分过 9.2 万行后不变（`bench/results/2026-12-05-jieba/memory.txt`，量的是内容相同、名为 jieba 的包）。
   - ipadic-lang-ja：包 57.8 MB（词的全部特征都在包里），读入后 23.4 MB（0.40 倍：内存里只留词性的编号），分过 25.4 万行后不变（`bench/results/2026-12-05-ipadic/memory.txt`，同上）。
-  - lingua：75 个 `lingua-lang-*` 包共 138.1 MB，装上的语言在加载时合成一个单位 `lingua`，75 种全装时读入后 81 MB（0.59 倍：概率按值去重，n 元组放进按字的前缀树）；每个 `lingua-lang-*` 包自己只是映射，单独加载 0.12–0.20 ms、约 10 KB。合成时进程峰值约 0.88–0.89 GB，合完只留 81 MB。
+  - lingua：75 个 `lingua-lang-*` 包共 138.1 MB，装上的语言在加载时合成一个单位 `lingua`，75 种全装时读入后 81 MB（0.59 倍：概率按值去重，n 元组放进按字的前缀树）；每个 `lingua-lang-*` 包自己只是映射，单独加载 0.12–0.20 ms、约 10 KB。合成时逐个包、逐行地边读边并进前缀树，不留整份中间副本，进程峰值约 0.42–0.43 GB，合完只留约 80 MB。
   - 2 倍的目标管读入后与常用的情况；collation 的规则全部建过、dates 的区域全部建过超过 2 倍，只记下、不算超出：那些表只在有人用到那种规则或区域时才建。
-- 启动（`bench/results/2026-12-07-a766ea8/` 的 load）：全部单位都在启动时加载约 2.35 s（5 次 2.32–2.43 s），常驻 129 MB，进程峰值约 1.03–1.08 GB（`bench/results/2026-12-07-memory/`）；大头是 75 种语言的 `lingua`（1.75 s、81 MB），在 `lazy` 里列出它，就推迟到第一次 `detectLanguage` 时才读入；只装要用的语言，读入的也少。其余较重的是 ipadic-lang-ja（0.40 s、23.4 MB）、jieba-lang-zh（0.19 s、14.9 MB）、pinyin（0.046 s、3.3 MB）、collation（0.035 s、1.9 MB）与 opencc（0.032 s、3.7 MB）；dates 0.14 ms、0.01 MB，代码里建的表都不到 2 ms。
+- 启动（`bench/results/2026-12-07-a766ea8/` 的 load）：全部单位都在启动时加载约 2.35 s（5 次 2.32–2.43 s），常驻 125 MB，进程峰值约 0.58 GB（`bench/results/2026-12-07-memory/`）；大头是 75 种语言的 `lingua`（1.75 s、81 MB），在 `lazy` 里列出它，就推迟到第一次 `detectLanguage` 时才读入；只装要用的语言，读入的也少。其余较重的是 ipadic-lang-ja（0.40 s、23.4 MB）、jieba-lang-zh（0.19 s、14.9 MB）、pinyin（0.046 s、3.3 MB）、collation（0.035 s、1.9 MB）与 opencc（0.032 s、3.7 MB）；dates 0.14 ms、0.01 MB，代码里建的表都不到 2 ms。
 
 ## 候选与选择
 

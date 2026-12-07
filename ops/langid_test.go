@@ -6,15 +6,11 @@ import (
 )
 
 func model(code, probs string, grams ...string) LanguageModel {
-	return LanguageModel{Code: code, Rows: func(each func(kind, value string) error) error {
-		if err := each("probabilities", probs); err != nil {
-			return err
-		}
-		if len(grams) == 0 {
-			return nil
-		}
-		return each("ngrams", strings.Join(grams, "\n")+"\n")
-	}}
+	rows := [][2]string{{"probabilities", probs}}
+	if len(grams) > 0 {
+		rows = append(rows, [2]string{"ngrams", strings.Join(grams, "\n") + "\n"})
+	}
+	return LanguageModel{Code: code, Rows: len(rows), Row: func(row int) (kind, value string) { return rows[row][0], rows[row][1] }}
 }
 
 func TestNewLanguageIDRefusesMalformedModels(t *testing.T) {
