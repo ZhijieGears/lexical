@@ -506,6 +506,18 @@
    "note": "table 3: k-k, t-t, p-p"
   },
   {
+   "value": "공히 맏형",
+   "text": "gonghi mathyeong",
+   "source": "https://assets.publishing.service.gov.uk/media/6329b09f8fa8f53cb8a85db8/ROMANIZATION_OF_KOREAN-__MOCT_for_ROK.pdf",
+   "note": "table 3: ㅇ before ㅎ is ngh, ㄷ before ㅎ is th (the aspiration of nouns is not written, as in 묵호 Mukho)"
+  },
+  {
+   "value": "힣",
+   "text": "hit",
+   "source": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+   "note": "standard pronunciation article 8: a final ㅎ is [ㄷ] at the end of a word; 힣 is the last syllable"
+  },
+  {
    "params": {
     "korean": "revised-transliteration"
    },
