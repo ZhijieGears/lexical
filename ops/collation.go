@@ -458,6 +458,7 @@ func (c *Collation) appendCEs(dst []uint64, t *ceTable, cps []rune, numeric bool
 					skipped = append(skipped, cps[m])
 					lastSkipped = cc
 				}
+				// equivalent mutant: CONDITIONALS_BOUNDARY: with no mark taken the rewrite keeps cps as it is
 				if len(suffix) > next-i-1 {
 					rest := append(skipped, cps[m:]...)
 					cps = append(cps[:next:next], rest...)

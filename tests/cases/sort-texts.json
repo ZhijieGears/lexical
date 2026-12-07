@@ -42639,6 +42639,20 @@
   },
   {
    "order": [
+    0,
+    1
+   ],
+   "request": {
+    "language": "en",
+    "values": [
+     "aй̖",
+     "aй͏̖"
+    ]
+   },
+   "source": "reference"
+  },
+  {
+   "order": [
     17,
     16,
     5,
