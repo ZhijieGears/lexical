@@ -4,9 +4,12 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：`tests/cases/`。
-- 用例的期望值从 `tests/sources/` 来，`tests/make`（`go run ./tests/make tests`）把其中每一条原样写成用例（`TestGeneratedCasesAreCurrent` 核对），用例测试逐条与实现比，参照的每个输出都要与实现一致。别的运行时的参照只存输出，文件顶层的 `reference` 写明参照、版本、运行时与调用方式；导出 ICU、OpenCC、jieba 与 MeCab 输出的脚本不提交，见提交 2c43a8a 的 `tests/sources/`（同样的版本下重现，CPython 3.14.4 与 Node.js 24.21.0）：
+- 用例的期望值从 `tests/sources/` 来，`tests/make`（`go run ./tests/make tests`）把其中每一条原样写成用例（`TestGeneratedCasesAreCurrent` 核对），用例测试逐条与实现比，参照的每个输出都要与实现一致。别的运行时的参照只存输出，文件顶层的 `reference` 写明参照、版本、运行时与调用方式；导出 ICU、OpenCC、jieba 与 MeCab 输出的脚本不提交，见提交 2c43a8a 的 `tests/sources/`，排序的另几个见提交 d116e0e 的 `tests/sources/icu/`（同样的版本下重现，CPython 3.14.4、Node.js 24.21.0 与 OpenJDK 25）：
   - `icu/normalize-date.json`：ICU 78.3（Node.js 24.21.0，CLDR 48.0）的 Intl.DateTimeFormat 在 45 个语言区域写出的日期。
   - `icu/sort-texts.json`：ICU 78.3（Node.js 24.21.0）的 Intl.Collator 给出的顺序。
+  - `icu/sort-tailorings.json`：同上，数据包里 ICU 也有数据的 121 种排序规则各排一次规则里写到的字符串；中文的拼音、笔画、注音按 CLDR 的完整规则建，ICU 用的是简短版，只留两者顺序一致的字符串。
+  - `icu/sort-settings.json`：ICU4J 78.3（OpenJDK 25）的 Collator.getInstance 给出的顺序，用 Intl.Collator 不认的 `-u-` 键（kb、kc、kr、kv、ka）与大数字的数字排序。
+  - `icu/collation-rules.json`：ICU4J 78.3 的 RuleBasedCollator 按规则字符串（CLDR 的规则没用到的写法与重置位置）给出的顺序或拒绝的原因，`ops` 的 `TestRulesOrderAsICU` 在发布的根排序上逐条比。
   - `opencc/convert-chinese.json`：OpenCC 1.4.2（Python 包，CPython 3.14.4）16 种转换与 font_safe 的结果。
   - `jieba/segment-words.json`：jieba 0.42.1（CPython 3.14.4）的 jieba.cut 与 jieba.posseg.cut。
   - `mecab/segment-words.json`：MeCab 0.996（fugashi 1.5.2，mecab-ipadic 2.7.0-20070801）的分词与词性；未知的符号照源文件的 unk.def 标 名詞-サ変接続。
