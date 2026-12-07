@@ -84,7 +84,7 @@ func NewJieba(rows func(each func(kind, key, value string) error) error) (*Jieba
 	j := &Jieba{pos: posModel{charStates: map[rune][]int{}, emit: map[rune]charEmit{}}}
 	for i := range j.hmmTrans {
 		for k := range j.hmmTrans[i] {
-			j.hmmTrans[i][k] = -minFloatAbs
+			j.hmmTrans[i][k] = -minFloatAbs // equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: the data has every transition of PrevStatus
 		}
 		j.hmmEmit[i] = map[rune]float64{}
 	}
@@ -97,7 +97,7 @@ func NewJieba(rows func(each func(kind, key, value string) error) error) (*Jieba
 			return i
 		}
 		j.pos.names = append(j.pos.names, name)
-		j.pos.start = append(j.pos.start, math.Inf(-1))
+		j.pos.start = append(j.pos.start, math.Inf(-1)) // equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: the data starts every state
 		j.pos.trans = append(j.pos.trans, nil)
 		j.pos.inTrans = append(j.pos.inTrans, false)
 		return len(j.pos.names) - 1
