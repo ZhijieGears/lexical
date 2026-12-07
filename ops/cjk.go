@@ -89,7 +89,7 @@ func (d *decodeBuf) put(r rune) { d.out = utf8.AppendRune(d.out, r) }
 func (d *decodeBuf) bad()       { d.out = utf8.AppendRune(d.out, utf8.RuneError) }
 
 func twoByte(b []byte, single func(c byte) (rune, bool), isLead func(c byte) bool, pair func(lead, c byte, d *decodeBuf) bool) string {
-	d := decodeBuf{out: make([]byte, 0, len(b)*2)}
+	d := decodeBuf{out: make([]byte, 0, len(b)*2)} // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	for i := 0; i < len(b); i++ {
 		c := b[i]
 		if r, ok := single(c); ok {
@@ -122,7 +122,7 @@ func decodeBig5(b []byte) string {
 		func(c byte) bool { return c >= 0x81 && c <= 0xFE },
 		func(lead, c byte, d *decodeBuf) bool {
 			offset := 0x40
-			if c >= 0x7F {
+			if c >= 0x7F { // equivalent mutant: CONDITIONALS_BOUNDARY: 0x7F is no trail byte, refused below
 				offset = 0x62
 			}
 			if (c < 0x40 || c > 0x7E) && (c < 0xA1 || c > 0xFE) {

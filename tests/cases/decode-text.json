@@ -223,6 +223,16 @@
   },
   {
    "params": {
+    "encoding": "big5"
+   },
+   "value": "/kD+/g==",
+   "text": "鑂秔",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "the last lead byte, 0xFE, with the first and last trail bytes (index-big5 pointers 19625 and 19781)"
+  },
+  {
+   "params": {
     "encoding": "euc-kr"
    },
    "value": "x9Gx20E=",
