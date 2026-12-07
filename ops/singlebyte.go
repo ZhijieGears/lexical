@@ -157,7 +157,7 @@ func decodeUTF16(b []byte, bigEndian bool) string {
 	} else {
 		b = bytes.TrimPrefix(b, []byte{0xFF, 0xFE})
 	}
-	out := make([]byte, 0, len(b)*3/2)
+	out := make([]byte, 0, len(b)*3/2) // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	unit := func(i int) rune {
 		if bigEndian {
 			return rune(b[i])<<8 | rune(b[i+1])

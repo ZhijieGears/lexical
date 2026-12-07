@@ -475,6 +475,26 @@
   },
   {
    "params": {
+    "encoding": "utf-16le"
+   },
+   "value": "ANgA3P/b/98=",
+   "text": "𐀀􏿿",
+   "replacements": 0,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "the first and last surrogate pairs"
+  },
+  {
+   "params": {
+    "encoding": "utf-16le"
+   },
+   "value": "ANhB",
+   "text": "�",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "a lead surrogate and one byte at the end are one error"
+  },
+  {
+   "params": {
     "encoding": "windows-1252"
    },
    "value": "gIGNn+n/",
