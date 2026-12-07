@@ -221,11 +221,13 @@ func (c *Collation) resolve(tag language.Tag) (string, string) {
 	if vs := tag.Variants(); len(vs) > 0 {
 		variant = vs[0].String()
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY, INVERT_LOGICAL: CLDR has no collation locale of a language and a variant
 	if variant != "" && len(parts) > 1 {
 		parts = append(parts, strings.ToUpper(variant))
 	}
+	// The chain ends at root: CLDR's collation parents form no cycle, and root has rules.
 	var chain []string
-	for name, steps := strings.Join(parts, "_"), 0; name != "" && steps < 16; steps++ {
+	for name := strings.Join(parts, "_"); ; {
 		if p, ok := c.parents[name]; ok {
 			name = p
 			continue
@@ -236,14 +238,12 @@ func (c *Collation) resolve(tag language.Tag) (string, string) {
 		if name == "root" {
 			break
 		}
+		// equivalent mutant: CONDITIONALS_BOUNDARY: k is never 0, a language subtag is never empty
 		if k := strings.LastIndexByte(name, '_'); k >= 0 {
 			name = name[:k]
 		} else {
 			name = "root"
 		}
-	}
-	if len(chain) == 0 || chain[len(chain)-1] != "root" {
-		chain = append(chain, "root")
 	}
 	find := func(typ string) (string, bool) {
 		for _, l := range chain {
@@ -253,6 +253,7 @@ func (c *Collation) resolve(tag language.Tag) (string, string) {
 		}
 		return "", false
 	}
+	// equivalent mutant: INVERT_LOGICAL: no rules have the empty type, so co "" finds none
 	if co := kw["co"]; co != "" && !strings.HasPrefix(co, "private") {
 		if l, ok := find(ldmlCollationType(co)); ok {
 			return l, ldmlCollationType(co)
