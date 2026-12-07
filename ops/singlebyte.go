@@ -2,6 +2,7 @@ package ops
 
 import (
 	"bytes"
+	"fmt"
 	"slices"
 	"sync"
 	"unicode/utf8"
@@ -81,7 +82,7 @@ func singleByteEncoding(name gen.Encoding) encoding.Encoding {
 	case gen.EncodingXMACCyrillic:
 		return charmap.MacintoshCyrillic
 	}
-	panic("not a single-byte encoding: " + string(name))
+	panic(fmt.Sprintf("not a single-byte encoding: %s", name))
 }
 
 func singleByteEncodings() []gen.Encoding {

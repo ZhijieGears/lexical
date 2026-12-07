@@ -124,6 +124,18 @@
    "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf"
   },
   {
+   "value": "かあ ねえ",
+   "text": "kā nē",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
+   "note": "table 3, long vowels"
+  },
+  {
+   "value": "ヷ ヸ ヹ ヺ",
+   "text": "va vi ve vo",
+   "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
+   "note": "ヷ ヸ ヹ ヺ are ヴァ ヴィ ヴェ ヴォ (https://www.unicode.org/charts/PDF/U30A0.pdf)"
+  },
+  {
    "params": {
     "japanese": "kunrei"
    },
@@ -468,6 +480,30 @@
    "value": "부산 2024",
    "text": "busan 2024",
    "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do"
+  },
+  {
+   "value": "놓는 쌓네",
+   "text": "nonneun ssanne",
+   "source": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+   "note": "standard pronunciation article 12.3: ㅎ before ㄴ is [ㄴ]"
+  },
+  {
+   "value": "않는 뚫는",
+   "text": "anneun ttulleun",
+   "source": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+   "note": "standard pronunciation article 12.3: ㄶ and ㅀ before ㄴ drop the ㅎ, then ㄹㄴ is [ㄹㄹ] (article 20)"
+  },
+  {
+   "value": "히읗만",
+   "text": "hieunman",
+   "source": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002",
+   "note": "standard pronunciation article 18: a final ㅎ before ㅁ is [ㄴ], as ㄷ"
+  },
+  {
+   "value": "각카 받타 밥파",
+   "text": "gak-ka bat-ta bap-pa",
+   "source": "https://assets.publishing.service.gov.uk/media/6329b09f8fa8f53cb8a85db8/ROMANIZATION_OF_KOREAN-__MOCT_for_ROK.pdf",
+   "note": "table 3: k-k, t-t, p-p"
   },
   {
    "params": {
@@ -899,6 +935,12 @@
    "value": "Київ",
    "text": "Kiïv",
    "source": "https://en.wikipedia.org/wiki/ISO_9"
+  },
+  {
+   "value": "за́мок",
+   "text": "zámok",
+   "source": "https://en.wikipedia.org/wiki/ISO_9",
+   "note": "the stress mark has no ISO 9 letter and is copied (the result is in NFC)"
   }
  ]
 }

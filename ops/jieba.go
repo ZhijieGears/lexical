@@ -53,7 +53,7 @@ func (c charEmit) of(y int) float64 {
 	if i, ok := slices.BinarySearch(c.states, int32(y)); ok { //nolint:gosec // a few hundred states
 		return c.p[i]
 	}
-	return minFloat
+	return -minFloatAbs
 }
 
 type posTrans struct {
@@ -61,10 +61,11 @@ type posTrans struct {
 	p  float64
 }
 
-// The B, M, E, S states of jieba 0.42.1 finalseg/__init__.py and their predecessors (PrevStatus).
+// The B, M, E, S states of jieba 0.42.1 finalseg/__init__.py and their predecessors (PrevStatus); its MIN_FLOAT is
+// -minFloatAbs, negated where it is used, as a constant has no statement for the mutation check to cover.
 const (
 	hmmB, hmmM, hmmE, hmmS = 0, 1, 2, 3
-	minFloat               = -3.14e100
+	minFloatAbs            = 3.14e100
 )
 
 var (
@@ -83,7 +84,7 @@ func NewJieba(rows func(each func(kind, key, value string) error) error) (*Jieba
 	j := &Jieba{pos: posModel{charStates: map[rune][]int{}, emit: map[rune]charEmit{}}}
 	for i := range j.hmmTrans {
 		for k := range j.hmmTrans[i] {
-			j.hmmTrans[i][k] = minFloat
+			j.hmmTrans[i][k] = -minFloatAbs
 		}
 		j.hmmEmit[i] = map[rune]float64{}
 	}
@@ -266,10 +267,6 @@ func (j *Jieba) lookup(word []rune) (freq uint32, tag string) {
 	}
 	return 0, ""
 }
-
-// Python's str.isspace, which re's \s follows for str patterns
-// (https://docs.python.org/3/library/stdtypes.html#str.isspace): White_Space and the separators U+001C–U+001F.
-func pySpace(r rune) bool { return unicode.IsSpace(r) || r >= 0x1c && r <= 0x1f }
 
 func isHanRange(r rune) bool { return r >= 0x4e00 && r <= 0x9fd5 }
 
@@ -491,7 +488,7 @@ func (j *Jieba) hmmViterbi(obs []rune, emit func([]rune, string)) {
 		if p, ok := j.hmmEmit[y][r]; ok {
 			return p
 		}
-		return minFloat
+		return -minFloatAbs
 	}
 	for y := range 4 {
 		v[0][y] = j.hmmStart[y] + em(y, obs[0])

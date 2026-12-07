@@ -18,15 +18,7 @@ type NormalizeOptions struct {
 
 // The normal forms of U+FF61 to U+FFEE, from the <narrow> decompositions of UnicodeData.txt (Unicode 15.0);
 // 0 marks an unassigned code point.
-const halfwidth = "。「」、・ヲァィゥェォャュョッー" +
-	"アイウエオカキクケコサシスセソタ" +
-	"チツテトナニヌネノハヒフヘホマミ" +
-	"ムメモヤユヨラリルレロワン゙゚ㅤ" +
-	"ㄱㄲㄳㄴㄵㄶㄷㄸㄹㄺㄻㄼㄽㄾㄿㅀ" +
-	"ㅁㅂㅃㅄㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ\u0000\u0000" +
-	"\u0000ㅏㅐㅑㅒㅓㅔ\u0000\u0000ㅕㅖㅗㅘㅙㅚ\u0000" +
-	"\u0000ㅛㅜㅝㅞㅟㅠ\u0000\u0000ㅡㅢㅣ\u0000\u0000\u0000¢" +
-	"£¬¯¦¥₩\u0000│←↑→↓■○"
+const halfwidth = "。「」、・ヲァィゥェォャュョッーアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン゙゚ㅤㄱㄲㄳㄴㄵㄶㄷㄸㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅃㅄㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ\u0000\u0000\u0000ㅏㅐㅑㅒㅓㅔ\u0000\u0000ㅕㅖㅗㅘㅙㅚ\u0000\u0000ㅛㅜㅝㅞㅟㅠ\u0000\u0000ㅡㅢㅣ\u0000\u0000\u0000¢£¬¯¦¥₩\u0000│←↑→↓■○"
 
 var halfwidthTable = lazy[[]rune]{build: func() []rune { return []rune(halfwidth) }}
 

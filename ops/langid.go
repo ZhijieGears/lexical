@@ -15,11 +15,11 @@ import (
 
 // LanguageID identifies the language of a text as lingua-go 1.4.0 does in its high accuracy mode
 // (https://github.com/pemistahl/lingua-go/blob/v1.4.0/detector.go): rules on scripts and characters first, then
-// the sum of the log probabilities of the text's n-grams under each language model. It differs in four points:
+// the sum of the log probabilities of the text's n-grams under each language model. It differs in three points:
 // the models stop at 4-grams (the 5-gram models hold 72% of all n-grams and add 0.5 points of accuracy on Tatoeba,
 // bench/results/2026-12-05-lingua), the unigram counts are taken over the languages that have unigram
-// probabilities instead of a list padded with Afrikaans, a tie between scripts keeps every language instead of
-// picking one at random, and a word of Han and kana votes for Japanese only when Japanese is among the languages.
+// probabilities instead of a list padded with Afrikaans, and a tie between scripts keeps every language instead of
+// picking one at random.
 type LanguageID struct {
 	Installed Languages
 	trie      *runeTrie
@@ -447,7 +447,8 @@ func words(text string) []string {
 	return out
 }
 
-const unknown = -1
+// unknown is no language and no script: past every index of both.
+const unknown = math.MaxInt
 
 func mostCounted(counts map[int]int) int {
 	best, bestN, second := unknown, -1, -1
@@ -489,11 +490,12 @@ func byRules(ws []string, among Languages) int {
 			if matched {
 				continue
 			}
+			// Han and kana are words of one character (words), so a word never votes for Chinese and Japanese together, and
+			// kana vote for Japanese above when it is among the languages; lingua-go's vote for Japanese otherwise would be
+			// dropped below, as for any language not among them.
 			switch {
 			case unicode.Is(unicode.Han, r):
 				votes[t.zh]++
-			case unicode.In(r, unicode.Hiragana, unicode.Katakana):
-				votes[t.ja]++
 			case unicode.In(r, unicode.Latin, unicode.Cyrillic, unicode.Devanagari):
 				for l, lang := range LinguaLanguages {
 					if lang.unique != "" && among.Has(l) && strings.ContainsRune(lang.unique, r) {
@@ -502,8 +504,6 @@ func byRules(ws []string, among Languages) int {
 				}
 			}
 		}
-		_, zh := votes[t.zh]
-		_, ja := votes[t.ja]
 		vote := unknown
 		switch {
 		case len(votes) == 0:
@@ -511,8 +511,6 @@ func byRules(ws []string, among Languages) int {
 			for l := range votes {
 				vote = l
 			}
-		case zh && ja:
-			vote = t.ja
 		default:
 			vote = mostCounted(votes)
 		}

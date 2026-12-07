@@ -18,7 +18,7 @@ var (
 	hangulFinalLetters  = [28]string{"", "g", "kk", "gs", "n", "nj", "nh", "d", "l", "lg", "lm", "lb", "ls", "lt", "lp", "lh", "m", "b", "bs", "s", "ss", "ng", "j", "ch", "k", "t", "p", "h"}
 	hangulFinalSounds   = [28]string{"", "k", "k", "k", "n", "n", "n", "t", "l", "k", "m", "l", "l", "l", "p", "l", "m", "p", "p", "t", "t", "ng", "t", "t", "k", "t", "p", "t"}
 	hangulFinalCarryOns = [28][2]int{
-		{0, -1},
+		{0, iSilent},
 		{0, iG},
 		{0, iKK},
 		{fG, iS},
@@ -39,7 +39,7 @@ var (
 		{fB, iS},
 		{0, iS},
 		{0, iSS},
-		{0, -1},
+		{fNG, iSilent},
 		{0, iJ},
 		{0, iCH},
 		{0, iK},
@@ -111,9 +111,6 @@ func hangulBoundary(final int, next syllable) (string, string) {
 	}
 	if init == iSilent {
 		carry := hangulFinalCarryOns[final]
-		if carry[1] < 0 {
-			return hangulFinalSounds[final], ""
-		}
 		moved := carry[1]
 		if next.vowel == vI {
 			switch moved {
