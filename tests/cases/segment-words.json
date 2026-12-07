@@ -621,6 +621,54 @@
     "language": "zh"
    },
    "source": "reference",
+   "value": "利率是3.",
+   "words": [
+    {
+     "text": "利率"
+    },
+    {
+     "text": "是"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "."
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
+   "source": "reference",
+   "value": "利率是3.x了",
+   "words": [
+    {
+     "text": "利率"
+    },
+    {
+     "text": "是"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "."
+    },
+    {
+     "text": "x"
+    },
+    {
+     "text": "了"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
+   "source": "reference",
    "value": "𠀀𠀁中文𪚥",
    "words": [
     {
