@@ -357,7 +357,7 @@ var gbTables = lazy[*gbTable]{build: buildGB}
 
 func gbPointer(lead, trail byte) int {
 	offset := 0x40
-	if trail >= 0x7F {
+	if trail >= 0x7F { // equivalent mutant: CONDITIONALS_BOUNDARY: 0x7F is no trail byte; callers pass none
 		offset = 0x41
 	}
 	return (int(lead)-0x81)*190 + int(trail) - offset
