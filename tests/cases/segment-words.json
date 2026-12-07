@@ -534,6 +534,69 @@
     "language": "zh"
    },
    "source": "reference",
+   "value": "我来了\r\n你好",
+   "words": [
+    {
+     "text": "我来"
+    },
+    {
+     "text": "了"
+    },
+    {
+     "text": "\r\n"
+    },
+    {
+     "text": "你好"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
+   "source": "reference",
+   "value": "你好\r",
+   "words": [
+    {
+     "text": "你好"
+    },
+    {
+     "text": "\r"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
+   "source": "reference",
+   "value": "a\r\rb\r\n\r\n",
+   "words": [
+    {
+     "text": "a"
+    },
+    {
+     "text": "\r"
+    },
+    {
+     "text": "\r"
+    },
+    {
+     "text": "b"
+    },
+    {
+     "text": "\r\n"
+    },
+    {
+     "text": "\r\n"
+    }
+   ]
+  },
+  {
+   "params": {
+    "language": "zh"
+   },
+   "source": "reference",
    "value": "𠀀𠀁中文𪚥",
    "words": [
     {
