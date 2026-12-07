@@ -86,6 +86,41 @@
    "value": "ﾊﾝｶｸｶﾅ"
   },
   {
+   "language": "el",
+   "source": "reference",
+   "value": "αß"
+  },
+  {
+   "language": "de",
+   "source": "reference",
+   "value": "αßß"
+  },
+  {
+   "language": "el",
+   "source": "reference",
+   "value": "ααß"
+  },
+  {
+   "language": "de",
+   "source": "reference",
+   "value": "ßő"
+  },
+  {
+   "language": "hu",
+   "source": "reference",
+   "value": "ßőő"
+  },
+  {
+   "language": "ko",
+   "source": "reference",
+   "value": "東 한"
+  },
+  {
+   "language": "ko",
+   "source": "reference",
+   "value": "東京 한국"
+  },
+  {
    "language": "af",
    "source": "reference",
    "value": "Tom was goed met mense."
@@ -1366,6 +1401,17 @@
    },
    "source": "reference",
    "value": "東京"
+  },
+  {
+   "language": "ru",
+   "params": {
+    "languages": [
+     "en",
+     "ru"
+    ]
+   },
+   "source": "reference",
+   "value": "ӂӂ"
   }
  ],
  "echo": [],

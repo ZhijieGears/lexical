@@ -69,6 +69,34 @@
    "language": "ja"
   },
   {
+   "value": "αß",
+   "language": "el"
+  },
+  {
+   "value": "αßß",
+   "language": "de"
+  },
+  {
+   "value": "ααß",
+   "language": "el"
+  },
+  {
+   "value": "ßő",
+   "language": "de"
+  },
+  {
+   "value": "ßőő",
+   "language": "hu"
+  },
+  {
+   "value": "東 한",
+   "language": "ko"
+  },
+  {
+   "value": "東京 한국",
+   "language": "ko"
+  },
+  {
    "value": "Tom was goed met mense.",
    "language": "af"
   },
@@ -1111,6 +1139,16 @@
    },
    "value": "東京",
    "language": "zh"
+  },
+  {
+   "params": {
+    "languages": [
+     "en",
+     "ru"
+    ]
+   },
+   "value": "ӂӂ",
+   "language": "ru"
   }
  ],
  "note": "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does. Hand cases, and sentences from Tatoeba (https://tatoeba.org) that it identifies correctly, licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",

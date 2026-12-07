@@ -502,10 +502,10 @@ func byRules(ws []string, among Languages) int {
 			// dropped below, as for any language not among them.
 			switch {
 			case unicode.Is(unicode.Han, r):
-				votes[t.zh]++
+				votes[t.zh]++ // equivalent mutant: INCREMENT_DECREMENT: a Han word is one character, its only vote
 			case unicode.In(r, unicode.Latin, unicode.Cyrillic, unicode.Devanagari):
 				for l, lang := range LinguaLanguages {
-					if lang.unique != "" && among.Has(l) && strings.ContainsRune(lang.unique, r) {
+					if among.Has(l) && strings.ContainsRune(lang.unique, r) {
 						votes[l]++
 					}
 				}

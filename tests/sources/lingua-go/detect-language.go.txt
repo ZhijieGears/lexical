@@ -33,7 +33,8 @@ func main() {
 	all := lingua.NewLanguageDetectorBuilder().FromAllLanguages().WithPreloadedLanguageModels().Build()
 	var cases []kase
 	for _, s := range []string{"", "12345", "!!! ???", "a", "OK", "東京", "東京へ行く", "한국어", "Straße", "¿Qué?",
-		"Ελληνικά", "ŁÓDŹ", "Привет, мир!", "abc 東京 привет", "mixed 日本 語 text", "ab αβ", "ﾊﾝｶｸｶﾅ"} {
+		"Ελληνικά", "ŁÓDŹ", "Привет, мир!", "abc 東京 привет", "mixed 日本 語 text", "ab αβ", "ﾊﾝｶｸｶﾅ",
+		"αß", "αßß", "ααß", "ßő", "ßőő", "東 한", "東京 한국"} {
 		cases = append(cases, detect(all, s))
 	}
 	f, _ := os.Open(os.Args[1])
@@ -72,6 +73,7 @@ func main() {
 	restrict([]string{"en", "de"}, "Привет, мир!")
 	restrict([]string{"en", "ru"}, "Привет, мир!")
 	restrict([]string{"zh", "ko"}, "東京")
+	restrict([]string{"en", "ru"}, "ӂӂ")
 	out, _ := json.MarshalIndent(map[string]any{
 		"operation": "detectLanguage",
 		"note":      "Expected results are what lingua-go 1.4.0 (https://github.com/pemistahl/lingua-go) gives with its models cut at 4-grams and its unigram counts taken over the languages that have unigram probabilities, as this Gear does. Hand cases, and sentences from Tatoeba (https://tatoeba.org) that it identifies correctly, licensed under CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/).",
