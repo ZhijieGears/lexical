@@ -701,8 +701,8 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 			continue
 		}
 		score := sums[l]
-		// equivalent mutant: CONDITIONALS_BOUNDARY: a model with an n-gram has its letters, so a language found has a unigram hit
-		if unigramCounts != nil && unigramCounts[l] > 0 {
+		// A model with an n-gram has its letters, so a language found has a unigram hit when unigrams count.
+		if unigramCounts != nil {
 			score /= float64(unigramCounts[l])
 		}
 		switch {
