@@ -55,3 +55,15 @@ func TestDetectWhateverOrderTheModelsComeIn(t *testing.T) {
 		}
 	}
 }
+
+// The probabilities of all languages together are at most maxProbabilities.
+func TestNewLanguageIDRefusesMoreProbabilitiesThanFit(t *testing.T) {
+	defer func(m int) { maxProbabilities = m }(maxProbabilities)
+	maxProbabilities = 2
+	if _, err := NewLanguageID([]LanguageModel{model("en", "0.5\n1\n", "a 0")}); err != nil {
+		t.Errorf("as many probabilities as fit: %v", err)
+	}
+	if _, err := NewLanguageID([]LanguageModel{model("en", "0.5\n1\n", "a 0"), model("de", "0.25\n", "a 0")}); err == nil {
+		t.Error("one probability more than fit: no error")
+	}
+}

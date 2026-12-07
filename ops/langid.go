@@ -297,6 +297,10 @@ func (r *gramReader) next() (bool, error) {
 	return true, nil
 }
 
+// An entry holds a language index above the low 24 bits and a probability index in them; maxProbabilities is the most
+// that fit, a variable so that a test can lower it.
+var maxProbabilities = 1<<24 - 1
+
 func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 	id := &LanguageID{}
 	if len(models) == 0 {
@@ -322,7 +326,7 @@ func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 					}
 					g, ok := logIndex[p]
 					if !ok {
-						g = uint32(len(id.logs)) //nolint:gosec // under 1<<24, checked below
+						g = uint32(len(id.logs)) //nolint:gosec // at most maxProbabilities, checked below
 						logIndex[p] = g
 						id.logs = append(id.logs, math.Log(p))
 					}
@@ -332,7 +336,7 @@ func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 				r.rows = append(r.rows, row)
 			}
 		}
-		if len(id.logs) >= 1<<24 {
+		if len(id.logs) > maxProbabilities {
 			return nil, fmt.Errorf("%w: %d probabilities", errLinguaData, len(id.logs))
 		}
 		ok, err := r.next()
@@ -365,7 +369,7 @@ func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 // n-gram.
 func mergeGrams(readers []*gramReader, entry func(r *gramReader, first bool)) error {
 	h := readers
-	// The heap is container/heap's of Go 1.27 written out; a start past n/2-1 only sifts leaves as well.
+	// The heap is container/heap's of Go 1.27 written out.
 	// equivalent mutant: CONDITIONALS_BOUNDARY: models tied on an n-gram need no order, each has it once
 	less := func(a, b int) bool { return h[a].gram < h[b].gram }
 	down := func(i int) {
@@ -384,13 +388,15 @@ func mergeGrams(readers []*gramReader, entry func(r *gramReader, first bool)) er
 			i = c
 		}
 	}
+	// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: a start past n/2-1 only sifts leaves, which do not move
 	for i := len(h)/2 - 1; i >= 0; i-- {
 		down(i)
 	}
+	// An n-gram is never empty, so the first one differs from last.
 	last := ""
-	for n := 0; len(h) > 0; n++ {
+	for len(h) > 0 {
 		r := h[0]
-		entry(r, n == 0 || r.gram != last)
+		entry(r, r.gram != last)
 		last = r.gram
 		more, err := r.next()
 		if err != nil {
