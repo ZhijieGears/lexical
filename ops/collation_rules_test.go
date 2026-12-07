@@ -125,8 +125,8 @@ func TestTertiaryBeforeIgnorables(t *testing.T) {
 	}
 }
 
-// Rules and their imports nest at most eight deep (zz3 through zz9 under the rules built here); any number may follow one another, and an import
-// cycle is refused instead of looping.
+// Rules and their imports nest at most eight deep (zz3 through zz9 under the rules built here); any number of imports
+// may follow one another, and an import cycle is refused instead of looping.
 func TestRuleImportsNestBounded(t *testing.T) {
 	c := released(t)
 	for i := 1; i <= 8; i++ {
