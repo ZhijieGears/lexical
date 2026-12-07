@@ -270,6 +270,7 @@ func (j *Jieba) lookup(word []rune) (freq uint32, tag string) {
 
 func isHanRange(r rune) bool { return r >= 0x4e00 && r <= 0x9fd5 }
 
+// equivalent mutant: CONDITIONALS_BOUNDARY: U+0080 is no letter or digit
 func isASCIIAlnum(r rune) bool { return r < 0x80 && (unicode.IsLetter(r) || unicode.IsDigit(r)) }
 
 // re_han_default of jieba 0.42.1 __init__.py and re_han_internal of its posseg/__init__.py.
