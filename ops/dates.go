@@ -203,8 +203,7 @@ func resolveDates(tag language.Tag) []string {
 	for name := strings.Join(parts, "-"); ; {
 		out = append(out, name)
 		k := strings.LastIndexByte(name, '-')
-		// k is never 0, so k <= 0 is the same test: the first subtag, the language, is never empty (RFC 5646 section
-		// 2.1).
+		// equivalent mutant: CONDITIONALS_BOUNDARY: k is never 0, the language subtag is never empty (RFC 5646 2.1)
 		if k < 0 {
 			break
 		}
@@ -243,7 +242,7 @@ func (d *Dates) Normalize(o DateOptions, s string) gen.DateResult {
 			j := i
 			v := 0
 			for j < len(text) && text[j] >= '0' && text[j] <= '9' {
-				if v < 100000 {
+				if v < 100000 { // equivalent mutant: CONDITIONALS_BOUNDARY: a value of 100000 or more is no year, month or day
 					v = v*10 + int(text[j]-'0')
 				}
 				j++
