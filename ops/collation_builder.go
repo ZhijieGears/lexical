@@ -587,7 +587,7 @@ func (p *ruleParser) setting() error {
 			return nil
 		}
 		name, v, _ := strings.Cut(raw, " ")
-		if k := strings.LastIndexByte(raw, ' '); k >= 0 {
+		if k := strings.LastIndexByte(raw, ' '); k >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: readWords drops leading spaces
 			name, v = raw[:k], raw[k+1:]
 		}
 		ok := true
