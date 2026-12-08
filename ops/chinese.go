@@ -162,6 +162,7 @@ func idsConsume(s string, depth int, codePoints *int) (int, bool) {
 }
 
 func unmatchedLen(s string) int {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: an arity-0 character consumes itself, as below
 	if r, _ := utf8.DecodeRuneInString(s); idsArity(r) > 0 {
 		codePoints := 0
 		if n, ok := idsConsume(s, idsMaxDepth, &codePoints); ok {
@@ -306,14 +307,14 @@ func (c *ChineseConverter) Convert(s string) string {
 	if len(c.conversion) == 0 {
 		return s
 	}
-	out := make([]byte, 0, len(s)+len(s)/5)
+	out := make([]byte, 0, len(s)+len(s)/5) // equivalent mutant: ARITHMETIC_BASE: only the capacity
 	if c.segmentation == nil {
 		return string(c.conversion.convert(s, out))
 	}
 	run := 0
 	for i := 0; i < len(s); {
 		if n, _, ok := c.segmentation.match(s[i:]); ok {
-			if run < i {
+			if run < i { // equivalent mutant: CONDITIONALS_BOUNDARY: converting nothing adds nothing
 				out = c.conversion.convert(s[run:i], out)
 			}
 			out = c.conversion.convert(s[i:i+n], out)
@@ -323,7 +324,7 @@ func (c *ChineseConverter) Convert(s string) string {
 		}
 		i += unmatchedLen(s[i:])
 	}
-	if run < len(s) {
+	if run < len(s) { // equivalent mutant: CONDITIONALS_BOUNDARY: converting nothing adds nothing
 		out = c.conversion.convert(s[run:], out)
 	}
 	return string(out)
