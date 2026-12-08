@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: lexical
-  version: 0.2.0
+  version: 0.2.1
   description: |
     Text processing that needs only dictionaries and rules, per language and script. Every operation takes a batch
     of values; the operations that change values return one result per value, in the same order. Errors are only for
