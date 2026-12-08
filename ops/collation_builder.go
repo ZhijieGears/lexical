@@ -711,10 +711,8 @@ func (p *ruleParser) unicodeSet(i int) (int, []rune, error) {
 	return j + 1, set, nil
 }
 
+// parseCharSet reads a set unicodeSet found, which starts with [ and ends with its ].
 func parseCharSet(set []rune) ([]rune, error) {
-	if len(set) < 2 || set[0] != '[' || set[len(set)-1] != ']' {
-		return nil, fmt.Errorf("not a set")
-	}
 	var items []rune
 	for _, c := range set[1 : len(set)-1] {
 		if !isRuleWhiteSpace(c) {
