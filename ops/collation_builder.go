@@ -804,7 +804,7 @@ func (b *builder) getCEs(s []rune, start int) int {
 }
 
 func (b *builder) addReset(strength int, str []rune, pos int) error {
-	if pos >= 0 {
+	if pos >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: position 0, [first tertiary ignorable], is the empty reset either way
 		ce, err := b.specialResetPosition(pos)
 		if err != nil {
 			return err
