@@ -749,7 +749,7 @@ func (c *Collation) importRules(locale, typ string) (string, bool) {
 		}
 		if p, ok := c.parents[name]; ok {
 			name = p
-		} else if k := strings.LastIndexByte(name, '_'); k >= 0 {
+		} else if k := strings.LastIndexByte(name, '_'); k >= 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: k is never 0
 			name = name[:k]
 		} else {
 			name = "root"
