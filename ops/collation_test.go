@@ -55,3 +55,18 @@ func TestNewCollationRefusesBrokenData(t *testing.T) {
 		}
 	}
 }
+
+// parseCharSet reads the plain sets of CLDR's rules, characters and ranges, and refuses the UnicodeSet syntax it does
+// not read.
+func TestParseCharSet(t *testing.T) {
+	for set, want := range map[string]string{"[a-c x]": "abcx", "[ab-]": "ab-", "[a-a]": "a", "[]": ""} {
+		if got, err := parseCharSet([]rune(set)); err != nil || string(got) != want {
+			t.Errorf("parseCharSet(%s) = %q, %v; want %q", set, string(got), err, want)
+		}
+	}
+	for _, set := range []string{"[[a]]", "[a]b]", "[^a]", "[:L:]", "[\\u0041]", "[{ab}]"} {
+		if _, err := parseCharSet([]rune(set)); err == nil {
+			t.Errorf("parseCharSet(%s): no error", set)
+		}
+	}
+}
