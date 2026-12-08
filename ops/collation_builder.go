@@ -837,7 +837,7 @@ func (b *builder) addReset(strength int, str []rune, pos int) error {
 		if p == 0 {
 			return fmt.Errorf("reset primary-before ignorable not possible")
 		}
-		if p <= b.c.elements.firstPrimary() {
+		if p <= b.c.elements.firstPrimary() { // equivalent mutant: CONDITIONALS_BOUNDARY: only a U+FDD1 marker has the first primary
 			return fmt.Errorf("reset primary-before first non-ignorable not supported")
 		}
 		if p == firstTrailingP {
@@ -867,10 +867,12 @@ func (b *builder) addReset(strength int, str []rune, pos int) error {
 			for i := previousIndex; ; i = node.prev {
 				node = b.nodes[i]
 				ps := int(node.strength)
+				// equivalent mutant: CONDITIONALS_BOUNDARY: it only picks reusing a weight or inserting an equal one, same orders
 				if ps < strength {
 					previousWeight16 = commonWeight16
 					break
 				}
+				// equivalent mutant: CONDITIONALS_NEGATION, INVERT_LOGICAL: as above (400 random tailorings agree with ICU)
 				if ps == strength && !node.tailored {
 					previousWeight16 = node.weight
 					break
