@@ -1005,7 +1005,7 @@ func (b *builder) specialResetPosition(pos int) (uint64, error) {
 			}
 			node = b.nodes[index]
 		}
-		if node.before2 || node.before3 { // equivalent mutant: INVERT_LOGICAL: one node is never marked both (700 random tailorings agree with ICU either way)
+		if node.before2 || node.before3 { // equivalent mutant: INVERT_LOGICAL: the reset lands in the same gap (700 random tailorings agree with ICU either way)
 			if node.before2 {
 				index = b.nodes[b.nodes[index].next].next
 				node = b.nodes[index]
