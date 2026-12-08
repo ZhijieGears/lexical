@@ -62,7 +62,7 @@ func Romanize(o RomanizeOptions, s string) gen.TextResult {
 		case hangulScript:
 			b.WriteString(romanizeHangul(transliterate, rs[i:j]))
 		case cyrillicScript:
-			b.WriteString(romanizeCyrillic(bgn, rs[i:j]))
+			b.WriteString(romanizeCyrillic(bgn, rs[i:j:j]))
 		case otherScript:
 		}
 		i = j
