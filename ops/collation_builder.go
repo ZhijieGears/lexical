@@ -392,6 +392,7 @@ func (p *ruleParser) starredCharacters(strength, i int) error {
 	if len(raw) == 0 {
 		return p.fail("missing starred-relation string")
 	}
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: raw is not empty, so prev is set before it is read
 	prev := rune(-1)
 	for {
 		for _, c := range raw {
@@ -406,7 +407,8 @@ func (p *ruleParser) starredCharacters(strength, i int) error {
 		if i >= len(p.rules) || p.rules[i] != '-' {
 			break
 		}
-		if prev < 0 {
+		// After a range prev is -1 until the next character: b-c-d is refused as ICU refuses it.
+		if prev < 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: U+0000 is no character of collation rules
 			return p.fail("range without start in starred-relation string")
 		}
 		if i, raw, err = p.parseString(i + 1); err != nil {
