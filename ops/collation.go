@@ -475,8 +475,6 @@ func (c *Collation) appendCEs(dst []uint64, t *ceTable, cps []rune, numeric bool
 	return dst
 }
 
-// match gives the context with the longest prefix that before ends with; the contexts run from the longest prefix to
-// the empty one, which every entry has.
 func (e *ceEntry) match(before []rune) *ceContext {
 	for i := range e.contexts {
 		p := e.contexts[i].prefix
@@ -504,9 +502,8 @@ func (c *Collation) appendNumeric(dst []uint64, ds []uint8) []uint64 {
 	}
 }
 
-// appendNumericSegment writes a value in ICU's long form, a lead byte of its digit-pair count and then its pairs. ICU
-// writes values below 10^7 in shorter forms that sort the same way; only the order is seen here, so every value takes
-// the long form.
+// ICU 78.1 CollationIterator::appendNumericSegmentCEs writes values below 10^7 in shorter forms that sort as the long
+// form does; only orders are seen here, so every value takes the long form.
 func (c *Collation) appendNumericSegment(dst []uint64, ds []uint8) []uint64 {
 	np := c.numericPrimary
 	ce := func(p uint32) uint64 { return uint64(p)<<32 | commonSecAndTer }

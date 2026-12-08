@@ -14,8 +14,6 @@ import (
 // (index-big5, index-jis0208, index-jis0212, index-euc-kr, 2024-09-18) at every pointer; x/text's own decoders
 // differ in error handling, the Shift_JIS user-defined area and the ISO-2022-JP Roman and shift bytes.
 
-// pairIndex gives the code point at each of the n pointers of an index, -1 where it has none; n covers every pointer
-// the decoder below computes from the bytes it accepts.
 func pairIndex(e encoding.Encoding, n int, bytesOf func(p int) []byte) []rune {
 	t := make([]rune, n)
 	d := e.NewDecoder()

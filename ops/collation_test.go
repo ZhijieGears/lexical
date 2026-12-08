@@ -5,7 +5,6 @@ import (
 	"testing"
 )
 
-// HanPrimaryOf numbers the ideographs of FractionalUCA.txt's ranges one after another, in the order of the ranges.
 func TestHanPrimaryOfCountsAcrossRanges(t *testing.T) {
 	d := CollationData{Han: [][2]rune{{0x4e00, 0x9fff}, {0x3400, 0x4dbf}}}
 	for r, want := range map[rune]int{0x4e00: 0, 0x4e01: 1, 0x9fff: 0x51ff, 0x3400: 0x5200, 0x4dbf: 0x5200 + 0x19bf} {
@@ -25,13 +24,15 @@ func smallCollation() CollationData {
 		Mappings: []CollationMapping{{Text: "a", CEs: []uint64{0x2800000005000500}}, {Text: "b", CEs: []uint64{0x2900000005000500}}},
 		Han:      [][2]rune{{0x4e00, 0x4e01}},
 		Groups: []CollationGroup{
-			{Start: 0x03000000, Codes: []string{"space"}}, {Start: 0x05000000, Codes: []string{"symbol"}},
-			{Start: 0x28000000, Codes: []string{"Latn"}}, {Start: 0x76000000, Codes: []string{"Hani"}}, {Start: 0xF0000000},
+			{Start: 0x03000000, Codes: []string{"space"}},
+			{Start: 0x05000000, Codes: []string{"symbol"}},
+			{Start: 0x28000000, Codes: []string{"Latn"}},
+			{Start: 0x76000000, Codes: []string{"Hani"}},
+			{Start: 0xF0000000},
 		},
 	}
 }
 
-// NewCollation refuses a root table it cannot use, naming what is wrong.
 func TestNewCollationRefusesBrokenData(t *testing.T) {
 	if _, err := NewCollation(smallCollation()); err != nil {
 		t.Fatalf("a small well-formed table: %v", err)
@@ -56,8 +57,6 @@ func TestNewCollationRefusesBrokenData(t *testing.T) {
 	}
 }
 
-// parseCharSet reads the plain sets of CLDR's rules, characters and ranges, and refuses the UnicodeSet syntax it does
-// not read.
 func TestParseCharSet(t *testing.T) {
 	for set, want := range map[string]string{"[a-c x]": "abcx", "[ab-]": "ab-", "[a-a]": "a", "[]": ""} {
 		if got, err := parseCharSet([]rune(set)); err != nil || string(got) != want {

@@ -56,7 +56,6 @@ func TestDetectWhateverOrderTheModelsComeIn(t *testing.T) {
 	}
 }
 
-// The probabilities of all languages together are at most maxProbabilities.
 func TestNewLanguageIDRefusesMoreProbabilitiesThanFit(t *testing.T) {
 	defer func(m int) { maxProbabilities = m }(maxProbabilities)
 	maxProbabilities = 2
@@ -68,7 +67,6 @@ func TestNewLanguageIDRefusesMoreProbabilitiesThanFit(t *testing.T) {
 	}
 }
 
-// Two languages equally likely leave the text undetermined, as one model alone or a likelier one does not.
 func TestDetectLeavesATieUndetermined(t *testing.T) {
 	id, err := NewLanguageID([]LanguageModel{model("en", "0.5\n", "a 0"), model("de", "0.5\n0.25\n", "a 0", "b 1")})
 	if err != nil {

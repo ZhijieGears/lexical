@@ -30,7 +30,6 @@ func TestDatesRememberAbsentLocalesUpToABound(t *testing.T) {
 	}
 }
 
-// entriesOf lists the names a locale's data gives, each as its kinds: m<month>, l, or i.
 func entriesOf(t *testing.T, data DateLocaleData) map[string][]string {
 	t.Helper()
 	d := NewDates(func(string) (DateLocaleData, bool) { return data, true })
@@ -48,8 +47,6 @@ func entriesOf(t *testing.T, data DateLocaleData) map[string][]string {
 	return out
 }
 
-// A word is one kind of name: a month before a label before an ignored word; a month or ignored word without its
-// diacritics is added only when it stands for one month, clashes with no stripped ignored word and is no name already.
 func TestDateNamesTakeOneKindEach(t *testing.T) {
 	got := entriesOf(t, DateLocaleData{
 		Months: map[string]int{"mai": 5, "março": 3, "márz": 3, "jún": 6, "jûn": 7, "dé": 12, "fé": 2, "gé": 1, "séc": 9, "sec": 10},
@@ -66,7 +63,6 @@ func TestDateNamesTakeOneKindEach(t *testing.T) {
 	}
 }
 
-// stripDiacritics removes exactly the block U+0300–U+036F.
 func TestStripDiacriticsTakesTheWholeBlockOnly(t *testing.T) {
 	for in, want := range map[string]string{"è": "e", "aͯ": "a", "aͰ": "aͰ", "a˿": "a˿", "ő": "o"} {
 		if got := stripDiacritics(in); got != want {
@@ -75,8 +71,6 @@ func TestStripDiacriticsTakesTheWholeBlockOnly(t *testing.T) {
 	}
 }
 
-// A name matches where a space or the end follows it, or where it and the next character are both of scripts written
-// without spaces.
 func TestDateNameMatchNeedsABoundary(t *testing.T) {
 	l := entriesLocale(DateLocaleData{Labels: map[string]byte{"年": 'y', "ab": 'd'}})
 	for text, want := range map[string]bool{"年": true, "年 ab": true, "年月": true, "年ab": false, "abc": false, "ab年": false} {

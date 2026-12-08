@@ -1,6 +1,5 @@
 package ops
 
-// runeTrie is laid out breadth first: the children of a node are consecutive, in rune order, from first[node].
 type runeTrie struct {
 	runes []rune
 	first []uint32
@@ -8,8 +7,6 @@ type runeTrie struct {
 	value []int32
 }
 
-// trieBuilder builds a runeTrie from keys added in ascending order, each once, without holding them: the nodes of
-// each depth are appended in key order, which is their breadth-first order, and done lays the depths end to end.
 type trieBuilder struct {
 	runes [][]rune
 	count [][]uint16
@@ -23,7 +20,6 @@ func newTrieBuilder() *trieBuilder {
 	return &trieBuilder{runes: [][]rune{{0}}, count: [][]uint16{{0}}, value: [][]int32{{-1}}}
 }
 
-// add adds the next key, which sorts after every key added before; its value is the number of keys before it.
 func (b *trieBuilder) add(key string) {
 	depth, common := 0, true
 	for _, r := range key {
@@ -68,7 +64,6 @@ func (b *trieBuilder) done() *runeTrie {
 	return t
 }
 
-// newRuneTrie builds the trie of keys in ascending order, each once; a key's value is its index in keys.
 func newRuneTrie(keys []string) *runeTrie {
 	b := newTrieBuilder()
 	for _, k := range keys {
@@ -77,7 +72,6 @@ func newRuneTrie(keys []string) *runeTrie {
 	return b.done()
 }
 
-// child gives the child of node for r, if it has one.
 func (t *runeTrie) child(node int, r rune) (int, bool) {
 	lo, hi := int(t.first[node]), int(t.first[node])+int(t.count[node])
 	for lo < hi {

@@ -407,7 +407,7 @@ func (p *ruleParser) starredCharacters(strength, i int) error {
 		if i >= len(p.rules) || p.rules[i] != '-' {
 			break
 		}
-		// After a range prev is -1 until the next character: b-c-d is refused as ICU refuses it.
+		// ICU 78.1 CollationRuleParser::parseStarredCharacters clears the range start after a range: b-c-d is refused.
 		if prev < 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: U+0000 is no character of collation rules
 			return p.fail("range without start in starred-relation string")
 		}
@@ -498,7 +498,7 @@ func (p *ruleParser) parseString(i int) (int, []rune, error) {
 
 func (p *ruleParser) checkString(raw []rune) error {
 	for _, c := range raw {
-		// U+FFFD to U+FFFF are refused here; a surrogate cannot be in a Go string, decoding turns it into U+FFFD.
+		// Go 1.27 decodes a surrogate in a string to U+FFFD, so U+FFFD to U+FFFF are what is left to refuse.
 		if c >= 0xfffd && c <= 0xffff {
 			return p.fail("string contains U+FFFD, U+FFFE or U+FFFF")
 		}
@@ -711,7 +711,6 @@ func (p *ruleParser) unicodeSet(i int) (int, []rune, error) {
 	return j + 1, set, nil
 }
 
-// parseCharSet reads a set unicodeSet found, which starts with [ and ends with its ].
 func parseCharSet(set []rune) ([]rune, error) {
 	var items []rune
 	for _, c := range set[1 : len(set)-1] {

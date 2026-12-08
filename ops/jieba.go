@@ -352,7 +352,6 @@ func (j *Jieba) cutDAG(s []rune, tags bool, emit func([]rune, string)) {
 	score := make([]float64, n+1)
 	next := make([]int, n+1)
 	for idx := n - 1; idx >= 0; idx-- {
-		// Every position has an edge, so bestX is always set; edges come by ascending end.
 		best, bestX := math.Inf(-1), 0
 		for e := starts[idx]; e < starts[idx+1]; e++ {
 			f := max(freqs[e], 1)
@@ -618,7 +617,7 @@ func (j *Jieba) posViterbi(obs []rune, emit func([]rune, string)) {
 		et := m.emit[obs[t]]
 		for _, y := range curStates {
 			e := et.of(y)
-			// As viterbi.py, every previous state competes, one without a transition to y at -Inf.
+			// As posseg/viterbi.py of jieba 0.42.1, every previous state competes, one without a transition to y at -Inf.
 			best, bestY := 0.0, -1
 			for _, y0 := range prevStates {
 				p := prevV[y0] + m.transP[y0*ns+y] + e
@@ -632,7 +631,6 @@ func (j *Jieba) posViterbi(obs []rune, emit func([]rune, string)) {
 		prevV, curV = curV, prevV
 		prevStates, curStates = curStates, prevStates
 	}
-	// Every character has a state, so prevStates is never empty.
 	state := prevStates[0]
 	for _, y := range prevStates[1:] {
 		higher := prevV[y] > prevV[state]

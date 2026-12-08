@@ -181,7 +181,7 @@ func decodeUTF16(b []byte, bigEndian bool) string {
 			out = utf8.AppendRune(out, utf8.RuneError)
 			return string(out)
 		default:
-			// A trail surrogate without its lead is an error: AppendRune writes U+FFFD for any surrogate.
+			// Go 1.27's utf8.AppendRune writes U+FFFD for any surrogate, so a trail without its lead is one error.
 			out = utf8.AppendRune(out, u)
 		}
 	}

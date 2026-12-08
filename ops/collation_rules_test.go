@@ -18,7 +18,6 @@ import (
 	"github.com/ZhijieGears/lexical/ops"
 )
 
-// released is the collation of the released package, installed where gear_test.go's TestMain installs the packages.
 func released(t *testing.T) *ops.Collation {
 	t.Helper()
 	cache, err := os.UserCacheDir()
@@ -44,7 +43,6 @@ func released(t *testing.T) *ops.Collation {
 	return c
 }
 
-// Check, run when the package is built, builds every collation type the package holds and refuses rules ICU refuses.
 func TestCheckBuildsEveryType(t *testing.T) {
 	c := released(t)
 	if err := c.Check(); err != nil {
@@ -89,7 +87,6 @@ func TestRulesOrderAsICU(t *testing.T) {
 	}
 }
 
-// A tailoring that changes a root contraction builds on copies of the root's entries: the root order stays as it was.
 func TestTailoringLeavesTheRootAsItWas(t *testing.T) {
 	c := released(t)
 	list := []string{"й", "b", "и", "a", "й"}
@@ -113,7 +110,7 @@ func TestTailoringLeavesTheRootAsItWas(t *testing.T) {
 	}
 }
 
-// The tertiary before a secondary-ignorable element is the next lower one of its secondary in the root, as ICU's
+// The tertiary before a secondary-ignorable element is the next lower one of its secondary in the root, as ICU 78.1
 // CollationRootElements::getTertiaryBefore gives it: below the caron [, 90, 20] of ǆ (FractionalUCA.txt) the caron
 // [, 90, 05]; below the one tertiary-ignorable element [, , 3D 02] nothing.
 func TestTertiaryBeforeIgnorables(t *testing.T) {
@@ -125,8 +122,6 @@ func TestTertiaryBeforeIgnorables(t *testing.T) {
 	}
 }
 
-// Rules and their imports nest at most eight deep (zz3 through zz9 under the rules built here); any number of imports
-// may follow one another, and an import cycle is refused instead of looping.
 func TestRuleImportsNestBounded(t *testing.T) {
 	c := released(t)
 	for i := 1; i <= 8; i++ {

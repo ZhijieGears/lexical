@@ -225,7 +225,6 @@ func (c *Collation) resolve(tag language.Tag) (string, string) {
 	if variant != "" && len(parts) > 1 {
 		parts = append(parts, strings.ToUpper(variant))
 	}
-	// The chain ends at root: CLDR's collation parents form no cycle, and root has rules.
 	var chain []string
 	for name := strings.Join(parts, "_"); ; {
 		if p, ok := c.parents[name]; ok {

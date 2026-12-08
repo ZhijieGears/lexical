@@ -17,14 +17,16 @@ func jiebaRows(extra ...[3]string) func(each func(kind, key, value string) error
 	}
 }
 
-// The finalseg states are the single letters B, M, E, S; anything else is malformed data.
 func TestNewJiebaRefusesUnknownStates(t *testing.T) {
 	if _, err := NewJieba(jiebaRows([3]string{"finalseg-start", "S", "-1"}, [3]string{"finalseg-trans", "B|E", "-1"})); err != nil {
 		t.Fatalf("well-formed rows: %v", err)
 	}
 	for _, r := range [][3]string{
-		{"finalseg-start", "", "-1"}, {"finalseg-start", "BM", "-1"}, {"finalseg-start", "X", "-1"},
-		{"finalseg-trans", "B|X", "-1"}, {"finalseg-emit", "B|ab", "-1"},
+		{"finalseg-start", "", "-1"},
+		{"finalseg-start", "BM", "-1"},
+		{"finalseg-start", "X", "-1"},
+		{"finalseg-trans", "B|X", "-1"},
+		{"finalseg-emit", "B|ab", "-1"},
 	} {
 		if _, err := NewJieba(jiebaRows(r)); err == nil {
 			t.Errorf("%q: no error", r)
@@ -32,8 +34,6 @@ func TestNewJiebaRefusesUnknownStates(t *testing.T) {
 	}
 }
 
-// A dictionary and the part-of-speech model are required: no word, words of total frequency 0, or no posseg state is
-// malformed data.
 func TestNewJiebaRefusesMissingModels(t *testing.T) {
 	for name, rows := range map[string][][3]string{
 		"no word":         {{"posseg-start", "S,r", "-1"}},
@@ -54,8 +54,6 @@ func TestNewJiebaRefusesMissingModels(t *testing.T) {
 	}
 }
 
-// Emissions are found by state whatever order their rows come in, and every dictionary word is found, the first in
-// byte order too.
 func TestJiebaTablesFindEveryEntry(t *testing.T) {
 	j, err := NewJieba(jiebaRows([3]string{"word", "一", "3 m"}, [3]string{"posseg-start", "S,v", "-1"},
 		[3]string{"posseg-emit", "S,v|x", "-2"}, [3]string{"posseg-emit", "S,r|x", "-3"}))

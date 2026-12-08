@@ -182,8 +182,6 @@ func romanizeKana(sys kanaSystem, run []rune) string {
 		}
 		return 0
 	}
-	// A lengthened vowel is written with a macron or circumflex, which is not a vowel lastVowel reads, so a long vowel
-	// is never lengthened again.
 	for i, u := range units {
 		switch u.kana {
 		case [2]rune{prolongedSound}:

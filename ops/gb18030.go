@@ -406,7 +406,7 @@ func buildGB() *gbTable {
 		}
 		t.decode[p] = r
 	}
-	// index-gb18030 has BMP code points only.
+	// index-gb18030 of the WHATWG Encoding Standard (2024-09-18) has BMP code points only.
 	for p := len(t.decode) - 1; p >= 0; p-- {
 		t.encode[t.decode[p]] = uint16(p + 1)
 	}

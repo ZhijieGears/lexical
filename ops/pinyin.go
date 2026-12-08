@@ -85,7 +85,6 @@ func (p *Pinyin) syllable(s string) uint16 {
 	return i
 }
 
-// NewPinyin takes the readings of each character and the reading of each phrase, a word of two or more characters.
 func NewPinyin(chars map[rune][]string, phrases map[string]string) *Pinyin {
 	p := &Pinyin{index: map[string]uint16{}, chars: make(map[rune]uint32, len(chars))}
 	for r, rs := range chars {

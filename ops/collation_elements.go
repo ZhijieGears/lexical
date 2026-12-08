@@ -119,8 +119,6 @@ func (e *rootElements) primaryBefore(p uint32) uint32 {
 	return prev
 }
 
-// firstCEWithPrimaryAtLeast is called with the start of a script group, a primary of the root list or one between them,
-// never one of the implicit Han primaries.
 func (e *rootElements) firstCEWithPrimaryAtLeast(p uint32) uint64 {
 	if p == 0 {
 		return 0

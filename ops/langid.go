@@ -265,8 +265,6 @@ type LanguageModel struct {
 	Row  func(row int) (kind, value string)
 }
 
-// gramReader reads the n-grams of one model in order, one row at a time, so that merging the models holds one row of
-// each instead of all of them.
 type gramReader struct {
 	model LanguageModel
 	lang  int
@@ -277,7 +275,6 @@ type gramReader struct {
 	prob  uint32
 }
 
-// next reads the following n-gram into gram and prob; false at the end of the model.
 func (r *gramReader) next() (bool, error) {
 	for r.text == "" {
 		if len(r.rows) == 0 {
@@ -297,8 +294,6 @@ func (r *gramReader) next() (bool, error) {
 	return true, nil
 }
 
-// An entry holds a language index above the low 24 bits and a probability index in them; maxProbabilities is the most
-// that fit, a variable so that a test can lower it.
 var maxProbabilities = 1<<24 - 1
 
 func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
@@ -365,8 +360,6 @@ func NewLanguageID(models []LanguageModel) (*LanguageID, error) {
 	return id, nil
 }
 
-// mergeGrams calls entry for the n-grams of all readers in byte order, first true for the first reader that has the
-// n-gram.
 func mergeGrams(readers []*gramReader, entry func(r *gramReader, first bool)) error {
 	h := readers
 	// The heap is container/heap's of Go 1.27 written out.
@@ -392,7 +385,6 @@ func mergeGrams(readers []*gramReader, entry func(r *gramReader, first bool)) er
 	for i := len(h)/2 - 1; i >= 0; i-- {
 		down(i)
 	}
-	// An n-gram is never empty, so the first one differs from last.
 	last := ""
 	for len(h) > 0 {
 		r := h[0]
@@ -453,10 +445,8 @@ func words(text string) []string {
 	return out
 }
 
-// unknown is no language and no script: past every index of both.
 const unknown = math.MaxInt
 
-// mostCounted gives the key with the highest count, unknown when none or a tie; every count is 1 or more.
 func mostCounted(counts map[int]int) int {
 	best, bestN, second := unknown, 0, 0
 	for k, n := range counts {
@@ -497,9 +487,9 @@ func byRules(ws []string, among Languages) int {
 			if matched {
 				continue
 			}
-			// Han and kana are words of one character (words), so a word never votes for Chinese and Japanese together, and
-			// kana vote for Japanese above when it is among the languages; lingua-go's vote for Japanese otherwise would be
-			// dropped below, as for any language not among them.
+			// Han and kana are words of one character (words, after lingua-go 1.4.0), so a word never votes for Chinese and
+			// Japanese together, and kana vote for Japanese above when it is among the languages; lingua-go's vote for
+			// Japanese otherwise would be dropped below, as for any language not among them.
 			switch {
 			case unicode.Is(unicode.Han, r):
 				votes[t.zh]++ // equivalent mutant: INCREMENT_DECREMENT: a Han word is one character, its only vote
@@ -692,16 +682,13 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 			}
 		}
 	}
-	// secondScore is set from bestScore when the first language is taken.
 	best, bestScore := unknown, math.Inf(-1)
 	var secondScore float64
 	for l := range n {
-		// A language found has a negative sum, so a score below 0.
 		if !found[l] {
 			continue
 		}
 		score := sums[l]
-		// A model with an n-gram has its letters, so a language found has a unigram hit when unigrams count.
 		if unigramCounts != nil {
 			score /= float64(unigramCounts[l])
 		}
