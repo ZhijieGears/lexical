@@ -90,8 +90,8 @@ func (e *rootElements) hanBefore(p uint32) uint32 {
 	return hanPrimary(i - 1)
 }
 
-// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: it only bounds searches that end before the last ideograph
 func hanIndexOfPrimary(p uint32) int {
+	// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: it only bounds searches that end before the last ideograph
 	return int(p>>24-0xe0)*254*254 + int(p>>16&0xff-2)*254 + int(p>>8&0xff-2)
 }
 

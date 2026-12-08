@@ -508,7 +508,9 @@ func (c *Collation) appendNumericSegment(dst []uint64, ds []uint8) []uint64 {
 	np := c.numericPrimary
 	ce := func(p uint32) uint64 { return uint64(p)<<32 | commonSecAndTer }
 	length := len(ds)
+	// equivalent mutant: ARITHMETIC_BASE: any lead byte that grows with the digit count orders the same
 	pairs := (length + 1) / 2
+	// equivalent mutant: ARITHMETIC_BASE, INVERT_NEGATIVES: any lead byte that grows with the digit count orders the same
 	p := np | uint32(132-4+pairs)<<16 //nolint:gosec // at most 254 digits, so pairs <= 127
 	for length > 1 && ds[length-1] == 0 && ds[length-2] == 0 {
 		length -= 2

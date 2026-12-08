@@ -293,7 +293,7 @@ func (c *Collation) maxVariableTop(name string) (uint32, bool) {
 	}
 	for i, g := range c.groups {
 		if slices.Contains(g.Codes, name) {
-			return c.groups[i+1].Start - 1, true
+			return c.groups[i+1].Start - 1, true // equivalent mutant: ARITHMETIC_BASE: no character's primary lies next to a group's start
 		}
 	}
 	return 0, false
@@ -379,6 +379,7 @@ func isOthers(code string) bool {
 
 func (k *collator) reorderPrimary(p uint32) uint32 {
 	r := k.reorder
+	// equivalent mutant: CONDITIONALS_BOUNDARY: a group's first primary is only its U+FDD1 marker's, not a character's
 	if len(r) == 0 || p < r[0].start || p >= r[len(r)-1].limit {
 		return p
 	}
