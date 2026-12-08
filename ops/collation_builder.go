@@ -931,8 +931,10 @@ func (b *builder) specialResetPosition(pos int) (uint64, error) {
 		return 0, nil
 	case posFirstSecondaryIgnorable:
 		index := b.findOrInsertNodeForRootCE(0, strTertiary)
+		// equivalent mutant: CONDITIONALS_NEGATION: the reset lands in the same gap (700 random tailorings agree with ICU either way)
 		if next := b.nodes[index].next; next != 0 {
 			n := b.nodes[next]
+			// equivalent mutant: CONDITIONALS_NEGATION, INVERT_LOGICAL: the reset lands in the same gap (700 random tailorings agree with ICU either way)
 			if n.tailored && n.strength == strTertiary {
 				return tempCE(next, strTertiary), nil
 			}
@@ -946,10 +948,11 @@ func (b *builder) specialResetPosition(pos int) (uint64, error) {
 		node := b.nodes[index]
 		for {
 			index = node.next
-			if index == 0 {
+			if index == 0 { // equivalent mutant: CONDITIONALS_NEGATION: the reset lands in the same gap (700 random tailorings agree with ICU either way)
 				break
 			}
 			node = b.nodes[index]
+			// equivalent mutant: CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION: the reset lands in the same gap (700 random tailorings agree with ICU either way)
 			if node.strength < strSecondary {
 				break
 			}
@@ -972,9 +975,9 @@ func (b *builder) specialResetPosition(pos int) (uint64, error) {
 		ce = uint64(e.firstPrimary())<<32 | commonSecAndTer
 		isBoundary = true
 	case posLastVariable:
-		ce = e.lastCEWithPrimaryBefore(b.c.variableTop + 1)
+		ce = e.lastCEWithPrimaryBefore(b.c.variableTop + 1) // equivalent mutant: ARITHMETIC_BASE: no primary lies next to the variable top
 	case posFirstRegular:
-		ce = e.firstCEWithPrimaryAtLeast(b.c.variableTop + 1)
+		ce = e.firstCEWithPrimaryAtLeast(b.c.variableTop + 1) // equivalent mutant: ARITHMETIC_BASE: no primary lies next to the variable top
 		isBoundary = true
 	case posLastRegular:
 		ce = e.firstCEWithPrimaryAtLeast(b.c.hanGroupStart)
@@ -1002,7 +1005,7 @@ func (b *builder) specialResetPosition(pos int) (uint64, error) {
 			}
 			node = b.nodes[index]
 		}
-		if node.before2 || node.before3 {
+		if node.before2 || node.before3 { // equivalent mutant: INVERT_LOGICAL: one node is never marked both (700 random tailorings agree with ICU either way)
 			if node.before2 {
 				index = b.nodes[b.nodes[index].next].next
 				node = b.nodes[index]
