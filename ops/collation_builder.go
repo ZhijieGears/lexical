@@ -422,6 +422,7 @@ func (p *ruleParser) starredCharacters(strength, i int) error {
 			return p.fail("range start greater than end in starred-relation string")
 		}
 		for prev++; prev <= end; prev++ {
+			// equivalent mutant: CONDITIONALS_BOUNDARY: a range meets each bound with its neighbour, refused the same
 			if !isNFDInert(prev) || (prev >= 0xd800 && prev <= 0xdfff) || (prev >= 0xfffd && prev <= 0xffff) {
 				return p.fail("starred-relation string range is not all NFD-inert characters")
 			}
