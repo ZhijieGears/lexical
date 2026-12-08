@@ -1,95 +1,95 @@
 lang: go
 load:
-  all: {ns: [2350189028], mem: [129222552]}
+  all: {ns: [1880004919], mem: [124261376]}
   units:
-    - {unit: charset-cjk, ns: [1441695], cpu: [1449000], mem: [837320]}
-    - {unit: charset-gb18030, ns: [869543], cpu: [892000], mem: [229344]}
-    - {unit: charset-singlebyte, ns: [253894], cpu: [258000], mem: [81288]}
-    - {unit: collation, ns: [34899133], cpu: [48937000], mem: [1850664]}
-    - {unit: dates, ns: [136751], cpu: [140000], mem: [11056]}
-    - {unit: ipadic-lang-ja, ns: [403796601], cpu: [541615000], mem: [23357024]}
-    - {unit: jieba-lang-zh, ns: [192988490], cpu: [259817000], mem: [14885784]}
-    - {unit: langid, ns: [30050], cpu: [33000], mem: [8488]}
-    - {unit: lingua, ns: [1754322464], cpu: [2498307000], mem: [80933416]}
-    - {unit: lingua-lang-af, ns: [156544], cpu: [162000], mem: [10984]}
-    - {unit: lingua-lang-ar, ns: [176972], cpu: [181000], mem: [10968]}
-    - {unit: lingua-lang-az, ns: [134881], cpu: [161000], mem: [10808]}
-    - {unit: lingua-lang-be, ns: [138185], cpu: [143000], mem: [10968]}
-    - {unit: lingua-lang-bg, ns: [134628], cpu: [145000], mem: [10968]}
-    - {unit: lingua-lang-bn, ns: [134543], cpu: [140000], mem: [9976]}
-    - {unit: lingua-lang-bs, ns: [176032], cpu: [188000], mem: [10920]}
-    - {unit: lingua-lang-ca, ns: [124947], cpu: [131000], mem: [10968]}
-    - {unit: lingua-lang-cs, ns: [172921], cpu: [179000], mem: [10920]}
-    - {unit: lingua-lang-cy, ns: [133673], cpu: [138000], mem: [10808]}
-    - {unit: lingua-lang-da, ns: [152297], cpu: [179000], mem: [10808]}
-    - {unit: lingua-lang-de, ns: [162266], cpu: [164000], mem: [10968]}
-    - {unit: lingua-lang-el, ns: [122269], cpu: [127000], mem: [9976]}
-    - {unit: lingua-lang-en, ns: [130476], cpu: [134000], mem: [10808]}
-    - {unit: lingua-lang-eo, ns: [137703], cpu: [142000], mem: [10968]}
-    - {unit: lingua-lang-es, ns: [129090], cpu: [146000], mem: [10968]}
-    - {unit: lingua-lang-et, ns: [185542], cpu: [191000], mem: [10968]}
-    - {unit: lingua-lang-eu, ns: [137959], cpu: [147000], mem: [10968]}
-    - {unit: lingua-lang-fa, ns: [132494], cpu: [145000], mem: [10968]}
-    - {unit: lingua-lang-fi, ns: [137894], cpu: [142000], mem: [11128]}
-    - {unit: lingua-lang-fr, ns: [133747], cpu: [152000], mem: [10984]}
-    - {unit: lingua-lang-ga, ns: [135084], cpu: [143000], mem: [10968]}
-    - {unit: lingua-lang-gu, ns: [128827], cpu: [133000], mem: [9992]}
-    - {unit: lingua-lang-he, ns: [124064], cpu: [128000], mem: [10136]}
-    - {unit: lingua-lang-hi, ns: [133602], cpu: [138000], mem: [11128]}
-    - {unit: lingua-lang-hr, ns: [137683], cpu: [144000], mem: [10968]}
-    - {unit: lingua-lang-hu, ns: [187769], cpu: [197000], mem: [10968]}
-    - {unit: lingua-lang-hy, ns: [185128], cpu: [190000], mem: [9816]}
-    - {unit: lingua-lang-id, ns: [158364], cpu: [158000], mem: [10968]}
-    - {unit: lingua-lang-is, ns: [128898], cpu: [133000], mem: [10808]}
-    - {unit: lingua-lang-it, ns: [121445], cpu: [129000], mem: [10968]}
-    - {unit: lingua-lang-ja, ns: [126405], cpu: [133000], mem: [9832]}
-    - {unit: lingua-lang-ka, ns: [140956], cpu: [147000], mem: [9976]}
-    - {unit: lingua-lang-kk, ns: [131043], cpu: [134000], mem: [11128]}
-    - {unit: lingua-lang-ko, ns: [128589], cpu: [134000], mem: [9816]}
-    - {unit: lingua-lang-la, ns: [121848], cpu: [134000], mem: [10968]}
-    - {unit: lingua-lang-lg, ns: [130087], cpu: [134000], mem: [10984]}
-    - {unit: lingua-lang-lt, ns: [133422], cpu: [136000], mem: [10968]}
-    - {unit: lingua-lang-lv, ns: [119944], cpu: [135000], mem: [10968]}
-    - {unit: lingua-lang-mi, ns: [196456], cpu: [203000], mem: [10968]}
-    - {unit: lingua-lang-mk, ns: [135338], cpu: [139000], mem: [10968]}
-    - {unit: lingua-lang-mn, ns: [155719], cpu: [160000], mem: [11128]}
-    - {unit: lingua-lang-mr, ns: [162371], cpu: [142000], mem: [11128]}
-    - {unit: lingua-lang-ms, ns: [119653], cpu: [124000], mem: [10808]}
-    - {unit: lingua-lang-nb, ns: [136080], cpu: [138000], mem: [10936]}
-    - {unit: lingua-lang-nl, ns: [180195], cpu: [187000], mem: [10968]}
-    - {unit: lingua-lang-nn, ns: [178050], cpu: [177000], mem: [11128]}
-    - {unit: lingua-lang-pa, ns: [122327], cpu: [133000], mem: [9832]}
-    - {unit: lingua-lang-pl, ns: [132853], cpu: [137000], mem: [10968]}
-    - {unit: lingua-lang-pt, ns: [147331], cpu: [151000], mem: [10968]}
-    - {unit: lingua-lang-ro, ns: [142633], cpu: [151000], mem: [11128]}
-    - {unit: lingua-lang-ru, ns: [124464], cpu: [130000], mem: [11080]}
-    - {unit: lingua-lang-sk, ns: [149674], cpu: [153000], mem: [10968]}
-    - {unit: lingua-lang-sl, ns: [174176], cpu: [180000], mem: [10968]}
-    - {unit: lingua-lang-sn, ns: [134698], cpu: [139000], mem: [10808]}
-    - {unit: lingua-lang-so, ns: [127113], cpu: [134000], mem: [10968]}
-    - {unit: lingua-lang-sq, ns: [163348], cpu: [166000], mem: [10968]}
-    - {unit: lingua-lang-sr, ns: [157347], cpu: [169000], mem: [10808]}
-    - {unit: lingua-lang-st, ns: [136829], cpu: [154000], mem: [10968]}
-    - {unit: lingua-lang-sv, ns: [137826], cpu: [148000], mem: [10968]}
-    - {unit: lingua-lang-sw, ns: [138342], cpu: [146000], mem: [10968]}
-    - {unit: lingua-lang-ta, ns: [176476], cpu: [182000], mem: [9816]}
-    - {unit: lingua-lang-te, ns: [155094], cpu: [166000], mem: [9976]}
-    - {unit: lingua-lang-th, ns: [138578], cpu: [148000], mem: [11128]}
-    - {unit: lingua-lang-tl, ns: [142663], cpu: [148000], mem: [10984]}
-    - {unit: lingua-lang-tn, ns: [130745], cpu: [144000], mem: [10968]}
-    - {unit: lingua-lang-tr, ns: [143898], cpu: [147000], mem: [11080]}
-    - {unit: lingua-lang-ts, ns: [123979], cpu: [132000], mem: [10968]}
-    - {unit: lingua-lang-uk, ns: [131323], cpu: [138000], mem: [10968]}
-    - {unit: lingua-lang-ur, ns: [133300], cpu: [138000], mem: [10968]}
-    - {unit: lingua-lang-vi, ns: [123223], cpu: [125000], mem: [10984]}
-    - {unit: lingua-lang-xh, ns: [132028], cpu: [139000], mem: [10968]}
-    - {unit: lingua-lang-yo, ns: [125044], cpu: [129000], mem: [10968]}
-    - {unit: lingua-lang-zh, ns: [159021], cpu: [162000], mem: [9976]}
-    - {unit: lingua-lang-zu, ns: [130400], cpu: [136000], mem: [10968]}
-    - {unit: normalize, ns: [7645], cpu: [10000], mem: [544]}
-    - {unit: opencc, ns: [31664762], cpu: [44977000], mem: [3666296]}
-    - {unit: pinyin, ns: [45619665], cpu: [63854000], mem: [3342664]}
-    - {unit: romanize, ns: [64642], cpu: [70000], mem: [37352]}
+    - {unit: charset-cjk, ns: [1353995], cpu: [1359000], mem: [837320]}
+    - {unit: charset-gb18030, ns: [936379], cpu: [943000], mem: [229344]}
+    - {unit: charset-singlebyte, ns: [298867], cpu: [367000], mem: [81288]}
+    - {unit: collation, ns: [30802989], cpu: [43026000], mem: [1937728]}
+    - {unit: dates, ns: [113000], cpu: [116000], mem: [11032]}
+    - {unit: ipadic-lang-ja, ns: [342780253], cpu: [442790000], mem: [21914120]}
+    - {unit: jieba-lang-zh, ns: [157385076], cpu: [200390000], mem: [14109040]}
+    - {unit: langid, ns: [33445], cpu: [46000], mem: [8488]}
+    - {unit: lingua, ns: [1266173453], cpu: [1301975000], mem: [78077904]}
+    - {unit: lingua-lang-af, ns: [121605], cpu: [125000], mem: [10960]}
+    - {unit: lingua-lang-ar, ns: [173439], cpu: [187000], mem: [10944]}
+    - {unit: lingua-lang-az, ns: [116621], cpu: [126000], mem: [10944]}
+    - {unit: lingua-lang-be, ns: [115305], cpu: [120000], mem: [10944]}
+    - {unit: lingua-lang-bg, ns: [138982], cpu: [150000], mem: [10944]}
+    - {unit: lingua-lang-bn, ns: [120054], cpu: [123000], mem: [9952]}
+    - {unit: lingua-lang-bs, ns: [118023], cpu: [122000], mem: [10944]}
+    - {unit: lingua-lang-ca, ns: [118085], cpu: [125000], mem: [10944]}
+    - {unit: lingua-lang-cs, ns: [124031], cpu: [128000], mem: [10784]}
+    - {unit: lingua-lang-cy, ns: [116725], cpu: [121000], mem: [10784]}
+    - {unit: lingua-lang-da, ns: [115780], cpu: [125000], mem: [10784]}
+    - {unit: lingua-lang-de, ns: [125990], cpu: [162000], mem: [10800]}
+    - {unit: lingua-lang-el, ns: [112266], cpu: [117000], mem: [9792]}
+    - {unit: lingua-lang-en, ns: [116789], cpu: [120000], mem: [11056]}
+    - {unit: lingua-lang-eo, ns: [138495], cpu: [145000], mem: [10944]}
+    - {unit: lingua-lang-es, ns: [153821], cpu: [163000], mem: [10944]}
+    - {unit: lingua-lang-et, ns: [127955], cpu: [129000], mem: [10944]}
+    - {unit: lingua-lang-eu, ns: [115712], cpu: [122000], mem: [10944]}
+    - {unit: lingua-lang-fa, ns: [129302], cpu: [134000], mem: [10800]}
+    - {unit: lingua-lang-fi, ns: [137904], cpu: [151000], mem: [11104]}
+    - {unit: lingua-lang-fr, ns: [129630], cpu: [134000], mem: [10944]}
+    - {unit: lingua-lang-ga, ns: [115249], cpu: [125000], mem: [10944]}
+    - {unit: lingua-lang-gu, ns: [119887], cpu: [123000], mem: [9952]}
+    - {unit: lingua-lang-he, ns: [161070], cpu: [167000], mem: [10112]}
+    - {unit: lingua-lang-hi, ns: [116878], cpu: [126000], mem: [10944]}
+    - {unit: lingua-lang-hr, ns: [109376], cpu: [113000], mem: [10944]}
+    - {unit: lingua-lang-hu, ns: [140873], cpu: [145000], mem: [10960]}
+    - {unit: lingua-lang-hy, ns: [106834], cpu: [111000], mem: [9952]}
+    - {unit: lingua-lang-id, ns: [117159], cpu: [121000], mem: [10784]}
+    - {unit: lingua-lang-is, ns: [126700], cpu: [146000], mem: [10944]}
+    - {unit: lingua-lang-it, ns: [143262], cpu: [164000], mem: [10944]}
+    - {unit: lingua-lang-ja, ns: [114932], cpu: [121000], mem: [9952]}
+    - {unit: lingua-lang-ka, ns: [117648], cpu: [121000], mem: [9952]}
+    - {unit: lingua-lang-kk, ns: [114896], cpu: [119000], mem: [10944]}
+    - {unit: lingua-lang-ko, ns: [134181], cpu: [139000], mem: [9952]}
+    - {unit: lingua-lang-la, ns: [124807], cpu: [124000], mem: [10944]}
+    - {unit: lingua-lang-lg, ns: [119934], cpu: [124000], mem: [10944]}
+    - {unit: lingua-lang-lt, ns: [130339], cpu: [142000], mem: [10944]}
+    - {unit: lingua-lang-lv, ns: [119516], cpu: [124000], mem: [10944]}
+    - {unit: lingua-lang-mi, ns: [121143], cpu: [125000], mem: [10960]}
+    - {unit: lingua-lang-mk, ns: [148490], cpu: [153000], mem: [11104]}
+    - {unit: lingua-lang-mn, ns: [120124], cpu: [130000], mem: [10944]}
+    - {unit: lingua-lang-mr, ns: [157278], cpu: [171000], mem: [10784]}
+    - {unit: lingua-lang-ms, ns: [121324], cpu: [145000], mem: [10784]}
+    - {unit: lingua-lang-nb, ns: [123852], cpu: [161000], mem: [10800]}
+    - {unit: lingua-lang-nl, ns: [120987], cpu: [138000], mem: [10896]}
+    - {unit: lingua-lang-nn, ns: [125534], cpu: [134000], mem: [10944]}
+    - {unit: lingua-lang-pa, ns: [108881], cpu: [111000], mem: [9952]}
+    - {unit: lingua-lang-pl, ns: [118090], cpu: [120000], mem: [10944]}
+    - {unit: lingua-lang-pt, ns: [119497], cpu: [124000], mem: [10784]}
+    - {unit: lingua-lang-ro, ns: [119198], cpu: [123000], mem: [10784]}
+    - {unit: lingua-lang-ru, ns: [135194], cpu: [140000], mem: [10784]}
+    - {unit: lingua-lang-sk, ns: [123069], cpu: [126000], mem: [10944]}
+    - {unit: lingua-lang-sl, ns: [118784], cpu: [123000], mem: [10784]}
+    - {unit: lingua-lang-sn, ns: [136579], cpu: [145000], mem: [10944]}
+    - {unit: lingua-lang-so, ns: [116103], cpu: [119000], mem: [10944]}
+    - {unit: lingua-lang-sq, ns: [110191], cpu: [115000], mem: [10816]}
+    - {unit: lingua-lang-sr, ns: [160301], cpu: [164000], mem: [10944]}
+    - {unit: lingua-lang-st, ns: [123317], cpu: [125000], mem: [11104]}
+    - {unit: lingua-lang-sv, ns: [113187], cpu: [117000], mem: [10944]}
+    - {unit: lingua-lang-sw, ns: [148950], cpu: [160000], mem: [10944]}
+    - {unit: lingua-lang-ta, ns: [132411], cpu: [148000], mem: [9792]}
+    - {unit: lingua-lang-te, ns: [107552], cpu: [112000], mem: [9952]}
+    - {unit: lingua-lang-th, ns: [116265], cpu: [120000], mem: [10784]}
+    - {unit: lingua-lang-tl, ns: [129679], cpu: [138000], mem: [10944]}
+    - {unit: lingua-lang-tn, ns: [122513], cpu: [131000], mem: [10896]}
+    - {unit: lingua-lang-tr, ns: [125347], cpu: [133000], mem: [10784]}
+    - {unit: lingua-lang-ts, ns: [164734], cpu: [171000], mem: [10944]}
+    - {unit: lingua-lang-uk, ns: [127427], cpu: [132000], mem: [10800]}
+    - {unit: lingua-lang-ur, ns: [122082], cpu: [131000], mem: [10944]}
+    - {unit: lingua-lang-vi, ns: [120441], cpu: [122000], mem: [10784]}
+    - {unit: lingua-lang-xh, ns: [113878], cpu: [121000], mem: [10784]}
+    - {unit: lingua-lang-yo, ns: [118668], cpu: [122000], mem: [10944]}
+    - {unit: lingua-lang-zh, ns: [152358], cpu: [156000], mem: [9952]}
+    - {unit: lingua-lang-zu, ns: [119696], cpu: [127000], mem: [11104]}
+    - {unit: normalize, ns: [8495], cpu: [13000], mem: [544]}
+    - {unit: opencc, ns: [29948316], cpu: [40540000], mem: [3665792]}
+    - {unit: pinyin, ns: [41059098], cpu: [58176000], mem: [3342936]}
+    - {unit: romanize, ns: [63788], cpu: [68000], mem: [37352]}
 functions:
   "分词与词性（按语言；中文、日文、泰文这类不以空格分词的语言要专门分词）":
     - {part: 以空格分词的语言, status: 未开始, note: '英语、西班牙语等按 UAX #29 的词边界切分，不要词典；词性要词典或模型'}
@@ -217,15 +217,15 @@ functions:
       status: 已发布
       data: [lingua]
       rate: true
-      note: detectLanguage：照 lingua-go 1.4.0 的高精度模式自己写，在它的 75 种语言里判断：先按文字与少数语言才用的字母定（谚文、假名、ß、ő……），再按字母一到四元组在各语言模型下的对数概率之和取最大的；120 个字母以上只用三元组。没有字母的值、两种语言一样可能的值给 undetermined；参数 languages 只在给出的语言里判断。与 lingua-go 有三处不同：不用五元组模型（占全部 n 元组的 72%，Tatoeba 上准确率只差 0.5 个百分点）；单字计数不再把没有单字概率的语言补成南非荷兰语（原来会把西里尔文的句子判成 af）；两种文字的词一样多时保留两种文字的语言，不随机取一种。数据包是 lingua-go v1.4.0 的一到四元组模型（Apache-2.0），每种语言一个 lingua-lang-* 包，75 个共 138.1 MB；装上的语言在加载时合成一个识别器（单位 lingua），75 种全装时载入 1.75 s、堆上 81 MB，合成时边读边建、进程峰值约 0.42–0.43 GB（bench/results/2026-12-07-a766ea8/、bench/results/2026-12-07-memory/）；lingua-go 预载全部模型堆上 1028 MB、峰值 2.1 GB。与改了上面两处的 lingua-go 对照：Tatoeba 的 11.4 万句、2.6 万句与手写的 22 个值逐个一致（verify.txt）。准确率在 Tatoeba 的 88 种语言、每种 300 句上量（accuracy.txt）：两者都支持的 54 种语言里，自己写的 92.2%，lingua-go 高精度 92.7%、低精度 82.3%，whatlanggo 72.2%；20 个字以下的短句各种都差（自己写的 60.9%）。用例 254 个，期望值取自 lingua-go，Tatoeba 的句子只取它判对的。每句两轮 45.4、46.0 µs；lingua-go 高精度慢约 4.2–4.3 倍（193–195 µs，CPU 时间是它墙钟时间的 2.3 倍：每种 n 元组开一个 goroutine），低精度慢约 2.3 倍（106 µs），whatlanggo 慢约 2.3–2.5 倍（108–115 µs），准确率也低（量时别的程序占了约 0.8 个核）。选自己写的。待维护者定：数据包 75 种语言共 138.1 MB 现在接受，另一个做法是只用三元组（照 2026-12-05 的整包估算约 15 MB，准确率约 82%，与 lingua-go 低精度相当）；语言识别还没有性能目标
+      note: detectLanguage：照 lingua-go 1.4.0 的高精度模式自己写，在它的 75 种语言里判断：先按文字与少数语言才用的字母定（谚文、假名、ß、ő……），再按字母一到四元组在各语言模型下的对数概率之和取最大的；120 个字母以上只用三元组。没有字母的值、两种语言一样可能的值给 undetermined；参数 languages 只在给出的语言里判断。与 lingua-go 有三处不同：不用五元组模型（占全部 n 元组的 72%，Tatoeba 上准确率只差 0.5 个百分点）；单字计数不再把没有单字概率的语言补成南非荷兰语（原来会把西里尔文的句子判成 af）；两种文字的词一样多时保留两种文字的语言，不随机取一种。数据包是 lingua-go v1.4.0 的一到四元组模型（Apache-2.0），每种语言一个 lingua-lang-* 包，75 个共 138.1 MB；装上的语言在加载时合成一个识别器（单位 lingua），75 种全装时载入 1.27 s、堆上 78 MB，合成时边读边建、进程峰值约 0.42–0.43 GB（bench/results/2026-12-07-a766ea8/、bench/results/2026-12-07-memory/）；lingua-go 预载全部模型堆上 1028 MB、峰值 2.1 GB。与改了上面两处的 lingua-go 对照：Tatoeba 的 11.4 万句、2.6 万句与手写的 22 个值逐个一致（verify.txt）。准确率在 Tatoeba 的 88 种语言、每种 300 句上量（accuracy.txt）：两者都支持的 54 种语言里，自己写的 92.2%，lingua-go 高精度 92.7%、低精度 82.3%，whatlanggo 72.2%；20 个字以下的短句各种都差（自己写的 60.9%）。用例 254 个，期望值取自 lingua-go，Tatoeba 的句子只取它判对的。每句两轮 45.4、46.0 µs；lingua-go 高精度慢约 4.2–4.3 倍（193–195 µs，CPU 时间是它墙钟时间的 2.3 倍：每种 n 元组开一个 goroutine），低精度慢约 2.3 倍（106 µs），whatlanggo 慢约 2.3–2.5 倍（108–115 µs），准确率也低（量时别的程序占了约 0.8 个核）。选自己写的。待维护者定：数据包 75 种语言共 138.1 MB 现在接受，另一个做法是只用三元组（照 2026-12-05 的整包估算约 15 MB，准确率约 82%，与 lingua-go 低精度相当）；语言识别还没有性能目标
       refs: [{title: lingua-go v1.4.0, url: 'https://github.com/pemistahl/lingua-go/tree/v1.4.0'}, {title: Tatoeba（CC BY 2.0 FR）, url: 'https://tatoeba.org/'}]
-      strong: 按识别率比：Tatoeba 上两者都支持的 54 种语言里，自己写的判对 92.2%，测过的候选最多的是 lingua-go 高精度 92.7%（只多 0.5 个百分点，在 2% 以内），低精度 82.3%、whatlanggo 72.2%；没有硬性缺陷；每句约 45–46 µs，比测过的候选都快（lingua-go 高精度慢约 4.2–4.3 倍），常驻约 81 MB（lingua-go 高精度 1022 MB）；没测的候选都写了明显落后的理由
-      rewrite: {condition: slow, why: lingua-go 准确率最高，但高精度模式常驻 1022 MB、每句约 193–195 µs；照它的算法重写，不用五元组，常驻约 81 MB、每句约 45–46 µs，准确率只差 0.5 个百分点}
+      strong: 按识别率比：Tatoeba 上两者都支持的 54 种语言里，自己写的判对 92.2%，测过的候选最多的是 lingua-go 高精度 92.7%（只多 0.5 个百分点，在 2% 以内），低精度 82.3%、whatlanggo 72.2%；没有硬性缺陷；每句约 41–42 µs，比测过的候选都快（lingua-go 高精度慢约 4.0–4.3 倍），常驻约 78 MB（lingua-go 高精度 1022 MB）；没测的候选都写了明显落后的理由
+      rewrite: {condition: slow, why: lingua-go 准确率最高，但高精度模式常驻 1022 MB、每句约 169–176 µs；照它的算法重写，不用五元组，常驻约 78 MB、每句约 41–42 µs，准确率只差 0.5 个百分点}
       candidates:
-        - {own: true, lang: go, cases: 239/239, ns: [45366, 46011], cpu: [46101, 46713], alloc: [10056, 10056], mem: [81059392], chosen: true}
-        - {name: abadojack/whatlanggo, project: 'https://github.com/abadojack/whatlanggo', version: v1.0.1, lang: go, license: MIT, roles: [measured], fit: {extras: lingua-go 没有的语言（84 种里多出的）、文字的识别, coverage: 84 种语言, released: '2019-03-06', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，三元组表编进程序, vulns: none}, cases: 117/239, ns: [115173, 107717], cpu: [114949, 108342], alloc: [9852, 9852], mem: [388664], note: 84 种语言，三元组表编进程序（来自 UDHR 的文本）, why: 准确率低（54 种共同语言 72.2%，自己写的 92.2%），每句慢约 2.3–2.5 倍；常驻内存只有 0.39 MB}
-        - {name: pemistahl/lingua-go, project: 'https://github.com/pemistahl/lingua-go', version: v1.4.0, lang: go, license: Apache-2.0, roles: [measured, reference, blueprint], fit: {extras: 五元组模型（准确率多 0.5 个百分点）、给出每种语言的置信度, coverage: 75 种语言, released: '2023-09-05', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，模型编进程序，高精度模式常驻约 1 GB, vulns: none}, cases: 235/239, ns: [195117, 193480], cpu: [450792, 447350], alloc: [33921, 33914], mem: [1022068000], note: 预载全部模型的高精度模式, why: 准确率与自己写的相当（92.7% 对 92.2%），但常驻内存 1022 MB（自己写的 81 MB，它是 12.6 倍），每句慢约 4.2–4.3 倍，CPU 时间是自己写的 9.6–9.8 倍}
-        - {name: pemistahl/lingua-go（低精度模式）, project: 'https://github.com/pemistahl/lingua-go', version: v1.4.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: 给出每种语言的置信度, coverage: 75 种语言, released: '2023-09-05', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，只载入三元组模型，常驻 57 MB, vulns: none}, cases: 198/239, ns: [106097, 105706], cpu: [112275, 111275], alloc: [22676, 22672], mem: [56576008], note: 只用三元组模型, why: 准确率 82.3%，比自己写的低 10 个百分点，每句还慢约 2.3 倍；常驻内存 57 MB}
+        - {own: true, lang: go, cases: 247/247, ns: [42277, 41373], cpu: [43207, 42400], alloc: [9870, 9870], mem: [78193896], chosen: true}
+        - {name: abadojack/whatlanggo, project: 'https://github.com/abadojack/whatlanggo', version: v1.0.1, lang: go, license: MIT, roles: [measured], fit: {extras: lingua-go 没有的语言（84 种里多出的）、文字的识别, coverage: 84 种语言, released: '2019-03-06', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，三元组表编进程序, vulns: none}, cases: 118/247, ns: [104447, 104692], cpu: [105551, 105618], alloc: [9804, 9804], mem: [388776], note: 84 种语言，三元组表编进程序（来自 UDHR 的文本）, why: 准确率低（54 种共同语言 72.2%，自己写的 92.2%），每句慢约 2.5 倍；常驻内存只有 0.39 MB}
+        - {name: pemistahl/lingua-go, project: 'https://github.com/pemistahl/lingua-go', version: v1.4.0, lang: go, license: Apache-2.0, roles: [measured, reference, blueprint], fit: {extras: 五元组模型（准确率多 0.5 个百分点）、给出每种语言的置信度, coverage: 75 种语言, released: '2023-09-05', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，模型编进程序，高精度模式常驻约 1 GB, vulns: none}, cases: 241/247, ns: [169452, 175934], cpu: [390020, 397561], alloc: [33377, 33384], mem: [1022184504], note: 预载全部模型的高精度模式, why: 准确率与自己写的相当（92.7% 对 92.2%），但常驻内存 1022 MB（自己写的 78 MB，它是 13.1 倍），每句慢约 4.0–4.3 倍，CPU 时间是自己写的 9.0–9.4 倍}
+        - {name: pemistahl/lingua-go（低精度模式）, project: 'https://github.com/pemistahl/lingua-go', version: v1.4.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: 给出每种语言的置信度, coverage: 75 种语言, released: '2023-09-05', commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，只载入三元组模型，常驻 57 MB, vulns: none}, cases: 202/247, ns: [93534, 93794], cpu: [98640, 98758], alloc: [22240, 22243], mem: [56661936], note: 只用三元组模型, why: 准确率 82.3%，比自己写的低 10 个百分点，每句还慢约 2.2–2.3 倍；常驻内存 57 MB}
         - {name: rylans/getlang, project: 'https://github.com/rylans/getlang', version: v0.0.0-20201227074721-9e7f44ff8aa0, lang: go, license: MIT, fit: {extras: none, coverage: 约 60 种语言, released: none, commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, why: 没有放进比较：Tatoeba 上准确率 28.8%（54 种共同语言 44.0%），没有发布版本}
         - {name: fastText lid.176.ftz, project: 'https://fasttext.cc/docs/en/language-identification.html', version: lid.176.ftz, lang: data, license: CC-BY-SA-3.0, fit: {extras: lingua-go 没有的语言（阿姆哈拉、高棉、缅甸、维吾尔等）, coverage: 176 种语言, released: '2020-04-28', commits: 0, license_use: none, deploy: fastText（C++）的模型：Go 里要自己写推断，或经 cgo；模型 0.9 MB；fastText 仓库已归档, vulns: none}, why: 不加：许可是 CC BY-SA 3.0（相同方式共享），在 lingua-go 的 70 种（Tatoeba 有的）语言上准确率 78.0%，自己写的 91.2%，而且它的训练数据含 Tatoeba，这个数只会偏高；Go 里还要自己写 fastText 的推断。模型 0.9 MB、176 种语言，lingua-go 没有的语言它多能认出（Tatoeba 上：阿姆哈拉 98%、高棉 98%、缅甸 100%、维吾尔 96%、马拉雅拉姆 100%、卡纳达 99%、僧伽罗 96%、奥里亚 77%、意第绪 82%）}
         - {name: CLD3, project: 'https://github.com/google/cld3', version: 3.0.13, lang: c++, license: Apache-2.0, fit: {extras: 给出置信度与是否可靠, coverage: 107 种语言, released: '2020-08-28', commits: 0, license_use: project, deploy: C++ 库，要 protobuf 的 C++ 库，Go 里只能经 cgo；仓库已归档, vulns: none}, why: 没有比：C++ 的神经网络模型，Go 里只能经 cgo 调用，还要 protobuf 的 C++ 库；Gear 不用 cgo}
