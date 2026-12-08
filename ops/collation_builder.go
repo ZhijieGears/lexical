@@ -1065,7 +1065,7 @@ func (b *builder) addRelation(strength int, prefix, str, extension []rune) error
 	}
 	b.setCaseBits(nfdString)
 	before := b.cesLength
-	if len(extension) > 0 {
+	if len(extension) > 0 { // equivalent mutant: CONDITIONALS_BOUNDARY: an empty extension adds no elements
 		b.cesLength = b.getCEs(b.nfd(extension), b.cesLength)
 		if b.cesLength > len(b.ces) {
 			return fmt.Errorf("extension string adds too many collation elements (more than 31 total)")
@@ -1074,6 +1074,7 @@ func (b *builder) addRelation(strength int, prefix, str, extension []rune) error
 	newCEs := slices.Clone(b.ces[:b.cesLength])
 	full := append(slices.Clone(nfdPrefix), nfdString...)
 	old := b.c.appendCEs(nil, b.table, full, false)
+	// equivalent mutant: CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION: old only spares setting elements that are already there
 	if len(nfdPrefix) > 0 {
 		old = old[len(b.c.appendCEs(nil, b.table, nfdPrefix, false)):]
 	}
