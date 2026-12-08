@@ -693,7 +693,7 @@ func (id *LanguageID) Detect(text string, among Languages) (int, bool) {
 			score /= float64(unigramCounts[l])
 		}
 		switch {
-		case best == unknown || score > bestScore:
+		case best == unknown || score > bestScore: // equivalent mutant: CONDITIONALS_BOUNDARY: a tie ends undetermined either way
 			best, bestScore, secondScore = l, score, bestScore
 		case score > secondScore: // equivalent mutant: CONDITIONALS_BOUNDARY: an equal score leaves secondScore as it is
 			secondScore = score

@@ -148,8 +148,8 @@
    "note": "ー lengthens a vowel once; after n and after a long vowel it is copied"
   },
   {
-   "value": "あった あっ きっあ",
-   "text": "atta a kia",
+   "value": "あった あっ きっあ っぱ",
+   "text": "atta a kia ppa",
    "source": "https://assets.publishing.service.gov.uk/media/5ab4e1e3ed915d78b9a459de/ROMANIZATION_OF_JAPANESE_KANA.pdf",
    "note": "note 4: っ doubles the consonant that follows; before a vowel or at the end it is not written"
   },

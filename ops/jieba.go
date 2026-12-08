@@ -503,6 +503,7 @@ func (j *Jieba) hmmViterbi(obs []rune, emit func([]rune, string)) {
 			best, bestY := 0.0, -1
 			for _, y0 := range hmmPrevious[y] {
 				p := v[t-1][y0] + j.hmmTrans[y0][y] + e
+				// equivalent mutant: CONDITIONALS_BOUNDARY: two states never share a rank
 				if bestY < 0 || p > best || p == best && hmmRank[y0] > hmmRank[bestY] {
 					best, bestY = p, y0
 				}
@@ -621,6 +622,7 @@ func (j *Jieba) posViterbi(obs []rune, emit func([]rune, string)) {
 			best, bestY := 0.0, -1
 			for _, y0 := range prevStates {
 				p := prevV[y0] + m.transP[y0*ns+y] + e
+				// equivalent mutant: CONDITIONALS_BOUNDARY: two states never share a rank
 				if bestY < 0 || p > best || p == best && m.rank[y0] > m.rank[bestY] {
 					best, bestY = p, y0
 				}

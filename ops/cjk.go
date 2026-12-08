@@ -55,7 +55,7 @@ var eucKRIndex = lazy[[]rune]{build: func() []rune {
 
 var jis0208Index = lazy[[]rune]{build: func() []rune {
 	return pairIndex(japanese.ShiftJIS, 60*188, func(p int) []byte {
-		if p >= 8836 && p <= 10715 {
+		if p >= 8836 && p <= 10715 { // equivalent mutant: CONDITIONALS_BOUNDARY: x/text has no code point at the user-defined pointers
 			return nil
 		}
 		lead, trail := low(p/188), low(p%188)
@@ -331,6 +331,7 @@ func decodeISO2022JP(b []byte) string {
 				d.bad()
 			}
 		case isoEscapeStart:
+			// equivalent mutant: INVERT_LOGICAL: another byte fails in the escape state and is read again, as here
 			if !eof && (c == 0x24 || c == 0x28) {
 				lead, state = c, isoEscape
 				continue
@@ -422,6 +423,7 @@ var eucKREncode = lazy[*pointerOf]{build: func() *pointerOf { return reverse(euc
 
 // Section 12.3.2: index Shift_JIS pointer leaves out the pointers 8272 to 8835.
 var shiftJISEncode = lazy[*pointerOf]{build: func() *pointerOf {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: index-jis0208 has nothing at 8272 or 8835
 	return reverse(jis0208Index.get(), 0, func(p int) bool { return p >= 8272 && p <= 8835 })
 }}
 

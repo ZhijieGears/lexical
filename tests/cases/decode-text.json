@@ -253,6 +253,16 @@
   },
   {
    "params": {
+    "encoding": "big5"
+   },
+   "value": "oaGBQA==",
+   "text": "﹛�@",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "trail byte 0xA1 (index-big5 pointer 5087); lead byte 0x81 with 0x40 has no code point, and the ASCII byte is read again"
+  },
+  {
+   "params": {
     "encoding": "euc-kr"
    },
    "value": "x9Gx20E=",
@@ -587,6 +597,16 @@
    "replacements": 1,
    "source": "https://encoding.spec.whatwg.org/",
    "note": "an escape at the end is an error"
+  },
+  {
+   "params": {
+    "encoding": "iso-2022-jp"
+   },
+   "value": "GyhAQQ==",
+   "text": "�(@A",
+   "replacements": 1,
+   "source": "https://encoding.spec.whatwg.org/",
+   "note": "ESC ( @ is no escape sequence: one error, then its bytes as ASCII"
   },
   {
    "params": {
