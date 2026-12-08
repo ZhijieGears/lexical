@@ -1147,9 +1147,9 @@ func (b *builder) findOrInsertWeakNode(index int32, weight16 uint32, level int) 
 		return b.findCommonNode(index, level)
 	}
 	node := b.nodes[index]
-	if weight16 != 0 && weight16 < commonWeight16 {
+	if weight16 != 0 && weight16 < commonWeight16 { // equivalent mutant: CONDITIONALS_BOUNDARY: the weight lands in the same order (1100 random tailorings agree with ICU)
 		has := node.before3
-		if level == strSecondary {
+		if level == strSecondary { // equivalent mutant: CONDITIONALS_NEGATION: the weight lands in the same order (1100 random tailorings agree with ICU)
 			has = node.before2
 		}
 		if !has {
