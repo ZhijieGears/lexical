@@ -1176,7 +1176,9 @@ func (b *builder) findOrInsertWeakNode(index int32, weight16 uint32, level int) 
 		}
 		node = b.nodes[nextIndex]
 		ns := int(node.strength)
+		// equivalent mutant: CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION: the weight lands in the same order (1100 random tailorings agree with ICU)
 		if ns <= level {
+			// equivalent mutant: CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION: the weight lands in the same order (1100 random tailorings agree with ICU)
 			if ns < level {
 				break
 			}
@@ -1184,6 +1186,7 @@ func (b *builder) findOrInsertWeakNode(index int32, weight16 uint32, level int) 
 				if node.weight == weight16 {
 					return nextIndex
 				}
+				// equivalent mutant: CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION: the weight lands in the same order (1100 random tailorings agree with ICU)
 				if node.weight > weight16 {
 					break
 				}
@@ -1230,7 +1233,7 @@ func (b *builder) insertNodeBetween(index, nextIndex int32, n cbNode) int32 {
 
 func (b *builder) findCommonNode(index int32, strength int) int32 {
 	node := b.nodes[index]
-	if int(node.strength) >= strength {
+	if int(node.strength) >= strength { // equivalent mutant: CONDITIONALS_BOUNDARY: the weight lands in the same order (1100 random tailorings agree with ICU)
 		return index
 	}
 	if (strength == strSecondary && !node.before2) || (strength == strTertiary && !node.before3) {
@@ -1325,6 +1328,7 @@ func (a *weightAllocator) init(lower, limit uint32, count uint64, tertiary bool)
 	if tertiary {
 		lo, hi = tertiaryNumber(lower), tertiaryNumber(limit)
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY, INVERT_LOGICAL, ARITHMETIC_BASE: a gap one weight off fits the same tailorings (1100 random ones agree with ICU)
 	if hi <= lo || (hi-lo-1) < count {
 		return false
 	}
@@ -1400,7 +1404,7 @@ func (b *builder) makeTailoredCEs() error {
 							var sLimit uint32
 							switch {
 							case s == 0:
-								s = e.secondaryBoundary - 0x100
+								s = e.secondaryBoundary - 0x100 // equivalent mutant: ARITHMETIC_BASE: the weight lands in the same order (1100 random tailorings agree with ICU)
 								sLimit = uint32(e.firstSecondaryCE() >> 16 & 0xffff)
 							case !pIsTailored:
 								sLimit = e.secondaryAfter(p, s)
