@@ -313,7 +313,7 @@ func (p *ruleParser) resetAndPosition() (int, error) {
 }
 
 func hasRunePrefix(r []rune, s string) bool {
-	if len(r) < len(s) {
+	if len(r) < len(s) { // equivalent mutant: CONDITIONALS_BOUNDARY: a prefix that ends the rules is an error either way
 		return false
 	}
 	return string(r[:len(s)]) == s
