@@ -552,6 +552,7 @@ func (p *ruleParser) readWords(i int) (int, string) {
 
 func (p *ruleParser) specialPosition(i int) (int, int, error) {
 	j, raw := p.readWords(i + 1)
+	// equivalent mutant: CONDITIONALS_BOUNDARY, INVERT_LOGICAL: readWords gives 0 and "" at the end, else an index past i
 	if j > i && p.rules[j] == ']' && raw != "" {
 		j++
 		if k := slices.Index(specialPositions, raw); k >= 0 {
@@ -571,6 +572,7 @@ func (p *ruleParser) setting() error {
 	b := p.b
 	i := p.i + 1
 	j, raw := p.readWords(i)
+	// equivalent mutant: CONDITIONALS_BOUNDARY, INVERT_LOGICAL: readWords gives 0 and "" at the end, else an index past i
 	if j <= i || raw == "" {
 		return p.fail("expected a setting/option at '['")
 	}
