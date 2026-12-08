@@ -498,8 +498,9 @@ func (p *ruleParser) parseString(i int) (int, []rune, error) {
 
 func (p *ruleParser) checkString(raw []rune) error {
 	for _, c := range raw {
-		if (c >= 0xd800 && c <= 0xdfff) || (c >= 0xfffd && c <= 0xffff) {
-			return p.fail("string contains a surrogate, U+FFFD, U+FFFE or U+FFFF")
+		// U+FFFD to U+FFFF are refused here; a surrogate cannot be in a Go string, decoding turns it into U+FFFD.
+		if c >= 0xfffd && c <= 0xffff {
+			return p.fail("string contains U+FFFD, U+FFFE or U+FFFF")
 		}
 	}
 	return nil
